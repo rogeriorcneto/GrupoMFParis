@@ -8,7 +8,7 @@ export type AcademiaData = {
 }
 
 export const FUNCOES = [
-  ['vendedor_industria','Vendedor de Indústria'],['executiva_contas','Executiva de contas'],['interno','Interno'],['rca','RCA']
+  ['nao_definida','Não definida'],['vendedor_industria','Vendedor de Indústria'],['executiva_contas','Executiva de contas'],['interno','Interno'],['rca','RCA']
 ] as const
 export const FASES: Record<string,string> = { reciclagem:'Reciclagem', formacao:'Formação', diagnostico:'Diagnóstico', adaptavel:'Adaptável' }
 export const ESTADOS: Record<string,string> = { bloqueado:'Bloqueado', disponivel:'Disponível', em_andamento:'Em andamento', em_reforco:'Em reforço', concluido:'Concluído' }
