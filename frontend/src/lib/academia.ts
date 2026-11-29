@@ -65,7 +65,13 @@ export async function verificarAcessoAcademia(vendedor:Vendedor) {
     supabase.from('academia_chaves_funcao').select('ativo').eq('funcao',vendedor.funcao||'vendedor_industria').eq('chave','acesso').maybeSingle(),
     supabase.from('academia_chaves_pessoa').select('ativo').eq('vendedor_id',vendedor.id).eq('chave','acesso').maybeSingle()
   ])
-  return cp ? !!cp.ativo : !!cf?.ativo
+  // exceção por pessoa sempre vence
+  if (cp) return !!cp.ativo
+  // gerente sempre acessa a Academia (Gerente, Biblioteca e Config), qualquer que seja a Função
+  if ((vendedor as any).cargo === 'gerente') return true
+  // "Não definida" mantém acesso às ferramentas (Treinar/Ligar/Quiz/Histórico); só a trilha fica bloqueada
+  if (!vendedor.funcao || vendedor.funcao === 'nao_definida') return true
+  return !!cf?.ativo
 }
 
 export async function logAcademia(entidade:string, acao:string, opts:any={}) {

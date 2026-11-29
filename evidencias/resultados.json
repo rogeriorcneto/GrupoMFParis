@@ -1,0 +1,27 @@
+[
+  {
+    "item": "desktop-clt",
+    "status": "FALHOU",
+    "detalhe": "TimeoutError: page.waitForSelector: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('text=Portal Empresarial') to be visible\u001b[22m\n"
+  },
+  {
+    "item": "desktop-rca",
+    "status": "FALHOU",
+    "detalhe": "TimeoutError: page.waitForSelector: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('text=Portal Empresarial') to be visible\u001b[22m\n"
+  },
+  {
+    "item": "desktop-gerente",
+    "status": "FALHOU",
+    "detalhe": "TimeoutError: page.waitForSelector: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('text=Portal Empresarial') to be visible\u001b[22m\n"
+  },
+  {
+    "item": "mobile-clt",
+    "status": "FALHOU",
+    "detalhe": "TimeoutError: page.waitForSelector: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('text=Portal Empresarial') to be visible\u001b[22m\n"
+  },
+  {
+    "item": "mobile-gerente",
+    "status": "FALHOU",
+    "detalhe": "TimeoutError: page.waitForSelector: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('text=Portal Empresarial') to be visible\u001b[22m\n"
+  }
+]

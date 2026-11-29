@@ -1,0 +1,12 @@
+TOTAL: 138 falhas de 1040 testes
+
+45x __tests__/complete-flow.test.tsx
+32x __tests__/full-navigation-flow.test.tsx
+28x __tests__/funil-flow.test.tsx
+15x __tests__/CriarAutomacaoView.test.tsx
+6x __tests__/business-rules.test.ts
+5x __tests__/App.test.tsx
+4x __tests__/workspace.test.tsx
+1x __tests__/database-crud.test.ts
+1x __tests__/database-mappers.test.ts
+1x __tests__/validators.test.ts

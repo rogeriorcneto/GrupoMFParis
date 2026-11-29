@@ -15,6 +15,9 @@ export type ListaParametroKey =
   | 'categoria_perda'
   | 'setor_contato'
   | 'tipo_frete'
+  | 'funcao_vendedor'
+  | 'vinculo_vendedor'
+  | 'status_vendedor'
 
 export interface OpcaoParametro {
   id: string
@@ -24,6 +27,8 @@ export interface OpcaoParametro {
   ordem: number
   alteradoPor?: string
   alteradoEm?: string
+  /** Só vínculos: qual regra de comissão este vínculo segue (vazio = sem regra definida). */
+  regraComissao?: 'clt' | 'rca' | '' | null
 }
 
 export interface LogParametro {
@@ -67,6 +72,18 @@ export const LISTA_META: Record<ListaParametroKey, { titulo: string; descricao: 
     titulo: 'Tipo de frete',
     descricao: 'Modalidades de frete comerciais (propostas e pedidos de venda).',
   },
+  funcao_vendedor: {
+    titulo: 'Função do vendedor',
+    descricao: 'Funções usadas na ficha do vendedor e nas chaves da Academia.',
+  },
+  vinculo_vendedor: {
+    titulo: 'Vínculo do vendedor',
+    descricao: 'Vínculos (CLT, RCA, Terceiro) e a regra de comissão de cada um.',
+  },
+  status_vendedor: {
+    titulo: 'Status do vendedor',
+    descricao: 'Situações possíveis do vínculo do vendedor com a empresa.',
+  },
 }
 
 export function buildDefaultParametros(): ParametrosState {
@@ -104,6 +121,25 @@ export function buildDefaultParametros(): ParametrosState {
       tipo_frete: [
         { id: 'frt-cif', valor: 'CIF', label: 'CIF', ativo: true, ordem: 1 },
         { id: 'frt-fob', valor: 'FOB', label: 'FOB', ativo: true, ordem: 2 },
+      ],
+      funcao_vendedor: [
+        { id: 'fun-ndef', valor: 'nao_definida', label: 'Não definida', ativo: true, ordem: 1 },
+        { id: 'fun-vind', valor: 'vendedor_industria', label: 'Vendedor de Indústria', ativo: true, ordem: 2 },
+        { id: 'fun-exec', valor: 'executiva_contas', label: 'Executiva de contas', ativo: true, ordem: 3 },
+        { id: 'fun-int', valor: 'interno', label: 'Interno', ativo: true, ordem: 4 },
+        { id: 'fun-rca', valor: 'rca', label: 'RCA', ativo: true, ordem: 5 },
+      ],
+      vinculo_vendedor: [
+        { id: 'vin-ndef', valor: 'nao_definido', label: 'Não definido', ativo: true, ordem: 1, regraComissao: '' },
+        { id: 'vin-clt', valor: 'clt', label: 'CLT', ativo: true, ordem: 2, regraComissao: 'clt' },
+        { id: 'vin-rca', valor: 'rca', label: 'RCA', ativo: true, ordem: 3, regraComissao: 'rca' },
+        { id: 'vin-terc', valor: 'terceiro', label: 'Terceiro', ativo: true, ordem: 4, regraComissao: '' },
+      ],
+      status_vendedor: [
+        { id: 'stv-form', valor: 'em_formacao', label: 'Em formação', ativo: true, ordem: 1 },
+        { id: 'stv-ativo', valor: 'ativo', label: 'Ativo', ativo: true, ordem: 2 },
+        { id: 'stv-afast', valor: 'afastado', label: 'Afastado', ativo: true, ordem: 3 },
+        { id: 'stv-desl', valor: 'desligado', label: 'Desligado', ativo: true, ordem: 4 },
       ],
     },
     auditoria: [],

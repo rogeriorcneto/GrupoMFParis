@@ -4,6 +4,7 @@ import { supabase } from '../../lib/supabase'
 import { callAI } from '../../lib/gemini'
 import { fetchAcademiaData, fetchAcademiaEquipe, chaveAtiva, estadoBloco, upsertProgresso, registrarNotaBloco, aceitarTermo, saveRow, deleteRow, logAcademia, FUNCOES, FASES, ESTADOS, type AcademiaData } from '../../lib/academia'
 import type { Vendedor } from '../../types'
+import { useParametrosListas } from '../../lib/parametrosListas'
 
 const input='w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white dark:bg-gray-700 dark:border-gray-600'
 const btn='px-3 py-2 bg-primary-600 text-white rounded-lg text-sm font-medium disabled:opacity-50'
@@ -86,8 +87,8 @@ export function AcademiaInicio({vendedor,irTreinar,totalTreinos=0,minutosTotais=
  if(loading)return <div className="p-8 text-center text-gray-500">Carregando Academia...</div>
  if(erro)return <div className="p-8 text-center text-red-600">{erro}</div>
  if(!data)return null
+ if(!vendedor.funcao||vendedor.funcao==='nao_definida')return <div className="p-8 text-center text-gray-500"><p className="font-medium text-gray-700 dark:text-gray-200">Função ainda não classificada</p><p className="text-sm mt-2">Sua função na Academia ainda não foi definida pela gerência. Assim que for classificada, sua trilha aparecerá aqui. Enquanto isso, você pode usar Treinar, Ligar, Quiz IA e Histórico nas abas acima.</p></div>
  if(!chaveAtiva(data,vendedor,'acesso'))return <div className="p-8 text-center text-gray-500">Seu acesso à Academia está desativado.</div>
- if(!vendedor.funcao||vendedor.funcao==='nao_definida')return <div className="p-8 text-center text-gray-500"><p className="font-medium text-gray-700 dark:text-gray-200">Função ainda não classificada</p><p className="text-sm mt-2">Sua função na Academia ainda não foi definida pela gerência. Assim que for classificada, sua trilha aparecerá aqui.</p></div>
  const aberto=blocoSel||blocoAtual
  const prog=aberto?data.progresso.find(p=>p.bloco_id===aberto.id):null
  const etapa=prog?.etapa_atual||'aulas'
@@ -215,10 +216,15 @@ export function AcademiaGerenteTrilha(){
 
 export function AcademiaConfigRodada1({vendedores}:{vendedores:Vendedor[]}){
  const {data,reload}=useAcademia();const [pessoa,setPessoa]=useState('')
+ const {parametros}=useParametrosListas()
+ const funcoesParam:[string,string][]=[...(((parametros.listas as any).funcao_vendedor)||[])].sort((a:any,b:any)=>a.ordem-b.ordem).filter((f:any)=>f.ativo&&f.valor!=='nao_definida').map((f:any)=>[f.valor,f.label])
+ const funcoesChaves:[string,string][]=[['nao_definida','Não definida'],...funcoesParam]
+ // garante coluna para funções em uso mesmo que desativadas em Parâmetros
+ vendedores.forEach(v=>{const f=(v as any).funcao;if(f&&!funcoesChaves.some(x=>x[0]===f))funcoesChaves.push([f,f])})
  if(!data)return <div className="p-8 text-center">Carregando...</div>
  async function chaveFuncao(f:string,c:string,atual:boolean){
   const qtd=vendedores.filter(v=>(v.funcao||'nao_definida')===f).length
-  const nomeFuncao=FUNCOES.find(x=>x[0]===f)?.[1]||f
+  const nomeFuncao=funcoesChaves.find(x=>x[0]===f)?.[1]||FUNCOES.find(x=>x[0]===f)?.[1]||f
   if(!confirm(`${atual?'Desligar':'Ligar'} a chave "${data!.chaves.find(x=>x.codigo===c)?.nome||c}" para a função ${nomeFuncao}?\n\nIsso afeta ${qtd} ${qtd===1?'pessoa':'pessoas'} dessa função imediatamente.`))return
   await supabase.from('academia_chaves_funcao').upsert({funcao:f,chave:c,ativo:!atual});await logAcademia('chaves','alteracao_chave',{campo:`${f}.${c}`,valorAnterior:String(atual),valorNovo:String(!atual)});await reload()
  }
@@ -230,7 +236,7 @@ export function AcademiaConfigRodada1({vendedores}:{vendedores:Vendedor[]}){
   {comum(data.aulas,'academia_aulas','Aulas',[{k:'bloco_id',label:'Bloco',options:data.blocos.map((b:any)=>[String(b.id),`${b.ordem}. ${b.nome}`])},{k:'titulo',label:'Título'},{k:'biblioteca_id',label:'Item da Biblioteca',options:data.biblioteca.map((b:any)=>[String(b.id),b.titulo])},{k:'tipo',label:'Tipo',options:['texto','pdf','video','link']},{k:'funcoes',label:'Funções JSON/vírgula'},{k:'ordem',label:'Ordem',type:'number'},{k:'ativo',label:'Ativo',type:'checkbox',def:true},{k:'conteudo',label:'Conteúdo',type:'textarea'}])}
   {comum(data.questoes,'academia_questoes','Questões',[{k:'bloco_id',label:'Bloco',options:data.blocos.map((b:any)=>[String(b.id),`${b.ordem}. ${b.nome}`])},{k:'tipo',label:'Tipo',options:['quiz','avaliacao']},{k:'competencia_id',label:'Competência',options:data.competencias.map((c:any)=>[String(c.id),`${c.grupo} — ${c.nome}`])},{k:'pergunta',label:'Pergunta',type:'textarea'},{k:'alternativas',label:'Alternativas JSON'},{k:'resposta_correta',label:'Resposta correta'},{k:'funcoes',label:'Funções'},{k:'ordem',label:'Ordem',type:'number'},{k:'ativo',label:'Ativo',type:'checkbox',def:true}])}
   {comum(data.termos,'academia_termos','Termos de responsabilidade',[{k:'vinculo',label:'Vínculo',options:['clt','rca']},{k:'funcao',label:'Função (opcional)',options:FUNCOES.map(f=>[f[0],f[1]])},{k:'versao',label:'Versão'},{k:'pdf_url',label:'URL do PDF'},{k:'ativo',label:'Ativo',type:'checkbox',def:true}])}
-  <div className={secao}><h3 className="font-semibold mb-3">Comportamento por função</h3><div className="overflow-auto"><table className="text-xs"><thead><tr><th className="text-left p-1">Chave</th>{FUNCOES.map(f=><th className="p-1" key={f[0]}>{f[1]}</th>)}</tr></thead><tbody>{data.chaves.map(c=><tr key={c.codigo} className="border-t"><td className="p-1">{c.nome}</td>{FUNCOES.map(f=>{const row=data.chavesFuncao.find(x=>x.funcao===f[0]&&x.chave===c.codigo);return <td className="p-1 text-center" key={f[0]}><input type="checkbox" checked={!!row?.ativo} onChange={()=>chaveFuncao(f[0],c.codigo,!!row?.ativo)}/></td>})}</tr>)}</tbody></table></div>
+  <div className={secao}><h3 className="font-semibold mb-3">Comportamento por função</h3><div className="overflow-auto"><table className="text-xs"><thead><tr><th className="text-left p-1">Chave</th>{funcoesChaves.map(f=><th className="p-1" key={f[0]}>{f[1]}</th>)}</tr></thead><tbody>{data.chaves.map(c=><tr key={c.codigo} className="border-t"><td className="p-1">{c.nome}</td>{funcoesChaves.map(f=>{const row=data.chavesFuncao.find(x=>x.funcao===f[0]&&x.chave===c.codigo);return <td className="p-1 text-center" key={f[0]}><input type="checkbox" checked={!!row?.ativo} onChange={()=>chaveFuncao(f[0],c.codigo,!!row?.ativo)}/></td>})}</tr>)}</tbody></table></div>
   <h3 className="font-semibold mt-5">Exceções por pessoa</h3><select className={input} value={pessoa} onChange={e=>setPessoa(e.target.value)}><option value="">Escolha o vendedor</option>{vendedores.map(v=><option key={v.id} value={v.id}>{v.nome}</option>)}</select>{pessoa&&<div className="grid md:grid-cols-2 gap-2 mt-3">{data.chaves.map(c=>{const row=data.chavesPessoa.find(x=>x.vendedor_id===Number(pessoa)&&x.chave===c.codigo);return <button key={c.codigo} className="border rounded-lg p-2 text-left text-sm" onClick={()=>chavePessoa(Number(pessoa),c.codigo,row?.ativo)}>{c.nome}: <b>{row?(row.ativo?'Ligada':'Desligada'):'Padrão da função'}</b>{row?' (exceção)':''}</button>})}</div>}</div>
   <div className={secao}><h3 className="font-semibold mb-3">Perfis e permissões</h3><div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-sm"><div className="border rounded-lg p-3"><b>Vendedor</b><p className="text-xs text-gray-500 mt-1">Acessa Início, trilha, Biblioteca aprovada, Treinar/Ligar, Quiz e próprio histórico.</p></div><div className="border rounded-lg p-3"><b>Tutor</b><p className="text-xs text-gray-500 mt-1">Cadastrado na ficha do vendedor; acompanhamento operacional nesta rodada.</p></div><div className="border rounded-lg p-3"><b>Gerente/supervisor</b><p className="text-xs text-gray-500 mt-1">Acompanha equipe, reabre blocos, atribui treinos e registra 1:1.</p></div><div className="border rounded-lg p-3"><b>Administrador</b><p className="text-xs text-gray-500 mt-1">Cargo gerente no CRM atual; edita esta Configuração.</p></div></div></div>
   <div className={secao}><h3 className="font-semibold mb-2">Histórico de alterações</h3><div className="max-h-72 overflow-auto space-y-1">{data.historico.sort((a,b)=>b.alterado_em.localeCompare(a.alterado_em)).map(h=><p key={h.id} className="text-xs text-gray-600">{new Date(h.alterado_em).toLocaleString('pt-BR')} · {h.alterado_por_nome} · {h.entidade} · {h.acao} · {h.campo||''}{h.valor_anterior||h.valor_novo?` · ${h.valor_anterior||'—'} → ${h.valor_novo||'—'}`:''}</p>)}</div></div>

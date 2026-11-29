@@ -18,6 +18,9 @@ const ORDEM_ABAS: ListaParametroKey[] = [
   'categoria_perda',
   'setor_contato',
   'tipo_frete',
+  'funcao_vendedor',
+  'vinculo_vendedor',
+  'status_vendedor',
 ]
 
 interface Props {
@@ -161,6 +164,14 @@ export default function ParametrosView({ loggedUser, showToast, produtos = [], v
     copia[idx] = { ...copia[alvo], alteradoPor: usuario, alteradoEm: agora }
     copia[alvo] = { ...temp, alteradoPor: usuario, alteradoEm: agora }
     await persistir(copia, 'reordenar', `Alterada ordem de "${temp.label}"`)
+  }
+
+  const handleRegraComissao = async (item: OpcaoParametro, regra: string) => {
+    if (salvando) return
+    const novaLista = listaAtual.map(o =>
+      o.id === item.id ? { ...o, regraComissao: regra as 'clt' | 'rca' | '', alteradoPor: usuario, alteradoEm: new Date().toISOString() } : o
+    )
+    await persistir(novaLista, 'renomear', `Regra de comissão do vínculo "${item.label}" definida como ${regra ? regra.toUpperCase() : 'sem regra'}`)
   }
 
   const handleToggleCampoCadastro = async (campo: CampoCadastroKey) => {
@@ -387,6 +398,21 @@ export default function ParametrosView({ loggedUser, showToast, produtos = [], v
                       <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${item.ativo ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-600'}`}>
                         {item.ativo ? 'Ativo' : 'Desativado'}
                       </span>
+                      {abaAtiva === 'vinculo_vendedor' && (
+                        <label className="flex items-center gap-1 text-[11px] text-gray-500">
+                          Regra de comissão:
+                          <select
+                            value={(item as any).regraComissao || ''}
+                            disabled={salvando}
+                            onChange={e => handleRegraComissao(item, e.target.value)}
+                            className="px-1.5 py-0.5 border border-gray-300 rounded text-[11px] bg-white dark:bg-gray-700"
+                          >
+                            <option value="">Sem regra definida</option>
+                            <option value="clt">CLT</option>
+                            <option value="rca">RCA</option>
+                          </select>
+                        </label>
+                      )}
                     </div>
                     {item.alteradoEm && (
                       <p className="text-[11px] text-gray-400 mt-0.5">

@@ -4,6 +4,7 @@ import type { Vendedor, Cliente } from '../../types'
 import { fetchVendedorHistorico, updateVendedorCredentials, type VendedorHistoricoItem } from '../../lib/botApi'
 import { formatTelefone } from '../../utils/validators'
 import { fetchAcademiaData, estadoBloco, FASES } from '../../lib/academia'
+import { useParametrosListas } from '../../lib/parametrosListas'
 
 function getActiveSecs(id: number): number {
   const base = parseInt(localStorage.getItem(`crm_active_secs_${id}`) || '0', 10)
@@ -98,13 +99,11 @@ const VendedoresView: React.FC<{
   const [newEmail, setNewEmail] = React.useState('')
   const [newTelefone, setNewTelefone] = React.useState('')
   const [newCargo, setNewCargo] = React.useState<Vendedor['cargo']>('vendedor')
-  const [newTipoComissao, setNewTipoComissao] = React.useState<'clt' | 'rca' | ''>('')
   const [newFuncao, setNewFuncao] = React.useState('nao_definida')
-  const [newVinculo, setNewVinculo] = React.useState<'clt' | 'rca'>('clt')
+  const [newVinculo, setNewVinculo] = React.useState('nao_definido')
   const [newStatusVendedor, setNewStatusVendedor] = React.useState('em_formacao')
   const [newDataEntrada, setNewDataEntrada] = React.useState('')
   const [newGestorId, setNewGestorId] = React.useState('')
-  const [newTutorId, setNewTutorId] = React.useState('')
   const [newMetaVendas, setNewMetaVendas] = React.useState('150000')
   const [newMetaLeads, setNewMetaLeads] = React.useState('10')
   const [newMetaConversao, setNewMetaConversao] = React.useState('15')
@@ -113,7 +112,17 @@ const VendedoresView: React.FC<{
   const [isAdding, setIsAdding] = React.useState(false)
 
   const [editingMetas, setEditingMetas] = React.useState(false)
-  const [editTipoComissao, setEditTipoComissao] = React.useState<'clt' | 'rca' | ''>('')
+  const [editingDados, setEditingDados] = React.useState(false)
+  const { parametros } = useParametrosListas()
+  const opcoesDado = (key: 'funcao_vendedor' | 'vinculo_vendedor' | 'status_vendedor', atual?: string | null) => {
+    const lista = [...((parametros.listas as any)[key] || [])].sort((a: any, b: any) => a.ordem - b.ordem)
+    return lista.filter((o: any) => o.ativo || o.valor === atual).map((o: any) => <option key={o.valor} value={o.valor}>{o.label}</option>)
+  }
+  const labelDado = (key: 'funcao_vendedor' | 'vinculo_vendedor' | 'status_vendedor', valor?: string | null) => {
+    if (!valor || valor === 'nao_definida' || valor === 'nao_definido') return 'Não definido'
+    const o = ((parametros.listas as any)[key] || []).find((x: any) => x.valor === valor)
+    return o ? o.label : valor
+  }
   const [editMetaVendas, setEditMetaVendas] = React.useState('')
   const [editMetaLeads, setEditMetaLeads] = React.useState('')
   const [editMetaConversao, setEditMetaConversao] = React.useState('')
@@ -122,7 +131,6 @@ const VendedoresView: React.FC<{
   const [editStatusVendedor, setEditStatusVendedor] = React.useState('ativo')
   const [editDataEntrada, setEditDataEntrada] = React.useState('')
   const [editGestorId, setEditGestorId] = React.useState('')
-  const [editTutorId, setEditTutorId] = React.useState('')
   const [historico, setHistorico] = React.useState<VendedorHistoricoItem[]>([])
   const [historicoLoading, setHistoricoLoading] = React.useState(false)
 
@@ -182,7 +190,6 @@ const VendedoresView: React.FC<{
 
   const handleAddVendedor = async () => {
     if (!newNome.trim() || !newEmail.trim() || !newSenha.trim()) return
-    if (!newTipoComissao) { setAddError('Selecione o Tipo do vendedor: CLT ou RCA') ; return }
     if (newSenha.trim().length < 6) { setAddError('Senha deve ter pelo menos 6 caracteres'); return }
     setAddError('')
     setIsAdding(true)
@@ -190,10 +197,10 @@ const VendedoresView: React.FC<{
       const initials = newNome.trim().split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2)
       await onAddVendedor(newEmail.trim(), newSenha.trim(), {
         nome: newNome.trim(), email: newEmail.trim(), telefone: newTelefone.trim(),
-        cargo: newCargo, avatar: initials, tipoComissao: newTipoComissao || null,
+        cargo: newCargo, avatar: initials,
         metaVendas: Number(newMetaVendas) || 150000, metaLeads: Number(newMetaLeads) || 10,
         metaConversao: Number(newMetaConversao) || 15, ativo: true,
-        funcao: newFuncao as any, vinculo: newVinculo as any, statusVendedor: newStatusVendedor as any, dataEntrada: newDataEntrada || null, gestorId: newGestorId ? Number(newGestorId) : null, tutorId: newTutorId ? Number(newTutorId) : null, academiaFase: 'formacao'
+        funcao: newFuncao as any, vinculo: newVinculo as any, statusVendedor: newStatusVendedor as any, dataEntrada: newDataEntrada || null, gestorId: newGestorId ? Number(newGestorId) : null, academiaFase: 'formacao'
       })
       setNewNome(''); setNewEmail(''); setNewTelefone(''); setNewSenha(''); setShowModal(false)
     } catch (err: any) {
@@ -210,12 +217,20 @@ const VendedoresView: React.FC<{
       metaVendas: Number(editMetaVendas) || selectedVendedor.metaVendas,
       metaLeads: Number(editMetaLeads) || selectedVendedor.metaLeads,
       metaConversao: Number(editMetaConversao) || selectedVendedor.metaConversao,
-      tipoComissao: (editTipoComissao || selectedVendedor.tipoComissao || null) as 'clt' | 'rca' | null,
-      funcao: editFuncao as any, vinculo: editVinculo as any, statusVendedor: editStatusVendedor as any,
-      dataEntrada: editDataEntrada || null, gestorId: editGestorId ? Number(editGestorId) : null, tutorId: editTutorId ? Number(editTutorId) : null,
     }
     onUpdateVendedor(atualizado)
     setEditingMetas(false)
+  }
+
+  const handleSaveDados = () => {
+    if (!selectedVendedor) return
+    const atualizado = {
+      ...selectedVendedor,
+      funcao: editFuncao as any, vinculo: editVinculo as any, statusVendedor: editStatusVendedor as any,
+      dataEntrada: editDataEntrada || null, gestorId: editGestorId ? Number(editGestorId) : null,
+    }
+    onUpdateVendedor(atualizado)
+    setEditingDados(false)
   }
 
   const isGerente = loggedUser?.cargo === 'gerente'
@@ -362,9 +377,40 @@ const VendedoresView: React.FC<{
 
         <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-6">
           <div className="flex items-center justify-between mb-4">
+            <h3 className="text-lg font-semibold text-gray-900">Dados do vendedor</h3>
+            {!editingDados ? (
+              isManager && <button onClick={() => { setEditingDados(true); setEditFuncao(selectedVendedor.funcao || 'nao_definida'); setEditVinculo(selectedVendedor.vinculo || 'nao_definido'); setEditStatusVendedor(selectedVendedor.statusVendedor || 'em_formacao'); setEditDataEntrada(selectedVendedor.dataEntrada || ''); setEditGestorId(String(selectedVendedor.gestorId || '')) }} className="px-3 py-1.5 text-sm bg-white border border-gray-300 rounded-apple hover:bg-gray-50 font-medium"><span className="inline-flex items-center gap-1.5"><PencilIcon className="h-3.5 w-3.5" /> Editar</span></button>
+            ) : (
+              <div className="flex gap-2">
+                <button onClick={() => setEditingDados(false)} className="px-3 py-1.5 text-sm bg-white border border-gray-300 rounded-apple hover:bg-gray-50">Cancelar</button>
+                <button onClick={handleSaveDados} className="px-3 py-1.5 text-sm bg-primary-600 text-white rounded-apple hover:bg-primary-700">Salvar</button>
+              </div>
+            )}
+          </div>
+          {editingDados ? (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div><label className="block text-sm font-medium text-gray-700 mb-1">Função</label><select value={editFuncao} onChange={e=>setEditFuncao(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-apple">{opcoesDado('funcao_vendedor', editFuncao)}</select></div>
+              <div><label className="block text-sm font-medium text-gray-700 mb-1">Vínculo</label><select value={editVinculo} onChange={e=>setEditVinculo(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-apple">{opcoesDado('vinculo_vendedor', editVinculo)}</select></div>
+              <div><label className="block text-sm font-medium text-gray-700 mb-1">Status</label><select value={editStatusVendedor} onChange={e=>setEditStatusVendedor(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-apple">{opcoesDado('status_vendedor', editStatusVendedor)}</select></div>
+              <div><label className="block text-sm font-medium text-gray-700 mb-1">Data de entrada</label><input type="date" value={editDataEntrada} onChange={e=>setEditDataEntrada(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-apple"/></div>
+              <div><label className="block text-sm font-medium text-gray-700 mb-1">Gestor</label><select value={editGestorId} onChange={e=>setEditGestorId(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-apple"><option value="">—</option>{vendedores.map(v=><option key={v.id} value={v.id}>{v.nome}</option>)}</select></div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+              <div className="p-3 rounded-apple border border-gray-200 bg-gray-50"><p className="text-xs text-gray-500">Função</p><p className="text-sm font-semibold text-gray-900 mt-1">{labelDado('funcao_vendedor', selectedVendedor.funcao)}</p></div>
+              <div className="p-3 rounded-apple border border-gray-200 bg-gray-50"><p className="text-xs text-gray-500">Vínculo</p><p className="text-sm font-semibold text-gray-900 mt-1">{labelDado('vinculo_vendedor', selectedVendedor.vinculo)}</p></div>
+              <div className="p-3 rounded-apple border border-gray-200 bg-gray-50"><p className="text-xs text-gray-500">Status</p><p className="text-sm font-semibold text-gray-900 mt-1">{labelDado('status_vendedor', selectedVendedor.statusVendedor)}</p></div>
+              <div className="p-3 rounded-apple border border-gray-200 bg-gray-50"><p className="text-xs text-gray-500">Data de entrada</p><p className="text-sm font-semibold text-gray-900 mt-1">{selectedVendedor.dataEntrada ? new Date(selectedVendedor.dataEntrada + 'T12:00:00').toLocaleDateString('pt-BR') : '—'}</p></div>
+              <div className="p-3 rounded-apple border border-gray-200 bg-gray-50"><p className="text-xs text-gray-500">Gestor</p><p className="text-sm font-semibold text-gray-900 mt-1">{vendedores.find(v => v.id === selectedVendedor.gestorId)?.nome || '—'}</p></div>
+            </div>
+          )}
+        </div>
+
+        <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-6">
+          <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-semibold text-gray-900">Metas Individuais</h3>
             {!editingMetas ? (
-              isManager && <button onClick={() => { setEditingMetas(true); setEditMetaVendas(String(selectedVendedor.metaVendas)); setEditMetaLeads(String(selectedVendedor.metaLeads)); setEditMetaConversao(String(selectedVendedor.metaConversao)); setEditTipoComissao((selectedVendedor.tipoComissao as any) || ''); setEditFuncao(selectedVendedor.funcao || 'nao_definida'); setEditVinculo(selectedVendedor.vinculo || 'clt'); setEditStatusVendedor(selectedVendedor.statusVendedor || 'ativo'); setEditDataEntrada(selectedVendedor.dataEntrada || ''); setEditGestorId(String(selectedVendedor.gestorId || '')); setEditTutorId(String(selectedVendedor.tutorId || '')) }} className="px-3 py-1.5 text-sm bg-white border border-gray-300 rounded-apple hover:bg-gray-50 font-medium"><span className="inline-flex items-center gap-1.5"><PencilIcon className="h-3.5 w-3.5" /> Editar dados</span></button>
+              isManager && <button onClick={() => { setEditingMetas(true); setEditMetaVendas(String(selectedVendedor.metaVendas)); setEditMetaLeads(String(selectedVendedor.metaLeads)); setEditMetaConversao(String(selectedVendedor.metaConversao)) }} className="px-3 py-1.5 text-sm bg-white border border-gray-300 rounded-apple hover:bg-gray-50 font-medium"><span className="inline-flex items-center gap-1.5"><PencilIcon className="h-3.5 w-3.5" /> Editar metas</span></button>
             ) : (
               <div className="flex gap-2">
                 <button onClick={() => setEditingMetas(false)} className="px-3 py-1.5 text-sm bg-white border border-gray-300 rounded-apple hover:bg-gray-50">Cancelar</button>
@@ -377,13 +423,6 @@ const VendedoresView: React.FC<{
               <div><label className="block text-sm font-medium text-gray-700 mb-1">Meta Vendas (R$)</label><input type="number" value={editMetaVendas} onChange={(e) => setEditMetaVendas(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500" /></div>
               <div><label className="block text-sm font-medium text-gray-700 mb-1">Meta Leads</label><input type="number" value={editMetaLeads} onChange={(e) => setEditMetaLeads(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500" /></div>
               <div><label className="block text-sm font-medium text-gray-700 mb-1">Meta Conversão (%)</label><input type="number" value={editMetaConversao} onChange={(e) => setEditMetaConversao(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500" /></div>
-              <div><label className="block text-sm font-medium text-gray-700 mb-1">Função</label><select value={editFuncao} onChange={e=>setEditFuncao(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-apple"><option value="nao_definida">Não definida</option><option value="vendedor_industria">Vendedor de Indústria</option><option value="executiva_contas">Executiva de contas</option><option value="interno">Interno</option><option value="rca">RCA</option></select></div>
-              <div><label className="block text-sm font-medium text-gray-700 mb-1">Vínculo</label><select value={editVinculo} onChange={e=>setEditVinculo(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-apple"><option value="clt">CLT</option><option value="rca">RCA</option></select></div>
-              <div><label className="block text-sm font-medium text-gray-700 mb-1">Status</label><select value={editStatusVendedor} onChange={e=>setEditStatusVendedor(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-apple"><option value="em_formacao">Em formação</option><option value="ativo">Ativo</option><option value="afastado">Afastado</option><option value="desligado">Desligado</option></select></div>
-              <div><label className="block text-sm font-medium text-gray-700 mb-1">Data de entrada</label><input type="date" value={editDataEntrada} onChange={e=>setEditDataEntrada(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-apple"/></div>
-              <div><label className="block text-sm font-medium text-gray-700 mb-1">Gestor</label><select value={editGestorId} onChange={e=>setEditGestorId(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-apple"><option value="">—</option>{vendedores.map(v=><option key={v.id} value={v.id}>{v.nome}</option>)}</select></div>
-              <div><label className="block text-sm font-medium text-gray-700 mb-1">Tutor</label><select value={editTutorId} onChange={e=>setEditTutorId(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-apple"><option value="">—</option>{vendedores.map(v=><option key={v.id} value={v.id}>{v.nome}</option>)}</select></div>
-              <div><label className="block text-sm font-medium text-gray-700 mb-1">Tipo (comissão)</label><select value={editTipoComissao} onChange={(e) => setEditTipoComissao(e.target.value as 'clt' | 'rca')} className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500"><option value="">Selecione...</option><option value="clt">CLT</option><option value="rca">RCA</option></select></div>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -549,14 +588,12 @@ const VendedoresView: React.FC<{
                 <div><label className="block text-sm font-medium text-gray-700 mb-1">Telefone</label><input type="tel" value={newTelefone} onChange={(e) => setNewTelefone(formatTelefone(e.target.value))} placeholder="(00) 99999-0000" maxLength={16} className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500" /></div>
               </div>
               <div><label className="block text-sm font-medium text-gray-700 mb-1">Cargo</label><select value={newCargo} onChange={(e) => setNewCargo(e.target.value as Vendedor['cargo'])} className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500"><option value="vendedor">Vendedor</option><option value="sdr">SDR</option><option value="gerente">Gerente</option></select></div>
-              <div><label className="block text-sm font-medium text-gray-700 mb-1">Tipo (comissão) <span className="text-red-500">*</span></label><select value={newTipoComissao} onChange={(e) => setNewTipoComissao(e.target.value as 'clt' | 'rca')} className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500"><option value="">Selecione...</option><option value="clt">CLT</option><option value="rca">RCA</option></select></div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                <div><label className="block text-sm font-medium text-gray-700 mb-1">Função</label><select value={newFuncao} onChange={e=>setNewFuncao(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-apple"><option value="nao_definida">Não definida</option><option value="vendedor_industria">Vendedor de Indústria</option><option value="executiva_contas">Executiva de contas</option><option value="interno">Interno</option><option value="rca">RCA</option></select></div>
-                <div><label className="block text-sm font-medium text-gray-700 mb-1">Vínculo</label><select value={newVinculo} onChange={e=>setNewVinculo(e.target.value as 'clt' | 'rca')} className="w-full px-3 py-2 border border-gray-300 rounded-apple"><option value="clt">CLT</option><option value="rca">RCA</option></select></div>
-                <div><label className="block text-sm font-medium text-gray-700 mb-1">Status</label><select value={newStatusVendedor} onChange={e=>setNewStatusVendedor(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-apple"><option value="em_formacao">Em formação</option><option value="ativo">Ativo</option></select></div>
+                <div><label className="block text-sm font-medium text-gray-700 mb-1">Função</label><select value={newFuncao} onChange={e=>setNewFuncao(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-apple">{opcoesDado('funcao_vendedor', newFuncao)}</select></div>
+                <div><label className="block text-sm font-medium text-gray-700 mb-1">Vínculo</label><select value={newVinculo} onChange={e=>setNewVinculo(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-apple">{opcoesDado('vinculo_vendedor', newVinculo)}</select></div>
+                <div><label className="block text-sm font-medium text-gray-700 mb-1">Status</label><select value={newStatusVendedor} onChange={e=>setNewStatusVendedor(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-apple">{opcoesDado('status_vendedor', newStatusVendedor)}</select></div>
                 <div><label className="block text-sm font-medium text-gray-700 mb-1">Data de entrada</label><input type="date" value={newDataEntrada} onChange={e=>setNewDataEntrada(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-apple"/></div>
                 <div><label className="block text-sm font-medium text-gray-700 mb-1">Gestor</label><select value={newGestorId} onChange={e=>setNewGestorId(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-apple"><option value="">—</option>{vendedores.map(v=><option key={v.id} value={v.id}>{v.nome}</option>)}</select></div>
-                <div><label className="block text-sm font-medium text-gray-700 mb-1">Tutor</label><select value={newTutorId} onChange={e=>setNewTutorId(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-apple"><option value="">—</option>{vendedores.map(v=><option key={v.id} value={v.id}>{v.nome}</option>)}</select></div>
               </div>
               <div className="border-t border-gray-200 pt-4">
                 <p className="text-sm font-semibold text-gray-700 mb-3">Credenciais de Acesso</p>

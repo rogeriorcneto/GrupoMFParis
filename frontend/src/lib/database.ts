@@ -614,7 +614,7 @@ export async function insertVendedor(v: Omit<Vendedor, 'id'>): Promise<Vendedor>
     cargo: v.cargo, avatar: v.avatar,
     meta_vendas: v.metaVendas, meta_leads: v.metaLeads, meta_conversao: v.metaConversao,
     ativo: v.ativo, tipo_comissao: v.tipoComissao || null,
-    funcao: v.funcao || 'vendedor_industria', vinculo: v.vinculo || v.tipoComissao || 'clt',
+    funcao: v.funcao || 'nao_definida', vinculo: v.vinculo || 'nao_definido',
     status_vendedor: v.statusVendedor || 'em_formacao', data_entrada: v.dataEntrada || null,
     gestor_id: v.gestorId || null, tutor_id: v.tutorId || null, academia_fase: v.academiaFase || 'formacao',
   }).select().single()

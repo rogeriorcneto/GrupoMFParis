@@ -185,7 +185,7 @@ export function calcularComissao(
   for (const p of confirmados) {
     const dataRef = p.dataAprovacao ? new Date(p.dataAprovacao) : new Date(p.dataCriacao || '')
     const vend = vendById.get(p.vendedorId)
-    const tipo = (vend as any)?.tipoComissao as TipoComissao | undefined
+    const vin = String((vend as any)?.vinculo || '').toLowerCase(); const tipo = (vin === 'clt' || vin === 'rca' ? vin : undefined) as TipoComissao | undefined
     const campo = campoComissao(p.tabelaPreco, tipo)
     if (!campo) {
       semTipo.add(p.numero || `#${p.id}`)
