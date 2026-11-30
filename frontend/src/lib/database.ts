@@ -123,9 +123,11 @@ export function clienteFromDb(row: any): Cliente {
     contatoFinanceiroNome: row.contato_financeiro_nome ?? undefined,
     contatoFinanceiroTelefone: row.contato_financeiro_telefone ?? undefined,
     contatoFinanceiroSetor: row.contato_financeiro_setor ?? undefined,
+    contatoFinanceiroEmail: row.contato_financeiro_email ?? undefined,
     contatoComprasNome: row.contato_compras_nome ?? undefined,
     contatoComprasTelefone: row.contato_compras_telefone ?? undefined,
     contatoComprasSetor: row.contato_compras_setor ?? undefined,
+    contatoComprasEmail: row.contato_compras_email ?? undefined,
     emailBoleto: row.email_boleto ?? undefined,
     cadastroJustificativas: Array.isArray(row.cadastro_justificativas) ? row.cadastro_justificativas : [],
     produtosQuantidadesMensais: row.produtos_quantidades_mensais ?? undefined,
@@ -242,9 +244,11 @@ function clienteToDb(c: Partial<Cliente>): any {
   if (c.contatoFinanceiroNome !== undefined) row.contato_financeiro_nome = c.contatoFinanceiroNome ?? null
   if (c.contatoFinanceiroTelefone !== undefined) row.contato_financeiro_telefone = c.contatoFinanceiroTelefone ?? null
   if (c.contatoFinanceiroSetor !== undefined) row.contato_financeiro_setor = c.contatoFinanceiroSetor ?? null
+  if (c.contatoFinanceiroEmail !== undefined) row.contato_financeiro_email = c.contatoFinanceiroEmail ?? null
   if (c.contatoComprasNome !== undefined) row.contato_compras_nome = c.contatoComprasNome ?? null
   if (c.contatoComprasTelefone !== undefined) row.contato_compras_telefone = c.contatoComprasTelefone ?? null
   if (c.contatoComprasSetor !== undefined) row.contato_compras_setor = c.contatoComprasSetor ?? null
+  if (c.contatoComprasEmail !== undefined) row.contato_compras_email = c.contatoComprasEmail ?? null
   if (c.emailBoleto !== undefined) row.email_boleto = c.emailBoleto ?? null
   if (c.cadastroJustificativas !== undefined) row.cadastro_justificativas = c.cadastroJustificativas ?? []
   if (c.produtosQuantidadesMensais !== undefined) row.produtos_quantidades_mensais = c.produtosQuantidadesMensais ?? null

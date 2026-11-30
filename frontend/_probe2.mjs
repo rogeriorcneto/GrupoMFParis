@@ -1,0 +1,13 @@
+import { chromium } from '@playwright/test'
+const b=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'})
+const p=await (await b.newContext({viewport:{width:1280,height:800}})).newPage()
+await p.goto('https://crm-academia-homolog.netlify.app/')
+await p.locator('input[type=email]').fill('gerente@homolog.test')
+await p.locator('input[type=password]').fill('Homolog@2026')
+await p.getByRole('button',{name:'Entrar'}).click()
+await p.waitForSelector('text=Portal Empresarial',{timeout:60000})
+await p.getByRole('button').filter({hasText:'CRM MF Paris'}).first().click()
+await p.waitForTimeout(5000)
+console.log('NAV CRM:',JSON.stringify((await p.locator('nav button:visible, aside button:visible, nav a:visible, aside a:visible').allTextContents()).filter(t=>t.trim()).slice(0,40)))
+console.log('TODOS BOTOES:',JSON.stringify((await p.locator('button:visible').allTextContents()).filter(t=>t.trim()&&t.length<30).slice(0,50)))
+await b.close()

@@ -17,8 +17,8 @@ const emptyForm: FormData = {
   cnaePrimario: '', cnaeSecundario: '', segmento: '', classeCliente: '',
   redesSociais: '',
   instagram: '', facebook: '', linkedin: '', website: '',
-  contatoFinanceiroNome: '', contatoFinanceiroTelefone: '', contatoFinanceiroSetor: 'Financeiro',
-  contatoComprasNome: '', contatoComprasTelefone: '', contatoComprasSetor: 'Compras', emailBoleto: '',
+  contatoFinanceiroNome: '', contatoFinanceiroTelefone: '', contatoFinanceiroEmail: '',
+  contatoComprasNome: '', contatoComprasTelefone: '', contatoComprasEmail: '', emailBoleto: '',
   valorEstimado: '',
   produtosInteresse: '', produtosQuantidades: {}, produtosQuantidadesMensais: {},
   vendedorId: '',
@@ -148,6 +148,20 @@ export function useClienteForm({ loggedUser, clientes = [], vendedores = [], set
       return
     }
 
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    if ((formData.contatoComprasEmail || '').trim() && !EMAIL_RE.test((formData.contatoComprasEmail || '').trim())) {
+      showToast('error', 'E-mail do comprador inválido.')
+      return
+    }
+    if ((formData.contatoFinanceiroEmail || '').trim() && !EMAIL_RE.test((formData.contatoFinanceiroEmail || '').trim())) {
+      showToast('error', 'E-mail do financeiro inválido.')
+      return
+    }
+    if ((formData.emailBoleto || '').trim() && !EMAIL_RE.test((formData.emailBoleto || '').trim())) {
+      showToast('error', 'E-mail para envio de boleto inválido.')
+      return
+    }
+
     if (formData.valorEstimado && Number(formData.valorEstimado) < 0) {
       showToast('error', 'Valor estimado deve ser um número positivo.')
       return
@@ -215,8 +229,8 @@ export function useClienteForm({ loggedUser, clientes = [], vendedores = [], set
       contatoNome: formData.contatoComprasNome || formData.contatoNome,
       contatoComprasNome: formData.contatoComprasNome || formData.contatoNome,
       contatoComprasTelefone: formData.contatoComprasTelefone || formData.contatoCelular || formData.contatoTelefone || formData.contatoTelefoneFixo,
-      contatoComprasSetor: formData.contatoComprasSetor || 'Compras',
-      contatoFinanceiroSetor: formData.contatoFinanceiroSetor || 'Financeiro',
+      contatoComprasEmail: formData.contatoComprasEmail || '',
+      contatoFinanceiroEmail: formData.contatoFinanceiroEmail || '',
       contatoTelefone: formData.contatoTelefone || formData.contatoCelular || formData.contatoComprasTelefone || '',
       razaoSocial: tituloCard,
       endereco: enderecoCompleto,
@@ -370,10 +384,10 @@ export function useClienteForm({ loggedUser, clientes = [], vendedores = [], set
       website: cliente.website || '',
       contatoFinanceiroNome: cliente.contatoFinanceiroNome || '',
       contatoFinanceiroTelefone: cliente.contatoFinanceiroTelefone || '',
-      contatoFinanceiroSetor: cliente.contatoFinanceiroSetor || 'Financeiro',
+      contatoFinanceiroEmail: cliente.contatoFinanceiroEmail || '',
       contatoComprasNome: cliente.contatoComprasNome || cliente.contatoNome || '',
       contatoComprasTelefone: cliente.contatoComprasTelefone || cliente.contatoCelular || cliente.contatoTelefone || '',
-      contatoComprasSetor: cliente.contatoComprasSetor || 'Compras',
+      contatoComprasEmail: cliente.contatoComprasEmail || '',
       emailBoleto: cliente.emailBoleto || '',
       produtosInteresse: cliente.produtosInteresse?.join(', ') || '',
       produtosQuantidades: {},

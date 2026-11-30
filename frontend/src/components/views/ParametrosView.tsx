@@ -11,6 +11,7 @@ import {
   useParametrosListas,
 } from '../../lib/parametrosListas'
 import { CADASTRO_CAMPOS, CampoCadastroKey } from '../../utils/cadastroCompleto'
+import { authFetch, BOT_URL } from '../../lib/botApi'
 
 const ORDEM_ABAS: ListaParametroKey[] = [
   'segmento_cliente',
@@ -44,6 +45,15 @@ export default function ParametrosView({ loggedUser, showToast, produtos = [], v
     setNomeTarefaProdutos(parametros.tarefasPadraoCadastro?.incluirProdutos || 'Incluir produtos de interesse do cliente')
     setNomeTarefaCadastro(parametros.tarefasPadraoCadastro?.completarCadastro || 'Completar cadastro')
   }, [parametros.tarefasPadraoCadastro?.incluirProdutos, parametros.tarefasPadraoCadastro?.completarCadastro])
+
+  // Item F.17 (lote 30/11): empresa Omie que recebe os pedidos do CRM (1ª empresa ativa)
+  const [empresaEnvio, setEmpresaEnvio] = useState<string | null>(null)
+  React.useEffect(() => {
+    authFetch(`${BOT_URL}/api/omie/config/empresas`)
+      .then(r => r.json())
+      .then(j => { if (j?.empresaEnvio) setEmpresaEnvio(j.empresaEnvio) })
+      .catch(() => {})
+  }, [])
 
   if (loggedUser.cargo !== 'gerente') {
     return (
@@ -240,6 +250,19 @@ export default function ParametrosView({ loggedUser, showToast, produtos = [], v
         <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
           Gerencie as listas dos dropdowns do CRM. Opções desativadas saem dos seletores novos sem alterar clientes ou pedidos antigos.
         </p>
+      </div>
+
+      {/* Item F.17 (lote 30/11): empresa Omie ativa para envio de pedidos — trava contra alteração acidental */}
+      <div className="bg-white dark:bg-gray-900 rounded-apple border border-gray-200 dark:border-gray-700 p-4 flex items-center gap-3">
+        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 flex-shrink-0" />
+        <div className="min-w-0">
+          <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">
+            Empresa de envio: {empresaEnvio || 'carregando…'}
+          </p>
+          <p className="text-xs text-gray-500 dark:text-gray-400">
+            Os pedidos do CRM são enviados sempre para a 1ª empresa ativa do Omie. Qualquer alteração na ordem fica registrada em log com data e autor.
+          </p>
+        </div>
       </div>
 
       {/* Abas das 5 listas */}

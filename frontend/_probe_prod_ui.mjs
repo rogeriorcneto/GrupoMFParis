@@ -1,0 +1,11 @@
+import { chromium } from 'playwright'
+const browser=await chromium.launch({headless:true})
+const page=await browser.newPage({viewport:{width:1365,height:900}})
+page.on('console',m=>{if(['error','warning'].includes(m.type()))console.log('console',m.type(),m.text().slice(0,200))})
+await page.goto('https://crm-grupomfparis.netlify.app',{waitUntil:'networkidle',timeout:60000})
+console.log('URL1',page.url(),'title',await page.title())
+console.log('TEXT1',(await page.locator('body').innerText()).slice(0,1000))
+console.log('INPUTS',await page.locator('input').evaluateAll(els=>els.map(e=>({type:e.type,ph:e.placeholder,name:e.name,id:e.id}))))
+console.log('BUTTONS',await page.locator('button').evaluateAll(els=>els.map(e=>e.innerText.trim()).filter(Boolean)))
+await page.screenshot({path:'_probe_login.png',fullPage:true})
+await browser.close()

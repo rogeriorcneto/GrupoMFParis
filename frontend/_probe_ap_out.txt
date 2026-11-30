@@ -1,0 +1,856 @@
+URL1 https://crm-grupomfparis.netlify.app/ title Grupo MF Paris — CRM
+TEXT1 Grupo MF Paris
+
+CRM de Vendas
+
+Entrar no sistema
+Email
+Senha
+Entrar
+
+Use o email e senha cadastrados pelo administrador.
+
+Esqueci minha senha
+
+© 2026 Grupo MF Paris — CRM de Vendas
+INPUTS [
+  { type: 'email', ph: 'seu@email.com', name: '', id: '' },
+  { type: 'password', ph: 'Digite sua senha', name: '', id: '' }
+]
+BUTTONS [ 'Entrar', 'Esqueci minha senha' ]
+console error Failed to load resource: net::ERR_CONNECTION_REFUSED
+URL2 https://crm-grupomfparis.netlify.app/
+TEXT2 Grupo MF Paris
+
+Portal Empresarial Unificado
+
+Rafael
+
+Gerente
+
+R
+Sair
+Bem-vindo, Rafael!
+
+Acesse todos os sistemas do Grupo MF Paris em um só lugar. Escolha o módulo que deseja utilizar.
+
+COMERCIAL
+ATIVO
+CRM MF Paris
+
+Gestão de clientes, funil de vendas, pedidos e relacionamento comercial
+
+Acessar
+→
+ATIVO
+Academia de Vendas
+
+Treinamento comercial, simulações de vendas e desenvolvimento da equipe
+
+Acessar
+→
+INTELIGÊNCIA
+ATIVO
+Cérebro Paris (IA)
+
+IA contextual com visão 360° de todas operações da empresa
+
+Acessar
+→
+ATIVO
+Business Intelligence
+
+Dashboards executivos, análises avançadas e relatórios gerenciais
+
+Acessar
+→
+OPERAÇÕES
+ATIVO
+Logística & Frete
+
+Transportadoras, rotas, rastreamento e gestão de entregas
+
+Acessar
+→
+ATIVO
+Produção
+
+Ordens de produção, controle de qualidade e estoque industrial
+
+Acessar
+→
+ATIVO
+Gestão Documental
+
+Arquivamento digital, contratos, NFe e documentos da empresa
+
+Acessar
+→
+FINANCEIRO
+ATIVO
+Financeiro
+
+Contas a pagar/receber, fluxo de caixa, DRE e conciliação
+
+Acessar
+→
+PESSOAS
+ATIVO
+Recursos Humanos
+
+Folha de pagamento, ponto eletrônico, benefícios e gestão de pessoas
+
+Acessar
+→
+
+© 2026 Grupo MF Paris — Portal Empresarial Unificado
+BUTTONS2 [
+  'Sair',
+  'ATIVO\n' +
+    'CRM MF Paris\n' +
+    '\n' +
+    'Gestão de clientes, funil de vendas, pedidos e relacionamento comercial\n' +
+    '\n' +
+    'Acessar\n' +
+    '→',
+  'ATIVO\n' +
+    'Academia de Vendas\n' +
+    '\n' +
+    'Treinamento comercial, simulações de vendas e desenvolvimento da equipe\n' +
+    '\n' +
+    'Acessar\n' +
+    '→',
+  'ATIVO\n' +
+    'Cérebro Paris (IA)\n' +
+    '\n' +
+    'IA contextual com visão 360° de todas operações da empresa\n' +
+    '\n' +
+    'Acessar\n' +
+    '→',
+  'ATIVO\n' +
+    'Business Intelligence\n' +
+    '\n' +
+    'Dashboards executivos, análises avançadas e relatórios gerenciais\n' +
+    '\n' +
+    'Acessar\n' +
+    '→',
+  'ATIVO\n' +
+    'Logística & Frete\n' +
+    '\n' +
+    'Transportadoras, rotas, rastreamento e gestão de entregas\n' +
+    '\n' +
+    'Acessar\n' +
+    '→',
+  'ATIVO\n' +
+    'Produção\n' +
+    '\n' +
+    'Ordens de produção, controle de qualidade e estoque industrial\n' +
+    '\n' +
+    'Acessar\n' +
+    '→',
+  'ATIVO\n' +
+    'Gestão Documental\n' +
+    '\n' +
+    'Arquivamento digital, contratos, NFe e documentos da empresa\n' +
+    '\n' +
+    'Acessar\n' +
+    '→',
+  'ATIVO\n' +
+    'Financeiro\n' +
+    '\n' +
+    'Contas a pagar/receber, fluxo de caixa, DRE e conciliação\n' +
+    '\n' +
+    'Acessar\n' +
+    '→',
+  'ATIVO\n' +
+    'Recursos Humanos\n' +
+    '\n' +
+    'Folha de pagamento, ponto eletrônico, benefícios e gestão de pessoas\n' +
+    '\n' +
+    'Acessar\n' +
+    '→'
+]
+console error Failed to load resource: net::ERR_CONNECTION_REFUSED
+console error Failed to load resource: net::ERR_CONNECTION_REFUSED
+console error Failed to load resource: net::ERR_CONNECTION_REFUSED
+console error Failed to load resource: net::ERR_CONNECTION_REFUSED
+console error Failed to load resource: net::ERR_CONNECTION_REFUSED
+console error Failed to load resource: net::ERR_CONNECTION_REFUSED
+console error Failed to load resource: net::ERR_CONNECTION_REFUSED
+console error Failed to load resource: net::ERR_CONNECTION_REFUSED
+console error Failed to load resource: net::ERR_CONNECTION_REFUSED
+console error Failed to load resource: net::ERR_CONNECTION_REFUSED
+TEXT3 Grupo MF Paris
+Dashboard
+Aprovação de Pedidos
+4
+Caixa de E-mail
+Funil Comercial
+Tarefas
+Clientes
+Relatórios
+Academia de Vendas
+Mapa
+Missões
+Prospecção
+Base de Leads RF
+Tabela de Preços
+Produtos
+Equipe
+Assistente IA
+SAC
+Templates
+Mensagens Auto
+Busca Social
+Licitações
+Tráfego Pago
+Protocolos
+Omie ERP
+Integrações
+Automações
+Automação Tarefas
+Criar Automação
+Contexto IA
+Parâmetros
+← Portal Grupo Paris
+RA
+
+Rafael
+
+Gerente
+
+Sair
+Dashboard
+Claro
+Buscar
+⌘K
+50
+Boa noite, Rafael
+
+Visão geral da operação · resultados no período selecionado e situação de hoje.
+
+Hoje
+Semana
+Mês
+até
+Análise executiva
+Minha carteira hoje · situação de hoje
+
+Ordem de prioridade diária: vencidos, atenção, sem tarefa aberta, cadastro vencido e tarefas do dia.
+
+1. Vermelhos (1)
+2. Amarelos (0)
+3. Sem tarefa (0)
+4. Cad. vencido (19)
+5. Tarefas hoje/atras. (3)
+CAMPOS COMERCIO DE PRODUTOS ALIMENTICIOS LTDA
+sai da carteira em 21 dias
+Follow-up sem satisfação há mais de 15 dias: 198 cliente(s)
+Ver lista
+
+ALIOMAR PEREIRA MENDES LTDA
+
+Próx.: Incluir produtos de interesse do cliente (26/11/2026)
+
+130d s/ contato
+
+Comissão incompleta: há 43 produto(s) sem percentual de comissão. Itens desses produtos entram no cálculo como 0% até o preenchimento.
+
+Configurar em Parâmetros
+
+FATURAMENTO (NO MÊS)
+
+R$ 741.881
+
+90 pedido(s) confirmado(s) no mês
+
+COMISSÃO ESTIMADA (NO MÊS)
+
+R$ 0
+
+VISITAS REALIZADAS (NO MÊS)
+
+35
+
+Resultado no mês
+
+Meta: 45
+78%
+
+PROPOSTAS ENVIADAS (NO MÊS)
+
+134
+
+Resultado no mês
+
+Meta: 25
+100%
+
+NOVOS CLIENTES (NO MÊS)
+
+39
+
+113 cadastro(s) novo(s) no mês
+
+Meta: 70
+56%
+
+CONVERSÃO (NO MÊS)
+
+49.4%
+
+90 ganha(s) · 90 perdida(s) no mês
+
+Meta: 15
+100%
+
+TICKET MÉDIO (NO MÊS)
+
+R$ 8.243
+
+PIPELINE PONDERADO · HOJE
+
+R$ 652.590
+
+Situação de hoje
+
+EM ATENÇÃO (41–60D) · HOJE
+
+46
+
+Situação de hoje · 81 atendidos no mês
+
+PRÓXIMAS VISITAS HOJE
+
+3
+
+Situação de hoje
+
+Meta: 3
+100%
+
+MISSÕES EM ANDAMENTO
+
+0
+
+Situação de hoje
+
+Meta: 1
+0%
+
+VISITAS DE MISSÃO
+
+0
+
+Situação de hoje
+
+Meta: 1
+0%
+
+Banco de Clientes
+
+5 clientes
+
+2 tarefa(s) nos cards
+Redistribuir
+
+SITUAÇÃO DE COMPRA
+
+0
+
+Ativo
+
+1
+
+Em atenção
+
+1
+
+Em risco
+
+3
+
+Inat. recente
+
+0
+
+Inat. antigo
+
+TEMPO NO BANCO
+
+5
+
+Até 30 dias
+
+0
+
+31–90 dias
+
+0
+
+Mais de 90 dias
+
+Redistribuídos no período: 0
+Nenhuma redistribuição no período
+
+Banco de Prospectos
+
+300 empresas
+
+31 tarefa(s) nos cards
+Redistribuir
+
+TEMPO NO BANCO
+
+7
+
+Até 30 dias
+
+35
+
+31–90 dias
+
+258
+
+Mais de 90 dias
+
+Redistribuídos no período: 0
+Nenhuma redistribuição no período
+Gargalos de atenção imediata
+Clique par
+BUTTONS3 [
+  'Dashboard',
+  'Aprovação de Pedidos\n4',
+  'Caixa de E-mail',
+  'Funil Comercial',
+  'Tarefas',
+  'Clientes',
+  'Relatórios',
+  'Academia de Vendas',
+  'Mapa',
+  'Missões',
+  'Prospecção',
+  'Base de Leads RF',
+  'Tabela de Preços',
+  'Produtos',
+  'Equipe',
+  'Assistente IA',
+  'SAC',
+  'Templates',
+  'Mensagens Auto',
+  'Busca Social',
+  'Licitações',
+  'Tráfego Pago',
+  'Protocolos',
+  'Omie ERP',
+  'Integrações',
+  'Automações',
+  'Automação Tarefas',
+  'Criar Automação',
+  'Contexto IA',
+  'Parâmetros',
+  '← Portal Grupo Paris',
+  'Sair',
+  'Claro',
+  'Buscar\n⌘K',
+  '50',
+  'Hoje',
+  'Semana',
+  'Mês',
+  'Análise executiva',
+  '1. Vermelhos (1)',
+  '2. Amarelos (0)',
+  '3. Sem tarefa (0)',
+  '4. Cad. vencido (19)',
+  '5. Tarefas hoje/atras. (3)',
+  'CAMPOS COMERCIO DE PRODUTOS ALIMENTICIOS LTDA\nsai da carteira em 21 dias',
+  'Ver lista',
+  'ALIOMAR PEREIRA MENDES LTDA\n' +
+    '\n' +
+    'Próx.: Incluir produtos de interesse do cliente (26/11/2026)\n' +
+    '\n' +
+    '130d s/ contato',
+  'Configurar em Parâmetros',
+  'Banco de Clientes\n\n5 clientes',
+  '2 tarefa(s) nos cards',
+  'Redistribuir',
+  '0\n\nAtivo',
+  '1\n\nEm atenção',
+  '1\n\nEm risco',
+  '3\n\nInat. recente',
+  '0\n\nInat. antigo',
+  '5\n\nAté 30 dias',
+  '0\n\n31–90 dias',
+  '0\n\nMais de 90 dias',
+  'Redistribuídos no período: 0',
+  'Banco de Prospectos\n\n300 empresas',
+  '31 tarefa(s) nos cards',
+  'Redistribuir',
+  '7\n\nAté 30 dias',
+  '35\n\n31–90 dias',
+  '258\n\nMais de 90 dias',
+  'Redistribuídos no período: 0',
+  'TAREFAS ATRASADAS · SITUAÇÃO DE HOJE\n' +
+    '\n' +
+    '596 atrasadas hoje\n' +
+    '\n' +
+    '334 vencidas no período · 0 s/ tarefa aberta',
+  'AMOSTRAS > 30 DIAS · HOJE\n\n37\n\nsituação de hoje · aguardando avaliação',
+  'NEGOCIAÇÕES > 3 DIAS · HOJE\n\n3\n\nsituação de hoje · encerrar venda ou perda',
+  'EM RISCO OU INATIVO · HOJE\n\n35\n\nsituação de hoje · sem compra há 61+ dias',
+  'FOLLOW-UP SEM SATISFAÇÃO > 15D\n' +
+    '\n' +
+    '198\n' +
+    '\n' +
+    'situação de hoje · registrar satisfação',
+  'SAINDO DA CARTEIRA · HOJE\n\n1\n\n150–180 dias sem compra · saem em breve',
+  'SAIU DA CARTEIRA · ALERTA MÁXIMO\n' +
+    '\n' +
+    '0\n' +
+    '\n' +
+    'passou de 180 dias · permanece até o gestor registrar a decisão',
+  '3',
+  '33',
+  '37',
+  'Outro: 37',
+  '44',
+  '2'
+]
+NAVTEXT [
+  'Dashboard\n' +
+    'Aprovação de Pedidos\n' +
+    '4\n' +
+    'Caixa de E-mail\n' +
+    'Funil Comercial\n' +
+    'Tarefas\n' +
+    'Clientes\n' +
+    'Relatórios\n' +
+    'Academia de Vendas\n' +
+    'Mapa\n' +
+    'Missões\n' +
+    'Prospecção\n' +
+    'Base de Leads RF\n' +
+    'Tabela de Preços\n' +
+    'Produtos\n' +
+    'Equipe\n' +
+    'Assistente IA\n' +
+    'SAC\n' +
+    'Templates\n' +
+    'Mensagens Auto\n' +
+    'Busca Social\n' +
+    'Licitações\n' +
+    'Tráfego Pago\n' +
+    'Protocolos\n' +
+    'Omie ERP\n' +
+    'Integrações\n' +
+    'Automações\n' +
+    'Automação Tarefas\n' +
+    'Criar Automação\n' +
+    'Contexto IA\n' +
+    'Parâmetros'
+]
+console error Failed to load resource: net::ERR_CONNECTION_REFUSED
+TEXT4 Grupo MF Paris
+Dashboard
+Aprovação de Pedidos
+4
+Caixa de E-mail
+Funil Comercial
+Tarefas
+Clientes
+Relatórios
+Academia de Vendas
+Mapa
+Missões
+Prospecção
+Base de Leads RF
+Tabela de Preços
+Produtos
+Equipe
+Assistente IA
+SAC
+Templates
+Mensagens Auto
+Busca Social
+Licitações
+Tráfego Pago
+Protocolos
+Omie ERP
+Integrações
+Automações
+Automação Tarefas
+Criar Automação
+Contexto IA
+Parâmetros
+← Portal Grupo Paris
+RA
+
+Rafael
+
+Gerente
+
+Sair
+Aprovação de Pedidos
+Claro
+Buscar
+⌘K
+50
+
+Aguardando
+
+4
+
+R$ 24.228,50
+
+Aprovados no mês
+
+129
+
+este mês
+
+Recusados no mês
+
+18
+
+este mês
+
+Total de pedidos
+
+845
+
+no sistema
+
+Aguardando
+4
+Cancelamentos
+Histórico
+Parâmetros
+Todos os vendedores
+Eridiane Couto
+Wiliam Rodrigues
+Flavia Batista
+Artur Parente
+Izidório dos Santos
+Gabriel Vieira
+Glayvson Timoteo
+Samara Coelho
+
+4 pedido(s) aguardando sua aprovação
+
+PED-385604
+Aguardando 2d
+KABODE COMERCIO DE ALIMENTOS LTDA
+Eridiane Couto
+·
+27/11/2026
+·
+Enviado 27/11/2026
+·
+Funil
+·
+PDF
+
+R$ 13.750,00
+
+1 produto(s)
+
+QTD
+DESCRIÇÃO
+UNIT.
+TOTAL
+500
+LEITE EM PÓ INTEGRAL IMPORTADO 25KG(9229488147)
+R$ 27,50/kg
+VT +1,07
+R$ 13.750,00
+
+Observação: Necessário chapa para descarga | Cliente solicitou novo pedido. 500kg de Leite em pó integral importado 25kg - R$ 27,50kg (20 sacos) Total do pedido: R$ 13.750,00 Prazo: 21/28 dias CIF
+
+Frete: CIF
+Pagamento: 21/28
+Endereço: Rua da Imperatriz, 28, Realengo · Rio de Janeiro - RJ · 21735300
+Tabela de preço
+Tabela A
+Tabela B
+afeta comissões
+Aprovar pedido
+Recusar
+PED-165193
+Aguardando 2d
+MILLENIUM ACAI SORVETES E CREMES LTDA
+Wiliam Rodrigues
+·
+27/11/2026
+·
+Enviado 27/11/2026
+·
+Funil
+·
+PDF
+
+R$ 4.417,50
+
+0 produto(s)
+
+QTD
+DESCRIÇÃO
+UNIT.
+TOTAL
+
+Observação: Necessário chapa para descarga | CIF A VISTA
+
+Frete: CIF
+Pagamento: À vista
+Endereço: RUA PRESIDENTE GETULIO VARGAS, 28, ULISSES GUIMARAES · Vila Velha - ES · 29124226
+Tabela de preço
+Tabela A
+Tabela B
+afeta comissões
+Aprovar pedido
+Recusar
+PED-365854
+Aguardando 2d
+M & V COMERCIO VAREJISTA DE CEREAIS LTDA
+Eridiane Couto
+·
+27/11/2026
+·
+Enviado 27/11/2026
+·
+Funil
+·
+PDF
+
+R$ 3.950,00
+
+1 produto(s)
+
+QTD
+DESCRIÇÃO
+UNIT.
+TOTAL
+500
+GLUCOSE EM PO 25KG(9163570924)
+R$ 7,90/kg
+VT -1,05
+R$ 3.950,00
+
+Observação: Necessário chapa para descarga | Cliente solicitou novo pedido. 500kg de Glucose em pó 25kg - R$7,90kg (20 sacarias) Total do pedido: R$ 3.950,00 Prazo: 21/28 dias CIF
+
+Frete: CIF
+Pagamento: 21/28
+Endereço: AV VEREADOR EDENITES DA SILVA VIANA, 183, Centro · São Francisco de Itabapoana - RJ · 28230000
+Tabela de preço
+Tabela A
+Tabela B
+afeta comissões
+Aprovar pedido
+Recusar
+PED-476434
+Aguardando 2d
+C G SANTANA DE OLIVEIRA FILHO
+Wiliam Rodrigues
+·
+27/11/2026
+·
+Enviado 27/11/2026
+·
+Funil
+·
+PDF
+
+R$ 2.111,00
+
+0 produto(s)
+
+QTD
+DESCRIÇÃO
+UNIT.
+TOTAL
+
+Observação: Necessário chapa para descarga | ENVIAR JUNTO COM O OUTRO PEDIDO DELES
+
+Frete: CIF
+Pagamento: À vista
+Endereço: Rua Morro Verde, 289, Mangabeira · Feira de Santana - BA · 44056-032
+Tabela de preço
+Tabela A
+Tabela B
+afeta comissões
+Aprovar pedido
+Recusar
+
+Desenvolvido por Rogério Cassiano · Software Engineer — Especialista em Inteligência Artificial · Bernardo Nery · Gerente Comercial
+
+← Portal Grupo Paris
+BUTTONS4 [
+  'Dashboard',
+  'Aprovação de Pedidos\n4',
+  'Caixa de E-mail',
+  'Funil Comercial',
+  'Tarefas',
+  'Clientes',
+  'Relatórios',
+  'Academia de Vendas',
+  'Mapa',
+  'Missões',
+  'Prospecção',
+  'Base de Leads RF',
+  'Tabela de Preços',
+  'Produtos',
+  'Equipe',
+  'Assistente IA',
+  'SAC',
+  'Templates',
+  'Mensagens Auto',
+  'Busca Social',
+  'Licitações',
+  'Tráfego Pago',
+  'Protocolos',
+  'Omie ERP',
+  'Integrações',
+  'Automações',
+  'Automação Tarefas',
+  'Criar Automação',
+  'Contexto IA',
+  'Parâmetros',
+  '← Portal Grupo Paris',
+  'Sair',
+  'Claro',
+  'Buscar\n⌘K',
+  '50',
+  'Aguardando\n4',
+  'Cancelamentos',
+  'Histórico',
+  'Parâmetros',
+  'KABODE COMERCIO DE ALIMENTOS LTDA',
+  'Funil',
+  'PDF',
+  'Tabela A',
+  'Tabela B',
+  'Aprovar pedido',
+  'Recusar',
+  'MILLENIUM ACAI SORVETES E CREMES LTDA',
+  'Funil',
+  'PDF',
+  'Tabela A',
+  'Tabela B',
+  'Aprovar pedido',
+  'Recusar',
+  'M & V COMERCIO VAREJISTA DE CEREAIS LTDA',
+  'Funil',
+  'PDF',
+  'Tabela A',
+  'Tabela B',
+  'Aprovar pedido',
+  'Recusar',
+  'C G SANTANA DE OLIVEIRA FILHO',
+  'Funil',
+  'PDF',
+  'Tabela A',
+  'Tabela B',
+  'Aprovar pedido',
+  'Recusar',
+  '⚡',
+  '← Portal Grupo Paris'
+]

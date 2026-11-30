@@ -89,6 +89,7 @@ async function fluxoVendedorConcluirTudo(page,dialogs,tag){
  log('2.7 aceite do termo executado',termoVisivel?'OK':'FALHOU','(fase verificada no banco)')
 }
 
+async function irCRM(page){await page.getByRole('button').filter({hasText:'CRM MF Paris'}).first().click();await page.waitForTimeout(5000)}
 const desktop={width:1280,height:800}
 const mobile={width:390,height:844}
 
@@ -116,11 +117,12 @@ await sessao('desktop-rca',desktop,async(page,dialogs)=>{
 // ---- GERENTE: 2.1, 2.2, 2.3, 2.5 ----
 await sessao('desktop-gerente',desktop,async(page,dialogs)=>{
  await login(page,'gerente@homolog.test')
+ await irCRM(page)
  // 2.1 ficha: ir em Equipe e mudar funcao/status do CLT
  await page.getByRole('button').filter({hasText:'Equipe'}).first().click();await page.waitForTimeout(3000)
  const card=page.locator('text=Vendedor CLT Fictício').first()
  await card.click();await page.waitForTimeout(2000)
- await page.getByRole('button',{name:/Editar dados/}).click();await page.waitForTimeout(1000)
+ await page.getByRole('button',{name:'Editar',exact:true}).first().click();await page.waitForTimeout(1000)
  await page.locator('select').first().selectOption('executiva_contas');await page.waitForTimeout(300)
  await page.getByRole('button',{name:/Salvar/}).first().click();await page.waitForTimeout(2500)
  await page.screenshot({path:`${OUT}/desktop-ficha-clt.png`})

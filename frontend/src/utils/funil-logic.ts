@@ -154,7 +154,7 @@ export function getCardUrgencia(cliente: Cliente): 'normal' | 'atencao' | 'criti
   return 'normal'
 }
 
-export function getNextAction(cliente: Cliente): { text: string; color: string } | null {
+export function getNextAction(cliente: Cliente, freteAmostra?: string): { text: string; color: string } | null {
   const diasInativo = cliente.diasInativo || 0
   const diasEtapa = diasDesde(cliente.dataEntradaEtapa)
   switch (cliente.etapa) {
@@ -167,7 +167,11 @@ export function getNextAction(cliente: Cliente): { text: string; color: string }
       const sub = cliente.statusAmostra
       if (sub === 'solicitada') return { text: '⏳ Aguardando aprovação gerente', color: 'text-yellow-600' }
       if (sub === 'aguardando_gerente') return { text: '👤 Gerente precisa aprovar', color: 'text-orange-600' }
-      if (sub === 'liberada') return { text: '� Aguardando faturamento', color: 'text-blue-600' }
+      if (sub === 'liberada') {
+        // Item D.10 (lote 30/11): amostra VISITA é entregue pelo vendedor e não passa por faturamento.
+        if ((freteAmostra || '').toUpperCase() === 'VISITA') return { text: 'Aguardando resultado', color: 'text-blue-600' }
+        return { text: 'Aguardando faturamento', color: 'text-blue-600' }
+      }
       if (sub === 'coletada') return { text: '🚚 Amostra em trânsito', color: 'text-blue-600' }
       if (sub === 'entregue') return { text: '🔬 Aguardar teste do cliente', color: 'text-gray-500' }
       if (sub === 'em_teste') {
@@ -194,7 +198,7 @@ export function getNextAction(cliente: Cliente): { text: string; color: string }
       if (sub === 'pedido_aprovado') return { text: '🏭 Aguardando produção', color: 'text-blue-600' }
       if (sub === 'em_producao') return { text: '🏭 Em produção', color: 'text-blue-600' }
       if (sub === 'faturado') return { text: '📄 Faturado — aguardar expedição', color: 'text-blue-600' }
-      if (sub === 'expedido') return { text: '� Expedido — em trânsito', color: 'text-blue-600' }
+      if (sub === 'expedido') return { text: 'Expedido — em trânsito', color: 'text-blue-600' }
       if (sub === 'entregue') return { text: '📋 Entregue — avaliar satisfação', color: 'text-green-600' }
       if (sub === 'satisfacao_pendente') return { text: '⭐ Coletar feedback do cliente', color: 'text-purple-600' }
       if (sub === 'concluido') return { text: '✅ Ciclo concluído — acompanhar recompra', color: 'text-green-600' }
@@ -215,7 +219,7 @@ export function getNextAction(cliente: Cliente): { text: string; color: string }
     }
     case 'inativo': {
       const diasIn = cliente.diasInativo || 0
-      if (diasIn >= 180) return { text: '� Inativo há ' + diasIn + 'd — avaliar descarte', color: 'text-red-600' }
+      if (diasIn >= 180) return { text: 'Inativo há ' + diasIn + 'd — avaliar descarte', color: 'text-red-600' }
       if (diasIn >= 120) return { text: '📞 Tentar reativação urgente', color: 'text-orange-600' }
       return { text: '📋 Avaliar reativação — inativo há ' + diasIn + 'd', color: 'text-blue-600' }
     }

@@ -405,9 +405,9 @@ export default function ClienteFormModal({
                       <input type="tel" name="contatoComprasTelefone" value={formData.contatoComprasTelefone || ''} onChange={handleTelChange}
                         className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm"
                         placeholder="Telefone/WhatsApp" maxLength={16} />
-                      <input type="text" name="contatoComprasSetor" value={formData.contatoComprasSetor || 'Compras'} onChange={handleInputChange}
+                      <input type="email" name="contatoComprasEmail" value={formData.contatoComprasEmail || ''} onChange={handleInputChange}
                         className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm"
-                        placeholder="Setor" />
+                        placeholder="E-mail do comprador" />
                     </div>
                   </div>
                   <div className="border border-gray-200 rounded-apple p-3 bg-gray-50/40">
@@ -419,9 +419,9 @@ export default function ClienteFormModal({
                       <input type="tel" name="contatoFinanceiroTelefone" value={formData.contatoFinanceiroTelefone || ''} onChange={handleTelChange}
                         className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm"
                         placeholder="Telefone/WhatsApp" maxLength={16} />
-                      <input type="text" name="contatoFinanceiroSetor" value={formData.contatoFinanceiroSetor || 'Financeiro'} onChange={handleInputChange}
+                      <input type="email" name="contatoFinanceiroEmail" value={formData.contatoFinanceiroEmail || ''} onChange={handleInputChange}
                         className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm"
-                        placeholder="Setor" />
+                        placeholder="E-mail do financeiro" />
                     </div>
                   </div>
                 </div>

@@ -839,16 +839,6 @@ export default function ClientePanel({
       data: pd.dataCriacao,
       automatico: true,
     } as InteracaoGlobal)),
-    ...historicoEtapasGlobal.map(h => ({
-      id: -(h.id + ETAPA_ID_OFFSET),
-      clienteId: h.cliente_id,
-      cicloOrigem: cicloPorCardId.get(h.cliente_id) || 1,
-      tipo: 'nota' as Interacao['tipo'],
-      assunto: 'Mudança de etapa',
-      descricao: `Etapa alterada${h.etapa_anterior ? ` de ${etapaLabels[h.etapa_anterior] || h.etapa_anterior}` : ''} para ${etapaLabels[h.etapa] || h.etapa}${h.observacao ? ` — ${h.observacao}` : ''}`,
-      data: (h as any).created_at || h.data,
-      automatico: true,
-    } as InteracaoGlobal)),
     ...atividadesDoCliente
       .filter(a =>
         a.tipo !== 'moveu' &&
@@ -872,6 +862,19 @@ export default function ClientePanel({
     if (aPinned !== bPinned) return aPinned ? -1 : 1
     return new Date(b.data).getTime() - new Date(a.data).getTime()
   })
+  // Item C.5 (lote 30/11): avisos automáticos que não são tarefas saem do Histórico e ficam só na Linha do tempo.
+  // Ficam no Histórico: tarefas reais (manuais ou das regras automáticas de tarefa), documentos (pedido/proposta/amostra)
+  // e registros de comunicação real (ligação/whatsapp/e-mail/reunião/visita), mesmo quando logados automaticamente.
+  const isAvisoAutomatico = (inter: InteracaoGlobal): boolean => {
+    if (!inter.automatico) return false
+    if (inter.assunto === 'Mudança de etapa') return true
+    if (inter.assunto?.startsWith('Pedido - ') || inter.assunto?.startsWith('Proposta - ') || inter.assunto?.startsWith('Amostra - ') || inter.assunto?.startsWith('Bonificação - ')) return false
+    if ((inter.tipo as string) && (inter.tipo as string) !== 'nota') return false
+    if (inter.id < 0 && inter.id > -10_000_000) return false // tarefa real (regras automáticas de tarefa ficam)
+    return true
+  }
+  const clienteInteracoesHistorico = clienteInteracoesOrdenadas.filter(i => !isAvisoAutomatico(i))
+
   const clienteTarefas = [...clienteTarefasBase].sort((a, b) => {
     const aPinned = pinnedInteracoes.includes(-a.id)
     const bPinned = pinnedInteracoes.includes(-b.id)
@@ -2193,13 +2196,13 @@ export default function ClientePanel({
                 <p className="text-[11px] font-semibold text-gray-500 uppercase tracking-wide">Contato Comprador</p>
                 <p className="font-medium text-gray-900 mt-0.5">{c.contatoComprasNome || c.contatoNome || '—'}</p>
                 <p className="text-xs text-gray-600 tabular-nums">{c.contatoComprasTelefone || c.contatoCelular || c.contatoTelefone || '—'}</p>
-                <p className="text-[11px] text-gray-400">Setor: {c.contatoComprasSetor || 'Compras'}</p>
+                {c.contatoComprasEmail && <p className="text-[11px] text-gray-400">E-mail: {c.contatoComprasEmail}</p>}
               </div>
               <div className="bg-gray-50 rounded-lg border border-gray-200 p-2.5">
                 <p className="text-[11px] font-semibold text-gray-500 uppercase tracking-wide">Contato Financeiro</p>
                 <p className="font-medium text-gray-900 mt-0.5">{c.contatoFinanceiroNome || '—'}</p>
                 <p className="text-xs text-gray-600 tabular-nums">{c.contatoFinanceiroTelefone || '—'}</p>
-                <p className="text-[11px] text-gray-400">Setor: {c.contatoFinanceiroSetor || 'Financeiro'}</p>
+                {c.contatoFinanceiroEmail && <p className="text-[11px] text-gray-400">E-mail: {c.contatoFinanceiroEmail}</p>}
               </div>
               <div><p className="text-xs text-gray-500">Telefone da empresa</p>
                 {(c.contatoTelefone || c.contatoCelular) ? (
@@ -2390,6 +2393,128 @@ export default function ClientePanel({
               </div>
             </div>
           </div>
+
+          {/* === LINHA DO TEMPO (marcos do cliente) === */}
+          {(() => {
+            type Marco = { key: string; data: string; rotulo: string; detalhe?: string; corDot: string; alvoHistId?: number; abreCadastro?: boolean }
+            const marcos: Marco[] = []
+            const criacaoBase = familiaEmpresa.map(f => f.criadoEm).filter(Boolean).sort()[0] as string | undefined
+            if (criacaoBase) marcos.push({ key: 'cadastro', data: criacaoBase, rotulo: 'Cadastro do cliente', corDot: 'bg-gray-400', abreCadastro: true })
+            const interAsc = [...clienteInteracoes].sort((a, b) => new Date(a.data).getTime() - new Date(b.data).getTime())
+            const primeiroContato = interAsc.find(i => !i.automatico && i.id > 0) || interAsc.find(i => i.id > 0)
+            if (primeiroContato) marcos.push({ key: 'primeiro-contato', data: primeiroContato.data, rotulo: 'Primeiro contato', detalhe: primeiroContato.assunto || undefined, corDot: 'bg-sky-500', alvoHistId: primeiroContato.id })
+            for (const am of amostrasDaEmpresa) {
+              marcos.push({ key: `amostra-${am.id}`, data: am.dataCriacao, rotulo: 'Envio de amostra', detalhe: am.numero, corDot: 'bg-amber-500', alvoHistId: -(am.id + AMOSTRA_ID_OFFSET) })
+            }
+            familiaEmpresa.forEach(cl => {
+              if (cl.dataResultadoAmostra && cl.resultadoAmostra) {
+                marcos.push({
+                  key: `resultado-amostra-${cl.id}`,
+                  data: cl.dataResultadoAmostra,
+                  rotulo: cl.resultadoAmostra === 'aprovada' ? 'Amostra aprovada' : 'Amostra reprovada',
+                  corDot: cl.resultadoAmostra === 'aprovada' ? 'bg-green-500' : 'bg-red-400',
+                })
+              }
+            })
+            for (const pr of todasPropostas) {
+              marcos.push({
+                key: `proposta-${pr.id}`,
+                data: pr.criadoEm,
+                rotulo: `Proposta ${pr.numero}`,
+                detalhe: `R$ ${(pr.totalValor || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
+                corDot: 'bg-indigo-500',
+                alvoHistId: -(pr.id + PROPOSTA_ID_OFFSET),
+              })
+            }
+            for (const pd of pedidosVendaDaEmpresa) {
+              const kg = (pd.itens || []).reduce((s, it) => s + (it.quantidade || 0), 0)
+              marcos.push({
+                key: `pedido-${pd.id}`,
+                data: pd.dataCriacao,
+                rotulo: `Pedido ${pd.numero}`,
+                detalhe: `R$ ${(pd.totalValor || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })} · ${kg} kg`,
+                corDot: 'bg-emerald-500',
+                alvoHistId: -(pd.id + PEDIDO_ID_OFFSET),
+              })
+            }
+            familiaEmpresa.forEach(cl => {
+              if (cl.dataPerda) {
+                const histPerda = historicoEtapasGlobal.find(h => h.cliente_id === cl.id && h.etapa === 'perdido')
+                marcos.push({
+                  key: `perda-${cl.id}`,
+                  data: cl.dataPerda,
+                  rotulo: 'Venda perdida',
+                  detalhe: cl.motivoPerda || undefined,
+                  corDot: 'bg-red-500',
+                  alvoHistId: histPerda ? -(histPerda.id + ETAPA_ID_OFFSET) : undefined,
+                })
+              }
+            })
+            // Troca de vendedor / entrada e saída do Banco: derivado apenas de registros existentes
+            for (const inter of clienteInteracoesBase) {
+              const texto = `${inter.assunto || ''} ${inter.descricao || ''}`
+              if (inter.automatico && /troc(a|ou) de vendedor|respons[aá]vel alterado|vendedor alterado|banco de clientes|banco de prospectos/i.test(texto)) {
+                marcos.push({ key: `vendedor-${inter.id}`, data: inter.data, rotulo: 'Troca de vendedor / Banco', detalhe: inter.descricao || undefined, corDot: 'bg-purple-400', alvoHistId: inter.id })
+              }
+            }
+            // Item C.5 (lote 30/11): avisos automáticos que saíram do Histórico passam a aparecer aqui, com a data.
+            for (const h of historicoEtapasGlobal) {
+              marcos.push({
+                key: `etapa-${h.id}`,
+                data: (h as any).created_at || h.data,
+                rotulo: 'Mudança de etapa',
+                detalhe: `Etapa alterada${h.etapa_anterior ? ` de ${etapaLabels[h.etapa_anterior] || h.etapa_anterior}` : ''} para ${etapaLabels[h.etapa] || h.etapa}${h.observacao ? ` — ${h.observacao}` : ''}`,
+                corDot: 'bg-slate-400',
+              })
+            }
+            for (const inter of clienteInteracoesBase) {
+              if (!inter.automatico) continue
+              if ((inter.tipo as string) !== 'nota' && (inter.tipo as string) !== undefined && inter.tipo !== null) continue
+              const texto = `${inter.assunto || ''} ${inter.descricao || ''}`
+              if (/troc(a|ou) de vendedor|respons[aá]vel alterado|vendedor alterado|banco de clientes|banco de prospectos/i.test(texto)) continue // já entra como "Troca de vendedor / Banco" abaixo
+              marcos.push({
+                key: `aviso-${inter.id}`,
+                data: inter.data,
+                rotulo: inter.assunto || 'Aviso automático',
+                detalhe: inter.descricao || undefined,
+                corDot: 'bg-purple-300',
+              })
+            }
+            marcos.sort((a, b) => new Date(a.data).getTime() - new Date(b.data).getTime())
+            if (marcos.length === 0) return null
+            return (
+              <div className="bg-white rounded-apple border border-gray-200 shadow-sm p-4">
+                <h3 className="text-sm font-semibold text-gray-900 mb-3">Linha do tempo</h3>
+                <div className="relative max-h-64 overflow-y-auto pr-1">
+                  <div className="absolute left-[5px] top-1 bottom-1 w-px bg-gray-200" />
+                  <div className="space-y-2.5">
+                    {marcos.map(m => (
+                      <button
+                        key={m.key}
+                        type="button"
+                        onClick={() => {
+                          if (m.abreCadastro) { setShowCadastroCompleto(true); return }
+                          if (m.alvoHistId != null) scrollToHistItem(m.alvoHistId)
+                        }}
+                        className="relative w-full text-left flex items-start gap-2.5 pl-4 group"
+                        title="Ver no histórico"
+                      >
+                        <span className={`absolute left-0 top-[5px] w-[11px] h-[11px] rounded-full ${m.corDot} ring-2 ring-white`} />
+                        <span className="min-w-0 flex-1">
+                          <span className="flex items-baseline gap-2 flex-wrap">
+                            <span className="text-xs font-semibold text-gray-900 group-hover:text-primary-700 transition-colors">{m.rotulo}</span>
+                            <span className="text-[10px] text-gray-400 tabular-nums">{new Date(m.data).toLocaleDateString('pt-BR')}</span>
+                          </span>
+                          {m.detalhe && <span className="block text-[11px] text-gray-500 truncate">{m.detalhe}</span>}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )
+          })()}
+
 
           {/* === AUDITORIA === */}
           {(c.criadoEm || c.atualizadoEm) && (
@@ -2944,104 +3069,6 @@ export default function ClientePanel({
           {/* ===== ABA HISTÓRICO (default) ===== */}
           {activeTab === 'historico' && <>
 
-          {/* === LINHA DO TEMPO (marcos do cliente) === */}
-          {(() => {
-            type Marco = { key: string; data: string; rotulo: string; detalhe?: string; corDot: string; alvoHistId?: number; abreCadastro?: boolean }
-            const marcos: Marco[] = []
-            const criacaoBase = familiaEmpresa.map(f => f.criadoEm).filter(Boolean).sort()[0] as string | undefined
-            if (criacaoBase) marcos.push({ key: 'cadastro', data: criacaoBase, rotulo: 'Cadastro do cliente', corDot: 'bg-gray-400', abreCadastro: true })
-            const interAsc = [...clienteInteracoes].sort((a, b) => new Date(a.data).getTime() - new Date(b.data).getTime())
-            const primeiroContato = interAsc.find(i => !i.automatico && i.id > 0) || interAsc.find(i => i.id > 0)
-            if (primeiroContato) marcos.push({ key: 'primeiro-contato', data: primeiroContato.data, rotulo: 'Primeiro contato', detalhe: primeiroContato.assunto || undefined, corDot: 'bg-sky-500', alvoHistId: primeiroContato.id })
-            for (const am of amostrasDaEmpresa) {
-              marcos.push({ key: `amostra-${am.id}`, data: am.dataCriacao, rotulo: 'Envio de amostra', detalhe: am.numero, corDot: 'bg-amber-500', alvoHistId: -(am.id + AMOSTRA_ID_OFFSET) })
-            }
-            familiaEmpresa.forEach(cl => {
-              if (cl.dataResultadoAmostra && cl.resultadoAmostra) {
-                marcos.push({
-                  key: `resultado-amostra-${cl.id}`,
-                  data: cl.dataResultadoAmostra,
-                  rotulo: cl.resultadoAmostra === 'aprovada' ? 'Amostra aprovada' : 'Amostra reprovada',
-                  corDot: cl.resultadoAmostra === 'aprovada' ? 'bg-green-500' : 'bg-red-400',
-                })
-              }
-            })
-            for (const pr of todasPropostas) {
-              marcos.push({
-                key: `proposta-${pr.id}`,
-                data: pr.criadoEm,
-                rotulo: `Proposta ${pr.numero}`,
-                detalhe: `R$ ${(pr.totalValor || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
-                corDot: 'bg-indigo-500',
-                alvoHistId: -(pr.id + PROPOSTA_ID_OFFSET),
-              })
-            }
-            for (const pd of pedidosVendaDaEmpresa) {
-              const kg = (pd.itens || []).reduce((s, it) => s + (it.quantidade || 0), 0)
-              marcos.push({
-                key: `pedido-${pd.id}`,
-                data: pd.dataCriacao,
-                rotulo: `Pedido ${pd.numero}`,
-                detalhe: `R$ ${(pd.totalValor || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })} · ${kg} kg`,
-                corDot: 'bg-emerald-500',
-                alvoHistId: -(pd.id + PEDIDO_ID_OFFSET),
-              })
-            }
-            familiaEmpresa.forEach(cl => {
-              if (cl.dataPerda) {
-                const histPerda = historicoEtapasGlobal.find(h => h.cliente_id === cl.id && h.etapa === 'perdido')
-                marcos.push({
-                  key: `perda-${cl.id}`,
-                  data: cl.dataPerda,
-                  rotulo: 'Venda perdida',
-                  detalhe: cl.motivoPerda || undefined,
-                  corDot: 'bg-red-500',
-                  alvoHistId: histPerda ? -(histPerda.id + ETAPA_ID_OFFSET) : undefined,
-                })
-              }
-            })
-            // Troca de vendedor / entrada e saída do Banco: derivado apenas de registros existentes
-            for (const inter of clienteInteracoesBase) {
-              const texto = `${inter.assunto || ''} ${inter.descricao || ''}`
-              if (inter.automatico && /troc(a|ou) de vendedor|respons[aá]vel alterado|vendedor alterado|banco de clientes|banco de prospectos/i.test(texto)) {
-                marcos.push({ key: `vendedor-${inter.id}`, data: inter.data, rotulo: 'Troca de vendedor / Banco', detalhe: inter.descricao || undefined, corDot: 'bg-purple-400', alvoHistId: inter.id })
-              }
-            }
-            marcos.sort((a, b) => new Date(a.data).getTime() - new Date(b.data).getTime())
-            if (marcos.length === 0) return null
-            return (
-              <div className="bg-white rounded-apple border border-gray-200 shadow-sm p-4">
-                <h3 className="text-sm font-semibold text-gray-900 mb-3">Linha do tempo</h3>
-                <div className="relative max-h-64 overflow-y-auto pr-1">
-                  <div className="absolute left-[5px] top-1 bottom-1 w-px bg-gray-200" />
-                  <div className="space-y-2.5">
-                    {marcos.map(m => (
-                      <button
-                        key={m.key}
-                        type="button"
-                        onClick={() => {
-                          if (m.abreCadastro) { setShowCadastroCompleto(true); return }
-                          if (m.alvoHistId != null) scrollToHistItem(m.alvoHistId)
-                        }}
-                        className="relative w-full text-left flex items-start gap-2.5 pl-4 group"
-                        title="Ver no histórico"
-                      >
-                        <span className={`absolute left-0 top-[5px] w-[11px] h-[11px] rounded-full ${m.corDot} ring-2 ring-white`} />
-                        <span className="min-w-0 flex-1">
-                          <span className="flex items-baseline gap-2 flex-wrap">
-                            <span className="text-xs font-semibold text-gray-900 group-hover:text-primary-700 transition-colors">{m.rotulo}</span>
-                            <span className="text-[10px] text-gray-400 tabular-nums">{new Date(m.data).toLocaleDateString('pt-BR')}</span>
-                          </span>
-                          {m.detalhe && <span className="block text-[11px] text-gray-500 truncate">{m.detalhe}</span>}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )
-          })()}
-
           {/* === REGISTRAR ATIVIDADE === */}
           {(() => {
             const TIPOS_ATIV = [
@@ -3342,7 +3369,7 @@ export default function ClientePanel({
           )}
 
           {/* === HISTÓRICO DE ATIVIDADES === */}
-          {clienteInteracoes.length > 0 && (() => {
+          {clienteInteracoesHistorico.length > 0 && (() => {
             // Tempo relativo: "Hoje 12:55", "Ontem 10:30", "22/mai 16:08"
             const fmtRelativo = (data: string) => {
               const d = new Date(data)
@@ -3356,9 +3383,9 @@ export default function ClientePanel({
               return `${dataFmt} ${hora}`
             }
             const itens = historicoTab === 'fixadas'
-              ? clienteInteracoesOrdenadas.filter(i => pinnedInteracoes.includes(i.id))
-              : clienteInteracoesOrdenadas
-            const totalFixadas = clienteInteracoes.filter(i => pinnedInteracoes.includes(i.id)).length
+              ? clienteInteracoesHistorico.filter(i => pinnedInteracoes.includes(i.id))
+              : clienteInteracoesHistorico
+            const totalFixadas = clienteInteracoesHistorico.filter(i => pinnedInteracoes.includes(i.id)).length
             return (
               <div className="space-y-3">
                 {/* Tabs Histórico / Fixadas */}
@@ -3372,7 +3399,7 @@ export default function ClientePanel({
                     }`}
                   >
                     Histórico de atividades
-                    <span className="text-[11px] font-normal text-gray-400">({clienteInteracoes.length})</span>
+                    <span className="text-[11px] font-normal text-gray-400">({clienteInteracoesHistorico.length})</span>
                   </button>
                   <button
                     onClick={() => setHistoricoTab('fixadas')}
@@ -3392,7 +3419,6 @@ export default function ClientePanel({
                   {([
                     ['todos', 'Todos'],
                     ['tarefa', 'Tarefas'],
-                    ['etapa', 'Mudança de etapa'],
                     ['pedido', 'Pedidos'],
                     ['proposta', 'Propostas'],
                     ['amostra', 'Amostras'],
@@ -3419,7 +3445,7 @@ export default function ClientePanel({
                     className="ml-auto px-2 py-1 text-[11px] font-medium border border-gray-200 rounded-lg bg-white text-gray-600 focus:outline-none focus:ring-1 focus:ring-primary-400"
                   >
                     <option value="todos">Todos os ciclos</option>
-                    {Array.from(new Set(clienteInteracoes.map(i => (i as any).cicloOrigem || cicloPorCardId.get(i.clienteId) || 1))).sort((a, b) => a - b).map(n => (
+                    {Array.from(new Set(clienteInteracoesHistorico.map(i => (i as any).cicloOrigem || cicloPorCardId.get(i.clienteId) || 1))).sort((a, b) => a - b).map(n => (
                       <option key={n} value={String(n)}>Ciclo {n}</option>
                     ))}
                   </select>

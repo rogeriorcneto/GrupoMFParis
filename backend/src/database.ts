@@ -692,17 +692,16 @@ function camposFaltantesCadastroRow(row: any, camposObrigatorios: string[]): str
     if (justAtivas.has(campo)) continue
     let preenchido = false
     if (campo === 'contato_comprador') {
-      const nome = row.contato_compras_nome ?? row.contatoComprasNome ?? row.contato_nome ?? row.contatoNome
-      const tel = row.contato_compras_telefone ?? row.contatoComprasTelefone ?? row.contato_celular ?? row.contatoCelular ?? row.contato_telefone ?? row.contatoTelefone
-      const setor = row.contato_compras_setor ?? row.contatoComprasSetor ?? 'Compras'
-      preenchido = ok(nome) && ok(tel) && ok(setor)
+      // Item B (lote 30/11): contato comprador e inteiramente opcional - nunca conta como pendencia.
+      preenchido = true
     } else if (campo === 'contato_financeiro') {
       const nome = row.contato_financeiro_nome ?? row.contatoFinanceiroNome
       const tel = row.contato_financeiro_telefone ?? row.contatoFinanceiroTelefone
-      const setor = row.contato_financeiro_setor ?? row.contatoFinanceiroSetor ?? 'Financeiro'
-      preenchido = ok(nome) && ok(tel) && ok(setor)
+      const email = row.contato_financeiro_email ?? row.contatoFinanceiroEmail
+      preenchido = ok(nome) && ok(tel) && ok(email) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email).trim())
     } else if (campo === 'email_boleto') {
-      preenchido = ok(row.email_boleto ?? row.emailBoleto)
+      const eb = row.email_boleto ?? row.emailBoleto
+      preenchido = ok(eb) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(eb).trim())
     } else if (campo === 'telefone_empresa') {
       preenchido = ok(row.contato_telefone ?? row.contatoTelefone) || ok(row.contato_celular ?? row.contatoCelular) || ok(row.contato_telefone_fixo ?? row.contatoTelefoneFixo) || ok(row.whatsapp)
     } else if (campo === 'endereco_completo') {

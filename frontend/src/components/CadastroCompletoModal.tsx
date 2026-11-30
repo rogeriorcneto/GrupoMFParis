@@ -95,16 +95,22 @@ export default function CadastroCompletoModal({ cliente, clientes, camposObrigat
     } finally { setSalvando(false) }
   }
 
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+  const emailOk = (v: string) => !v.trim() || EMAIL_RE.test(v.trim())
+
   const salvarPreenchimento = async (campo: CampoCadastroKey) => {
+    if (campo === 'contato_financeiro' && !emailOk(d('cf_email', cliente.contatoFinanceiroEmail || ''))) { alert('E-mail do financeiro inválido.'); return }
+    if (campo === 'contato_comprador' && !emailOk(d('cc_email', cliente.contatoComprasEmail || ''))) { alert('E-mail do comprador inválido.'); return }
+    if (campo === 'email_boleto' && !emailOk(d('email_boleto', cliente.emailBoleto || ''))) { alert('E-mail para boleto inválido.'); return }
     const changes: Partial<Cliente> = {}
     if (campo === 'contato_comprador') {
       changes.contatoComprasNome = d('cc_nome', cliente.contatoComprasNome || cliente.contatoNome || '').trim()
       changes.contatoComprasTelefone = d('cc_tel', cliente.contatoComprasTelefone || cliente.contatoCelular || cliente.contatoTelefone || '').trim()
-      changes.contatoComprasSetor = d('cc_setor', cliente.contatoComprasSetor || 'Compras').trim() || 'Compras'
+      changes.contatoComprasEmail = d('cc_email', cliente.contatoComprasEmail || '').trim()
     } else if (campo === 'contato_financeiro') {
       changes.contatoFinanceiroNome = d('cf_nome', cliente.contatoFinanceiroNome || '').trim()
       changes.contatoFinanceiroTelefone = d('cf_tel', cliente.contatoFinanceiroTelefone || '').trim()
-      changes.contatoFinanceiroSetor = d('cf_setor', cliente.contatoFinanceiroSetor || 'Financeiro').trim() || 'Financeiro'
+      changes.contatoFinanceiroEmail = d('cf_email', cliente.contatoFinanceiroEmail || '').trim()
     } else if (campo === 'email_boleto') {
       changes.emailBoleto = d('email_boleto', cliente.emailBoleto || '').trim()
     } else if (campo === 'telefone_empresa') {
@@ -149,14 +155,14 @@ export default function CadastroCompletoModal({ cliente, clientes, camposObrigat
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
         <div><label className={label}>Nome *</label><input className={input} value={d('cc_nome', cliente.contatoComprasNome || cliente.contatoNome || '')} onChange={e => setDraft('cc_nome', e.target.value)} /></div>
         <div><label className={label}>Telefone/WhatsApp *</label><input className={input} value={d('cc_tel', cliente.contatoComprasTelefone || cliente.contatoCelular || cliente.contatoTelefone || '')} onChange={e => setDraft('cc_tel', e.target.value)} /></div>
-        <div><label className={label}>Setor *</label><input className={input} value={d('cc_setor', cliente.contatoComprasSetor || 'Compras')} onChange={e => setDraft('cc_setor', e.target.value)} /></div>
+        <div><label className={label}>E-mail do comprador</label><input type="email" className={input} value={d('cc_email', cliente.contatoComprasEmail || '')} onChange={e => setDraft('cc_email', e.target.value)} /></div>
       </div>
     )
     if (campo === 'contato_financeiro') return (
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
         <div><label className={label}>Nome *</label><input className={input} value={d('cf_nome', cliente.contatoFinanceiroNome || '')} onChange={e => setDraft('cf_nome', e.target.value)} /></div>
         <div><label className={label}>Telefone/WhatsApp *</label><input className={input} value={d('cf_tel', cliente.contatoFinanceiroTelefone || '')} onChange={e => setDraft('cf_tel', e.target.value)} /></div>
-        <div><label className={label}>Setor *</label><input className={input} value={d('cf_setor', cliente.contatoFinanceiroSetor || 'Financeiro')} onChange={e => setDraft('cf_setor', e.target.value)} /></div>
+        <div><label className={label}>E-mail do financeiro *</label><input type="email" className={input} value={d('cf_email', cliente.contatoFinanceiroEmail || '')} onChange={e => setDraft('cf_email', e.target.value)} /></div>
       </div>
     )
     if (campo === 'email_boleto') return <div><label className={label}>E-mail para boleto *</label><input type="email" className={input} value={d('email_boleto', cliente.emailBoleto || '')} onChange={e => setDraft('email_boleto', e.target.value)} placeholder="boletos@empresa.com" /></div>

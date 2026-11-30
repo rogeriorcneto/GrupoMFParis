@@ -12,8 +12,7 @@ export type CampoCadastroKey =
   | 'produtos_interesse'
 
 export const CADASTRO_CAMPOS: { key: CampoCadastroKey; label: string; descricao: string }[] = [
-  { key: 'contato_comprador', label: 'Contato Comprador', descricao: 'Nome, telefone/WhatsApp e setor' },
-  { key: 'contato_financeiro', label: 'Contato Financeiro', descricao: 'Nome, telefone/WhatsApp e setor' },
+  { key: 'contato_financeiro', label: 'Contato Financeiro', descricao: 'Nome, telefone/WhatsApp e e-mail' },
   { key: 'email_boleto', label: 'E-mail para boleto', descricao: 'E-mail separado para envio de boletos' },
   { key: 'telefone_empresa', label: 'Telefone da empresa', descricao: 'Telefone, celular ou WhatsApp da empresa' },
   { key: 'endereco_completo', label: 'Endereço completo', descricao: 'Logradouro, número, bairro, cidade, UF e CEP' },
@@ -27,6 +26,10 @@ export const CAMPOS_CADASTRO_PADRAO = CADASTRO_CAMPOS.map(c => c.key)
 
 function preenchido(v?: string | null): boolean {
   return !!(v && String(v).trim())
+}
+
+export function emailValido(v?: string | null): boolean {
+  return !!v && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v).trim())
 }
 
 function familiaCadastro(cliente: Cliente, clientes: Cliente[]): Cliente[] {
@@ -78,11 +81,12 @@ export function campoCadastroPreenchido(cliente: Cliente, campo: CampoCadastroKe
   const familia = familiaCadastro(cliente, clientes)
   switch (campo) {
     case 'contato_comprador':
-      return familia.some(c => preenchido(c.contatoComprasNome) && preenchido(c.contatoComprasTelefone) && preenchido(c.contatoComprasSetor || 'Compras'))
+      // Item B (lote 30/11): contato comprador e inteiramente opcional - nunca conta como pendencia.
+      return true
     case 'contato_financeiro':
-      return familia.some(c => preenchido(c.contatoFinanceiroNome) && preenchido(c.contatoFinanceiroTelefone) && preenchido(c.contatoFinanceiroSetor || 'Financeiro'))
+      return familia.some(c => preenchido(c.contatoFinanceiroNome) && preenchido(c.contatoFinanceiroTelefone) && emailValido(c.contatoFinanceiroEmail))
     case 'email_boleto':
-      return familia.some(c => preenchido(c.emailBoleto))
+      return familia.some(c => emailValido(c.emailBoleto))
     case 'telefone_empresa':
       return familia.some(c => preenchido(c.contatoTelefone) || preenchido(c.contatoCelular) || preenchido(c.contatoTelefoneFixo) || preenchido(c.whatsapp))
     case 'endereco_completo':

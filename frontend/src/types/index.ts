@@ -125,9 +125,11 @@ export interface Cliente {
   contatoFinanceiroNome?: string
   contatoFinanceiroTelefone?: string
   contatoFinanceiroSetor?: string
+  contatoFinanceiroEmail?: string
   contatoComprasNome?: string
   contatoComprasTelefone?: string
   contatoComprasSetor?: string
+  contatoComprasEmail?: string
   emailBoleto?: string
   cadastroJustificativas?: CadastroJustificativa[]
   // Produtos de Interesse — consumo mensal estruturado (kg/mês + metadados) ou legado numérico
@@ -201,9 +203,11 @@ export interface FormData {
   contatoFinanceiroNome?: string
   contatoFinanceiroTelefone?: string
   contatoFinanceiroSetor?: string
+  contatoFinanceiroEmail?: string
   contatoComprasNome?: string
   contatoComprasTelefone?: string
   contatoComprasSetor?: string
+  contatoComprasEmail?: string
   emailBoleto?: string
   cadastroJustificativas?: CadastroJustificativa[]
   // Quantidade mensal estimada por produto

@@ -167,13 +167,23 @@ export default function AprovacaoView({
   useEffect(() => {
     fetchSimuladorParams((import.meta as any).env?.VITE_BOT_URL || '').then(setSimParams).catch(() => {})
   }, [])
+  // Item E.12 (lote 30/11): pedido aprovado rejeitado pelo Omie e pendente de envio
+  const isFalhaOmie = (p: Pedido) => p.status === 'confirmado' && !p.omieCodigo && !!p.omieErro
+  const falhasOmieCount = useMemo(() => pedidos.filter(isFalhaOmie).length, [pedidos])
+
   const historicoList = useMemo(() =>
     pedidos
       .filter(p =>
         (p.status === 'confirmado' || p.status === 'cancelado') &&
         (filtroVendedor === '' || p.vendedorId === filtroVendedor)
       )
-      .sort((a, b) => new Date(b.dataAprovacao || b.dataCriacao).getTime() - new Date(a.dataAprovacao || a.dataCriacao).getTime())
+      .sort((a, b) => {
+        // Item E.12: pedidos com falha de envio ao Omie aparecem primeiro no Histórico
+        const fa = isFalhaOmie(a) ? 0 : 1
+        const fb = isFalhaOmie(b) ? 0 : 1
+        if (fa !== fb) return fa - fb
+        return new Date(b.dataAprovacao || b.dataCriacao).getTime() - new Date(a.dataAprovacao || a.dataCriacao).getTime()
+      })
       .slice(0, limiteHistorico === 'todos' ? undefined : Number(limiteHistorico))
   , [pedidos, filtroVendedor, limiteHistorico])
 
@@ -692,9 +702,10 @@ export default function AprovacaoView({
           </button>
           <button
             onClick={() => setActiveTab('historico')}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${activeTab === 'historico' ? 'bg-white dark:bg-[#343438] text-gray-900 dark:text-white shadow-sm' : 'text-gray-600 dark:text-gray-400 hover:text-gray-900'}`}
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${activeTab === 'historico' ? 'bg-white dark:bg-[#343438] text-gray-900 dark:text-white shadow-sm' : 'text-gray-600 dark:text-gray-400 hover:text-gray-900'}`}
           >
             Histórico
+            {falhasOmieCount > 0 && <span className="bg-yellow-400 text-yellow-900 rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none tabular-nums" title="Pedidos aprovados com falha de envio ao Omie">{falhasOmieCount}</span>}
           </button>
           <button
             onClick={() => setActiveTab('parametros')}

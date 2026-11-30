@@ -1,0 +1,32 @@
+[
+  {
+    "item": "2.9 gerente com função Não definida acessa Gerente/Biblioteca/Config",
+    "status": "OK",
+    "detalhe": "gerente:1 config:1 biblio:1"
+  },
+  {
+    "item": "2.10 vendedor Não definido: aviso no Início, trilha bloqueada, Treinar/Ligar acessíveis",
+    "status": "OK",
+    "detalhe": "aviso:1 trilha:0 treinar:1 ligar:1"
+  },
+  {
+    "item": "2.11 classificação pelo bloco Dados do vendedor (RCA)",
+    "status": "OK",
+    "detalhe": "funcao gravada: rca"
+  },
+  {
+    "item": "2.11 vendedor classificado RCA passa a ter trilha (chaves RCA)",
+    "status": "OK",
+    "detalhe": "aviso:0 trilha:1"
+  },
+  {
+    "item": "2.12 função e vínculo novos cadastrados em Parâmetros",
+    "status": "OK",
+    "detalhe": "funcao:1 vinculo:1"
+  },
+  {
+    "item": "2.12 após desativar, opções somem das novas seleções",
+    "status": "FALHOU",
+    "detalhe": "funcao:1 vinculo:1"
+  }
+]

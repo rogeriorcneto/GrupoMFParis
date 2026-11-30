@@ -151,12 +151,75 @@ export async function getImapConfig(): Promise<{ host: string; port: number; use
   }
 }
 
+/**
+ * Item F.17 (lote 30/11): registra qualquer alteração na ordem/config das empresas Omie
+ * na tabela omie_empresa_log, com data e autor. Nunca bloqueia o fluxo principal.
+ */
+export async function registrarLogEmpresaOmie(
+  autor: string,
+  acao: string,
+  detalhes: Record<string, unknown>,
+  ordemEmpresas: { nome: string; ativo: boolean }[],
+  client?: SupabaseClient,
+): Promise<void> {
+  try {
+    const supabase = client || defaultSupabase
+    await supabase.from('omie_empresa_log').insert({
+      autor,
+      acao,
+      detalhes,
+      ordem_empresas: ordemEmpresas,
+    })
+  } catch (err) {
+    log.warn({ err }, 'Falha ao registrar log de empresa Omie (não bloqueante)')
+  }
+}
+
+function ordemEmpresasMudou(antes: OmieEmpresa[], depois: OmieEmpresa[]): boolean {
+  const key = (arr: OmieEmpresa[]) => arr.map(e => `${e.nome}|${e.appKey}|${e.ativo ? 1 : 0}`).join(';')
+  return key(antes) !== key(depois)
+}
+
+/**
+ * Item F.17 (lote 30/11): trava da empresa de envio.
+ * A DMS ALIMENTOS é a empresa padrão de pedidos do CRM e não pode sair da 1ª posição
+ * por reconstrução de banco, deploy ou cache. Esta rotina roda no boot: se a DMS
+ * não estiver em 1º entre as ativas, reordena, salva e registra no log.
+ */
+export async function garantirEmpresaEnvioDms(client?: SupabaseClient): Promise<void> {
+  try {
+    const cfg = await loadConfig(client)
+    const ativas = cfg.omieEmpresas.filter(e => e.ativo)
+    if (ativas.length === 0) return
+    const primeiraEhDms = /DMS/i.test(ativas[0].nome || '')
+    if (primeiraEhDms) return
+    const idxDms = cfg.omieEmpresas.findIndex(e => /DMS/i.test(e.nome || ''))
+    if (idxDms < 0) {
+      log.warn('⚠️ Trava empresa de envio: nenhuma empresa DMS encontrada no bot_config — nada a reordenar')
+      return
+    }
+    const ordemAntes = cfg.omieEmpresas.map(e => ({ nome: e.nome, ativo: e.ativo }))
+    const reordenadas = [cfg.omieEmpresas[idxDms], ...cfg.omieEmpresas.filter((_, i) => i !== idxDms)]
+    await saveConfig({ omieEmpresas: reordenadas }, client, 'sistema (trava de inicialização)')
+    await registrarLogEmpresaOmie(
+      'sistema (trava de inicialização)',
+      'auto_correcao_ordem',
+      { motivo: 'DMS ALIMENTOS não estava como 1ª empresa ativa no boot; ordem corrigida automaticamente', ordem_anterior: ordemAntes },
+      reordenadas.map(e => ({ nome: e.nome, ativo: e.ativo })),
+      client,
+    )
+    log.warn('🔒 Trava empresa de envio: DMS ALIMENTOS restaurada como 1ª empresa (ordem anterior estava incorreta)')
+  } catch (err) {
+    log.warn({ err }, 'Falha na trava de empresa de envio DMS (não bloqueante)')
+  }
+}
+
 /** Synchronous getter for cached config (used by email.ts after initial load) */
 export function loadConfigSync(): BotConfigData {
   return { ...cachedConfig }
 }
 
-export async function saveConfig(data: Partial<BotConfigData>, client?: SupabaseClient): Promise<BotConfigData> {
+export async function saveConfig(data: Partial<BotConfigData>, client?: SupabaseClient, autor?: string): Promise<BotConfigData> {
   const supabase = client || defaultSupabase
   const current = await loadConfig(client)
   const updated = { ...current, ...data }
@@ -205,6 +268,19 @@ export async function saveConfig(data: Partial<BotConfigData>, client?: Supabase
     cachedConfig = updated
     cacheLoaded = true
     log.info('💾 Configurações salvas no Supabase (bot_config)')
+
+    // Item F.17: qualquer alteração na ordem/config das empresas Omie fica registrada com data e autor
+    if (data.omieEmpresas && ordemEmpresasMudou(current.omieEmpresas || [], updated.omieEmpresas || [])) {
+      await registrarLogEmpresaOmie(
+        autor || 'não identificado',
+        'alteracao_ordem_empresas',
+        {
+          ordem_anterior: (current.omieEmpresas || []).map(e => ({ nome: e.nome, ativo: e.ativo })),
+        },
+        (updated.omieEmpresas || []).map(e => ({ nome: e.nome, ativo: e.ativo })),
+        client,
+      )
+    }
   } catch (err) {
     log.error({ err }, 'Erro ao salvar config')
     throw err

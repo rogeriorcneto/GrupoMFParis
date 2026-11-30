@@ -19,7 +19,6 @@ import { stageLabels, subStatusAmostraLabels, transicoesPermitidas } from '../..
 import { getOmieStatusDisplay } from '../../utils/omieStatus'
 import { getAmostraLocked, getFollowUpLocked } from '../../utils/business-rules'
 import { PESO_PIPELINE, criarMapaUltimaProposta, valorPropostaAtivaCard } from '../../utils/indicadores-comerciais'
-import { extractValidSocialLinks } from '../../utils/socialLinks'
 import { classificarSituacaoCompra, pedidoContaComoVenda, SITUACAO_COMPRA_CONFIG, type SituacaoCompra } from '../../utils/situacaoCompra'
 import { fetchAllPropostas } from '../../lib/database'
 import { omieSyncLogistics } from '../../lib/omieApi'
@@ -650,7 +649,7 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
         const diasRestam = Math.max(60 - dias, 0)
         return (
           <div className="mt-1.5 space-y-1">
-            {cliente.valorEstimado && <p className="text-[10px] font-bold text-indigo-700">� R$ {cliente.valorEstimado.toLocaleString('pt-BR')}</p>}
+            {cliente.valorEstimado && <p className="text-[10px] font-bold text-indigo-700">R$ {cliente.valorEstimado.toLocaleString('pt-BR')}</p>}
             <div className="flex items-center justify-between text-[9px]">
               <span className="font-semibold text-gray-600 dark:text-gray-300">⏱ Na etapa: {dias}d</span>
               <span className={`font-bold ${diasRestam <= 0 ? 'text-red-600' : diasRestam <= 7 ? 'text-yellow-600' : 'text-gray-500'}`}>{diasRestam > 0 ? `Prazo: ${diasRestam}d rest.` : 'Prazo vencido!'}</span>
@@ -1006,7 +1005,9 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
                 >
                   {stageClientesVisiveis.map((cliente) => {
                     const urgencia = getCardUrgencia(cliente)
-                    const nextAction = getNextAction(cliente)
+                    const infoPedidoCard = getClientePedidoInfo(cliente)
+                    const freteAmostraCard = cliente.etapa === 'amostra' || cliente.etapa === 'amostra_perdida' ? infoPedidoCard?.latest?.tipoFrete : undefined
+                    const nextAction = getNextAction(cliente, freteAmostraCard)
                     const vendedor = cliente.vendedorId ? vendedorMap.get(cliente.vendedorId) : undefined
                     return (
                       <div
@@ -1090,25 +1091,12 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
                             )}
                           </div>
                         </div>
-                        {(cliente.etapa === 'amostra' || cliente.etapa === 'amostra_perdida') && (
-                          <div className="flex gap-1 mt-2 flex-wrap">
-                            {cliente.etapa === 'amostra' && (
-                              <button onClick={(e) => { e.stopPropagation(); onClickCliente?.(cliente) }} className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] bg-emerald-50 text-emerald-700 rounded-md hover:bg-emerald-100 font-medium border border-emerald-200/70" title="Registrar resultado da amostra por item">
-                                <BeakerIcon className="h-3 w-3" /> Resultado
-                              </button>
-                            )}
-                            {moverCliente && !['aprovada', 'reprovada', 'faturado', 'expedido', 'entregue'].includes(cliente.statusAmostra || '') && (
-                              <button onClick={(e) => { e.stopPropagation(); if (confirm(`Cancelar envio de amostra para ${cliente.razaoSocial}?`)) moverCliente(cliente.id, 'prospecção', { statusAmostra: undefined, dataEnvioAmostra: undefined, resultadoAmostra: undefined, dataResultadoAmostra: undefined }) }} className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] bg-red-50 text-red-700 rounded-md hover:bg-red-100 font-medium border border-red-200/70" title="Cancelar amostra e voltar para Prospecção">
-                                <XCircleIcon className="h-3 w-3" /> Cancelar
-                              </button>
-                            )}
-                          </div>
-                        )}
-
                         {/* Proposta em aprovação / histórico de propostas — superfície neutra limpa estilo Apple */}
                         {(() => {
                           const historico = propostasPorCliente.get(cliente.id)
                           if (!historico || historico.length === 0) return null
+                          // Item D.7 (lote 30/11): em Follow-up o pedido já foi gerado — o quadro Propostas é redundante.
+                          if (cliente.etapa === 'follow_up' || cliente.etapa === 'arquivado') return null
 
                           if (cliente.etapa !== 'negociacao') {
                             const ultima = historico[0]
@@ -1251,7 +1239,7 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
                                   <span className="px-1.5 py-0.5 text-[9px] rounded-md bg-white dark:bg-[#1C1C1E] text-gray-600 dark:text-gray-300 border border-black/[0.06] truncate max-w-[120px]">{p.formaPagamento}</span>
                                 )}
                               </div>
-                              {!isFollowUpCard && omieRaw && <p className="text-[9px] text-gray-400 dark:text-gray-500">Omie: {omie.label}</p>}
+                              {!isFollowUpCard && omieRaw && !(p.tipo === 'bonificacao' && (p.tipoFrete || '').toUpperCase() === 'VISITA') && <p className="text-[9px] text-gray-400 dark:text-gray-500">Omie: {omie.label}</p>}
                               {p.omieErro && <p className="text-[9px] text-red-600 dark:text-red-400 leading-tight mt-0.5" title={p.omieErro}>{p.omieErro.slice(0, 80)}{p.omieErro.length > 80 ? '…' : ''}</p>}
                               {p.motivoRecusa && (
                                 <div className="mt-1 p-1.5 rounded-md bg-red-50 dark:bg-red-900/20 border border-red-200/70 dark:border-red-800/30">
@@ -1263,22 +1251,12 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
                           )
                         })()}
                         {nextAction && cliente.etapa !== 'follow_up' && cliente.etapa !== 'arquivado' && <p className={`text-[10px] font-medium mt-1.5 leading-snug ${nextAction.color}`}>{nextAction.text}</p>}
-                        {cliente.produtosInteresse && cliente.produtosInteresse.length > 0 && cliente.etapa !== 'follow_up' && cliente.etapa !== 'arquivado' && (
+                        {cliente.produtosInteresse && cliente.produtosInteresse.length > 0 && cliente.etapa !== 'follow_up' && cliente.etapa !== 'arquivado' && cliente.etapa !== 'amostra' && cliente.etapa !== 'amostra_perdida' && (
                           <div className="flex flex-wrap gap-1 mt-1.5">
                             {cliente.produtosInteresse.slice(0, 3).map(p => (<span key={p} className="px-1.5 py-0.5 text-[9px] bg-black/[0.04] dark:bg-white/[0.06] text-gray-700 dark:text-gray-300 rounded-md truncate max-w-[104px]">{p}</span>))}
                             {cliente.produtosInteresse.length > 3 && <span className="text-[9px] text-gray-400">+{cliente.produtosInteresse.length - 3}</span>}
                           </div>
                         )}
-                        {(() => {
-                          const socials = extractValidSocialLinks(cliente).filter(s => !(cliente.etapa === 'follow_up' || cliente.etapa === 'arquivado') || s.key !== 'instagram')
-                          return socials.length > 0 ? (
-                            <div className="flex gap-1 mt-1">
-                              {socials.map((s) => (
-                                <a key={s.key} href={s.url} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()} className="w-5 h-5 flex items-center justify-center rounded bg-gray-100 hover:bg-gray-200 transition-colors text-[10px]" title={s.title}>{s.icon}</a>
-                              ))}
-                            </div>
-                          ) : null
-                        })()}
                       </div>
                     )
                   })}

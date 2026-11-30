@@ -106,7 +106,8 @@ omieRouter.post('/config/empresas', rateLimit(5, 60_000), async (req, res) => {
       return
     }
 
-    // Salvar configuração
+    // Salvar configuração (Item F.17: autor registrado no log de alteração de empresas)
+    const autor = (req as any).vendedor?.nome || (req as any).userEmail || 'não identificado'
     await saveConfig({
       omieEmpresas: empresas.map(e => ({
         nome: e.nome,
@@ -114,7 +115,7 @@ omieRouter.post('/config/empresas', rateLimit(5, 60_000), async (req, res) => {
         appSecret: e.appSecret,
         ativo: e.ativo !== false,
       })),
-    }, (req as any).supabase)
+    }, (req as any).supabase, autor)
 
     res.json({
       success: true,
@@ -130,8 +131,11 @@ omieRouter.post('/config/empresas', rateLimit(5, 60_000), async (req, res) => {
 omieRouter.get('/config/empresas', async (req, res) => {
   try {
     const cfg = await loadConfig((req as any).supabase)
+    // Item F.17: empresa de envio = primeira empresa ativa (recebe os pedidos do CRM)
+    const empresaEnvio = cfg.omieEmpresas.find(e => e.ativo)?.nome || null
     res.json({
       success: true,
+      empresaEnvio,
       empresas: cfg.omieEmpresas.map(e => ({
         nome: e.nome,
         appKey: '••••' + e.appKey.slice(-4),

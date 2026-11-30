@@ -31,7 +31,7 @@ import {
   saveUserEmailSignature,
 } from './email-multi.js'
 import { getActiveSessions } from './session.js'
-import { loadConfig, saveConfig } from './config-store.js'
+import { loadConfig, saveConfig, garantirEmpresaEnvioDms } from './config-store.js'
 import { supabase } from './supabase.js'
 import { requireAuth, requireGerente } from './middleware/auth.js'
 import { processarJobsPendentes, avaliarAutomacoes, executarAutomacaoManual, garantirSnapshotEvolucaoSemanal } from './cron.js'
@@ -2754,6 +2754,9 @@ async function start() {
 
   // Inits dependentes do Supabase — em background, nunca bloqueiam o boot
   initEmail().catch(err => log.warn({ err }, 'Erro ao inicializar email no boot'))
+
+  // Item F.17 (lote 30/11): trava da empresa de envio — garante DMS ALIMENTOS como 1ª empresa ativa a cada boot/deploy
+  garantirEmpresaEnvioDms().catch(err => log.warn({ err }, 'Erro na trava de empresa de envio no boot'))
   import('./session.js').then(({ hydrateSessions }) => hydrateSessions())
     .catch(err => log.warn({ err }, 'Erro ao hidratar sessões no boot'))
 
