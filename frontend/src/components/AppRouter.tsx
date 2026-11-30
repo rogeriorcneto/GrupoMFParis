@@ -74,6 +74,7 @@ interface AppRouterProps {
   onColetarSatisfacao: (cliente: Cliente) => Promise<void>
   onEmailUnreadChange?: (count: number) => void
   dataLoading?: boolean
+  dataError?: string | null
 }
 
 export function shouldMoveToFollowUpOnApproval(pedido: Pedido, cliente?: Cliente): boolean {
@@ -87,7 +88,7 @@ export function shouldMoveToFollowUpOnApproval(pedido: Pedido, cliente?: Cliente
 }
 
 export default function AppRouter({
-  activeView, loggedUser, dataLoading = false,
+  activeView, loggedUser, dataLoading = false, dataError = null,
   clientes, interacoes, vendedores, tarefas, atividades, templates,
   templatesMsgs, cadencias, campanhas, jobs, produtos, pedidos, dashboardMetrics,
   setClientes, setInteracoes, setVendedores, setTarefas, setTemplates,
@@ -147,6 +148,8 @@ export default function AppRouter({
     case 'aprovacao':
       return <AprovacaoView
         pedidos={pedidos}
+        dataLoading={dataLoading}
+        dataError={dataError}
         clientes={clientes}
         vendedores={vendedores}
         loggedUser={loggedUser || { id: 0, nome: 'Sistema', email: '', cargo: 'gerente', ativo: true, metaVendas: 0, metaLeads: 0, metaConversao: 0 } as Vendedor}

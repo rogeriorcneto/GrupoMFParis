@@ -824,55 +824,35 @@ export async function insertPedido(p: Omit<Pedido, 'id'>): Promise<Pedido> {
     preco: i.preco,
     quantidade: i.quantidade,
   }))
+  if (itensJson.length === 0) throw new Error('Pedido não pode ser criado sem itens')
+  const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100
+  const somaItens = round2(itensJson.reduce((s, i) => s + Number(i.preco || 0) * Number(i.quantidade || 0), 0))
+  if (round2(Number(p.totalValor || 0)) !== somaItens) {
+    throw new Error(`Total do pedido (R$ ${round2(Number(p.totalValor || 0)).toFixed(2)}) difere da soma dos itens (R$ ${somaItens.toFixed(2)})`)
+  }
 
-  const { data, error } = await supabase.rpc('insert_pedido_atomico', {
+  const { data, error } = await supabase.rpc('insert_pedido_atomico_v2', {
     p_numero: p.numero,
     p_cliente_id: p.clienteId,
     p_vendedor_id: p.vendedorId,
-    p_observacoes: p.observacoes,
+    p_observacoes: p.observacoes || '',
     p_status: p.status,
-    p_total_valor: p.totalValor,
-    p_data_criacao: p.dataCriacao,
-    p_data_envio: p.dataEnvio || '',
+    p_total_valor: somaItens,
+    p_data_criacao: p.dataCriacao || new Date().toISOString(),
+    p_data_envio: p.dataEnvio || null,
     p_itens: itensJson,
+    p_tipo: p.tipo || 'venda',
+    p_forma_pagamento: p.formaPagamento || 'À vista',
+    p_tipo_frete: p.tipoFrete || null,
+    p_endereco_diferente: false,
+    p_endereco_entrega_rua: null,
+    p_endereco_entrega_numero: null,
+    p_endereco_entrega_bairro: null,
+    p_endereco_entrega_cidade: null,
+    p_endereco_entrega_estado: null,
+    p_endereco_entrega_cep: null,
   })
-
-  if (error) {
-    // A RPC instalada em produção é a versão antiga (20250228), que insere
-    // p_data_criacao TEXT direto na coluna TIMESTAMPTZ — erro 42804 em toda
-    // chamada. Fallback: inserts diretos até a migration nova ser aplicada.
-    const { data: ped, error: pedErr } = await supabase.from('pedidos').insert({
-      numero: p.numero,
-      cliente_id: p.clienteId,
-      vendedor_id: p.vendedorId,
-      observacoes: p.observacoes || null,
-      status: p.status,
-      total_valor: p.totalValor,
-      data_criacao: p.dataCriacao || new Date().toISOString(),
-      data_envio: p.dataEnvio || null,
-      tipo: p.tipo || 'venda',
-      forma_pagamento: p.formaPagamento || 'À vista',
-      tipo_frete: p.tipoFrete || null,
-    }).select().single()
-    if (pedErr) throw pedErr
-    if (itensJson.length > 0) {
-      const { error: itErr } = await supabase.from('itens_pedido').insert(
-        itensJson.map(i => ({ ...i, pedido_id: ped.id }))
-      )
-      if (itErr) throw itErr
-    }
-    return pedidoFromDb(ped, itensJson)
-  }
-
-  // Update extra commercial fields not handled by the RPC
-  const extras: Record<string, any> = {}
-  if (p.tipo) extras.tipo = p.tipo
-  if (p.formaPagamento) extras.forma_pagamento = p.formaPagamento
-  if (p.tipoFrete) extras.tipo_frete = p.tipoFrete
-  if (Object.keys(extras).length > 0 && data?.id) {
-    await supabase.from('pedidos').update(extras).eq('id', data.id)
-  }
-
+  if (error) throw error
   return pedidoFromDb(data, itensJson)
 }
 

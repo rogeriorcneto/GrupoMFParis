@@ -1619,6 +1619,29 @@ export async function fetchPedidos(): Promise<Pedido[]> {
   return allRows.map((p: any) => pedidoFromDb(p, p.itens_pedido || []))
 }
 
+export async function fetchPedidoById(id: number): Promise<Pedido> {
+  const { data, error } = await supabase
+    .from('pedidos')
+    .select('*, itens_pedido(*)')
+    .eq('id', id)
+    .single()
+  if (error) throw error
+  return pedidoFromDb(data, data?.itens_pedido || [])
+}
+
+const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100
+
+async function assertPedidoIntegridade(id: number): Promise<void> {
+  const { data: pedido, error: pedErr } = await supabase.from('pedidos').select('numero,total_valor').eq('id', id).single()
+  if (pedErr || !pedido) throw new Error('Pedido não encontrado')
+  const { data: itens, error: itensErr } = await supabase.from('itens_pedido').select('preco,quantidade').eq('pedido_id', id)
+  if (itensErr) throw new Error(`Falha ao validar os itens do pedido: ${itensErr.message}`)
+  if (!itens || itens.length === 0) throw new Error(`Pedido ${pedido.numero} está sem itens e não pode ser enviado/aprovado`)
+  const soma = round2(itens.reduce((s, i) => s + Number(i.preco || 0) * Number(i.quantidade || 0), 0))
+  const total = round2(Number(pedido.total_valor || 0))
+  if (soma !== total) throw new Error(`Pedido ${pedido.numero} tem total divergente: pedido R$ ${total.toFixed(2)} × itens R$ ${soma.toFixed(2)}`)
+}
+
 export async function insertPedido(p: Omit<Pedido, 'id'>): Promise<Pedido> {
   const itensJson = (p.itens || []).map(i => ({
     produto_id: i.produtoId,
@@ -1628,49 +1651,39 @@ export async function insertPedido(p: Omit<Pedido, 'id'>): Promise<Pedido> {
     preco: i.preco,
     quantidade: i.quantidade,
   }))
-
-  // Insert pedido (PostgREST handles TEXT→TIMESTAMPTZ cast automatically)
-  const { data: pedidoRow, error: pedidoError } = await supabase
-    .from('pedidos')
-    .insert({
-      numero: p.numero,
-      cliente_id: p.clienteId,
-      vendedor_id: p.vendedorId,
-      observacoes: p.observacoes,
-      status: p.status,
-      total_valor: p.totalValor,
-      data_criacao: p.dataCriacao,
-      data_envio: p.dataEnvio || null,
-      tipo: p.tipo || 'venda',
-      forma_pagamento: p.formaPagamento || 'À vista',
-      tipo_frete: p.tipoFrete || null,
-      endereco_diferente: p.enderecoDiferente || false,
-      endereco_entrega_rua: p.enderecoEntregaRua || null,
-      endereco_entrega_numero: p.enderecoEntregaNumero || null,
-      endereco_entrega_bairro: p.enderecoEntregaBairro || null,
-      endereco_entrega_cidade: p.enderecoEntregaCidade || null,
-      endereco_entrega_estado: p.enderecoEntregaEstado || null,
-      endereco_entrega_cep: p.enderecoEntregaCep || null,
-    })
-    .select()
-    .single()
-  if (pedidoError) throw pedidoError
-
-  // Insert itens
-  if (itensJson.length > 0) {
-    const itensRows = itensJson.map(i => ({ ...i, pedido_id: pedidoRow.id }))
-    const { error: itensError } = await supabase.from('itens_pedido').insert(itensRows)
-    if (itensError) {
-      // Rollback pedido if itens fail
-      await supabase.from('pedidos').delete().eq('id', pedidoRow.id)
-      throw itensError
-    }
+  if (itensJson.length === 0) throw new Error('Pedido não pode ser criado sem itens')
+  const somaItens = round2(itensJson.reduce((s, i) => s + Number(i.preco || 0) * Number(i.quantidade || 0), 0))
+  if (round2(Number(p.totalValor || 0)) !== somaItens) {
+    throw new Error(`Total do pedido (R$ ${round2(Number(p.totalValor || 0)).toFixed(2)}) difere da soma dos itens (R$ ${somaItens.toFixed(2)})`)
   }
 
-  return pedidoFromDb(pedidoRow, itensJson)
+  const { data, error } = await supabase.rpc('insert_pedido_atomico_v2', {
+    p_numero: p.numero,
+    p_cliente_id: p.clienteId,
+    p_vendedor_id: p.vendedorId,
+    p_observacoes: p.observacoes || '',
+    p_status: p.status,
+    p_total_valor: somaItens,
+    p_data_criacao: p.dataCriacao || new Date().toISOString(),
+    p_data_envio: p.dataEnvio || null,
+    p_itens: itensJson,
+    p_tipo: p.tipo || 'venda',
+    p_forma_pagamento: p.formaPagamento || 'À vista',
+    p_tipo_frete: p.tipoFrete || null,
+    p_endereco_diferente: p.enderecoDiferente || false,
+    p_endereco_entrega_rua: p.enderecoEntregaRua || null,
+    p_endereco_entrega_numero: p.enderecoEntregaNumero || null,
+    p_endereco_entrega_bairro: p.enderecoEntregaBairro || null,
+    p_endereco_entrega_cidade: p.enderecoEntregaCidade || null,
+    p_endereco_entrega_estado: p.enderecoEntregaEstado || null,
+    p_endereco_entrega_cep: p.enderecoEntregaCep || null,
+  })
+  if (error) throw error
+  return pedidoFromDb(data, itensJson)
 }
 
 export async function updatePedidoStatus(id: number, status: string): Promise<void> {
+  if (status === 'enviado' || status === 'confirmado') await assertPedidoIntegridade(id)
   const row: any = { status }
   if (status === 'enviado') row.data_envio = new Date().toISOString()
   if (status === 'confirmado') row.data_aprovacao = new Date().toISOString()
@@ -1679,6 +1692,7 @@ export async function updatePedidoStatus(id: number, status: string): Promise<vo
 }
 
 export async function aprovarPedido(id: number, aprovadoPorId: number): Promise<void> {
+  await assertPedidoIntegridade(id)
   const { error } = await supabase.from('pedidos').update({
     status: 'confirmado',
     data_aprovacao: new Date().toISOString(),
@@ -1729,60 +1743,23 @@ export async function updatePedido(id: number, fields: {
   totalValor?: number
   reenviar?: boolean
 }): Promise<Pedido> {
-  // Passa pelo backend (service_role) para substituir itens_pedido de forma atômica
-  // sem esbarrar em RLS de DELETE que antes duplicava linhas ao recusar e reenviar!
-  try {
-    const { authFetch, BOT_URL } = await import('./botApi')
-    const res = await authFetch(`${BOT_URL}/api/pedidos/${id}/editar`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(fields),
-    })
-    const json = await res.json()
-    if (json?.pedido) {
-      return pedidoFromDb(json.pedido, json.itens || [])
-    }
-  } catch {
-    // Fallback local caso backend esteja indisponível em ambiente de teste
-  }
-
-  const row: any = {}
-  if (fields.observacoes !== undefined) row.observacoes = fields.observacoes
-  if (fields.formaPagamento !== undefined) row.forma_pagamento = fields.formaPagamento
-  if (fields.tipoFrete !== undefined) row.tipo_frete = fields.tipoFrete
   if (fields.itens !== undefined) {
-    row.total_valor = Math.round(fields.itens.reduce((s, i) => s + Number(i.preco || 0) * Number(i.quantidade || 0), 0) * 100) / 100
-  } else if (fields.totalValor !== undefined) {
-    row.total_valor = fields.totalValor
-  }
-  if (fields.reenviar) {
-    row.status = 'enviado'
-    row.motivo_recusa = null
-    row.data_envio = new Date().toISOString()
-  }
-  const { data, error } = await supabase.from('pedidos').update(row).eq('id', id).select().single()
-  if (error) throw error
-
-  if (fields.itens) {
-    const { error: delErr } = await supabase.from('itens_pedido').delete().eq('pedido_id', id)
-    if (delErr) throw delErr
-    const itensRows = fields.itens.map(i => ({
-      pedido_id: id,
-      produto_id: i.produtoId,
-      nome_produto: i.nomeProduto,
-      sku: i.sku || '',
-      unidade: i.unidade,
-      preco: i.preco,
-      quantidade: i.quantidade,
-    }))
-    if (itensRows.length > 0) {
-      const { error: insErr } = await supabase.from('itens_pedido').insert(itensRows)
-      if (insErr) throw insErr
+    if (!Array.isArray(fields.itens) || fields.itens.length === 0) throw new Error('Pedido não pode ser salvo sem itens')
+    const somaItens = round2(fields.itens.reduce((s, i) => s + Number(i.preco || 0) * Number(i.quantidade || 0), 0))
+    if (fields.totalValor !== undefined && round2(Number(fields.totalValor || 0)) !== somaItens) {
+      throw new Error(`Total do pedido (R$ ${round2(Number(fields.totalValor || 0)).toFixed(2)}) difere da soma dos itens (R$ ${somaItens.toFixed(2)})`)
     }
   }
 
-  const { data: itensAtuais } = await supabase.from('itens_pedido').select('*').eq('pedido_id', id)
-  return pedidoFromDb(data, itensAtuais || [])
+  const { authFetch, BOT_URL } = await import('./botApi')
+  const res = await authFetch(`${BOT_URL}/api/pedidos/${id}/editar`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(fields),
+  })
+  const json = await res.json()
+  if (!json?.pedido) throw new Error(json?.error || 'Falha ao editar pedido')
+  return pedidoFromDb(json.pedido, json.itens || [])
 }
 
 // ============================================

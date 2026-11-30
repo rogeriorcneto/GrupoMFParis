@@ -230,6 +230,7 @@ function App({ preloadedUser, onVoltarPortal }: { preloadedUser?: Vendedor | nul
   const [tarefas, setTarefas] = useState<Tarefa[]>([])
   const [vendedores, setVendedores] = useState<Vendedor[]>([])
   const [coreDataLoading, setCoreDataLoading] = useState(true)
+  const [coreDataError, setCoreDataError] = useState<string | null>(null)
 
   // Carregar dados essenciais do Supabase após autenticação (core)
   // Item 3 da devolutiva: mantém coreDataLoading=true até clientes, tarefas, pedidos e vendedores
@@ -237,6 +238,7 @@ function App({ preloadedUser, onVoltarPortal }: { preloadedUser?: Vendedor | nul
   const loadAllData = useCallback(async (usuario: Vendedor | null = loggedUserRef.current) => {
     setIsLoading(false)
     setCoreDataLoading(true)
+    setCoreDataError(null)
     // Extras do nucleo: produtos, atividades (visitas/indicadores do dashboard dependem delas!) e notificacoes.
     // O coreDataLoading so desliga quando TUDO terminou — nunca exibe numero provisorio (itens 1-2 da spec CRM 1.0)
     const extrasP = Promise.all([
@@ -256,15 +258,24 @@ function App({ preloadedUser, onVoltarPortal }: { preloadedUser?: Vendedor | nul
         await extrasP
         return
       }
-      // Fallback direto ao Supabase caso o backend esteja indisponível localmente
+      // Fallback direto ao Supabase caso o backend esteja indisponível localmente.
+      // Se a carga de pedidos falhar, a tela precisa mostrar erro — nunca uma lista vazia falsa.
       db.fetchInteracoes().then(setInteracoes).catch(err => logger.error('interacoes:', err))
-      await Promise.all([
-        db.fetchClientes().then(setClientes).catch(err => logger.error('clientes:', err)),
-        db.fetchTarefas().then(setTarefas).catch(err => logger.error('tarefas:', err)),
-        db.fetchPedidos().then(setPedidos).catch(err => logger.error('pedidos:', err)),
-        db.fetchVendedores().then(setVendedores).catch(err => logger.error('vendedores:', err)),
+      const results = await Promise.allSettled([
+        db.fetchClientes().then(setClientes),
+        db.fetchTarefas().then(setTarefas),
+        db.fetchPedidos().then(setPedidos),
+        db.fetchVendedores().then(setVendedores),
         extrasP,
       ])
+      const nomes = ['clientes', 'tarefas', 'pedidos', 'vendedores', 'dados auxiliares']
+      const falhas = results.map((r, i) => r.status === 'rejected' ? nomes[i] : null).filter(Boolean) as string[]
+      results.forEach((r, i) => { if (r.status === 'rejected') logger.error(`${nomes[i]}:`, r.reason) })
+      if (falhas.includes('pedidos')) {
+        setCoreDataError('Não foi possível carregar os pedidos e seus itens. Recarregue a página; se persistir, contate o suporte.')
+      } else if (falhas.length > 0) {
+        setCoreDataError(`Não foi possível carregar completamente: ${falhas.join(', ')}.`)
+      }
     } finally {
       setCoreDataLoading(false)
     }
@@ -481,24 +492,45 @@ function App({ preloadedUser, onVoltarPortal }: { preloadedUser?: Vendedor | nul
     return () => { cancelled = true; window.clearInterval(interval) }
   }, [loggedUser?.id, addNotificacao])
 
-  useRealtimeSubscription<any>('pedidos', useCallback((payload) => {
+  useRealtimeSubscription<any>('pedidos', useCallback(async (payload) => {
+    if (payload.eventType === 'DELETE') {
+      setPedidos(prev => prev.filter(p => p.id !== payload.old.id))
+      return
+    }
+
+    const pedidoId = Number(payload.new?.id)
+    if (!pedidoId) return
+    let pedidoCompleto: Pedido
+    try {
+      // O payload Realtime traz só a linha de pedidos — nunca os itens. Buscar o
+      // pedido completo evita sobrescrever em memória um pedido bom com itens: [].
+      pedidoCompleto = await db.fetchPedidoById(pedidoId)
+    } catch (err) {
+      logger.error('Erro ao recarregar pedido do realtime:', err)
+      const parcial = db.pedidoFromDb(payload.new)
+      setPedidos(prev => {
+        const existe = prev.some(p => p.id === parcial.id)
+        if (!existe) return payload.eventType === 'INSERT' ? [...prev, parcial] : prev
+        return prev.map(p => p.id === parcial.id ? { ...parcial, itens: p.itens } : p)
+      })
+      return
+    }
+
     if (payload.eventType === 'INSERT') {
-      const newP = db.pedidoFromDb(payload.new)
-      setPedidos(prev => prev.some(p => p.id === newP.id) ? prev : [...prev, newP])
-      if (newP.status === 'enviado' && loggedUser?.cargo === 'gerente') {
-        addNotificacao('warning', '📦 Novo pedido aguardando aprovação', `Pedido #${newP.numero} foi enviado para aprovação`, newP.clienteId ?? undefined)
+      setPedidos(prev => prev.some(p => p.id === pedidoCompleto.id)
+        ? prev.map(p => p.id === pedidoCompleto.id ? pedidoCompleto : p)
+        : [...prev, pedidoCompleto])
+      if (pedidoCompleto.status === 'enviado' && loggedUser?.cargo === 'gerente') {
+        addNotificacao('warning', '📦 Novo pedido aguardando aprovação', `Pedido #${pedidoCompleto.numero} foi enviado para aprovação`, pedidoCompleto.clienteId ?? undefined)
       }
     } else if (payload.eventType === 'UPDATE') {
-      const updP = db.pedidoFromDb(payload.new)
-      setPedidos(prev => prev.map(p => p.id === updP.id ? updP : p))
-      if (updP.status === 'confirmado' && loggedUser?.cargo !== 'gerente') {
-        addNotificacao('success', '✅ Pedido aprovado!', `Pedido #${updP.numero} foi aprovado pelo gerente`)
+      setPedidos(prev => prev.map(p => p.id === pedidoCompleto.id ? pedidoCompleto : p))
+      if (pedidoCompleto.status === 'confirmado' && loggedUser?.cargo !== 'gerente') {
+        addNotificacao('success', '✅ Pedido aprovado!', `Pedido #${pedidoCompleto.numero} foi aprovado pelo gerente`)
       }
-      if (updP.status === 'cancelamento_solicitado' && loggedUser?.cargo === 'gerente') {
-        addNotificacao('warning', '🚫 Cancelamento aguardando aprovação', `Pedido #${updP.numero} solicita cancelamento`, updP.clienteId ?? undefined)
+      if (pedidoCompleto.status === 'cancelamento_solicitado' && loggedUser?.cargo === 'gerente') {
+        addNotificacao('warning', '🚫 Cancelamento aguardando aprovação', `Pedido #${pedidoCompleto.numero} solicita cancelamento`, pedidoCompleto.clienteId ?? undefined)
       }
-    } else if (payload.eventType === 'DELETE') {
-      setPedidos(prev => prev.filter(p => p.id !== payload.old.id))
     }
   }, [loggedUser, addNotificacao]), isLoggedIn)
 
@@ -704,6 +736,7 @@ function App({ preloadedUser, onVoltarPortal }: { preloadedUser?: Vendedor | nul
               <AppRouter
                 activeView={activeView} loggedUser={loggedUser}
                 dataLoading={coreDataLoading}
+                dataError={coreDataError}
                 clientes={clientes} interacoes={interacoes} vendedores={vendedores}
                 tarefas={tarefas} atividades={atividades} templates={templates}
                 templatesMsgs={templatesMsgs} cadencias={cadencias} campanhas={campanhas}

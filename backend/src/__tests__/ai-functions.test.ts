@@ -45,6 +45,10 @@ vi.mock('../omie/pedidos.js', () => ({
   criarPedidoOmie: vi.fn(),
 }))
 
+vi.mock('../pedido-integrity.js', () => ({
+  validarIntegridadePedido: vi.fn().mockResolvedValue({ ok: true, itensCount: 1, somaItens: 100, totalPedido: 100 }),
+}))
+
 vi.mock('../logger.js', () => ({
   log: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }))

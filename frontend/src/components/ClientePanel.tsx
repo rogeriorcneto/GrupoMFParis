@@ -1293,7 +1293,7 @@ export default function ClientePanel({
       })
       addNotificacao('success', 'Pedido enviado', `Pedido ${numero} — ${pedidoTipo === 'venda' ? `R$ ${pedidoTotal.toFixed(2)}` : 'Amostra sem valor'}`, c.id)
       setPedidoItens([]); setPedidoObs(''); setPedidoFrete(''); setPedidoTipo('venda'); setPedidoFormaPagamento(DEFAULT_PAYMENT_TERM); setShowPedido(false)
-    } catch { addNotificacao('error', 'Erro', 'Falha ao enviar pedido', c.id) }
+    } catch (err: any) { addNotificacao('error', 'Erro ao enviar pedido', err?.message || 'Falha ao enviar pedido', c.id) }
     setPedidoSaving(false)
   }
 
@@ -1313,7 +1313,7 @@ export default function ClientePanel({
 
   React.useEffect(() => {
     if (pedidoTipo === 'bonificacao') {
-      setPedidoItens(prev => prev.map(i => ({ ...i, preco: 1 })))
+      setPedidoItens(prev => prev.map(i => ({ ...i, preco: 0 })))
     }
   }, [pedidoTipo])
 
@@ -4423,9 +4423,9 @@ export default function ClientePanel({
                           showToast?.('success', `Pedido ${editPedido.numero} atualizado!`)
                         }
                         setEditPedido(null)
-                      } catch (err) {
+                      } catch (err: any) {
                         logger.error('Erro ao editar pedido:', err)
-                        addNotificacao('error', 'Erro', 'Falha ao salvar o pedido. Tente novamente.', c.id)
+                        addNotificacao('error', 'Erro ao salvar pedido', err?.message || 'Falha ao salvar o pedido. Tente novamente.', c.id)
                       } finally {
                         setEditPedidoSaving(false)
                       }

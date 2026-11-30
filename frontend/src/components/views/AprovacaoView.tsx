@@ -42,6 +42,8 @@ export function pedidoPassaAutoAprovacao(pedido: Pedido, params: ParametrosAprov
 
 interface AprovacaoViewProps {
   pedidos: Pedido[]
+  dataLoading?: boolean
+  dataError?: string | null
   clientes: Cliente[]
   vendedores: Vendedor[]
   loggedUser: Vendedor
@@ -65,7 +67,7 @@ const catLabel: Record<string, string> = {
 }
 
 export default function AprovacaoView({
-  pedidos, clientes, vendedores, loggedUser, onAprovar, onRecusar,
+  pedidos, dataLoading = false, dataError = null, clientes, vendedores, loggedUser, onAprovar, onRecusar,
   onConfirmarCancelamento, onRejeitarCancelamento, onReenviarOmie,
   onAprovarCancelamentoAmostra, onClickCliente, onVerNoFunil, showToast,
 }: AprovacaoViewProps) {
@@ -572,6 +574,26 @@ export default function AprovacaoView({
             </div>
           )}
         </div>
+      </div>
+    )
+  }
+
+  if (dataLoading) {
+    return (
+      <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-16 text-center">
+        <ArrowPathIcon className="h-10 w-10 text-primary-500 mx-auto mb-4 animate-spin" />
+        <p className="text-lg font-semibold text-gray-700">Carregando pedidos e itens…</p>
+        <p className="text-sm text-gray-400 mt-1">A lista só aparece quando os itens terminarem de carregar.</p>
+      </div>
+    )
+  }
+
+  if (dataError) {
+    return (
+      <div className="bg-red-50 rounded-apple shadow-apple-sm border border-red-200 p-10 text-center">
+        <XCircleIcon className="h-12 w-12 text-red-400 mx-auto mb-4" />
+        <p className="text-lg font-semibold text-red-800">Erro ao carregar pedidos</p>
+        <p className="text-sm text-red-700 mt-2">{dataError}</p>
       </div>
     )
   }

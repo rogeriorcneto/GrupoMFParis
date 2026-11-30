@@ -624,6 +624,13 @@ export async function criarPedidoOmie(
     throw new Error(`Pedido ${pedidoId} não tem itens`)
   }
 
+  const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100
+  const somaItensValidacao = round2(itens.reduce((s, i) => s + Number(i.preco || 0) * Number(i.quantidade || 0), 0))
+  const totalPedidoValidacao = round2(Number(pedido.total_valor || 0))
+  if (somaItensValidacao !== totalPedidoValidacao) {
+    throw new Error(`Pedido ${pedidoId} tem total divergente: pedido R$ ${totalPedidoValidacao.toFixed(2)} × itens R$ ${somaItensValidacao.toFixed(2)}`)
+  }
+
   // Buscar cliente para determinar estado (CFOP)
   const { data: cliente } = await supabase
     .from('clientes')

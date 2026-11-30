@@ -60,6 +60,7 @@ import { gzipSync } from 'node:zlib'
 import { syncOmieLogistics } from './omie/sync-logistics.js'
 import { geminiHandler } from './gemini.js'
 import { log } from './logger.js'
+import { validarIntegridadePedido } from './pedido-integrity.js'
 
 const app = express()
 
@@ -2063,53 +2064,47 @@ app.put('/api/pedidos/:id/editar', requireAuth, async (req, res) => {
       return
     }
 
-    const { observacoes, formaPagamento, tipoFrete, itens, totalValor, reenviar } = req.body || {}
-    const row: Record<string, any> = {}
-    if (observacoes !== undefined) row.observacoes = observacoes
-    if (formaPagamento !== undefined) row.forma_pagamento = formaPagamento
-    if (tipoFrete !== undefined) row.tipo_frete = tipoFrete
+    const { observacoes, formaPagamento, tipoFrete, itens, reenviar } = req.body || {}
+    const campos: Record<string, any> = {}
+    if (observacoes !== undefined) campos.observacoes = observacoes
+    if (formaPagamento !== undefined) campos.forma_pagamento = formaPagamento
+    if (tipoFrete !== undefined) campos.tipo_frete = tipoFrete
 
-    if (Array.isArray(itens)) {
-      const ehAmostraSemValor = pedAtual.tipo === 'bonificacao' && !String(pedAtual.numero || '').toUpperCase().startsWith('BON-')
-      const somaLinhas = Math.round(
-        itens.reduce((s: number, i: any) => s + Number(i.preco || 0) * Number(i.quantidade || 0), 0) * 100
-      ) / 100
-      row.total_valor = ehAmostraSemValor ? 0 : somaLinhas
-    } else if (totalValor !== undefined) {
-      row.total_valor = totalValor
-    }
-
-    if (reenviar) {
-      row.status = 'enviado'
-      row.motivo_recusa = null
-      row.data_envio = new Date().toISOString()
-    }
-
-    if (Array.isArray(itens)) {
-      const { error: delErr } = await supabase.from('itens_pedido').delete().eq('pedido_id', pedidoId)
-      if (delErr) throw new Error(delErr.message)
-      if (itens.length > 0) {
-        const itensRows = itens.map((i: any) => ({
-          pedido_id: pedidoId,
-          produto_id: i.produtoId,
-          nome_produto: i.nomeProduto,
-          sku: i.sku || '',
-          unidade: i.unidade || 'kg',
-          preco: Number(i.preco || 0),
-          quantidade: Number(i.quantidade || 0),
-        }))
-        const { error: insErr } = await supabase.from('itens_pedido').insert(itensRows)
-        if (insErr) throw new Error(insErr.message)
+    let itensRows: any[] | null = null
+    if (itens !== undefined) {
+      if (!Array.isArray(itens) || itens.length === 0) {
+        res.status(400).json({ error: 'Pedido não pode ser salvo sem itens' })
+        return
       }
+      const itemInvalido = itens.find((i: any) => !i?.produtoId || Number(i?.quantidade || 0) <= 0 || Number(i?.preco ?? -1) < 0)
+      if (itemInvalido) {
+        res.status(400).json({ error: 'Todos os itens precisam ter produto, quantidade maior que zero e preço válido' })
+        return
+      }
+      itensRows = itens.map((i: any) => ({
+        produto_id: i.produtoId,
+        nome_produto: i.nomeProduto,
+        sku: i.sku || '',
+        unidade: i.unidade || 'kg',
+        preco: Number(i.preco || 0),
+        quantidade: Number(i.quantidade || 0),
+      }))
     }
 
-    const { data: updatedPed, error: updErr } = Object.keys(row).length > 0
-      ? await supabase.from('pedidos').update(row).eq('id', pedidoId).select('*').single()
-      : { data: pedAtual, error: null }
-    if (updErr) throw new Error(updErr.message)
+    const { data: rpcData, error: rpcErr } = await supabase.rpc('update_pedido_itens_atomico_v2', {
+      p_pedido_id: pedidoId,
+      p_campos: campos,
+      p_itens: itensRows,
+      p_reenviar: Boolean(reenviar),
+    })
+    if (rpcErr) {
+      const msg = rpcErr.message || 'Erro ao editar pedido'
+      const status = /sem itens|inválid|difere|não pode/i.test(msg) ? 400 : 500
+      res.status(status).json({ error: msg })
+      return
+    }
 
-    const { data: itensAtuais } = await supabase.from('itens_pedido').select('*').eq('pedido_id', pedidoId).order('id', { ascending: true })
-    res.json({ success: true, pedido: updatedPed, itens: itensAtuais || [] })
+    res.json({ success: true, pedido: rpcData?.pedido, itens: rpcData?.itens || [] })
   } catch (err: any) {
     log.error({ err, pedidoId }, 'Erro ao editar/reenviar pedido')
     res.status(500).json({ error: err?.message || 'Erro ao editar pedido' })
@@ -2132,6 +2127,12 @@ app.post('/api/pedidos/:id/aprovar', requireAuth, requireGerente, async (req, re
 
     if (fetchErr || !pedido) {
       res.status(404).json({ success: false, error: 'Pedido não encontrado' })
+      return
+    }
+
+    const integridade = await validarIntegridadePedido(pedidoId)
+    if (!integridade.ok) {
+      res.status(409).json({ success: false, error: integridade.error, integridade })
       return
     }
 

@@ -10,6 +10,7 @@ import * as db from './database.js'
 import { supabase } from './supabase.js'
 import type { Vendedor, Cliente } from './database.js'
 import { onPedidoAprovado } from './omie/pedidos.js'
+import { validarIntegridadePedido } from './pedido-integrity.js'
 
 // ============================================
 // Types
@@ -956,6 +957,8 @@ export async function executeFunction(
         const { data: pedRow } = await supabase.from('pedidos').select('*').eq('id', args.pedidoId).single()
         if (!pedRow) return { success: false, message: `Pedido ID ${args.pedidoId} não encontrado.` }
         if (pedRow.status !== 'enviado') return { success: false, message: `Pedido ${pedRow.numero} não está pendente de aprovação (status: ${pedRow.status}).` }
+        const integridade = await validarIntegridadePedido(args.pedidoId)
+        if (!integridade.ok) return { success: false, message: `Não foi possível aprovar: ${integridade.error}` }
         // 1. Aprovar no CRM
         await supabase.from('pedidos').update({ status: 'confirmado', data_aprovacao: new Date().toISOString(), aprovado_por: user.id }).eq('id', args.pedidoId)
         await db.insertAtividade({ tipo: 'aprovacao', descricao: `[IA] Aprovou pedido ${pedRow.numero}`, vendedorNome: user.nome })
