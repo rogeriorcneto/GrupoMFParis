@@ -15,7 +15,11 @@ rf-cnpj-data/
 __pycache__/
 backend/backup-supabase/
 backend/backup-supabase-*/
+backend/backups/
 backend/*.json
+!backend/package.json
+!backend/package-lock.json
+!backend/tsconfig.json
 backend/*.png
 backend/*.csv
 backend/scripts/_*
