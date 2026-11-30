@@ -732,7 +732,9 @@ export async function aprovarPedidoComOmie(pedidoId: number, tabela?: 'A' | 'B')
     headers: { 'Content-Type': 'application/json' },
     body: tabela ? JSON.stringify({ tabela }) : undefined,
   })
-  return await res.json()
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(data?.error || `Erro ao aprovar pedido (${res.status})`)
+  return data
 }
 
 /** Enviar pedido manualmente ao Omie (já aprovado) */

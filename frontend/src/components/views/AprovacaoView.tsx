@@ -194,8 +194,8 @@ export default function AprovacaoView({
       } else {
         showToast('success', `Pedido ${pedido.numero} aprovado com sucesso!`)
       }
-    } catch {
-      showToast('error', 'Erro ao aprovar pedido. Tente novamente.')
+    } catch (err: any) {
+      showToast('error', err?.message || 'Erro ao aprovar pedido. Tente novamente.')
     } finally {
       setLoadingId(null)
     }
@@ -254,6 +254,13 @@ export default function AprovacaoView({
     const isLoading = loadingId === pedido.id
     const isRecusando = recusandoId === pedido.id
     const diasEspera = Math.floor((Date.now() - new Date(pedido.dataEnvio || pedido.dataCriacao).getTime()) / 86400000)
+    const somaItens = pedido.itens.reduce((acc, item) => acc + Number(item.preco || 0) * Number(item.quantidade || 0), 0)
+    const totalDivergente = pedido.itens.length > 0 && Math.abs(somaItens - Number(pedido.totalValor || 0)) > 0.01
+    const erroIntegridade = pedido.itens.length === 0
+      ? 'Pedido sem itens. A composição precisa ser restaurada antes da aprovação.'
+      : totalDivergente
+        ? `Total do pedido (R$ ${Number(pedido.totalValor || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}) difere da soma dos itens (R$ ${somaItens.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}).`
+        : null
 
     return (
       <div key={pedido.id} className={`bg-white dark:bg-[#1C1C1E] rounded-2xl shadow-apple-sm border transition-all ${showActions && diasEspera >= 2 ? 'border-amber-300/80 ring-1 ring-amber-400/20' : 'border-black/[0.06] dark:border-white/[0.08]'}`}>
@@ -500,6 +507,17 @@ export default function AprovacaoView({
           {/* Action buttons */}
           {showActions && !isRecusando && (
             <div className="mt-4 pt-3 border-t border-gray-100 space-y-3">
+              {erroIntegridade && (
+                <div className="p-3 bg-red-50 border border-red-200 rounded-xl">
+                  <div className="flex items-start gap-2">
+                    <XCircleIcon className="h-4 w-4 text-red-600 flex-shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-xs font-semibold text-red-800">Aprovação bloqueada por integridade</p>
+                      <p className="text-xs text-red-700 mt-0.5">{erroIntegridade}</p>
+                    </div>
+                  </div>
+                </div>
+              )}
               {pedido.tipo !== 'bonificacao' && (
                 <div className="flex items-center gap-3">
                   <span className="text-xs font-medium text-gray-500">Tabela de preço</span>
@@ -525,8 +543,9 @@ export default function AprovacaoView({
               <div className="flex gap-2.5">
                 <button
                   onClick={() => handleAprovar(pedido)}
-                  disabled={isLoading}
-                  className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-primary-700 hover:bg-primary-800 disabled:opacity-60 text-white text-xs font-semibold rounded-xl shadow-apple-sm transition-colors"
+                  disabled={isLoading || Boolean(erroIntegridade)}
+                  title={erroIntegridade || 'Aprovar pedido'}
+                  className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-primary-700 hover:bg-primary-800 disabled:opacity-60 disabled:cursor-not-allowed text-white text-xs font-semibold rounded-xl shadow-apple-sm transition-colors"
                 >
                   {isLoading ? <ArrowPathIcon className="h-4 w-4 animate-spin" /> : <CheckCircleIcon className="h-4 w-4" />}
                   Aprovar pedido
