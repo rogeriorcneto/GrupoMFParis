@@ -148,6 +148,7 @@ export default function AppRouter({
     case 'aprovacao':
       return <AprovacaoView
         pedidos={pedidos}
+        produtos={produtos}
         dataLoading={dataLoading}
         dataError={dataError}
         clientes={clientes}

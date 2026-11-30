@@ -76,14 +76,28 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
   const totalKg = itensPedido.reduce((s, i) => s + i.quantidade, 0)
   const getItemQtd = (produtoId: number) => itensPedido.find(i => i.produtoId === produtoId)?.quantidade ?? 0
 
+  const produtoMap = React.useMemo(() => {
+    const m = new Map<number, Produto>()
+    produtos.forEach(p => m.set(p.id, p))
+    return m
+  }, [produtos])
+
+  const resolverSkuItem = (item: { produtoId: number; sku?: string }) => {
+    const prod = produtoMap.get(item.produtoId)
+    if (prod?.sku?.trim()) return prod.sku.trim()
+    const skuItem = (item.sku || '').trim()
+    if (skuItem && skuItem !== (prod?.omieCodigo || '').trim()) return skuItem
+    return skuItem
+  }
+
   const setItemQtd = (produto: Produto, qtd: number) => {
     if (qtd <= 0) {
       setItensPedido(prev => prev.filter(i => i.produtoId !== produto.id))
     } else {
       setItensPedido(prev => {
         const existe = prev.find(i => i.produtoId === produto.id)
-        if (existe) return prev.map(i => i.produtoId === produto.id ? { ...i, quantidade: qtd, unidade: 'kg' } : i)
-        return [...prev, { produtoId: produto.id, nomeProduto: produto.nome, sku: produto.omieCodigo || produto.sku || '', unidade: 'kg', preco: 0, quantidade: qtd }]
+        if (existe) return prev.map(i => i.produtoId === produto.id ? { ...i, quantidade: qtd, unidade: 'kg', sku: produto.sku || i.sku || '' } : i)
+        return [...prev, { produtoId: produto.id, nomeProduto: produto.nome, sku: produto.sku || '', unidade: 'kg', preco: 0, quantidade: qtd }]
       })
     }
   }
@@ -108,7 +122,7 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
     if (!clienteAlvo) return
     const numeroProposta = `PROP-${Date.now().toString().slice(-6)}`
     try {
-      await gerarPropostaPDF(clienteAlvo, itensPedido, observacoes, loggedUser.nome, numeroProposta, { formaPagamento, tipoFrete })
+      await gerarPropostaPDF(clienteAlvo, itensPedido.map(i => ({ ...i, sku: resolverSkuItem(i) })), observacoes, loggedUser.nome, numeroProposta, { formaPagamento, tipoFrete })
       if (onMoverCliente) {
         onMoverCliente(clienteAlvo.id, 'negociacao', { valorProposta: totalPedido, dataProposta: new Date().toISOString().split('T')[0] })
       }
@@ -477,7 +491,7 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
                     <div key={item.produtoId} className="flex items-center gap-2 p-2 bg-gray-50 rounded-lg group">
                       <div className="flex-1 min-w-0">
                         <p className="text-xs font-semibold text-gray-900 truncate">{item.nomeProduto}</p>
-                        <p className="text-[10px] text-gray-400">{item.sku ? `SKU: ${item.sku}` : 'Sem SKU'}</p>
+                        <p className="text-[10px] text-gray-400">{resolverSkuItem(item) ? `SKU: ${resolverSkuItem(item)}` : 'Sem SKU'}</p>
                         <div className="flex items-center gap-1 mt-0.5">
                           <span className="text-[10px] text-gray-400">R$</span>
                           <input type="number" min={0} step="0.01" value={item.preco} onChange={e => setItemPreco(item.produtoId, parseFloat(e.target.value))} onFocus={e => e.target.select()} disabled={tipoPedido !== 'venda'}
@@ -566,9 +580,12 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
                     <p className="text-base font-bold text-primary-600">R$ {pedido.totalValor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
                   </div>
                   <div className="flex flex-wrap gap-x-4 gap-y-0.5 text-[11px] text-gray-500 border-t border-gray-50 pt-2">
-                    {pedido.itens.map((item, idx) => (
-                      <span key={idx}><span className="font-medium text-gray-700">{item.quantidade}x</span> {item.nomeProduto}{item.sku ? ` (${item.sku})` : ''}</span>
-                    ))}
+                    {pedido.itens.map((item, idx) => {
+                      const skuReal = resolverSkuItem(item)
+                      return (
+                        <span key={idx}><span className="font-medium text-gray-700">{item.quantidade}x</span> {item.nomeProduto}{skuReal ? ` (SKU ${skuReal})` : ''}</span>
+                      )
+                    })}
                   </div>
                   {pedido.observacoes && <p className="text-[10px] text-gray-400 mt-1 italic">Obs: {pedido.observacoes}</p>}
                   {pedido.motivoRecusa && (

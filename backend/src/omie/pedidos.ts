@@ -196,7 +196,8 @@ async function garantirClienteOmie(clienteId: number): Promise<number> {
 
 interface ProdutoOmieResult {
   codigoOmie: number
-  codigoReferencia?: string
+  codigoReferencia: string
+  codigoIntegracaoOmie?: string
   descricao: string
   unidade: string
   ncm: string
@@ -347,7 +348,7 @@ function buildMetaProduto(produto: any, consultaOmie?: any) {
   }
 }
 
-async function garantirProdutoOmie(produtoId: number): Promise<ProdutoOmieResult> {
+async function garantirProdutoOmie(produtoId: number, skuItemFallback?: string): Promise<ProdutoOmieResult> {
   const { data: produto, error } = await supabase
     .from('produtos')
     .select('*')
@@ -356,144 +357,82 @@ async function garantirProdutoOmie(produtoId: number): Promise<ProdutoOmieResult
 
   if (error || !produto) throw new Error(`Produto ${produtoId} não encontrado no CRM`)
 
-  const meta = buildMetaProduto(produto)
-
   const creds = await getOmieCredentials()
   if (!creds) throw new Error('Credenciais Omie não configuradas')
 
-  // Se já tem código Omie vinculado, validar e retornar
-  if (produto.omie_codigo) {
-    const codigoRef = String(produto.omie_codigo).trim()
-    const codigoOmie = parseInt(codigoRef, 10)
+  // Regra MAPA / Rastreabilidade: SEMPRE resolver o produto pelo SKU comercial (produtos.sku -> campo "codigo" no Omie),
+  // nunca pelo código interno do Omie (omie_codigo), que varia entre empresas e pode apontar para cadastro errado.
+  const skuCatalogo = String(produto.sku || '').trim()
+  const omieCodSalvo = String(produto.omie_codigo || '').trim()
+  const skuItem = String(skuItemFallback || '').trim()
+  const sku = skuCatalogo || (skuItem && skuItem !== omieCodSalvo ? skuItem : '')
 
-    // 1) Tentar como código interno (codigo_produto)
-    if (!Number.isNaN(codigoOmie)) {
-      try {
-        const consulta = await omieCall<any>(
-          '/geral/produtos/',
-          'ConsultarProduto',
-          [{ codigo_produto: codigoOmie }],
-          { skipCache: true, credentials: creds }
-        )
-        if (consulta?.codigo_produto) {
-          const metaOmie = buildMetaProduto(produto, consulta)
-          return { codigoOmie: Number(consulta.codigo_produto), ...metaOmie }
-        }
-      } catch {
-        // fallback abaixo
-      }
+  if (!sku) {
+    throw new Error(`Produto "${produto.nome}" (ID: ${produtoId}) está sem SKU cadastrado no CRM. Preencha o SKU antes de enviar ao Omie.`)
+  }
+
+  let consultaPorSku: any = null
+
+  // 1) Consultar diretamente pelo SKU oficial no Omie (campo "codigo")
+  try {
+    const res = await omieCall<any>(
+      '/geral/produtos/',
+      'ConsultarProduto',
+      [{ codigo: sku }],
+      { skipCache: true, credentials: creds }
+    )
+    if (res?.codigo_produto) {
+      consultaPorSku = res
     }
+  } catch {
+    // Fallback estrito por SKU abaixo (caso haja diferença de espaços/caixa na busca)
+  }
 
-    // 1.1) Tentar referência como código comercial da listagem Omie (campo "codigo")
+  // 2) Fallback estrito: buscar na listagem filtrando EXCLUSIVAMENTE por codigo === sku
+  if (!consultaPorSku) {
     try {
-      const consultaPorCodigo = await omieCall<any>(
-        '/geral/produtos/',
-        'ConsultarProduto',
-        [{ codigo: codigoRef }],
-        { skipCache: true, credentials: creds }
-      )
-      if (consultaPorCodigo?.codigo_produto) {
-        const codigoInterno = Number(consultaPorCodigo.codigo_produto)
-        if (String(produto.omie_codigo) !== String(codigoInterno)) {
-          await supabase.from('produtos').update({ omie_codigo: String(codigoInterno) }).eq('id', produtoId)
-          log.info(
-            { produtoId, codigoOriginal: produto.omie_codigo, codigoInterno, nome: produto.nome },
-            '🔄 Produto Omie resolvido via código comercial para código interno'
-          )
-        }
-        const metaOmie = buildMetaProduto(produto, consultaPorCodigo)
-        return { codigoOmie: codigoInterno, ...metaOmie }
-      }
-    } catch {
-      // fallback abaixo
-    }
-
-    // 2) Fallback: omie_codigo pode ser o "Código" comercial exibido na UI do Omie
-    //    Nesse caso, buscamos por descrição e/ou código comercial e resolvemos para codigo_produto interno.
-    try {
-      const buscaFallback = await omieCall<any>(
+      const busca = await omieCall<any>(
         '/geral/produtos/',
         'ListarProdutos',
         [{ pagina: 1, registros_por_pagina: 50, filtrar_apenas_descricao: produto.nome || '' }],
         { skipCache: true, credentials: creds }
       )
-
-      const encontrados = buscaFallback?.produto_servico_cadastro || []
-      const nomeProduto = String(produto.nome || '').toLowerCase().trim()
-
-      const match = encontrados.find((p: any) => {
-        const codigoInterno = String(p?.codigo_produto || '').trim()
-        const codigoComercial = String(p?.codigo || '').trim()
-        const codigoIntegracao = String(p?.codigo_produto_integracao || '').trim()
-        const descricao = String(p?.descricao || '').toLowerCase().trim()
-
-        return (
-          codigoInterno === codigoRef ||
-          codigoComercial === codigoRef ||
-          codigoIntegracao === codigoRef ||
-          (descricao.length > 0 && descricao === nomeProduto)
-        )
-      })
-
-      if (match?.codigo_produto) {
-        const codigoInterno = Number(match.codigo_produto)
-        if (String(produto.omie_codigo) !== String(codigoInterno)) {
-          await supabase.from('produtos').update({ omie_codigo: String(codigoInterno) }).eq('id', produtoId)
-          log.info(
-            { produtoId, codigoOriginal: produto.omie_codigo, codigoInterno, nome: produto.nome },
-            '🔄 Produto Omie resolvido de código comercial para código interno'
-          )
-        }
-        const metaOmie = buildMetaProduto(produto, match)
-        return { codigoOmie: codigoInterno, ...metaOmie }
+      const encontrados = busca?.produto_servico_cadastro || []
+      const matchSku = encontrados.find((p: any) =>
+        String(p?.codigo || '').trim().toLowerCase() === sku.toLowerCase()
+      )
+      if (matchSku?.codigo_produto) {
+        consultaPorSku = matchSku
       }
-
-      log.warn(
-        { produtoId, codigoRef, nome: produto.nome },
-        '⚠️ Produto não confirmado por consulta Omie; enviando pedido com código de referência da listagem'
-      )
-      return { codigoOmie: Number.isNaN(codigoOmie) ? 0 : codigoOmie, codigoReferencia: codigoRef, ...meta }
-    } catch (err: any) {
-      log.warn(
-        { produtoId, codigoRef, nome: produto.nome, erro: err?.message },
-        '⚠️ Falha na validação Omie; enviando pedido com código de referência da listagem'
-      )
-      return { codigoOmie: Number.isNaN(codigoOmie) ? 0 : codigoOmie, codigoReferencia: codigoRef, ...meta }
+    } catch {
+      // Erro final tratado abaixo
     }
   }
 
-  const codigoIntegracao = `CRM-PROD-${produtoId}`
-  const skuBusca = produto.sku || codigoIntegracao
-
-  // 1. Buscar se produto já existe no Omie (por código/SKU ou descrição)
-  try {
-    const busca = await omieCall<any>(
-      '/geral/produtos/',
-      'ListarProdutos',
-      [{ pagina: 1, registros_por_pagina: 20, filtrar_apenas_descricao: produto.nome || '' }],
-      { skipCache: true, credentials: creds }
-    )
-    const encontrados = busca?.produto_servico_cadastro || []
-    // Match por código SKU ou por descrição exata
-    const match = encontrados.find((p: any) =>
-      (p.codigo && p.codigo === skuBusca) ||
-      (p.codigo_produto_integracao && p.codigo_produto_integracao === codigoIntegracao) ||
-      (p.descricao && p.descricao.toLowerCase() === (produto.nome || '').toLowerCase())
-    )
-    if (match?.codigo_produto) {
-      const codigoOmie = match.codigo_produto
-      await supabase.from('produtos').update({ omie_codigo: String(codigoOmie) }).eq('id', produtoId)
-      log.info({ produtoId, codigoOmie, nome: produto.nome }, '🔗 Produto já existia no Omie — vinculado ao CRM')
-      // Reconstruir meta com os dados do cadastro Omie (peso_bruto/peso_liq por unidade)
-      const metaOmie = buildMetaProduto(produto, match)
-      return { codigoOmie, ...metaOmie }
-    }
-  } catch {
-    log.info({ produtoId, nome: produto.nome }, '⚠️ Busca prévia de produto no Omie falhou, tentando criar...')
+  if (!consultaPorSku?.codigo_produto) {
+    throw new Error(`Produto "${produto.nome}" com SKU [${sku}] não foi encontrado no Omie ERP. Verifique se o SKU está cadastrado e idêntico no Omie.`)
   }
 
-  // 2. Produto não existe no Omie — ERRO! Não criar produtos automaticamente
-  throw new Error(`Produto "${produto.nome}" (ID: ${produtoId}) não encontrado no Omie ERP. Cadastre o produto no Omie primeiro ou vincule o código manualmente.`)
+  if (String(consultaPorSku.inativo || 'N').toUpperCase() === 'S') {
+    throw new Error(`Produto "${produto.nome}" (SKU [${sku}]) está inativo no Omie ERP.`)
+  }
+
+  const codigoInterno = Number(consultaPorSku.codigo_produto)
+  const skuOficial = String(consultaPorSku.codigo || sku).trim()
+  const codigoIntegracaoOmie = String(consultaPorSku.codigo_produto_integracao || '').trim() || undefined
+  const metaOmie = buildMetaProduto(produto, consultaPorSku)
+
+  log.info(
+    { produtoId, sku: skuOficial, codigoProdutoOmie: codigoInterno, nome: produto.nome },
+    '✅ Produto resolvido no Omie pelo SKU'
+  )
+
+  return {
+    codigoOmie: codigoInterno,
+    codigoReferencia: skuOficial,
+    codigoIntegracaoOmie,
+    ...metaOmie,
+  }
 }
 
 // ============================================
@@ -701,7 +640,7 @@ export async function criarPedidoOmie(
 
   for (let i = 0; i < itens.length; i++) {
     const item = itens[i]
-    const prodOmie = await garantirProdutoOmie(item.produto_id)
+    const prodOmie = await garantirProdutoOmie(item.produto_id, item.sku)
     const quantidade = toNumberSafe(item.quantidade)
 
     // Volumes = embalagens físicas, não a quantidade de venda.
@@ -729,7 +668,7 @@ export async function criarPedidoOmie(
       produto: {
         codigo_produto: prodOmie.codigoOmie,
         codigo: prodOmie.codigoReferencia,
-        codigo_produto_integracao: `CRM-PROD-${item.produto_id}`,
+        ...(prodOmie.codigoIntegracaoOmie ? { codigo_produto_integracao: prodOmie.codigoIntegracaoOmie } : {}),
         descricao: prodOmie.descricao,
         unidade: prodOmie.unidade,
         ncm: prodOmie.ncm,

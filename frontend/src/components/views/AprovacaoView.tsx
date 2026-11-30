@@ -2,7 +2,7 @@ import React, { useMemo, useState, useEffect } from 'react'
 import { fetchSimuladorParams, calcularPrecosTabela, resolverTaxaPrazo, type SimuladorParams } from '../../data/simuladorPrecos'
 import { CheckCircleIcon, XCircleIcon, ClockIcon, ShoppingCartIcon, Cog6ToothIcon, ArrowPathIcon, CloudArrowUpIcon, DocumentArrowDownIcon, ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline'
 import { gerarPropostaPDF } from '../../utils/pdfGenerator'
-import type { Pedido, Cliente, Vendedor } from '../../types'
+import type { Pedido, Cliente, Vendedor, Produto } from '../../types'
 import OmiePedidoParamsEditor from '../OmiePedidoParamsEditor'
 
 export interface ParametrosAprovacao {
@@ -42,6 +42,7 @@ export function pedidoPassaAutoAprovacao(pedido: Pedido, params: ParametrosAprov
 
 interface AprovacaoViewProps {
   pedidos: Pedido[]
+  produtos?: Produto[]
   dataLoading?: boolean
   dataError?: string | null
   clientes: Cliente[]
@@ -67,7 +68,7 @@ const catLabel: Record<string, string> = {
 }
 
 export default function AprovacaoView({
-  pedidos, dataLoading = false, dataError = null, clientes, vendedores, loggedUser, onAprovar, onRecusar,
+  pedidos, produtos = [], dataLoading = false, dataError = null, clientes, vendedores, loggedUser, onAprovar, onRecusar,
   onConfirmarCancelamento, onRejeitarCancelamento, onReenviarOmie,
   onAprovarCancelamentoAmostra, onClickCliente, onVerNoFunil, showToast,
 }: AprovacaoViewProps) {
@@ -119,6 +120,20 @@ export default function AprovacaoView({
     clientes.forEach(c => m.set(c.id, c))
     return m
   }, [clientes])
+
+  const produtoMap = useMemo(() => {
+    const m = new Map<number, Produto>()
+    produtos.forEach(p => m.set(p.id, p))
+    return m
+  }, [produtos])
+
+  const resolverSkuItem = (item: { produtoId: number; sku?: string }) => {
+    const prod = produtoMap.get(item.produtoId)
+    if (prod?.sku?.trim()) return prod.sku.trim()
+    const skuItem = (item.sku || '').trim()
+    if (skuItem && skuItem !== (prod?.omieCodigo || '').trim()) return skuItem
+    return skuItem
+  }
 
   const pendentes = useMemo(() =>
     pedidos
@@ -225,7 +240,7 @@ export default function AprovacaoView({
     try {
       await gerarPropostaPDF(
         cliente,
-        pedido.itens,
+        pedido.itens.map(i => ({ ...i, sku: resolverSkuItem(i) })),
         pedido.observacoes,
         vendedor?.nome || loggedUser.nome,
         pedido.numero,
@@ -361,7 +376,10 @@ export default function AprovacaoView({
                 <div className="sm:col-span-1 font-medium text-gray-900">{item.quantidade}</div>
                 <div className="sm:col-span-6 text-gray-700 truncate">
                   {item.nomeProduto}
-                  {item.sku && <span className="text-gray-400 text-xs ml-1">({item.sku})</span>}
+                  {(() => {
+                    const skuReal = resolverSkuItem(item)
+                    return skuReal ? <span className="text-gray-400 text-xs ml-1">(SKU {skuReal})</span> : null
+                  })()}
                 </div>
                 <div className="sm:col-span-2 text-left sm:text-right text-gray-600">
                   R$ {item.preco.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}

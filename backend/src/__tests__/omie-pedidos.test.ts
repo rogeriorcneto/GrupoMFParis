@@ -214,7 +214,7 @@ describe('Omie Pedidos', () => {
             select: vi.fn().mockReturnValue({
               eq: vi.fn().mockReturnValue({
                 single: vi.fn().mockResolvedValue({
-                  data: { id: 1, status: 'confirmado', cliente_id: 10, vendedor_id: 5, tipo: 'venda', omie_codigo: null, forma_pagamento: 'À vista', tipo_frete: 'FOB', endereco_diferente: false },
+                  data: { id: 1, status: 'confirmado', cliente_id: 10, vendedor_id: 5, tipo: 'venda', omie_codigo: null, forma_pagamento: 'À vista', tipo_frete: 'FOB', endereco_diferente: false, total_valor: 200 },
                   error: null,
                 }),
               }),
@@ -430,12 +430,13 @@ describe('Omie Pedidos', () => {
         const single = (data: any) => ({
           eq: vi.fn().mockReturnValue({ single: vi.fn().mockResolvedValue({ data, error: null }) }),
         })
+        const defaultTotal = (opts.itens || []).reduce((s: number, i: any) => s + Number(i.preco || 0) * Number(i.quantidade || 0), 0)
         if (table === 'pedidos') {
           return {
             select: vi.fn().mockReturnValue(single({
               id: 1, status: 'confirmado', cliente_id: 10, vendedor_id: null,
               tipo: 'venda', omie_codigo: null, forma_pagamento: opts.formaPagamento ?? 'À vista',
-              tipo_frete: 'CIF', endereco_diferente: false, total_valor: opts.totalValor ?? 0,
+              tipo_frete: 'CIF', endereco_diferente: false, total_valor: opts.totalValor ?? defaultTotal,
               observacoes: '',
               ...(opts.pedido || {}),
             })),
@@ -463,7 +464,12 @@ describe('Omie Pedidos', () => {
           return {
             select: vi.fn().mockReturnValue({
               eq: vi.fn().mockImplementation((_col: string, id: number) => ({
-                single: vi.fn().mockResolvedValue({ data: opts.produtos[id], error: null }),
+                single: vi.fn().mockResolvedValue({
+                  data: opts.produtos[id]
+                    ? { sku: opts.listarProdutosMatch?.[id]?.codigo ?? `SKU-${id}`, ...opts.produtos[id] }
+                    : null,
+                  error: null,
+                }),
               })),
             }),
             update: vi.fn().mockReturnValue({ eq: vi.fn().mockResolvedValue({ data: null, error: null }) }),
@@ -511,11 +517,17 @@ describe('Omie Pedidos', () => {
             if (opts.incluirParcelaError) throw new Error(opts.incluirParcelaError)
             return opts.incluirParcelaResponse ?? { cCodParcela: 'N35', cDesParcela: param[0]?.cParcela }
           case 'ConsultarProduto': {
-            const codigo = param?.[0]?.codigo_produto
-            const prod = Object.values(opts.consultaOmiePorProduto ?? {}).find(
-              (p: any) => Number(p.codigo_produto) === Number(codigo)
-            )
-            if (prod) return prod
+            const skuReq = param?.[0]?.codigo
+            if (skuReq) {
+              const entry = Object.entries(opts.produtos ?? {}).find(([id, p]: [string, any]) => {
+                const prodSku = p?.sku ?? opts.listarProdutosMatch?.[Number(id)]?.codigo ?? `SKU-${id}`
+                return String(prodSku) === String(skuReq)
+              })
+              if (entry) {
+                const prodOmie = (opts.consultaOmiePorProduto ?? {})[Number(entry[0])]
+                if (prodOmie) return { codigo: skuReq, ...prodOmie }
+              }
+            }
             throw new Error('not found')
           }
           case 'ListarProdutos': {
@@ -997,6 +1009,9 @@ describe('Omie Pedidos', () => {
         itens: [{ produto_id: 7, quantidade: 10, preco: 100 }],
         produtos: {
           7: { id: 7, nome: 'PRODUTO X', unidade: 'un', peso_kg: 1, omie_codigo: '2071' },
+        },
+        consultaOmiePorProduto: {
+          7: { codigo_produto: 2071, descricao: 'PRODUTO X', unidade: 'UN', peso_bruto: 1, peso_liq: 1 },
         },
         pedido: { tabela_preco: 'B' },
         tabelasPreco: [{ nCodTabPreco: 111, cNome: 'Tabela A', cCodigo: 'A', cAtiva: 'S' }],

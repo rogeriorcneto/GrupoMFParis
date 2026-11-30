@@ -183,7 +183,7 @@ export default function FunilModals({
   const propostaFilteredProdutos = produtos.filter(p => {
     if (!propostaSearch.trim()) return false
     const q = propostaSearch.toLowerCase().trim()
-    const skuTxt = (p.omieCodigo || p.sku || '').toLowerCase()
+    const skuTxt = (p.sku || '').toLowerCase()
     return p.ativo && (p.nome.toLowerCase().includes(q) || skuTxt.includes(q))
   })
 
@@ -195,9 +195,9 @@ export default function FunilModals({
     }
     setPropostaItens(prev => {
       const exists = prev.find(i => i.produtoId === produto.id)
-      if (exists) return prev.map(i => i.produtoId === produto.id ? { ...i, quantidade: qtd } : i)
+      if (exists) return prev.map(i => i.produtoId === produto.id ? { ...i, quantidade: qtd, sku: produto.sku || i.sku || '' } : i)
       const precoInicial = propostaTipo === 'bonificacao' ? 1 : produto.preco
-      return [...prev, { produtoId: produto.id, nomeProduto: produto.nome, sku: produto.omieCodigo || produto.sku || '', preco: precoInicial, unidade: produto.unidade, quantidade: qtd }]
+      return [...prev, { produtoId: produto.id, nomeProduto: produto.nome, sku: produto.sku || '', preco: precoInicial, unidade: produto.unidade, quantidade: qtd }]
     })
   }
 
@@ -373,7 +373,7 @@ export default function FunilModals({
   const filteredProdutos = produtos.filter(p => {
     if (!pedidoSearch.trim()) return false
     const q = pedidoSearch.toLowerCase()
-    return p.ativo && p.nome.toLowerCase().includes(q)
+    return p.ativo && (p.nome.toLowerCase().includes(q) || (p.sku || '').toLowerCase().includes(q))
   })
 
   const setPedidoItemQtd = (produto: Produto, qtd: number) => {
@@ -383,8 +383,8 @@ export default function FunilModals({
     }
     setPedidoItens(prev => {
       const exists = prev.find(i => i.produtoId === produto.id)
-      if (exists) return prev.map(i => i.produtoId === produto.id ? { ...i, quantidade: qtd, preco: 0.1 } : i)
-      return [...prev, { produtoId: produto.id, nomeProduto: produto.nome, sku: produto.omieCodigo || produto.sku || '', preco: 0.1, unidade: produto.unidade, quantidade: qtd }]
+      if (exists) return prev.map(i => i.produtoId === produto.id ? { ...i, quantidade: qtd, preco: 0.1, sku: produto.sku || i.sku || '' } : i)
+      return [...prev, { produtoId: produto.id, nomeProduto: produto.nome, sku: produto.sku || '', preco: 0.1, unidade: produto.unidade, quantidade: qtd }]
     })
   }
 
@@ -751,7 +751,7 @@ export default function FunilModals({
                   {propostaSearch.trim() && propostaFilteredProdutos.length === 0 && <p className="text-xs text-gray-400 text-center py-6">Nenhum produto encontrado</p>}
                   {propostaFilteredProdutos.slice(0, 30).map(p => {
                     const qtd = propostaItens.find(i => i.produtoId === p.id)?.quantidade || 0
-                    const skuExib = p.omieCodigo || p.sku || ''
+                    const skuExib = p.sku || ''
                     return (
                       <div key={p.id} className={`flex items-center gap-3 p-2.5 rounded-apple border transition-colors ${qtd > 0 ? 'border-primary-300 bg-primary-50' : 'border-gray-100 hover:border-gray-200 hover:bg-gray-50'}`}>
                         <div className="flex-1 min-w-0" onClick={() => setSimuladorProdutoAtivo(p.nome)}>
@@ -815,7 +815,7 @@ export default function FunilModals({
                           >
                             <div className="flex items-start justify-between gap-2">
                               <p className="text-xs font-semibold text-gray-800 leading-tight flex-1 min-w-0">
-                                {item.sku && <span className="font-mono text-indigo-700 mr-1">[{item.sku}]</span>}
+                                {(prodCat?.sku || item.sku) && <span className="font-mono text-indigo-700 mr-1">[{prodCat?.sku || item.sku}]</span>}
                                 {item.nomeProduto}
                               </p>
                               <button

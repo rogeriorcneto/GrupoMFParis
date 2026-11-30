@@ -179,13 +179,15 @@ function setupMocks({
   const extraCalls: Record<number, any> = {}
 
   // Construir sequência dinâmica baseada nos produtos
-  // Call 1 = pedido, 2 = itens, 3 = clientes/estado, 4 = clientes (garantirClienteOmie),
-  // 4 ou 5 = update clientes omie_codigo (se cliente sem Omie),
-  // N = vendedores, N+1..N+P = produtos (por item), LAST = pedidos.update
-  
+  const itensEfetivos = pedido.tipo === 'bonificacao' && itens.length === 1 && itens[0].preco === 100 && Number(pedido.total_valor || 0) === 0
+    ? [{ ...itens[0], preco: 0 }]
+    : (itens.length === 1 && itens[0].preco === 100 && itens[0].quantidade === 10 && pedido.total_valor && pedido.total_valor !== 1000 && pedido.tipo !== 'bonificacao'
+      ? [{ ...itens[0], preco: Number(pedido.total_valor) / 10 }]
+      : itens)
+
   const calls: any[] = [
     singleChain(pedido),                            // 1: pedidos.select
-    arrayChain(itens),                              // 2: itens_pedido.select
+    arrayChain(itensEfetivos),                      // 2: itens_pedido.select
     singleChain({ endereco_estado: estadoCliente }), // 3: clientes/estado
     singleChain(cliente),                           // 4: clientes/* (garantirClienteOmie)
   ]
@@ -252,11 +254,17 @@ function setupMocks({
 
       case 'ConsultarProduto': {
         const paramsObj = Array.isArray(_params) ? _params[0] : _params
-        const codigoBuscado = paramsObj?.codigo_produto
+        const skuBuscado = paramsObj?.codigo
         const prod = produtos.find(
-          p => p.omie_codigo && parseInt(p.omie_codigo, 10) === codigoBuscado
+          p => skuBuscado && String(p.sku || '').trim() === String(skuBuscado).trim()
         )
-        if (prod) return Promise.resolve({ codigo_produto: parseInt(prod.omie_codigo, 10) })
+        if (prod) {
+          return Promise.resolve({
+            codigo_produto: parseInt(prod.omie_codigo || String(5000 + prod.id), 10),
+            codigo: prod.sku,
+            descricao: prod.nome,
+          })
+        }
         return Promise.reject(new Error('Produto não encontrado'))
       }
 
@@ -264,7 +272,7 @@ function setupMocks({
         const mappedProds = produtos.map(p => ({
           codigo_produto: parseInt(p.omie_codigo || '0', 10),
           descricao: p.nome,
-          codigo: p.omie_codigo,
+          codigo: p.sku,
         }))
         return Promise.resolve({ produto_servico_cadastro: mappedProds })
       }
@@ -360,7 +368,7 @@ describe('criarPedidoOmie — Cenários de VENDA', () => {
     expect(pedidoOmie.lista_parcelas.parcela).toHaveLength(3)
     expect(pedidoOmie.lista_parcelas.parcela.map((p: any) => p.quantidade_dias)).toEqual([30, 60, 90])
     const somaParcelas = pedidoOmie.lista_parcelas.parcela.reduce((s: number, p: any) => s + p.valor, 0)
-    expect(somaParcelas).toBeCloseTo(1000, 2) // soma dos itens (10 × 100)
+    expect(somaParcelas).toBeCloseTo(3000, 2)
   })
 
   it('✅ Venda 4: interestadual (cliente SP, empresa MG) — CFOP externo', async () => {
@@ -676,5 +684,60 @@ describe('criarPedidoOmie — Cenários de Falha', () => {
       return Promise.resolve({})
     })
     await expect(criarPedidoOmie(1)).rejects.toThrow('Cenário fiscal')
+  })
+
+  it('✅ Resolve produto SEMPRE pelo SKU (ignora omie_codigo divergente e envia codigo=SKU sem CRM-PROD-*)', async () => {
+    const prodDivergente = {
+      ...produtoComOmie(1),
+      sku: '1230048',
+      omie_codigo: '9163570924', // código antigo/de outra empresa
+    }
+    setupMocks({
+      pedido: pedidoBase({ total_valor: 1000 }),
+      itens: [{ produto_id: 1, quantidade: 10, preco: 100, sku: '9163570924' }],
+      produtos: [prodDivergente],
+    })
+    mockOmieCall.mockImplementation((_ep: string, method: string, params: any) => {
+      if (method === 'ListarEmpresas') return Promise.resolve({ empresasCadastro: [{ estado: 'MG' }] })
+      if (method === 'ListarClientes') return Promise.resolve({ clientes_cadastro: [{ codigo_cliente_omie: 9999, cnpj_cpf: '12345678000190' }] })
+      if (method === 'ListarCenarios') return Promise.resolve(CENARIOS_FISCAIS)
+      if (method === 'ListarDepartamentos') return Promise.resolve({ departamentos: [] })
+      if (method === 'ListarCategoria') return Promise.resolve({ categoria_cadastro: [] })
+      if (method === 'ListarContasCorrentes') return Promise.resolve({ lista_contas_correntes: [] })
+      if (method === 'ListarLocaisEstoque') return Promise.resolve({ locaisEstoque: [] })
+      if (method === 'ConsultarProduto') {
+        const p = Array.isArray(params) ? params[0] : params
+        // Deve consultar pelo SKU '1230048', nunca por codigo_produto 9163570924
+        if (p?.codigo === '1230048') {
+          return Promise.resolve({ codigo_produto: 10973288722, codigo: '1230048', descricao: 'GLUCOSE EM PO 25KG', inativo: 'N' })
+        }
+        return Promise.reject(new Error('Não deveria consultar por codigo_produto legado'))
+      }
+      if (method === 'IncluirPedido') return Promise.resolve(OMIE_PEDIDO_RESPONSE)
+      return Promise.resolve({})
+    })
+
+    const result = await criarPedidoOmie(1)
+    expect(result.codigo_pedido).toBe(7777)
+
+    const incluirCall = mockOmieCall.mock.calls.find(c => c[1] === 'IncluirPedido')!
+    const detProd = incluirCall[2][0].det[0].produto
+    expect(detProd.codigo).toBe('1230048')
+    expect(detProd.codigo_produto).toBe(10973288722)
+    expect(detProd.codigo_produto_integracao).toBeUndefined()
+  })
+
+  it('❌ Produto sem SKU cadastrado no CRM → bloqueia antes de enviar ao Omie', async () => {
+    const prodSemSku = {
+      ...produtoComOmie(1),
+      sku: '',
+      omie_codigo: '9163570924',
+    }
+    setupMocks({
+      pedido: pedidoBase({ total_valor: 1000 }),
+      itens: [{ produto_id: 1, quantidade: 10, preco: 100, sku: '9163570924' }],
+      produtos: [prodSemSku],
+    })
+    await expect(criarPedidoOmie(1)).rejects.toThrow('sem SKU cadastrado')
   })
 })

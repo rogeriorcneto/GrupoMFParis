@@ -1301,8 +1301,8 @@ export default function ClientePanel({
     if (qtd <= 0) { setPedidoItens(prev => prev.filter(i => i.produtoId !== produto.id)); return }
     setPedidoItens(prev => {
       const exists = prev.find(i => i.produtoId === produto.id)
-      if (exists) return prev.map(i => i.produtoId === produto.id ? { ...i, quantidade: qtd } : i)
-      return [...prev, { produtoId: produto.id, nomeProduto: produto.nome, sku: produto.omieCodigo || produto.sku || '', preco: 0, unidade: produto.unidade, quantidade: qtd }]
+      if (exists) return prev.map(i => i.produtoId === produto.id ? { ...i, quantidade: qtd, sku: produto.sku || i.sku || '' } : i)
+      return [...prev, { produtoId: produto.id, nomeProduto: produto.nome, sku: produto.sku || '', preco: 0, unidade: produto.unidade, quantidade: qtd }]
     })
   }
 
@@ -2764,7 +2764,10 @@ export default function ClientePanel({
                                   <button
                                     onClick={() => {
                                       setEditPedido(p)
-                                      setEditPedidoItens((p.itens || []).map(i => ({ ...i })))
+                                      setEditPedidoItens((p.itens || []).map(i => {
+                                        const pr = (produtos || []).find(x => x.id === i.produtoId)
+                                        return { ...i, sku: pr?.sku?.trim() || i.sku || '' }
+                                      }))
                                       setEditPedidoObs(p.observacoes || '')
                                       setEditPedidoPagamento(p.formaPagamento || DEFAULT_PAYMENT_TERM)
                                       setEditPedidoFrete((p.tipoFrete as 'CIF' | 'FOB' | '') || '')
@@ -4160,7 +4163,7 @@ export default function ClientePanel({
                                 disabled={jaAdicionado}
                                 onClick={() => {
                                   if (jaAdicionado) return
-                                  setEditPropostaItens(prev => [...prev, { produtoId: p.id, nomeProduto: p.nome, sku: p.omieCodigo || p.sku || '', unidade: p.unidade, preco: p.preco, quantidade: 1 }])
+                                  setEditPropostaItens(prev => [...prev, { produtoId: p.id, nomeProduto: p.nome, sku: p.sku || '', unidade: p.unidade, preco: p.preco, quantidade: 1 }])
                                   setEditPropostaProdSearch('')
                                 }}
                                 className={`w-full text-left px-3 py-2 text-sm border-b border-gray-100 last:border-0 transition-colors ${

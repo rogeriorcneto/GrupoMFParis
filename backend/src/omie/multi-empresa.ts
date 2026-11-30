@@ -16,10 +16,10 @@ export interface Empresa {
   appSecret: string
 }
 
-// Defaults — sobrescrever via env se necessário
+// Defaults — sobrescrever via env se necessário (DMS em 1º pois é a empresa padrão de pedidos do CRM)
 const DEFAULT_EMPRESAS: Empresa[] = [
-  { id: 'profi',   nome: 'PROFI COMERCIO DE ALIMENTOS LTDA', appKey: '6625695374298', appSecret: '588e34aa9429edcae86f5e87c47a65df' },
   { id: 'dms',     nome: 'DMS ALIMENTOS',                    appKey: '1340821992510', appSecret: 'dac287f9b3ec422dc93da6cdbcc3e0b2' },
+  { id: 'profi',   nome: 'PROFI COMERCIO DE ALIMENTOS LTDA', appKey: '6625695374298', appSecret: '588e34aa9429edcae86f5e87c47a65df' },
   { id: 'mfparis', nome: 'MFPARIS INDÚSTRIA DE ALIMENTOS',   appKey: '952260381072',  appSecret: '8300b385eeec583c71439709ab866fc7' },
 ]
 
