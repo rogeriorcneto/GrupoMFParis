@@ -191,9 +191,9 @@ export async function garantirEmpresaEnvioDms(client?: SupabaseClient): Promise<
     const cfg = await loadConfig(client)
     const ativas = cfg.omieEmpresas.filter(e => e.ativo)
     if (ativas.length === 0) return
-    const primeiraEhDms = /DMS/i.test(ativas[0].nome || '')
+    const primeiraEhDms = /\bDMS\b/i.test(ativas[0].nome || '')
     if (primeiraEhDms) return
-    const idxDms = cfg.omieEmpresas.findIndex(e => /DMS/i.test(e.nome || ''))
+    const idxDms = cfg.omieEmpresas.findIndex(e => /\bDMS\b/i.test(e.nome || ''))
     if (idxDms < 0) {
       log.warn('⚠️ Trava empresa de envio: nenhuma empresa DMS encontrada no bot_config — nada a reordenar')
       return
