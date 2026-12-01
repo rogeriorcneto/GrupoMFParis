@@ -473,8 +473,27 @@ export interface PropostaHistorico {
   observacoes: string
   frete?: string
   pagamento?: string
+  tipo?: string
   totalValor: number
   criadoEm: string
+}
+
+/** Item C.11: versão anterior de uma proposta editada (aba Anteriores) */
+export interface PropostaVersao {
+  id: number
+  propostaId: number
+  numero: string
+  clienteId: number
+  vendedorNome?: string
+  itens: ItemPedido[]
+  observacoes?: string
+  frete?: string
+  pagamento?: string
+  tipo?: string
+  totalValor: number
+  versaoCriadaEm?: string
+  editadoPor?: string
+  arquivadoEm: string
 }
 
 export interface Pedido {

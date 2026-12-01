@@ -3,7 +3,7 @@ import type {
   Cliente, Interacao, Tarefa, Produto, Pedido, Vendedor,
   Template, TemplateMsg, Cadencia, CadenciaStep, Campanha,
   JobAutomacao, Atividade, Notificacao, HistoricoEtapa, ItemPedido,
-  PropostaHistorico, ChatMensagem,
+  PropostaHistorico, PropostaVersao, ChatMensagem,
   ModuloTreinamento, PerfilTreinamento
 } from '../types'
 import { montarTarefasIniciaisCliente, normalizarTipoTarefaNovoFluxo } from '../utils/tarefaFluxo'
@@ -2055,9 +2055,71 @@ function propostaFromDb(row: any): PropostaHistorico {
     observacoes: row.observacoes || '',
     frete: row.frete || undefined,
     pagamento: row.pagamento || undefined,
+    tipo: row.tipo || undefined,
     totalValor: Number(row.total_valor) || 0,
     criadoEm: row.criado_em,
   }
+}
+
+// Item C.11 (lote 30/11): edição de proposta na MESMA proposta (mesmo número, sem duplicar).
+// Antes do update, a versão anterior é arquivada em propostas_versoes para a aba Anteriores.
+export async function atualizarPropostaMesmoNumero(
+  propostaId: number,
+  dados: { itens: ItemPedido[]; observacoes: string; frete?: string; pagamento?: string; tipo?: string; totalValor: number },
+  editadoPor: string
+): Promise<void> {
+  const { data: atual, error: eBusca } = await supabase.from('propostas').select('*').eq('id', propostaId).single()
+  if (eBusca || !atual) throw new Error('Proposta não encontrada: ' + (eBusca?.message || propostaId))
+  const { error: eVersao } = await supabase.from('propostas_versoes').insert({
+    proposta_id: atual.id,
+    numero: atual.numero,
+    cliente_id: atual.cliente_id,
+    vendedor_nome: atual.vendedor_nome,
+    itens: atual.itens || [],
+    observacoes: atual.observacoes || '',
+    frete: atual.frete || null,
+    pagamento: atual.pagamento || null,
+    tipo: atual.tipo || null,
+    total_valor: Number(atual.total_valor) || 0,
+    versao_criada_em: atual.criado_em,
+    editado_por: editadoPor,
+  })
+  if (eVersao) throw new Error('Falha ao arquivar versão anterior: ' + eVersao.message)
+  const { error: eUpd } = await supabase.from('propostas').update({
+    itens: dados.itens,
+    observacoes: dados.observacoes,
+    frete: dados.frete || null,
+    pagamento: dados.pagamento || null,
+    tipo: dados.tipo || null,
+    total_valor: dados.totalValor,
+  }).eq('id', propostaId)
+  if (eUpd) throw new Error('Falha ao salvar proposta: ' + eUpd.message)
+}
+
+export async function fetchPropostaVersoes(propostaId: number): Promise<PropostaVersao[]> {
+  const { data, error } = await supabase
+    .from('propostas_versoes')
+    .select('*')
+    .eq('proposta_id', propostaId)
+    .order('arquivado_em', { ascending: false })
+    .limit(50)
+  if (error) throw error
+  return (data || []).map((r: any) => ({
+    id: r.id,
+    propostaId: r.proposta_id,
+    numero: r.numero,
+    clienteId: r.cliente_id,
+    vendedorNome: r.vendedor_nome || undefined,
+    itens: r.itens || [],
+    observacoes: r.observacoes || '',
+    frete: r.frete || undefined,
+    pagamento: r.pagamento || undefined,
+    tipo: r.tipo || undefined,
+    totalValor: Number(r.total_valor) || 0,
+    versaoCriadaEm: r.versao_criada_em || undefined,
+    editadoPor: r.editado_por || undefined,
+    arquivadoEm: r.arquivado_em,
+  }))
 }
 
 // ============================================
