@@ -39,7 +39,7 @@ interface SidebarProps {
 }
 
 const viewsPermitidas: Record<Vendedor['cargo'], ViewType[]> = {
-  gerente: ['dashboard', 'aprovacao', 'pedidos', 'email', 'funil', 'clientes', 'automacoes', 'mapa', 'prospeccao', 'baseleads', 'tarefas', 'missao', 'social', 'integracoes', 'equipe', 'relatorios', 'omie', 'trafico', 'licitacoes', 'templates', 'treinamento', 'produtos', 'ia', 'ia-contexto', 'criar-automacao', 'configuracao-tarefas', 'configuracao-mensagens', 'protocolos', 'sac', 'tabela-precos', 'parametros'],
+  gerente: ['dashboard', 'aprovacao', 'pedidos', 'email', 'funil', 'clientes', 'automacoes', 'motor-ia', 'mapa', 'prospeccao', 'baseleads', 'tarefas', 'missao', 'social', 'integracoes', 'equipe', 'relatorios', 'omie', 'trafico', 'licitacoes', 'templates', 'treinamento', 'produtos', 'ia', 'ia-contexto', 'criar-automacao', 'configuracao-tarefas', 'configuracao-mensagens', 'protocolos', 'sac', 'tabela-precos', 'parametros'],
   vendedor: ['dashboard', 'ia', 'pedidos', 'email', 'funil', 'clientes', 'relatorios', 'tarefas', 'missao', 'mapa', 'templates', 'treinamento', 'equipe', 'protocolos', 'tabela-precos'],
   sdr: ['ia', 'email', 'funil', 'clientes', 'mapa', 'prospeccao', 'baseleads', 'tarefas', 'templates', 'treinamento', 'protocolos', 'tabela-precos'],
 }
@@ -70,6 +70,7 @@ const navItems: { id: ViewType; icon: React.ElementType; label: string }[] = [
   { id: 'omie', icon: CloudArrowUpIcon, label: 'Omie ERP' },
   { id: 'integracoes', icon: SparklesIcon, label: 'Integrações' },
   { id: 'automacoes', icon: PaperAirplaneIcon, label: 'Automações' },
+  { id: 'motor-ia', icon: SparklesIcon, label: 'Motor de IA' },
   { id: 'ia-contexto', icon: DocumentTextIcon, label: 'Contexto IA' },
   { id: 'parametros', icon: Cog6ToothIcon, label: 'Parâmetros' },
 ]

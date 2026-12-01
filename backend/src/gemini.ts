@@ -108,6 +108,43 @@ async function callGemini(
   throw lastError ?? new Error('Todos os modelos Gemini falharam')
 }
 
+
+/**
+ * Chamada simples ao Gemini com saída JSON forçada — usada pelo Motor de IA.
+ * Retorna { json, tokensIn, tokensOut } ou lança.
+ */
+export async function callGeminiJson(opts: {
+  system: string
+  prompt: string
+  temperature?: number
+}): Promise<{ json: any; tokensIn: number; tokensOut: number; raw: string }> {
+  const apiKey = process.env.GEMINI_API_KEY
+  if (!apiKey) throw new Error('GEMINI_API_KEY não configurada')
+
+  const resp = await callGemini(
+    apiKey,
+    [{ role: 'user', parts: [{ text: opts.prompt }] }],
+    undefined,
+    opts.system + '\n\nResponda APENAS com JSON válido, sem markdown.',
+  )
+
+  const raw = resp?.candidates?.[0]?.content?.parts
+    ?.map((p: any) => p.text || '').join('') || ''
+  const cleaned = raw.replace(/```json|```/g, '').trim()
+  let json: any = null
+  try { json = JSON.parse(cleaned) }
+  catch {
+    const m = cleaned.match(/\{[\s\S]*\}/)
+    if (m) { try { json = JSON.parse(m[0]) } catch { /* fica null */ } }
+  }
+  return {
+    json,
+    raw: cleaned,
+    tokensIn: resp?.usageMetadata?.promptTokenCount || 0,
+    tokensOut: resp?.usageMetadata?.candidatesTokenCount || 0,
+  }
+}
+
 /**
  * Endpoint seguro para Gemini API com Function Calling
  * POST /api/gemini

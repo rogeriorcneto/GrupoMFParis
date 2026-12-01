@@ -11,6 +11,7 @@ const viewTitles: Record<ViewType, string> = {
   funil: 'Funil Comercial',
   clientes: 'Clientes',
   automacoes: 'Automações',
+  'motor-ia': 'Motor de IA',
   mapa: 'Mapa',
   prospeccao: 'Prospecção',
   tarefas: 'Tarefas',

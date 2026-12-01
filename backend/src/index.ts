@@ -41,6 +41,7 @@ import { omieRouter, omieDocsRouter } from './routes/omie.js'
 import { placesRouter } from './routes/places.js'
 import { traficoRouter } from './routes/trafico.js'
 import { leadsRfRouter } from './routes/leads-rf.js'
+import { motorIaRouter } from './routes/motor-ia.js'
 import { vendedoresRouter } from './routes/vendedores.js'
 import { missoesRouter } from './routes/missoes.js'
 import { mapsRouter } from './routes/maps.js'
@@ -1956,6 +1957,7 @@ app.use('/api/omie', requireAuth, requireGerente, omieRouter)
 app.use('/api/places', requireAuth, placesRouter)
 app.use('/api/trafico', requireAuth, requireGerente, traficoRouter)
 app.use('/api/leads-rf', requireAuth, leadsRfRouter)
+app.use('/api/motor-ia', motorIaRouter)
 app.use('/api/vendedores', requireAuth, requireGerente, vendedoresRouter)
 app.use('/api/missoes', missoesRouter)
 
@@ -2856,6 +2858,19 @@ async function start() {
       if (r.restored.length > 0) log.info({ restored: r.restored }, '✅ Sessões WhatsApp de vendedores restauradas no boot')
     })
     .catch(err => log.warn({ err }, 'Erro ao restaurar sessões de vendedor no boot'))
+
+  // Motor de IA: registrar callbacks do pipeline e restaurar sessões de agentes ativos
+  import('./agente/worker.js').then(async (w) => {
+    const { setDraftGenerator } = w
+    const { setReplyHandler } = await import('./agente/inbound.js')
+    const { draftGeneratorCallback, replyHandlerCallback } = await import('./agente/pipeline/index.js')
+    const { restoreAgenteSessions } = await import('./agente/sessions.js')
+    setDraftGenerator(draftGeneratorCallback)
+    setReplyHandler(replyHandlerCallback)
+    const ids = await restoreAgenteSessions()
+    for (const id of ids) w.startWorker(id)
+    if (ids.length > 0) log.info({ ids }, '✅ Sessões de agentes IA restauradas no boot')
+  }).catch(err => log.warn({ err }, 'Erro ao iniciar Motor de IA'))
 
   // Restaurar sessão WhatsApp SAC (número dedicado à pesquisa de satisfação)
   import('./whatsapp-sac.js').then(({ restoreSacSession }) => restoreSacSession())

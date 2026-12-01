@@ -6,7 +6,7 @@ import type {
 } from '../types'
 import {
   DashboardView, DashboardVendedorView, AprovacaoView, FunilView, ClientesView, TarefasView,
-  ProspeccaoView, AutomacoesUnificadoView, MapaView,
+  ProspeccaoView, AutomacoesUnificadoView, MapaView, MotorIAView,
   IntegracoesView, VendedoresView, RelatoriosView, ProtocolosView, SacView, TabelaPrecosView, ParametrosView,
   ProdutosView, AssistenteIAView, IAContextoView, OmieView, TrafegoPagoView, BaseLeadsView, LicitacoesView, TreinamentoView,
   MissaoView, EmailView, PedidosListaView
@@ -615,6 +615,8 @@ export default function AppRouter({
           } catch (err) { logger.error('Erro ao apagar todos:', err); showToast('error', 'Erro ao apagar clientes. Tente novamente.'); throw err }
         }}
       />
+    case 'motor-ia':
+      return <MotorIAView loggedUser={loggedUser} showToast={showToast} />
     case 'automacoes':
       return <AutomacoesUnificadoView abaInicial="disparos" clientes={clientes} vendedores={vendedores} templates={templatesMsgs} loggedUser={loggedUser} showToast={showToast} onAction={handleQuickAction} templatesCrud={templates} onAddTemplate={handleAddTemplate} onDeleteTemplate={handleDeleteTemplate} />
     case 'mapa':
