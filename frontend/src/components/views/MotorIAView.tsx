@@ -13,7 +13,7 @@ import type { Vendedor } from '../../types'
 
 const BOT_URL = (import.meta as any).env?.VITE_BOT_URL || 'http://localhost:3002'
 
-interface Props { loggedUser: Vendedor | null; showToast?: (t: 'success' | 'error', s: string) => void }
+interface Props { loggedUser: Vendedor | null; showToast?: (t: 'success' | 'error', s: string) => void; onOpenCliente?: (clienteId: number) => void }
 
 function api(path: string, opts?: RequestInit) {
   return authFetch(`${BOT_URL}/api/motor-ia${path}`, {
@@ -25,6 +25,7 @@ const OBJETIVO_LABEL: Record<string, string> = {
   agendar_reuniao: 'Agendar reunião (SDR)',
   qualificar: 'Qualificar leads',
   enriquecer_base: 'Enriquecer base (só valida WhatsApp)',
+  recompra: 'Recompra (clientes recorrentes)',
 }
 
 const CANAL_LABEL: Record<string, string> = { whatsapp: 'WhatsApp', email: 'E-mail', voz: 'Voz' }
@@ -109,7 +110,7 @@ function pensamento(e: any): { icon: string; titulo: string; cor: string } | nul
 
 type Aba = 'decisoes' | 'conversas' | 'agentes' | 'leads' | 'reunioes' | 'recompras' | 'desempenho' | 'conformidade' | 'simulador'
 
-export default function MotorIAView({ loggedUser, showToast }: Props) {
+export default function MotorIAView({ loggedUser, showToast, onOpenCliente }: Props) {
   const [aba, setAba] = useState<Aba>('decisoes')
   const [agentes, setAgentes] = useState<any[]>([])
   const [stats, setStats] = useState<any>(null)
@@ -450,7 +451,7 @@ export default function MotorIAView({ loggedUser, showToast }: Props) {
 
       <div className="flex-1 min-h-0 overflow-y-auto">
         {aba === 'recompras' && (
-          <div className="p-4"><RecomprasPanel /></div>
+          <div className="p-4"><RecomprasPanel onOpenCliente={onOpenCliente} agentes={agentes} showToast={showToast} /></div>
         )}
         {/* ════════════ DECISÕES (tela inicial — spec: supervisionar) ════════════ */}
         {aba === 'decisoes' && (

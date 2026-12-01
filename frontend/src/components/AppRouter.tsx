@@ -616,7 +616,7 @@ export default function AppRouter({
         }}
       />
     case 'motor-ia':
-      return <MotorIAView loggedUser={loggedUser} showToast={showToast} />
+      return <MotorIAView loggedUser={loggedUser} showToast={showToast} onOpenCliente={(id) => { const c = clientes.find(x => x.id === id); if (c) setSelectedClientePanel(c) }} />
     case 'automacoes':
       return <AutomacoesUnificadoView abaInicial="disparos" clientes={clientes} vendedores={vendedores} templates={templatesMsgs} loggedUser={loggedUser} showToast={showToast} onAction={handleQuickAction} templatesCrud={templates} onAddTemplate={handleAddTemplate} onDeleteTemplate={handleDeleteTemplate} />
     case 'mapa':

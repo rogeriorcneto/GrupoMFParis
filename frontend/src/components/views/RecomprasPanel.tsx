@@ -38,7 +38,13 @@ const CONFIANCA_LABEL: Record<string, { label: string; cls: string }> = {
   insuficiente: { label: '1 compra só', cls: 'bg-gray-100 text-gray-500' },
 }
 
-export default function RecomprasPanel() {
+interface RecomprasPanelProps {
+  onOpenCliente?: (clienteId: number) => void
+  agentes?: any[]
+  showToast?: (t: 'success' | 'error', s: string) => void
+}
+
+export default function RecomprasPanel({ onOpenCliente }: RecomprasPanelProps) {
   const [dados, setDados] = useState<Recompra[]>([])
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState('')
@@ -131,7 +137,11 @@ export default function RecomprasPanel() {
             {filtrados.map(r => (
               <tr key={r.cliente_id} className="border-t border-gray-100 hover:bg-gray-50">
                 <td className="px-4 py-2.5">
-                  <p className="font-medium text-gray-900 truncate max-w-[240px]">{r.nome_fantasia || r.razao_social}</p>
+                  <p
+                    className="font-medium text-primary-700 truncate max-w-[240px] cursor-pointer hover:underline"
+                    onClick={(e) => { e.stopPropagation(); onOpenCliente?.(r.cliente_id) }}
+                    title="Abrir card do cliente"
+                  >{r.nome_fantasia || r.razao_social}</p>
                   <p className="text-xs text-gray-400">{r.cidade}{r.uf ? `/${r.uf}` : ''}</p>
                 </td>
                 <td className="px-3 py-2.5 text-gray-600 text-xs">{r.vendedor}</td>

@@ -2,7 +2,7 @@
 // Motor de IA (AI SDR) — tipos centrais
 // ============================================================
 
-export type AgenteObjetivo = 'agendar_reuniao' | 'qualificar' | 'enriquecer_base'
+export type AgenteObjetivo = 'agendar_reuniao' | 'qualificar' | 'enriquecer_base' | 'recompra'
 export type CanalNome = 'whatsapp' | 'email' | 'voz'
 export type AutonomiaNivel = 'revisar_tudo' | 'responder_sozinho' | 'autonomo_com_regras'
 export type AcaoTipo = 'abertura' | 'resposta' | 'followup'
