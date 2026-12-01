@@ -50,6 +50,7 @@ import { authFetch, BOT_URL, fetchTempoTelaRelatorio, fetchRoleplayHistoryGerent
 import { callAI } from '../../lib/gemini'
 import { useParametrosListas } from '../../lib/parametrosListas'
 import { BlocoBancoResumo, calcularIndicadoresGrupo, calcularResumoBancosFase2, consolidarEmpresasFase2 } from '../../utils/relatoriosFase2'
+import { isPerdaDuplicadoEncerrado } from '../../utils/funil-logic'
 import { SITUACAO_COMPRA_CONFIG, situacaoContaNaCarteiraAte180 } from '../../utils/situacaoCompra'
 import { obterSaudacaoBrasilia } from '../../utils/tarefaFluxo'
 import type { ClientePanelFocus } from '../ClientePanel'
@@ -318,7 +319,7 @@ export default function DashboardVendedorView({
   }, [isGerente, periodoInicio, periodoFim, vendedores])
 
   // ─── Data derivada (unificada com Relatórios e Funil — exclui bonificação/amostra e agrupa por empresa única; Bancos ficam nos seus blocos próprios) ──
-  const meusClientes = useMemo(() => clientes.filter(c => !c.arquivadoDuplicata && (isGerente ? !!c.vendedorId : c.vendedorId === userId)), [clientes, userId, isGerente])
+  const meusClientes = useMemo(() => clientes.filter(c => !c.arquivadoDuplicata && !isPerdaDuplicadoEncerrado(c) && (isGerente ? !!c.vendedorId : c.vendedorId === userId)), [clientes, userId, isGerente])
   const meusClientesIds = useMemo(() => new Set(meusClientes.map(c => c.id)), [meusClientes])
   const meusPedidos = useMemo(() => isGerente ? pedidos : pedidos.filter(p => p.vendedorId === userId), [pedidos, userId, isGerente])
   const indiceEmpresas = useMemo(() => criarIndiceEmpresas(clientes), [clientes])
@@ -876,7 +877,7 @@ export default function DashboardVendedorView({
   const detailData = useMemo(() => {
     if (!detailOpen || !isGerente) return []
     return vendedoresAtivos.map(v => {
-      const vc = clientes.filter(c => !c.arquivadoDuplicata && c.vendedorId === v.id)
+      const vc = clientes.filter(c => !c.arquivadoDuplicata && !isPerdaDuplicadoEncerrado(c) && c.vendedorId === v.id)
       const vcIds = new Set(vc.map(c => c.id))
       const vp = pedidos.filter(p => p.vendedorId === v.id && p.tipo !== 'bonificacao')
       const vt = tarefas.filter(t => t.vendedorId === v.id)

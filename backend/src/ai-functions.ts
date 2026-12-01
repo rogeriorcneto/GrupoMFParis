@@ -12,6 +12,14 @@ import type { Vendedor, Cliente } from './database.js'
 import { onPedidoAprovado } from './omie/pedidos.js'
 import { validarIntegridadePedido } from './pedido-integrity.js'
 
+/** Perdas técnicas de regularização de duplicatas não são perdas comerciais nos indicadores. */
+function isPerdaDuplicadoEncerrado(c: Pick<Cliente, 'etapa' | 'motivoPerda' | 'categoriaPerda'>): boolean {
+  return c.etapa === 'perdido' && (
+    (c.motivoPerda || '').startsWith('Duplicado — encerrado') ||
+    c.categoriaPerda === 'duplicado'
+  )
+}
+
 // ============================================
 // Types
 // ============================================
@@ -1051,10 +1059,12 @@ export async function executeFunction(
           }
         }
 
-        // Clientes por etapa do funil (escopo do usuario)
-        const clientes = scopeVendedor
+        // Clientes por etapa do funil (escopo do usuario). Perdas técnicas por duplicata
+        // permanecem no cadastro para auditoria, mas não entram em nenhum indicador/conversão.
+        const clientesRaw = scopeVendedor
           ? await db.fetchClientesByVendedor(user.id)
           : await db.fetchClientes()
+        const clientes = clientesRaw.filter(c => !isPerdaDuplicadoEncerrado(c))
         const porEtapa: Record<string, number> = {}
         for (const c of clientes) porEtapa[c.etapa] = (porEtapa[c.etapa] || 0) + 1
 
@@ -1121,7 +1131,7 @@ export async function executeFunction(
           .sort((a, b) => b.faturamento - a.faturamento)
 
         // ── Perdas ──
-        const perdasList = clientes.filter(c => c.etapa === 'perdido' && (!args.dataInicio && !args.dataFim ? true : inPeriod(c.dataPerda)))
+        const perdasList = clientes.filter(c => c.etapa === 'perdido' && !isPerdaDuplicadoEncerrado(c) && (!args.dataInicio && !args.dataFim ? true : inPeriod(c.dataPerda)))
         const catLabels: Record<string, string> = { preco: 'Preço', prazo: 'Prazo', qualidade: 'Qualidade', concorrencia: 'Concorrência', sem_resposta: 'Sem resposta', outro: 'Outro' }
         const porCategoria: Record<string, number> = {}
         const motivosFreqMap: Record<string, number> = {}

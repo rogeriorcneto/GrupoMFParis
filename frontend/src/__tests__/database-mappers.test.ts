@@ -80,10 +80,16 @@ describe('clienteFromDb', () => {
     expect(c.historicoEtapas).toEqual([])
   })
 
+  it('trata prospecção sem vendedor como Lead/Banco na leitura do funil', () => {
+    const c = clienteFromDb({ id: 99, etapa: 'prospecção', vendedor_id: null })
+    expect(c.etapa).toBe('lead')
+    expect(clienteFromDb({ id: 100, etapa: 'prospecção', vendedor_id: 5 }).etapa).toBe('prospecção')
+  })
+
   it('trata campos null/undefined com defaults seguros', () => {
     const minimalRow = { id: 1, etapa: 'prospecção', vendedor_id: 1 }
     const c = clienteFromDb(minimalRow)
-    expect(c.razaoSocial).toBe('')
+    expect(c.razaoSocial).toBe('Cliente #1')
     expect(c.cnpj).toBe('')
     expect(c.contatoNome).toBe('')
     expect(c.contatoTelefone).toBe('')

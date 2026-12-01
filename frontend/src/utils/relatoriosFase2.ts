@@ -2,6 +2,7 @@ import type { CadastroJustificativa, Cliente, Interacao, Pedido, PropostaHistori
 import { avaliarCadastroCliente, CADASTRO_CAMPO_LABEL, CampoCadastroKey, CAMPOS_CADASTRO_PADRAO, justificativasAtivas, SituacaoCadastro } from './cadastroCompleto'
 import { classificarSituacaoCompra, diasDesdeData, situacaoContaNaCarteiraAte180, SituacaoCompra } from './situacaoCompra'
 import { CANAL_LABEL, CanalTarefa, inferirOrigemTarefa, OBJETIVO_LABEL, ObjetivoTarefa } from './tarefaFluxo'
+import { isPerdaDuplicadoEncerrado } from './funil-logic'
 
 export type StatusCadencia = 'verde' | 'amarelo' | 'vermelho' | 'cinza' | 'em_banco'
 
@@ -293,7 +294,7 @@ export function consolidarEmpresasFase2(
   camposObrigatorios: CampoCadastroKey[] = CAMPOS_CADASTRO_PADRAO,
   agora: Date = new Date(),
 ): { empresas: EmpresaConsolidada[]; empresaPorCardId: Map<number, EmpresaConsolidada> } {
-  const clientes = clientesRaw.filter(c => !c.arquivadoDuplicata)
+  const clientes = clientesRaw.filter(c => !c.arquivadoDuplicata && !isPerdaDuplicadoEncerrado(c))
   const parent = new Map<number, number>(clientes.map(c => [c.id, c.id]))
   const find = (x: number): number => {
     let cur = x
@@ -888,7 +889,7 @@ export function calcularIndicadoresGrupo(params: {
   const negociacoesGanhasPeriodo = pedidosConfirmadosPeriodo
   const negociacoesPerdidasPeriodo = params.empresasGrupo.flatMap(e =>
     e.cards.filter(c => {
-      if (c.etapa !== 'perdido') return false
+      if (c.etapa !== 'perdido' || isPerdaDuplicadoEncerrado(c)) return false
       const dt = (c.dataPerda || c.dataEntradaEtapa || '').slice(0, 10)
       return dt >= janelaInicio && dt <= janelaFim
     })

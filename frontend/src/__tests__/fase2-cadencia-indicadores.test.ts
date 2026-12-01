@@ -169,6 +169,55 @@ describe('Fase 2 · Itens 4 e 10 — Indicadores de Cumprimento e Bancos', () =>
     expect(ind.leadTimeMediaDias).toBe(4)
   })
 
+  it('relatório de perdas de 01/12 exclui encerramentos técnicos por duplicata', () => {
+    const dup30 = mkCliente({
+      id: 30,
+      razaoSocial: 'Duplicada 30/11',
+      cnpj: '30000000000130',
+      etapa: 'perdido',
+      dataPerda: '2026-12-01',
+      motivoPerda: 'Duplicado — encerrado em 30/11',
+    })
+    const dup01 = mkCliente({
+      id: 31,
+      razaoSocial: 'Duplicada 01/12',
+      cnpj: '31000000000131',
+      etapa: 'perdido',
+      dataPerda: '2026-12-01',
+      motivoPerda: 'Duplicado — encerrado em 01/12',
+      categoriaPerda: 'outro',
+    })
+    const real = mkCliente({
+      id: 32,
+      razaoSocial: 'Perda Comercial Real',
+      cnpj: '32000000000132',
+      etapa: 'perdido',
+      dataPerda: '2026-12-01',
+      motivoPerda: 'Sem resposta do cliente',
+      categoriaPerda: 'sem_resposta',
+    })
+    const { empresas, empresaPorCardId } = consolidarEmpresasFase2([dup30, dup01, real], [], [], undefined, new Date('2026-12-01T12:00:00'))
+    expect(empresas.flatMap(e => e.cards.map(c => c.id))).not.toContain(30)
+    expect(empresas.flatMap(e => e.cards.map(c => c.id))).not.toContain(31)
+
+    const ind = calcularIndicadoresGrupo({
+      id: 2,
+      nome: 'Eridiane',
+      ativo: true,
+      somaNosTotais: true,
+      empresasGrupo: empresas,
+      tarefasGrupo: [],
+      pedidosGrupo: [],
+      propostas: [],
+      empresaPorCardId,
+      inicioPeriodoISO: '2026-12-01',
+      fimPeriodoISO: '2026-12-01',
+      agora: new Date('2026-12-01T12:00:00'),
+    })
+    expect(ind.negociacoesPerdidasPeriodo.map(c => c.id)).toEqual([32])
+    expect(ind.taxaConversaoPeriodo).toBe(0)
+  })
+
   it('detecta rajada (>10 tarefas em 15 minutos) e conclusões repetidas', () => {
     const vend: Vendedor = { id: 6, nome: 'Wiliam', email: 'w@x.com', telefone: '', cargo: 'vendedor', avatar: 'W', metaVendas: 0, metaLeads: 0, metaConversao: 0, ativo: true }
     const tarefasRajada: Tarefa[] = Array.from({ length: 11 }, (_, idx) => mkTarefa({

@@ -60,6 +60,7 @@ import { CADASTRO_CAMPO_LABEL, SITUACAO_CADASTRO_CONFIG, SituacaoCadastro } from
 import { stageLabels } from '../../utils/constants'
 import { diasEtapaAtual } from '../../utils/etapas'
 import { criarMapaUltimaProposta, valorPropostaAtivaCard } from '../../utils/indicadores-comerciais'
+import { isPerdaDuplicadoEncerrado } from '../../utils/funil-logic'
 import { calcularClientesSemNegociacao30d, calcularNegociacoesVendedor } from '../../utils/indicadores-negociacao'
 import {
   BlocoBancoResumo,
@@ -819,7 +820,7 @@ const RelatoriosView: React.FC<RelatoriosViewProps> = ({
         .filter(e => filtros.vendedorId === 'banco_clientes' || filtros.vendedorId === 'banco_prospectos' ? true : e.vendedorId != null)
         .flatMap(e => e.cards.map(c => c.id))
     )
-    return clientesProp.filter(c => !c.arquivadoDuplicata && ids.has(c.id))
+    return clientesProp.filter(c => !c.arquivadoDuplicata && !isPerdaDuplicadoEncerrado(c) && ids.has(c.id))
   }, [empresasFiltradas, clientesProp, filtros.vendedorId])
 
   const etapasPipelineSemPerdido = ['lead', 'prospecção', 'amostra', 'proposta', 'negociacao', 'follow_up'] as const
@@ -906,7 +907,7 @@ const RelatoriosView: React.FC<RelatoriosViewProps> = ({
   }, [cardsVisiveisSemBancos])
 
   const cardsPerdidos = useMemo(
-    () => cardsVisiveisSemBancos.filter(c => c.etapa === 'perdido'),
+    () => cardsVisiveisSemBancos.filter(c => c.etapa === 'perdido' && !isPerdaDuplicadoEncerrado(c)),
     [cardsVisiveisSemBancos]
   )
 

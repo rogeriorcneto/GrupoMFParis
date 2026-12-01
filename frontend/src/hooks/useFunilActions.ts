@@ -264,6 +264,15 @@ export function useFunilActions({
       addNotificacao('warning', 'Transição bloqueada', 'Amostra só pode partir de Prospecção ou Proposta, exceto o 2º envio de amostra.')
       return false
     }
+    // Regra D3: Leads é o Banco dentro do funil. Um card só sai para Prospecção
+    // quando há responsável definido; sem vendedor ele permanece em Leads.
+    if (toStage === 'prospecção' && fromStage === 'lead' && cliente.vendedorId == null && extras.vendedorId == null) {
+      const msg = 'Atribua um vendedor antes de enviar o lead para Prospecção.'
+      addNotificacao('warning', 'Vendedor obrigatório', msg, cliente.id)
+      setTransicaoInvalida(msg)
+      setTimeout(() => setTransicaoInvalida(''), 5000)
+      return false
+    }
     const previousSnapshot: Cliente = {
       ...cliente,
       historicoEtapas: [...(cliente.historicoEtapas || [])],

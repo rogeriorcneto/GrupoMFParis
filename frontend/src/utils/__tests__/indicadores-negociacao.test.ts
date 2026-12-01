@@ -109,6 +109,19 @@ describe('calcularNegociacoesVendedor (Item 17)', () => {
     const r = calcularNegociacoesVendedor(cs, [], periodo, 1)
     expect(r.perdidas.length).toBe(1)
   })
+
+  it('exclui perdas técnicas de duplicata encerrada das perdas e dos motivos', () => {
+    const periodo01012 = { inicio: '2026-12-01', fim: '2026-12-01' }
+    const cs = [
+      card({ id: 20, vendedorId: 1, etapa: 'perdido', dataPerda: '2026-12-01', motivoPerda: 'Duplicado — encerrado em 30/11' }),
+      card({ id: 21, vendedorId: 1, etapa: 'perdido', dataPerda: '2026-12-01', motivoPerda: 'Duplicado — encerrado em 01/12', categoriaPerda: 'outro' }),
+      card({ id: 22, vendedorId: 1, etapa: 'perdido', dataPerda: '2026-12-01', motivoPerda: 'Sem resposta do cliente', categoriaPerda: 'sem_resposta' }),
+    ]
+    const r = calcularNegociacoesVendedor(cs, [], periodo01012, 1)
+    expect(r.perdidas.map(c => c.id)).toEqual([22])
+    expect(r.motivosPerda).toHaveLength(1)
+    expect(r.motivosPerda[0].key).toBe('sem_resposta')
+  })
 })
 
 describe('calcularClientesSemNegociacao30d (Item 18)', () => {

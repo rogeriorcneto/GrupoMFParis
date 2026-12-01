@@ -5,6 +5,7 @@ import { PhoneIcon, EnvelopeIcon, UserGroupIcon } from '@heroicons/react/24/outl
 import type { Cliente, Vendedor, Interacao, DashboardMetrics, Atividade, Produto, Tarefa, Pedido } from '../../types'
 import { stageLabels } from '../../utils/constants'
 import { calcularDuracoesEtapas } from '../../utils/etapas'
+import { isPerdaDuplicadoEncerrado } from '../../utils/funil-logic'
 
 // ── Types ──
 type PeriodoTipo = 'hoje' | 'mes' | 'ano'
@@ -99,8 +100,8 @@ interface DashboardViewFullProps {
 }
 
 const DashboardView: React.FC<DashboardViewFullProps> = ({ clientes: clientesProp, vendedores, interacoes, produtos, tarefas, loggedUser, pedidos = [], atividades, onRefresh }) => {
-  // Cards arquivados como duplicata não entram em nenhum indicador
-  const clientes = useMemo(() => clientesProp.filter(c => !c.arquivadoDuplicata), [clientesProp])
+  // Cards arquivados como duplicata e perdas técnicas de duplicata não entram em nenhum indicador
+  const clientes = useMemo(() => clientesProp.filter(c => !c.arquivadoDuplicata && !isPerdaDuplicadoEncerrado(c)), [clientesProp])
   const now = new Date()
   const monthOpts = useMemo(() => buildMonthOptions(), [])
   const [periodoTipo, setPeriodoTipo] = useState<PeriodoTipo>('mes')

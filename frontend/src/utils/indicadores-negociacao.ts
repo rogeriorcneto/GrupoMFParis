@@ -1,4 +1,5 @@
 import type { Cliente, Pedido } from '../types'
+import { isPerdaDuplicadoEncerrado } from './funil-logic'
 
 // ============================================================================
 // Indicadores de negociação e alertas de carteira (Itens 17, 18 e 21)
@@ -106,7 +107,7 @@ export function calcularNegociacoesVendedor(
   })
 
   const perdidas = cards.filter(c => {
-    if (c.etapa !== 'perdido') return false
+    if (c.etapa !== 'perdido' || isPerdaDuplicadoEncerrado(c)) return false
     const dt = dia10(c.dataPerda || c.dataEntradaEtapa)
     return !!dt && dt >= periodo.inicio && dt <= periodo.fim
   })

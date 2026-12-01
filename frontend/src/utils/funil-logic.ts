@@ -3,6 +3,17 @@ import type { Cliente } from '../types'
 export const prazosEtapa: Record<string, number> = { amostra: 45, proposta: 60, negociacao: 45, follow_up: 60 }
 
 /**
+ * Perdas técnicas geradas pela regularização de duplicatas não são perdas comerciais:
+ * ficam no card para auditoria, mas devem ser excluídas de indicadores, motivos e conversão.
+ */
+export function isPerdaDuplicadoEncerrado(c: Pick<Cliente, 'etapa' | 'motivoPerda' | 'categoriaPerda'>): boolean {
+  return c.etapa === 'perdido' && (
+    (c.motivoPerda || '').startsWith('Duplicado — encerrado') ||
+    c.categoriaPerda === 'duplicado'
+  )
+}
+
+/**
  * Cria um objeto Cliente "limpo" para um novo ciclo de vendas.
  * Copia apenas os dados base do cliente e reseta todos os status/datas do ciclo anterior.
  */
