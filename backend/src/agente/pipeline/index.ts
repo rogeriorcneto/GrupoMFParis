@@ -146,9 +146,9 @@ export async function criarRascunho(opts: {
 }
 
 /** Chamado pelo worker para produzir abertura.
- *  Canal: whatsapp_primeiro_toque=true (só em modo_teste) → WhatsApp;
- *  senão, primeiro canal de canais_ordem (default e-mail — stub na Fase 2,
- *  o que produz rascunho 'canal_indisponivel' de prévia, nunca enviável). */
+ *  Recompra sempre usa WhatsApp (cliente recorrente). Nos demais objetivos:
+ *  whatsapp_primeiro_toque=true (só em modo_teste) → WhatsApp; senão, primeiro
+ *  canal de canais_ordem (default e-mail — stub na Fase 2, não enviável). */
 export async function draftGeneratorCallback(
   agente: AgenteIA,
   lead: AgenteLead,
@@ -160,7 +160,23 @@ export async function draftGeneratorCallback(
       ? 'whatsapp'
       : (agente.canais_ordem?.[0] || 'whatsapp')
   const tipo = opcoes?.tipo || 'abertura'
-  const r = await criarRascunho({ agente, lead, tipo, passo: opcoes?.passo ?? 0, canal })
+  let passo = opcoes?.passo ?? 0
+  // Em recompra, um mesmo cliente volta em ciclos futuros. Evita que a abertura
+  // do novo ciclo sobrescreva a abertura já enviada no ciclo anterior (UNIQUE por passo).
+  if (agente.objetivo === 'recompra' && tipo === 'abertura' && opcoes?.passo === undefined) {
+    const { supabase } = await import('../../supabase.js')
+    const { data: ultimaAbertura } = await supabase.from('agente_rascunhos')
+      .select('passo')
+      .eq('agente_id', agente.id)
+      .eq('agente_lead_id', lead.id)
+      .eq('tipo', 'abertura')
+      .eq('canal', canal)
+      .order('passo', { ascending: false })
+      .limit(1)
+      .maybeSingle()
+    passo = Number(ultimaAbertura?.passo ?? -1) + 1
+  }
+  const r = await criarRascunho({ agente, lead, tipo, passo, canal })
   if (!r.ok) throw new Error(r.erro || 'falha rascunho')
   return r
 }

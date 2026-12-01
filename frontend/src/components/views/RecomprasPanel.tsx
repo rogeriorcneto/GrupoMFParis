@@ -25,6 +25,13 @@ function formatData(d: string | null): string {
   return `${dia}/${m}/${a}`
 }
 
+function telefoneAparentementeValido(raw?: string): boolean {
+  const d = String(raw || '').replace(/\D/g, '')
+  if (!d) return false
+  if (d.startsWith('55')) return d.length >= 12 && d.length <= 13
+  return d.length >= 10 && d.length <= 11
+}
+
 function Contagem({ dias }: { dias: number | null }) {
   if (dias === null) return <span className="text-xs text-gray-400">—</span>
   if (dias < 0) return <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-700">estourou há {-dias}d</span>
@@ -276,9 +283,9 @@ export default function RecomprasPanel({ onOpenCliente, agentes = [], showToast 
                 <div><p className="text-xs text-gray-400">Contagem</p><Contagem dias={modal.dias_para_proxima} /></div>
               </div>
 
-              {!modal.whatsapp && (
+              {!telefoneAparentementeValido(modal.whatsapp) && (
                 <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
-                  Cliente sem telefone/WhatsApp válido cadastrado. Complete o cadastro do cliente antes de gerar a abordagem.
+                  Cliente sem telefone/WhatsApp válido cadastrado. Complete o cadastro do cliente com DDD e número antes de gerar a abordagem.
                 </div>
               )}
 
@@ -350,7 +357,7 @@ export default function RecomprasPanel({ onOpenCliente, agentes = [], showToast 
                 <button onClick={() => setModal(null)} className="rounded-lg border px-4 py-2 text-sm text-gray-600 hover:bg-gray-50">Fechar</button>
                 <button
                   onClick={gerarAbordagem}
-                  disabled={gerando || !agenteId || !modal.whatsapp}
+                  disabled={gerando || !agenteId || !telefoneAparentementeValido(modal.whatsapp)}
                   className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
                 >{gerando ? 'Gerando com IA...' : 'Gerar abordagem'}</button>
               </div>
