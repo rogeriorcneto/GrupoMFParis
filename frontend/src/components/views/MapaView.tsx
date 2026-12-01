@@ -45,7 +45,7 @@ async function geocodeAddress(address: string): Promise<{ lat: number; lon: numb
 }
 
 const MapaView: React.FC<MapaViewProps> = ({ clientes, vendedores, tarefas, pedidos, loggedUser, showToast }) => {
-  const [activeTab, setActiveTab] = React.useState<TabType>(loggedUser?.cargo === 'vendedor' ? 'comercial' : 'leads')
+  const [activeTab, setActiveTab] = React.useState<TabType>('comercial')
 
   React.useEffect(() => {
     if (loggedUser?.cargo === 'vendedor' && activeTab !== 'comercial') {
@@ -264,26 +264,6 @@ const MapaView: React.FC<MapaViewProps> = ({ clientes, vendedores, tarefas, pedi
           <p className="mt-1 text-sm text-gray-600">Visualize leads e prospecte novos negócios.</p>
         </div>
         <div className="flex bg-gray-100 rounded-lg p-1">
-          {loggedUser?.cargo !== 'vendedor' && (
-            <>
-              <button
-                onClick={() => setActiveTab('leads')}
-                className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-                  activeTab === 'leads' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'
-                }`}
-              >
-                Meus Leads
-              </button>
-              <button
-                onClick={() => setActiveTab('prospeccao')}
-                className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-                  activeTab === 'prospeccao' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'
-                }`}
-              >
-                Prospecção
-              </button>
-            </>
-          )}
           <button
             onClick={() => setActiveTab('comercial')}
             className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
@@ -292,105 +272,18 @@ const MapaView: React.FC<MapaViewProps> = ({ clientes, vendedores, tarefas, pedi
           >
             Mapa Comercial
           </button>
+          {loggedUser?.cargo !== 'vendedor' && (
+          <button
+            onClick={() => setActiveTab('prospeccao')}
+            className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+              activeTab === 'prospeccao' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'
+            }`}
+          >
+            Prospecção
+          </button>
+          )}
         </div>
       </div>
-
-      {/* ─── TAB: Meus Leads ─── */}
-      {activeTab === 'leads' && (
-        <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-6">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <div className="lg:col-span-1">
-              <label className="block text-sm font-medium text-gray-700 mb-2">Lead / Empresa</label>
-              <input
-                type="text"
-                value={searchCliente}
-                onChange={e => setSearchCliente(e.target.value)}
-                placeholder="Buscar empresa..."
-                className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent mb-1 text-sm"
-              />
-              <select
-                value={selectedClienteId}
-                onChange={(e) => { setSelectedClienteId(Number(e.target.value)); setSearchCliente('') }}
-                size={Math.min(clientesFiltrados.length, 6)}
-                className="w-full px-2 py-1 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm"
-              >
-                {clientesFiltrados.map((c) => (
-                  <option key={c.id} value={c.id}>{c.razaoSocial}</option>
-                ))}
-              </select>
-              {clientes.length > 50 && !searchCliente && (
-                <p className="text-xs text-gray-400 mt-1">Mostrando 50 de {clientes.length}. Use a busca para filtrar.</p>
-              )}
-
-              <label className="block text-sm font-medium text-gray-700 mb-2 mt-4">Endereço</label>
-              <input
-                type="text"
-                value={address}
-                onChange={(e) => setAddress(e.target.value)}
-                onKeyDown={(e) => e.key === 'Enter' && geocode()}
-                className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                placeholder="Rua, número, bairro, cidade - UF"
-              />
-              <button
-                onClick={geocode}
-                disabled={isLoading}
-                className="mt-3 w-full px-4 py-2 bg-primary-600 text-white rounded-apple hover:bg-primary-700 disabled:bg-gray-400 transition-colors duration-200 shadow-apple-sm"
-              >
-                {isLoading ? 'Buscando...' : 'Buscar no mapa'}
-              </button>
-              {error && <div className="mt-3 text-sm text-red-600">{error}</div>}
-
-              {/* Info do cliente selecionado */}
-              {selectedCliente && (
-                <div className="mt-4 rounded-apple border border-gray-100 bg-gray-50 p-3 space-y-1">
-                  <p className="text-xs font-medium text-gray-700">{selectedCliente.razaoSocial}</p>
-                  <p className="text-xs text-gray-500">Etapa: {selectedCliente.etapa}</p>
-                  {selectedCliente.googleRating && (
-                    <p className="text-xs text-yellow-600">⭐ {selectedCliente.googleRating} ({selectedCliente.googleReviews} avaliações)</p>
-                  )}
-                  {selectedCliente.website && (
-                    <a href={selectedCliente.website} target="_blank" rel="noreferrer" className="text-xs text-primary-600 hover:underline block truncate">
-                      {selectedCliente.website}
-                    </a>
-                  )}
-                  {coords && (
-                    <a
-                      className="text-xs text-primary-700 hover:text-primary-900 underline inline-block"
-                      href={`https://www.google.com/maps/search/?api=1&query=${coords.lat},${coords.lon}`}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Abrir no Google Maps ↗
-                    </a>
-                  )}
-                </div>
-              )}
-            </div>
-
-            <div className="lg:col-span-2">
-              <div className="rounded-apple border border-gray-200 overflow-hidden bg-gray-50" style={{ height: 520 }}>
-                {isLoading ? (
-                  <div className="w-full h-full flex items-center justify-center text-sm text-gray-500">
-                    <div className="text-center">
-                      <div className="w-8 h-8 border-2 border-primary-500 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
-                      Geocodificando endereço...
-                    </div>
-                  </div>
-                ) : iframeSrc ? (
-                  <iframe title="mapa" src={iframeSrc} className="w-full h-full" />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-sm text-gray-500">
-                    <div className="text-center space-y-1">
-                      <MapPinIcon className="w-10 h-10 text-gray-300 mx-auto" />
-                      <p>Selecione um cliente ou informe um endereço.</p>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* ─── TAB: Prospecção ─── */}
       {activeTab === 'prospeccao' && (
