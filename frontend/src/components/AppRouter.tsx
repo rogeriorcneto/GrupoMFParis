@@ -6,10 +6,10 @@ import type {
 } from '../types'
 import {
   DashboardView, DashboardVendedorView, AprovacaoView, FunilView, ClientesView, TarefasView,
-  ProspeccaoView, AutomacoesView, MapaView, SocialSearchView,
+  ProspeccaoView, AutomacoesUnificadoView, MapaView,
   IntegracoesView, VendedoresView, RelatoriosView, TemplatesView, ProtocolosView, SacView, TabelaPrecosView, ParametrosView,
-  ProdutosView, AssistenteIAView, IAContextoView, CriarAutomacaoView, OmieView, TrafegoPagoView, BaseLeadsView, LicitacoesView, TreinamentoView,
-  ConfiguracaoTarefasView, ConfiguracaoMensagensView,
+  ProdutosView, AssistenteIAView, IAContextoView, OmieView, TrafegoPagoView, BaseLeadsView, LicitacoesView, TreinamentoView,
+  ConfiguracaoMensagensView,
   MissaoView, EmailView, PedidosListaView
 } from './views'
 import type { ClientePanelFocus } from './ClientePanel'
@@ -604,7 +604,7 @@ export default function AppRouter({
         }}
       />
     case 'automacoes':
-      return <AutomacoesView clientes={clientes} vendedores={vendedores} templates={templatesMsgs} loggedUser={loggedUser} showToast={showToast} onAction={handleQuickAction} />
+      return <AutomacoesUnificadoView abaInicial="disparos" clientes={clientes} vendedores={vendedores} templates={templatesMsgs} loggedUser={loggedUser} showToast={showToast} onAction={handleQuickAction} />
     case 'mapa':
       return <MapaView clientes={clientes} vendedores={vendedores} tarefas={tarefas} pedidos={pedidos} loggedUser={loggedUser} showToast={showToast} />
     case 'prospeccao':
@@ -798,17 +798,6 @@ export default function AppRouter({
           }
         }}
       />
-    case 'social':
-      return <SocialSearchView onAddLead={async (nome, telefone, endereco) => {
-        try {
-          const saved = await db.insertCliente({
-            razaoSocial: nome, cnpj: '', contatoNome: '', contatoTelefone: telefone, contatoEmail: '', endereco, etapa: 'prospecção', ultimaInteracao: new Date().toISOString().split('T')[0], diasInativo: 0, score: 20, vendedorId: loggedUser?.id
-          } as Omit<Cliente, 'id'>)
-          setClientes(prev => [...prev, saved])
-          const tarefasNovas = await db.criarTarefasAutomaticasNovoCliente(saved, [...clientes, saved]).catch(() => [])
-          if (tarefasNovas.length > 0) setTarefas(prev => [...tarefasNovas, ...prev])
-        } catch (err) { logger.error('Erro ao add lead social:', err) }
-      }} />
     case 'integracoes':
       return <IntegracoesView />
     case 'equipe':
@@ -920,7 +909,7 @@ export default function AppRouter({
         produtos={produtos}
       />
     case 'configuracao-tarefas':
-      return <ConfiguracaoTarefasView loggedUser={loggedUser} />
+      return <AutomacoesUnificadoView abaInicial="regras" clientes={clientes} vendedores={vendedores} templates={templatesMsgs} loggedUser={loggedUser} showToast={showToast} onAction={handleQuickAction} />
     case 'configuracao-mensagens':
       return <ConfiguracaoMensagensView loggedUser={loggedUser} />
     case 'omie':
@@ -941,7 +930,7 @@ export default function AppRouter({
     case 'ia-contexto':
       return <IAContextoView loggedUser={loggedUser} />
     case 'criar-automacao':
-      return <CriarAutomacaoView loggedUser={loggedUser} />
+      return <AutomacoesUnificadoView abaInicial="construtor" clientes={clientes} vendedores={vendedores} templates={templatesMsgs} loggedUser={loggedUser} showToast={showToast} onAction={handleQuickAction} />
     case 'missao':
       return (
         <MissaoView
