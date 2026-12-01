@@ -2319,7 +2319,7 @@ Seja direto, use dados concretos, não invente números. Use formatação Markdo
               {tarefasHoje.length === 0 ? (
                 <p className="text-sm text-gray-400">Nenhuma atividade agendada para hoje.</p>
               ) : (
-                <div className="space-y-3 mb-4">
+                <div className="space-y-3 mb-4 max-h-[420px] overflow-y-auto pr-1">
                   {tarefasHoje.map(t => {
                     const cli = clientes.find(c => c.id === t.clienteId)
                     return (
