@@ -2361,6 +2361,84 @@ app.post('/api/pedidos/:id/ocorrencias', requireAuth, rateLimit(20, 60_000), asy
   }
 })
 
+// ─── Item B.2: Cancelar envio de pedido com falha Omie ───
+// a) devolver ao vendedor como recusado (mesma regra da recusa na aprovação)
+// b) cancelar pedido (status Cancelado, sem mexer no card)
+app.post('/api/pedidos/:id/cancelar-envio', requireAuth, requireGerente, async (req, res) => {
+  const pedidoId = parseInt(req.params.id, 10)
+  if (isNaN(pedidoId)) { res.status(400).json({ success: false, error: 'ID inválido' }); return }
+
+  const { acao, motivo } = req.body || {}
+  if (!motivo || !String(motivo).trim()) {
+    res.status(400).json({ success: false, error: 'Motivo é obrigatório' })
+    return
+  }
+  if (acao !== 'devolver' && acao !== 'cancelar') {
+    res.status(400).json({ success: false, error: 'Ação inválida (devolver ou cancelar)' })
+    return
+  }
+
+  try {
+    const { data: pedido, error: fetchErr } = await supabase
+      .from('pedidos')
+      .select('id, numero, status, omie_erro, omie_codigo, cliente_id, vendedor_id, tipo')
+      .eq('id', pedidoId)
+      .single()
+    if (fetchErr || !pedido) { res.status(404).json({ success: false, error: 'Pedido não encontrado' }); return }
+    if (!pedido.omie_erro) {
+      res.status(400).json({ success: false, error: 'Pedido não está com falha de envio ao Omie' })
+      return
+    }
+
+    const authUid = (req as any).userId
+    const { data: vendedorData } = await supabase.from('vendedores').select('id, nome').eq('auth_id', authUid).single()
+    const autorNome = vendedorData?.nome || 'Gerência'
+    const agora = new Date().toISOString()
+
+    if (acao === 'cancelar') {
+      const { error: upErr } = await supabase.from('pedidos').update({
+        status: 'cancelado',
+        omie_erro: null,
+        motivo_recusa: String(motivo).trim(),
+        cancelado_por: autorNome,
+        cancelado_em: agora,
+      }).eq('id', pedidoId)
+      if (upErr) { res.status(500).json({ success: false, error: upErr.message }); return }
+    } else {
+      // devolver ao vendedor: mesmo efeito da recusa na aprovação — status recusado
+      const { error: upErr } = await supabase.from('pedidos').update({
+        status: 'recusado',
+        omie_erro: null,
+        motivo_recusa: String(motivo).trim(),
+        cancelado_por: autorNome,
+        cancelado_em: agora,
+      }).eq('id', pedidoId)
+      if (upErr) { res.status(500).json({ success: false, error: upErr.message }); return }
+    }
+
+    // Histórico do cliente: quem cancelou/devolveu, quando e por quê
+    try {
+      await supabase.from('interacoes').insert({
+        cliente_id: pedido.cliente_id,
+        tipo: 'nota',
+        data: agora,
+        assunto: acao === 'cancelar'
+          ? `Envio ao Omie cancelado — pedido ${pedido.numero}`
+          : `Pedido ${pedido.numero} devolvido ao vendedor para correção`,
+        descricao: `${acao === 'cancelar' ? 'Envio cancelado' : 'Devolvido para correção'} por ${autorNome} em ${new Date().toLocaleString('pt-BR')}.
+Motivo: ${String(motivo).trim()}
+Erro Omie original: ${pedido.omie_erro}`,
+        automatico: true,
+      })
+    } catch { /* não-crítico */ }
+
+    res.json({ success: true, acao, pedido_id: pedidoId })
+  } catch (err: any) {
+    log.error({ err, pedidoId }, 'Erro ao cancelar envio')
+    res.status(500).json({ success: false, error: err.message })
+  }
+})
+
 app.post('/api/pedidos/:id/cancelar', requireAuth, requireGerente, async (req, res) => {
   const pedidoId = parseInt(req.params.id, 10)
   if (isNaN(pedidoId)) { res.status(400).json({ success: false, error: 'ID inválido' }); return }

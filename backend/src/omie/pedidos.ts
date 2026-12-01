@@ -818,19 +818,16 @@ export async function criarPedidoOmie(
   const somaItens = itens.reduce((sum: number, item: any) => sum + (toNumberSafe(item.preco) * toNumberSafe(item.quantidade)), 0)
   const totalPedido = somaItens > 0 ? somaItens : (Number(pedido.total_valor) || 0)
 
-  // À vista (codigo '000'): o Omie resolve sozinho, sem lista_parcelas.
-  // A prazo: '999' + qtde_parcelas + lista_parcelas com datas/valores exatos do CRM.
+  // Item B.5a (regularização 30/11): o prazo vai como o CÓDIGO da condição de
+  // pagamento cadastrada no Omie (cabecalho.codigo_parcela) e o Omie gera as
+  // parcelas com os dias certos. Não enviamos lista_parcelas nem qtde_parcelas —
+  // enviar só a quantidade fazia o pedido entrar com "Número de Parcelas: N"
+  // digitado, sem a condição. Prazo sem condição correspondente no Omie nem
+  // chega aqui: resolverCodigoParcelaOmie bloqueia com falha de envio.
   if (ehAVista) {
-    log.info({ pedidoId, formaPagamento, codigoParcela }, '✅ À vista — sem lista_parcelas')
+    log.info({ pedidoId, formaPagamento, codigoParcela }, '✅ À vista — condição 000')
   } else {
-    // Prazos do CRM ("7/14", "28 dias"...) contam a partir da data da venda/emissão,
-    // não da previsão de entrega — senão cada vencimento ficaria ~6 dias úteis atrasado.
-    const hoje = new Date()
-    const dataBaseParcelas = `${String(hoje.getDate()).padStart(2, '0')}/${String(hoje.getMonth() + 1).padStart(2, '0')}/${hoje.getFullYear()}`
-    const parcelas = gerarParcelas(formaPagamento, totalPedido, dataBaseParcelas)
-    cabecalho.qtde_parcelas = parcelas.length
-    omiePedido.lista_parcelas = { parcela: parcelas }
-    log.info({ pedidoId, formaPagamento, codigoParcela, numParcelas: parcelas.length, primeiraParcela: parcelas[0] }, '📅 Parcelas com datas explícitas enviadas para Omie')
+    log.info({ pedidoId, formaPagamento, codigoParcela }, '✅ Condição de pagamento enviada por código — Omie gera as parcelas')
   }
 
   // Observações do CRM

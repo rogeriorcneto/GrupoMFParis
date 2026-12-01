@@ -1,0 +1,314 @@
+[
+  {
+    "cliente": "SORVETERIA MOURA LTDA",
+    "doc": "18967018000122",
+    "ficou": {
+      "id": "24578",
+      "etapa": "proposta"
+    },
+    "saiu": {
+      "id": "24577",
+      "etapa": "amostra"
+    }
+  },
+  {
+    "cliente": "LEITETEM SORVETERIA LTDA",
+    "doc": "52024046000144",
+    "ficou": {
+      "id": "24279",
+      "etapa": "proposta"
+    },
+    "saiu": {
+      "id": "24278",
+      "etapa": "amostra"
+    }
+  },
+  {
+    "cliente": "ICELEX SORVETES E PICOLES LTDA",
+    "doc": "12561772000181",
+    "ficou": {
+      "id": "24371",
+      "etapa": "proposta"
+    },
+    "saiu": {
+      "id": "24370",
+      "etapa": "amostra"
+    }
+  },
+  {
+    "cliente": "SORVETERIA ASPUMEL LTDA",
+    "doc": "38596154000160",
+    "ficou": {
+      "id": "24368",
+      "etapa": "proposta"
+    },
+    "saiu": {
+      "id": "24367",
+      "etapa": "amostra"
+    }
+  },
+  {
+    "cliente": "AMOR GELADO FABRICA DE PICOLE E SORVETES LTDA",
+    "doc": "39922108000177",
+    "ficou": {
+      "id": "24227",
+      "etapa": "proposta"
+    },
+    "saiu": {
+      "id": "24226",
+      "etapa": "amostra"
+    }
+  },
+  {
+    "cliente": "MAIS SABOR DE ACAI SORVETERIA LTDA",
+    "doc": "19836140000122",
+    "ficou": {
+      "id": "24275",
+      "etapa": "proposta"
+    },
+    "saiu": {
+      "id": "24274",
+      "etapa": "amostra"
+    }
+  },
+  {
+    "cliente": "WINICIUS COMERCIO DE ALIMENTOS LTDA",
+    "doc": "67532434000103",
+    "ficou": {
+      "id": "24277",
+      "etapa": "proposta"
+    },
+    "saiu": {
+      "id": "24276",
+      "etapa": "amostra"
+    }
+  },
+  {
+    "cliente": "SORVETERIA Q DELICIA GELADA LTDA",
+    "doc": "02998688000176",
+    "ficou": {
+      "id": "24273",
+      "etapa": "proposta"
+    },
+    "saiu": {
+      "id": "24272",
+      "etapa": "amostra"
+    }
+  },
+  {
+    "cliente": "CARAMUJO DISTRIBUIDORA DE EMBALAGENS LTDA",
+    "doc": "37989605000167",
+    "ficou": {
+      "id": "24271",
+      "etapa": "proposta"
+    },
+    "saiu": {
+      "id": "24270",
+      "etapa": "amostra"
+    }
+  },
+  {
+    "cliente": "REINALDO PEREIRA DA SILVA",
+    "doc": "24347626000137",
+    "ficou": {
+      "id": "24283",
+      "etapa": "proposta"
+    },
+    "saiu": {
+      "id": "24282",
+      "etapa": "amostra"
+    }
+  },
+  {
+    "cliente": "J M SORVETERIA LTDA",
+    "doc": "07669115000112",
+    "ficou": {
+      "id": "24281",
+      "etapa": "proposta"
+    },
+    "saiu": {
+      "id": "24280",
+      "etapa": "amostra"
+    }
+  },
+  {
+    "cliente": "MALTA COMERCIO DE SORVETES LTDA",
+    "doc": "61520002000104",
+    "ficou": {
+      "id": "24231",
+      "etapa": "proposta"
+    },
+    "saiu": {
+      "id": "24230",
+      "etapa": "amostra"
+    }
+  },
+  {
+    "cliente": "AMAZZON EASY COMERCIO DE ALIMENTOS, IMPORTACAO E EXPORTACAO LTDA",
+    "doc": "31093609000186",
+    "ficou": {
+      "id": "24240",
+      "etapa": "proposta"
+    },
+    "saiu": {
+      "id": "24239",
+      "etapa": "amostra"
+    }
+  },
+  {
+    "cliente": "SORVETES PRESTIGIO LTDA",
+    "doc": "11519358000141",
+    "ficou": {
+      "id": "24238",
+      "etapa": "proposta"
+    },
+    "saiu": {
+      "id": "24237",
+      "etapa": "amostra"
+    }
+  },
+  {
+    "cliente": "LA BAMBA INDUSTRIA DE SORVETES LTDA",
+    "doc": "34084938000159",
+    "ficou": {
+      "id": "24229",
+      "etapa": "proposta"
+    },
+    "saiu": {
+      "id": "24228",
+      "etapa": "amostra"
+    }
+  },
+  {
+    "cliente": "TEKOA ACAI E SORVETE LTDA",
+    "doc": "49851198000106",
+    "ficou": {
+      "id": "24242",
+      "etapa": "proposta"
+    },
+    "saiu": {
+      "id": "24241",
+      "etapa": "amostra"
+    }
+  },
+  {
+    "cliente": "MAGIA GELADA SORVETERIA LTDA",
+    "doc": "20862180000128",
+    "ficou": {
+      "id": "24233",
+      "etapa": "proposta"
+    },
+    "saiu": {
+      "id": "24232",
+      "etapa": "amostra"
+    }
+  },
+  {
+    "cliente": "MAX COMERCIO E DISTRIBUIDORA DE ACAI LTDA",
+    "doc": "68798287000180",
+    "ficou": {
+      "id": "23963",
+      "etapa": "proposta"
+    },
+    "saiu": {
+      "id": "23957",
+      "etapa": "amostra"
+    }
+  },
+  {
+    "cliente": "PALETUBA INDUSTRIA E COMERCIO DE SORVETES LTDA",
+    "doc": "33630303000147",
+    "ficou": {
+      "id": "23781",
+      "etapa": "proposta"
+    },
+    "saiu": {
+      "id": "23779",
+      "etapa": "amostra"
+    }
+  },
+  {
+    "cliente": "60.842.398 DARLAN HUMBERTO GONCALVES SOUSA",
+    "doc": "60842398000135",
+    "ficou": {
+      "id": "24471",
+      "etapa": "proposta"
+    },
+    "saiu": {
+      "id": "23609",
+      "etapa": "prospecção"
+    }
+  },
+  {
+    "cliente": "54.625.527 LUAN VIEIRA MOREIRA DOS SANTOS",
+    "doc": "54625527000130",
+    "ficou": {
+      "id": "24472",
+      "etapa": "proposta"
+    },
+    "saiu": {
+      "id": "23605",
+      "etapa": "prospecção"
+    }
+  },
+  {
+    "cliente": "TATIANE CRISTINA MARCELINO",
+    "doc": "11433721000101",
+    "ficou": {
+      "id": "24286",
+      "etapa": "proposta"
+    },
+    "saiu": {
+      "id": "23276",
+      "etapa": "prospecção"
+    }
+  },
+  {
+    "cliente": "CAMPOS COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
+    "doc": "28246853000127",
+    "ficou": {
+      "id": "18595",
+      "etapa": "proposta"
+    },
+    "saiu": {
+      "id": "22553",
+      "etapa": "prospecção"
+    }
+  },
+  {
+    "cliente": "INDUSTRIA E COMERCIO DE SORVETES E PICOLES LTDA",
+    "doc": "02687843000133",
+    "ficou": {
+      "id": "24538",
+      "etapa": "proposta"
+    },
+    "saiu": {
+      "id": "23880",
+      "etapa": "prospecção"
+    }
+  },
+  {
+    "cliente": "SORVETERIA KI-SABOR VARGEM GRANDE LTDA",
+    "doc": "52891836000127",
+    "ficou": {
+      "id": "24334",
+      "etapa": "proposta"
+    },
+    "saiu": {
+      "id": "23353",
+      "etapa": "prospecção"
+    }
+  },
+  {
+    "cliente": "SORVETERIA SIMOES LTDA",
+    "doc": "32416636000105",
+    "ficou": {
+      "id": "18597",
+      "etapa": "prospecção"
+    },
+    "saiu": {
+      "id": "23639",
+      "etapa": "prospecção"
+    }
+  }
+]

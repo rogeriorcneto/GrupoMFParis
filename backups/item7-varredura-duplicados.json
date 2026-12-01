@@ -1,0 +1,938 @@
+[
+  {
+    "doc": "21993460000138",
+    "cliente": "L. A. DE A. SOUZA - COMERCIO DE ACAI",
+    "cards": [
+      {
+        "id": "24565",
+        "etapa": "proposta",
+        "ciclo": 5,
+        "vendedor": "27",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24532",
+        "etapa": "amostra",
+        "ciclo": 4,
+        "vendedor": "27",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "54650571000109",
+    "cliente": "CSA FABRICA DE GELADOS COMESTIVEIS LTDA",
+    "cards": [
+      {
+        "id": "24629",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "6",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24183",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "6",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "02030577000171",
+    "cliente": "SORVETERIA PAINEIRAS LTDA",
+    "cards": [
+      {
+        "id": "24640",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "6",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24189",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "6",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "20803954000140",
+    "cliente": "SORVETERIA SOL KARIOKA LTDA.",
+    "cards": [
+      {
+        "id": "24630",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "6",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24185",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "6",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "47628095000156",
+    "cliente": "SORVETECO II SORVETERIA LTDA",
+    "cards": [
+      {
+        "id": "24638",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "6",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24186",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "6",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "62585647000180",
+    "cliente": "MEXICANDO SORVETERIA LTDA",
+    "cards": [
+      {
+        "id": "24639",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "6",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24187",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "6",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "18967018000122",
+    "cliente": "SORVETERIA MOURA LTDA",
+    "cards": [
+      {
+        "id": "24578",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "27",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24577",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "27",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "52024046000144",
+    "cliente": "LEITETEM SORVETERIA LTDA",
+    "cards": [
+      {
+        "id": "24279",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "25",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24278",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "25",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "12561772000181",
+    "cliente": "ICELEX SORVETES E PICOLES LTDA",
+    "cards": [
+      {
+        "id": "24371",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "25",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24370",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "25",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "38596154000160",
+    "cliente": "SORVETERIA ASPUMEL LTDA",
+    "cards": [
+      {
+        "id": "24368",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "25",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24367",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "25",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "39922108000177",
+    "cliente": "AMOR GELADO FABRICA DE PICOLE E SORVETES LTDA",
+    "cards": [
+      {
+        "id": "24227",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "25",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24226",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "25",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 2
+      }
+    ]
+  },
+  {
+    "doc": "08508591000467",
+    "cliente": "SPESSE RODRIGUES SORVETERIA LTDA",
+    "cards": [
+      {
+        "id": "24634",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "6",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24582",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "6",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "19836140000122",
+    "cliente": "MAIS SABOR DE ACAI SORVETERIA LTDA",
+    "cards": [
+      {
+        "id": "24275",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "25",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24274",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "25",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "67532434000103",
+    "cliente": "WINICIUS COMERCIO DE ALIMENTOS LTDA",
+    "cards": [
+      {
+        "id": "24277",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "25",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24276",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "25",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "02998688000176",
+    "cliente": "SORVETERIA Q DELICIA GELADA LTDA",
+    "cards": [
+      {
+        "id": "24273",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "25",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24272",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "25",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "37989605000167",
+    "cliente": "CARAMUJO DISTRIBUIDORA DE EMBALAGENS LTDA",
+    "cards": [
+      {
+        "id": "24271",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "25",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24270",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "25",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "24347626000137",
+    "cliente": "REINALDO PEREIRA DA SILVA",
+    "cards": [
+      {
+        "id": "24283",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "25",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24282",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "25",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "07669115000112",
+    "cliente": "J M SORVETERIA LTDA",
+    "cards": [
+      {
+        "id": "24281",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "25",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24280",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "25",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "61520002000104",
+    "cliente": "MALTA COMERCIO DE SORVETES LTDA",
+    "cards": [
+      {
+        "id": "24231",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "25",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24230",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "25",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 2
+      }
+    ]
+  },
+  {
+    "doc": "31093609000186",
+    "cliente": "AMAZZON EASY COMERCIO DE ALIMENTOS, IMPORTACAO E EXPORTACAO LTDA",
+    "cards": [
+      {
+        "id": "24240",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "25",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24239",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "25",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "23479390000120",
+    "cliente": "ACAI DA SERRA INDUSTRIA E COMERCIO DE SORVETE LTDA",
+    "cards": [
+      {
+        "id": "24637",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "6",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24619",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "6",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "11519358000141",
+    "cliente": "SORVETES PRESTIGIO LTDA",
+    "cards": [
+      {
+        "id": "24238",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "25",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24237",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "25",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "46723907000180",
+    "cliente": "PICOLES KISABOR INDUSTRIA E COMERCIO LTDA",
+    "cards": [
+      {
+        "id": "24636",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "6",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24618",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "6",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 1
+      }
+    ]
+  },
+  {
+    "doc": "28882801000147",
+    "cliente": "J A O PORTO LTDA",
+    "cards": [
+      {
+        "id": "24635",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "6",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24617",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "6",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "34084938000159",
+    "cliente": "LA BAMBA INDUSTRIA DE SORVETES LTDA",
+    "cards": [
+      {
+        "id": "24229",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "25",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24228",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "25",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 2
+      }
+    ]
+  },
+  {
+    "doc": "49851198000106",
+    "cliente": "TEKOA ACAI E SORVETE LTDA",
+    "cards": [
+      {
+        "id": "24242",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "25",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24241",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "25",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "07687341000126",
+    "cliente": "ACAI DO FORTE LTDA",
+    "cards": [
+      {
+        "id": "24631",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "6",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24612",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "6",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "17042218000101",
+    "cliente": "G. L. SORVETERIA LTDA",
+    "cards": [
+      {
+        "id": "24632",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "6",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24613",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "6",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "23464400000153",
+    "cliente": "ICE RIO SORVETES LTDA",
+    "cards": [
+      {
+        "id": "24633",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "6",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24614",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "6",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "20862180000128",
+    "cliente": "MAGIA GELADA SORVETERIA LTDA",
+    "cards": [
+      {
+        "id": "24233",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "25",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "24232",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "25",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 2
+      }
+    ]
+  },
+  {
+    "doc": "68798287000180",
+    "cliente": "MAX COMERCIO E DISTRIBUIDORA DE ACAI LTDA",
+    "cards": [
+      {
+        "id": "23963",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "27",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "23957",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "27",
+        "pedidos": 2,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "33630303000147",
+    "cliente": "PALETUBA INDUSTRIA E COMERCIO DE SORVETES LTDA",
+    "cards": [
+      {
+        "id": "23781",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "27",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 1
+      },
+      {
+        "id": "23779",
+        "etapa": "amostra",
+        "ciclo": 1,
+        "vendedor": "27",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "60842398000135",
+    "cliente": "60.842.398 DARLAN HUMBERTO GONCALVES SOUSA",
+    "cards": [
+      {
+        "id": "24471",
+        "etapa": "proposta",
+        "ciclo": 3,
+        "vendedor": "2",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "23609",
+        "etapa": "prospecção",
+        "ciclo": 2,
+        "vendedor": "2",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "54625527000130",
+    "cliente": "54.625.527 LUAN VIEIRA MOREIRA DOS SANTOS",
+    "cards": [
+      {
+        "id": "24472",
+        "etapa": "proposta",
+        "ciclo": 3,
+        "vendedor": "2",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "23605",
+        "etapa": "prospecção",
+        "ciclo": 2,
+        "vendedor": "2",
+        "pedidos": 2,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "11433721000101",
+    "cliente": "TATIANE CRISTINA MARCELINO",
+    "cards": [
+      {
+        "id": "24286",
+        "etapa": "proposta",
+        "ciclo": 2,
+        "vendedor": "6",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 2
+      },
+      {
+        "id": "23276",
+        "etapa": "prospecção",
+        "ciclo": 1,
+        "vendedor": "6",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "28246853000127",
+    "cliente": "CAMPOS COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
+    "cards": [
+      {
+        "id": "18595",
+        "etapa": "proposta",
+        "ciclo": 4,
+        "vendedor": "2",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 2
+      },
+      {
+        "id": "22553",
+        "etapa": "prospecção",
+        "ciclo": 1,
+        "vendedor": "2",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 4
+      }
+    ]
+  },
+  {
+    "doc": "02687843000133",
+    "cliente": "INDUSTRIA E COMERCIO DE SORVETES E PICOLES LTDA",
+    "cards": [
+      {
+        "id": "24538",
+        "etapa": "proposta",
+        "ciclo": 5,
+        "vendedor": "6",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "23880",
+        "etapa": "prospecção",
+        "ciclo": 3,
+        "vendedor": "6",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      }
+    ]
+  },
+  {
+    "doc": "52891836000127",
+    "cliente": "SORVETERIA KI-SABOR VARGEM GRANDE LTDA",
+    "cards": [
+      {
+        "id": "24334",
+        "etapa": "proposta",
+        "ciclo": 3,
+        "vendedor": "6",
+        "pedidos": 0,
+        "propostas": 0,
+        "tarefas": 0
+      },
+      {
+        "id": "23353",
+        "etapa": "prospecção",
+        "ciclo": 1,
+        "vendedor": "6",
+        "pedidos": 2,
+        "propostas": 1,
+        "tarefas": 1
+      }
+    ]
+  },
+  {
+    "doc": "32416636000105",
+    "cliente": "SORVETERIA SIMOES LTDA",
+    "cards": [
+      {
+        "id": "23639",
+        "etapa": "prospecção",
+        "ciclo": 2,
+        "vendedor": "6",
+        "pedidos": 1,
+        "propostas": 0,
+        "tarefas": 3
+      },
+      {
+        "id": "18597",
+        "etapa": "prospecção",
+        "ciclo": 1,
+        "vendedor": "6",
+        "pedidos": 1,
+        "propostas": 1,
+        "tarefas": 5
+      }
+    ]
+  }
+]

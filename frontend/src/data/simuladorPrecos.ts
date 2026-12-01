@@ -8,7 +8,7 @@ export interface SimuladorProduto {
 
 export const SIMULADOR_PRODUTOS: Record<string, SimuladorProduto> = {
   "ACHOCOLATADO CHOCOMINAS CESTA 200G": {
-    "custo": 6.929158338,
+    "custo": 8.08,
     "comA": 0.03,
     "comB": 0.02,
     "margA": 0.175,
@@ -29,140 +29,140 @@ export const SIMULADOR_PRODUTOS: Record<string, SimuladorProduto> = {
     "margB": 0.075
   },
   "CD - GLUCOSE EM PO - 25KG": {
-    "custo": 5.49,
+    "custo": 5.59,
     "comA": 0.03,
     "comB": 0.02,
     "margA": 0.33,
     "margB": 0.28
   },
   "CD - LEITE EM PO DESNATADO IMPORTADO 25KG": {
-    "custo": 22.29,
+    "custo": 21.84,
     "comA": 0.015,
     "comB": 0.01,
     "margA": 0.115,
     "margB": 0.065
   },
   "CD - LEITE EM PO INTEGRAL IMPORTADO 25KG": {
-    "custo": 22.29,
+    "custo": 24.29,
     "comA": 0.015,
     "comB": 0.01,
     "margA": 0.115,
     "margB": 0.065
   },
   "CD - MANIMALTO - MALTODEXTRINA 25KG": {
-    "custo": 5.49,
+    "custo": 5.59,
     "comA": 0.03,
     "comB": 0.02,
     "margA": 0.265,
     "margB": 0.215
   },
   "CD - PERMEADO LITORAL 25KG": {
-    "custo": 5.19,
+    "custo": 7.29,
     "comA": 0.02,
     "comB": 0.01,
     "margA": 0.155,
     "margB": 0.105
   },
   "CD - SORO DE LEITE EM PO 25KG": {
-    "custo": 9.09,
+    "custo": 10.29,
     "comA": 0.02,
     "comB": 0.01,
     "margA": 0.125,
     "margB": 0.075
   },
   "COMPOSTO LACTEO HORIZONTE COM MALTODEXTRINA 200G": {
-    "custo": 13.969158338,
+    "custo": 16.03,
     "comA": 0.03,
     "comB": 0.02,
     "margA": 0.125,
     "margB": 0.075
   },
   "LEITE EM PO DESNATADO HORIZONTE 25KG": {
-    "custo": 23.000158338,
+    "custo": 22.32,
     "comA": 0.015,
     "comB": 0.01,
     "margA": 0.115,
     "margB": 0.065
   },
   "LEITE EM PO INTEGRAL HORIZONTE 200g": {
-    "custo": 25.939158338,
+    "custo": 28.51,
     "comA": 0.015,
     "comB": 0.01,
     "margA": 0.115,
     "margB": 0.065
   },
   "LEITE EM PO INTEGRAL HORIZONTE 25KG": {
-    "custo": 23.000158338,
+    "custo": 24.79,
     "comA": 0.015,
     "comB": 0.01,
     "margA": 0.115,
     "margB": 0.065
   },
   "OKEY LAC 300 25KG": {
-    "custo": 11.240158338,
+    "custo": 13.22,
     "comA": 0.03,
     "comB": 0.02,
     "margA": 0.155,
     "margB": 0.105
   },
   "OKEY LAC ACAI 1 KG": {
-    "custo": 15.179158338,
+    "custo": 17.25,
     "comA": 0.03,
     "comB": 0.02,
     "margA": 0.125,
     "margB": 0.075
   },
   "OKEY LAC ACAI 25KG": {
-    "custo": 12.240158338,
+    "custo": 14.18,
     "comA": 0.03,
     "comB": 0.02,
     "margA": 0.155,
     "margB": 0.105
   },
   "OKEY LAC CREAM 25KG": {
-    "custo": 16.540158338,
+    "custo": 16.63,
     "comA": 0.03,
     "comB": 0.02,
     "margA": 0.155,
     "margB": 0.105
   },
   "OKEY LAC GOURMET 25KG": {
-    "custo": 12.390158338,
+    "custo": 14.38,
     "comA": 0.03,
     "comB": 0.02,
     "margA": 0.155,
     "margB": 0.105
   },
   "OKEY LAC PANIFICACAO 1KG": {
-    "custo": 13.579158338,
+    "custo": 16.25,
     "comA": 0.03,
     "comB": 0.02,
     "margA": 0.125,
     "margB": 0.075
   },
   "OKEY LAC PANIFICACAO 25KG": {
-    "custo": 10.640158338,
+    "custo": 11.95,
     "comA": 0.03,
     "comB": 0.02,
     "margA": 0.155,
     "margB": 0.105
   },
   "OKEY LAC PRO 25KG": {
-    "custo": 12.900158338,
+    "custo": 15.28,
     "comA": 0.03,
     "comB": 0.02,
     "margA": 0.155,
     "margB": 0.105
   },
   "PERMEADO LITORAL 25KG": {
-    "custo": 5.900158338,
+    "custo": 7.77,
     "comA": 0.02,
     "comB": 0.01,
     "margA": 0.155,
     "margB": 0.105
   },
   "SORO DE LEITE EM PO HORIZONTE 25KG": {
-    "custo": 9.800158338,
+    "custo": 10.77,
     "comA": 0.02,
     "comB": 0.01,
     "margA": 0.125,
@@ -186,6 +186,7 @@ export const SIMULADOR_PRAZOS: Record<string, number> = {
   "À vista": 0,
   "7/14": 0.0125,
   "7/14/21": 0.016,
+  "7/14/21/28": 0.0195,
   "15/30": 0.0245,
   "14/21": 0.0195,
   "14/21/28": 0.023,

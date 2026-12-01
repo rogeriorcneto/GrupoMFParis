@@ -233,7 +233,7 @@ export default function AppRouter({
               }
             }
             await db.recusarPedido(pedido.id, motivo)
-            setPedidos(prev => prev.map(p => p.id === pedido.id ? { ...p, status: 'cancelado', motivoRecusa: motivo } : p))
+            setPedidos(prev => prev.map(p => p.id === pedido.id ? { ...p, status: 'recusado', motivoRecusa: motivo } : p))
             addNotificacao('info', 'Pedido recusado', `Pedido ${pedido.numero} recusado. Motivo: ${motivo}`, pedido.clienteId)
             // Registrar o motivo da recusa no Histórico do cliente (Parte 1 Item 3)
             try {

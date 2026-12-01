@@ -362,13 +362,11 @@ describe('criarPedidoOmie — Cenários de VENDA', () => {
     const incluirCall = mockOmieCall.mock.calls.find(c => c[1] === 'IncluirPedido')!
     const pedidoOmie = incluirCall[2][0]
 
-    // A condição 30/60/90 já existe no Omie como P3X; a lista explícita preserva datas/valores exatos.
+    // Item B.5 (30/11): a condição 30/60/90 já existe no Omie como P3X — enviamos
+    // só o código e o Omie gera as parcelas com os dias certos (sem lista_parcelas).
     expect(pedidoOmie.cabecalho.codigo_parcela).toBe('P3X')
-    expect(pedidoOmie.cabecalho.qtde_parcelas).toBe(3)
-    expect(pedidoOmie.lista_parcelas.parcela).toHaveLength(3)
-    expect(pedidoOmie.lista_parcelas.parcela.map((p: any) => p.quantidade_dias)).toEqual([30, 60, 90])
-    const somaParcelas = pedidoOmie.lista_parcelas.parcela.reduce((s: number, p: any) => s + p.valor, 0)
-    expect(somaParcelas).toBeCloseTo(3000, 2)
+    expect(pedidoOmie.cabecalho.qtde_parcelas).toBeUndefined()
+    expect(pedidoOmie.lista_parcelas).toBeUndefined()
   })
 
   it('✅ Venda 4: interestadual (cliente SP, empresa MG) — CFOP externo', async () => {
@@ -445,19 +443,13 @@ describe('criarPedidoOmie — Cenários de VENDA', () => {
     expect(upsertCall![2][0].cnpj_cpf).toBe('12345678000190')
   })
 
-  it('✅ Venda 8: parcela sem match — usa código 999 (personalizada)', async () => {
+  it('✅ Venda 8: parcela sem match no Omie — envio bloqueado (item B.5b)', async () => {
     setupMocks({
       pedido: pedidoBase({ forma_pagamento: '45 dias exclusivo', total_valor: 700 }),
       parcelasOmie: [{ codigo: 'P30', descricao: '30 DD' }],
     })
 
-    const result = await criarPedidoOmie(1)
-
-    expect(result.codigo_pedido).toBe(7777)
-
-    const incluirCall = mockOmieCall.mock.calls.find(c => c[1] === 'IncluirPedido')!
-    const pedidoOmie = incluirCall[2][0]
-    expect(pedidoOmie.cabecalho.codigo_parcela).toBe('999')
+    await expect(criarPedidoOmie(1)).rejects.toThrow('não cadastrada no Omie')
   })
 })
 

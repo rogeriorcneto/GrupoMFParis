@@ -1,0 +1,74 @@
+[
+  {
+    "cliente": "CSA FABRICA DE GELADOS COMESTIVEIS LTDA",
+    "card": "24183",
+    "etapa": "amostra",
+    "erro": "Integridade do pedido PED-378329 violada: pedido sem itens"
+  },
+  {
+    "cliente": "SORVETERIA PAINEIRAS LTDA",
+    "card": "24189",
+    "etapa": "amostra",
+    "erro": "Integridade do pedido PED-486266 violada: pedido sem itens"
+  },
+  {
+    "cliente": "SORVETERIA SOL KARIOKA LTDA.",
+    "card": "24185",
+    "etapa": "amostra",
+    "erro": "Integridade do pedido PED-503664 violada: pedido sem itens"
+  },
+  {
+    "cliente": "SORVETECO II SORVETERIA LTDA",
+    "card": "24186",
+    "etapa": "amostra",
+    "erro": "Integridade do pedido PED-034401 violada: pedido sem itens"
+  },
+  {
+    "cliente": "MEXICANDO SORVETERIA LTDA",
+    "card": "24187",
+    "etapa": "amostra",
+    "erro": "Integridade do pedido PED-404335 violada: pedido sem itens"
+  },
+  {
+    "cliente": "SPESSE RODRIGUES SORVETERIA LTDA",
+    "card": "24582",
+    "etapa": "amostra",
+    "erro": "Integridade do pedido PED-795565 violada: pedido sem itens"
+  },
+  {
+    "cliente": "ACAI DA SERRA INDUSTRIA E COMERCIO DE SORVETE LTDA",
+    "card": "24619",
+    "etapa": "amostra",
+    "erro": "Integridade do pedido PED-564173 violada: pedido sem itens"
+  },
+  {
+    "cliente": "PICOLES KISABOR INDUSTRIA E COMERCIO LTDA",
+    "card": "24618",
+    "etapa": "amostra",
+    "erro": "Integridade do pedido PED-483521 violada: pedido sem itens"
+  },
+  {
+    "cliente": "J A O PORTO LTDA",
+    "card": "24617",
+    "etapa": "amostra",
+    "erro": "Integridade do pedido PED-169252 violada: pedido sem itens"
+  },
+  {
+    "cliente": "ACAI DO FORTE LTDA",
+    "card": "24612",
+    "etapa": "amostra",
+    "erro": "Integridade do pedido PED-586378 violada: pedido sem itens"
+  },
+  {
+    "cliente": "G. L. SORVETERIA LTDA",
+    "card": "24613",
+    "etapa": "amostra",
+    "erro": "Integridade do pedido PED-640696 violada: pedido sem itens"
+  },
+  {
+    "cliente": "ICE RIO SORVETES LTDA",
+    "card": "24614",
+    "etapa": "amostra",
+    "erro": "Integridade do pedido PED-740916 violada: pedido sem itens"
+  }
+]

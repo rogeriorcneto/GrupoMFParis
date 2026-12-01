@@ -1707,8 +1707,11 @@ export async function aprovarPedido(id: number, aprovadoPorId: number): Promise<
 }
 
 export async function recusarPedido(id: number, motivoRecusa: string): Promise<void> {
+  // Item C.6b (lote 30/11): recusa NÃO é cancelamento — pedido recusado fica
+  // "recusado" e o vendedor edita/reenvia o MESMO pedido. "Cancelado" é só
+  // para o cancelamento feito pelo gerente.
   const { error } = await supabase.from('pedidos').update({
-    status: 'cancelado',
+    status: 'recusado',
     motivo_recusa: motivoRecusa,
   }).eq('id', id)
   if (error) throw error

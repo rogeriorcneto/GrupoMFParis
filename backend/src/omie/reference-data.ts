@@ -624,45 +624,13 @@ export async function resolverCodigoParcelaOmie(
     }
   }
 
-  // Não existe no Omie -> tentar cadastrar via IncluirParcela seguindo o padrão oficial
-  const cParcelaNovo = formatarNomeCondicaoParaOmie(raw)
-  if (credentials && cParcelaNovo) {
-    try {
-      const incluida = await omieCall<any>(
-        '/geral/parcelas/',
-        'IncluirParcela',
-        [{ cParcela: cParcelaNovo }],
-        { skipCache: true, credentials }
-      )
-      const novoCodigo = String(incluida?.cCodParcela ?? incluida?.nCodigo ?? incluida?.cCodigo ?? '').trim()
-      if (novoCodigo) {
-        clearCache('parcelas')
-        log.info({ formaPagamento: raw, cParcela: cParcelaNovo, codigo: novoCodigo }, '🆕 Nova condição de pagamento cadastrada automaticamente no Omie')
-        try {
-          await supabase.from('atividades').insert({
-            tipo: 'omie_parcela',
-            descricao: `Condição de pagamento "${cParcelaNovo}" cadastrada automaticamente no Omie (código ${novoCodigo}).`,
-            vendedor_nome: 'Sistema',
-          })
-        } catch { /* log de auditoria não-crítico */ }
-        return novoCodigo
-      }
-    } catch (err: any) {
-      const motivoErro = err?.message || 'API não permitiu IncluirParcela'
-      log.warn({ formaPagamento: raw, cParcela: cParcelaNovo, erro: motivoErro }, '⚠️ Omie não permitiu cadastrar condição de pagamento via API — usando personalizada 999 com parcelas explícitas')
-      try {
-        await supabase.from('atividades').insert({
-          tipo: 'omie_parcela_aviso',
-          descricao: `Prazo "${cParcelaNovo}" não pôde ser cadastrado via API no Omie (${motivoErro}); pedido enviado com código 999 e parcelas explícitas. Cadastre "${cParcelaNovo}" manualmente no Omie.`,
-          vendedor_nome: 'Sistema',
-        })
-      } catch { /* não-crítico */ }
-      return '999'
-    }
-  }
-
-  log.warn({ formaPagamento: raw }, '⚠️ Sem retorno de IncluirParcela no Omie — enviando com código 999 e parcelas explícitas')
-  return '999'
+  // Item B.5b (regularização 30/11): prazo sem condição correspondente no Omie
+  // NÃO é enviado — o pedido fica com falha de envio e mensagem clara.
+  // (Comportamento anterior cadastrava via IncluirParcela ou caía no código 999
+  // com parcelas explícitas, o que gravava "Número de Parcelas: N" no Omie.)
+  const msg = `Condição de pagamento ${raw} não cadastrada no Omie`
+  log.warn({ formaPagamento: raw }, '⛔ ' + msg)
+  throw new Error(msg)
 }
 
 export async function mapFormaPagamentoToCodigoParcelaOmie(

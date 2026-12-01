@@ -77,7 +77,12 @@ export default function AprovacaoView({
   const [motivoRecusa, setMotivoRecusa] = useState('')
   const [expandedId, setExpandedId] = useState<number | null>(null)
   const [reenviandoId, setReenviandoId] = useState<number | null>(null)
+  const [cancelEnvioPedido, setCancelEnvioPedido] = useState<Pedido | null>(null)
+  const [cancelEnvioAcao, setCancelEnvioAcao] = useState<'devolver' | 'cancelar'>('devolver')
+  const [cancelEnvioMotivo, setCancelEnvioMotivo] = useState('')
+  const [cancelEnvioLoading, setCancelEnvioLoading] = useState(false)
   const [filtroVendedor, setFiltroVendedor] = useState<number | ''>('')
+  const [busca, setBusca] = useState('')
   const [activeTab, setActiveTab] = useState<'pendentes' | 'cancelamentos' | 'amostras' | 'historico' | 'parametros'>('pendentes')
   const [loadingCancelId, setLoadingCancelId] = useState<number | null>(null)
   const [pdfLoadingId, setPdfLoadingId] = useState<number | null>(null)
@@ -135,23 +140,41 @@ export default function AprovacaoView({
     return skuItem
   }
 
+
+  // Item B.4: pesquisa por cliente, CNPJ (c/ ou s/ pontuação), nº pedido CRM ou Omie
+  const matchBusca = (p: Pedido) => {
+    const q = busca.trim()
+    if (!q) return true
+    const qLow = q.toLowerCase()
+    const qDigitos = q.replace(/\D/g, '')
+    const cliente = clienteMap.get(p.clienteId)
+    if (cliente?.razaoSocial?.toLowerCase().includes(qLow)) return true
+    if ((p.numero || '').toLowerCase().includes(qLow)) return true
+    if (qDigitos && (p.numero || '').replace(/\D/g, '').includes(qDigitos)) return true
+    if (p.omieNumero && String(p.omieNumero).includes(qDigitos || qLow)) return true
+    if (qDigitos.length >= 4 && (cliente?.cnpj || cliente?.cpf) && String(cliente?.cnpj || cliente?.cpf || '').replace(/\D/g, '').includes(qDigitos)) return true
+    return false
+  }
+
   const pendentes = useMemo(() =>
     pedidos
       .filter(p =>
         p.status === 'enviado' &&
-        (filtroVendedor === '' || p.vendedorId === filtroVendedor)
+        (filtroVendedor === '' || p.vendedorId === filtroVendedor) &&
+        matchBusca(p)
       )
       .sort((a, b) => new Date(a.dataCriacao).getTime() - new Date(b.dataCriacao).getTime())
-  , [pedidos, filtroVendedor])
+  , [pedidos, filtroVendedor, busca])
 
   const cancelamentosPendentes = useMemo(() =>
     pedidos
       .filter(p =>
         p.status === 'cancelamento_solicitado' &&
-        (filtroVendedor === '' || p.vendedorId === filtroVendedor)
+        (filtroVendedor === '' || p.vendedorId === filtroVendedor) &&
+        matchBusca(p)
       )
       .sort((a, b) => new Date(a.dataCriacao).getTime() - new Date(b.dataCriacao).getTime())
-  , [pedidos, filtroVendedor])
+  , [pedidos, filtroVendedor, busca])
 
   const amostrasCancelamentoPendentes = useMemo(() =>
     clientes
@@ -174,8 +197,9 @@ export default function AprovacaoView({
   const historicoList = useMemo(() =>
     pedidos
       .filter(p =>
-        (p.status === 'confirmado' || p.status === 'cancelado') &&
-        (filtroVendedor === '' || p.vendedorId === filtroVendedor)
+        (p.status === 'confirmado' || p.status === 'cancelado' || p.status === 'recusado') &&
+        (filtroVendedor === '' || p.vendedorId === filtroVendedor) &&
+        matchBusca(p)
       )
       .sort((a, b) => {
         // Item E.12: pedidos com falha de envio ao Omie aparecem primeiro no Histórico
@@ -184,8 +208,8 @@ export default function AprovacaoView({
         if (fa !== fb) return fa - fb
         return new Date(b.dataAprovacao || b.dataCriacao).getTime() - new Date(a.dataAprovacao || a.dataCriacao).getTime()
       })
-      .slice(0, limiteHistorico === 'todos' ? undefined : Number(limiteHistorico))
-  , [pedidos, filtroVendedor, limiteHistorico])
+      .slice(0, (busca.trim() || limiteHistorico === 'todos') ? undefined : Number(limiteHistorico))
+  , [pedidos, filtroVendedor, limiteHistorico, busca])
 
   // Metrics
   const historico = activeTab === 'historico'
@@ -471,26 +495,36 @@ export default function AprovacaoView({
                     <XCircleIcon className="h-4 w-4 text-amber-600 flex-shrink-0" />
                     <p className="text-xs font-semibold text-amber-900">Omie rejeitou o pedido</p>
                   </div>
-                  {onReenviarOmie && (
-                    <button
-                      onClick={async () => {
-                        setReenviandoId(pedido.id)
-                        try {
-                          await onReenviarOmie(pedido)
-                          showToast('success', `Pedido ${pedido.numero} enviado ao Omie.`)
-                        } catch {
-                          showToast('error', 'Falha ao reenviar ao Omie.')
-                        } finally {
-                          setReenviandoId(null)
-                        }
-                      }}
-                      disabled={reenviandoId === pedido.id}
-                      className="flex items-center gap-1 px-2.5 py-1 bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white text-[11px] font-medium rounded-lg transition-colors flex-shrink-0"
-                    >
-                      <ArrowPathIcon className={`h-3.5 w-3.5 ${reenviandoId === pedido.id ? 'animate-spin' : ''}`} />
-                      {reenviandoId === pedido.id ? 'Enviando...' : 'Reenviar ao Omie'}
-                    </button>
-                  )}
+                  <div className="flex items-center gap-1.5 flex-shrink-0">
+                    {onReenviarOmie && (
+                      <button
+                        onClick={async () => {
+                          setReenviandoId(pedido.id)
+                          try {
+                            await onReenviarOmie(pedido)
+                            showToast('success', `Pedido ${pedido.numero} enviado ao Omie.`)
+                          } catch {
+                            showToast('error', 'Falha ao reenviar ao Omie.')
+                          } finally {
+                            setReenviandoId(null)
+                          }
+                        }}
+                        disabled={reenviandoId === pedido.id}
+                        className="flex items-center gap-1 px-2.5 py-1 bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white text-[11px] font-medium rounded-lg transition-colors"
+                      >
+                        <ArrowPathIcon className={`h-3.5 w-3.5 ${reenviandoId === pedido.id ? 'animate-spin' : ''}`} />
+                        {reenviandoId === pedido.id ? 'Enviando...' : 'Reenviar ao Omie'}
+                      </button>
+                    )}
+                    {loggedUser.cargo === 'gerente' && (
+                      <button
+                        onClick={() => { setCancelEnvioPedido(pedido); setCancelEnvioAcao('devolver'); setCancelEnvioMotivo('') }}
+                        className="px-2.5 py-1 bg-white dark:bg-[#1C1C1E] border border-red-300 text-red-700 dark:text-red-400 text-[11px] font-medium rounded-lg hover:bg-red-50 transition-colors"
+                      >
+                        Cancelar envio
+                      </button>
+                    )}
+                  </div>
                 </div>
                 <p className="text-xs text-amber-800 mt-1 break-words">{pedido.omieErro}</p>
               </div>
@@ -716,6 +750,15 @@ export default function AprovacaoView({
             {params.ativo && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 flex-shrink-0" title="Auto-aprovação ativa" />}
           </button>
         </div>
+        {activeTab !== 'parametros' && (
+          <input
+            type="text"
+            value={busca}
+            onChange={e => setBusca(e.target.value)}
+            placeholder="Buscar cliente, CNPJ, nº pedido ou Omie…"
+            className="px-3 py-1.5 border border-black/[0.09] dark:border-white/[0.12] bg-white dark:bg-[#1C1C1E] rounded-lg text-xs font-medium text-gray-700 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-primary-500/25 w-64"
+          />
+        )}
         {activeTab !== 'parametros' && (
           <select
             value={filtroVendedor}
@@ -1040,6 +1083,76 @@ export default function AprovacaoView({
             </div>
           )}
         </>
+      )}
+
+      {/* Item B.2: modal Cancelar envio (devolver ao vendedor ou cancelar pedido) */}
+      {cancelEnvioPedido && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => !cancelEnvioLoading && setCancelEnvioPedido(null)}>
+          <div className="bg-white dark:bg-[#1C1C1E] rounded-2xl shadow-2xl w-full max-w-md p-5" onClick={e => e.stopPropagation()}>
+            <h3 className="text-sm font-bold text-gray-900 dark:text-white">Cancelar envio — {cancelEnvioPedido.numero}</h3>
+            <p className="text-xs text-gray-500 mt-1">O pedido sai da contagem de falhas do Omie. Escolha o destino:</p>
+            <div className="mt-3 space-y-2">
+              <label className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition-colors ${cancelEnvioAcao === 'devolver' ? 'border-amber-400 bg-amber-50/60 dark:bg-amber-500/10' : 'border-gray-200 dark:border-white/10'}`}>
+                <input type="radio" checked={cancelEnvioAcao === 'devolver'} onChange={() => setCancelEnvioAcao('devolver')} className="mt-0.5" />
+                <span>
+                  <span className="block text-xs font-semibold text-gray-900 dark:text-white">Devolver ao vendedor para corrigir</span>
+                  <span className="block text-[11px] text-gray-500 mt-0.5">O pedido volta como recusado. O vendedor edita e reenvia o MESMO pedido, sem duplicar.</span>
+                </span>
+              </label>
+              <label className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition-colors ${cancelEnvioAcao === 'cancelar' ? 'border-red-400 bg-red-50/60 dark:bg-red-500/10' : 'border-gray-200 dark:border-white/10'}`}>
+                <input type="radio" checked={cancelEnvioAcao === 'cancelar'} onChange={() => setCancelEnvioAcao('cancelar')} className="mt-0.5" />
+                <span>
+                  <span className="block text-xs font-semibold text-gray-900 dark:text-white">Cancelar pedido</span>
+                  <span className="block text-[11px] text-gray-500 mt-0.5">Status "Cancelado". Não volta para o vendedor, não mexe no card do funil nem gera tarefa.</span>
+                </span>
+              </label>
+            </div>
+            <textarea
+              value={cancelEnvioMotivo}
+              onChange={e => setCancelEnvioMotivo(e.target.value)}
+              placeholder="Motivo (obrigatório)"
+              rows={2}
+              className="mt-3 w-full px-3 py-2 border border-black/[0.09] dark:border-white/[0.12] bg-white dark:bg-[#2C2C2E] rounded-lg text-xs text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500/25 resize-none"
+            />
+            <div className="mt-4 flex justify-end gap-2">
+              <button
+                onClick={() => setCancelEnvioPedido(null)}
+                disabled={cancelEnvioLoading}
+                className="px-3.5 py-1.5 text-xs font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 rounded-lg transition-colors"
+              >
+                Voltar
+              </button>
+              <button
+                disabled={cancelEnvioLoading || !cancelEnvioMotivo.trim()}
+                onClick={async () => {
+                  setCancelEnvioLoading(true)
+                  try {
+                    const { authFetch, BOT_URL } = await import('../../lib/botApi')
+                    const res = await authFetch(`${BOT_URL}/api/pedidos/${cancelEnvioPedido.id}/cancelar-envio`, {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ acao: cancelEnvioAcao, motivo: cancelEnvioMotivo.trim() }),
+                    })
+                    const json = await res.json()
+                    if (!json?.success) throw new Error(json?.error || 'Falha ao cancelar envio')
+                    showToast('success', cancelEnvioAcao === 'cancelar'
+                      ? `Pedido ${cancelEnvioPedido.numero} cancelado.`
+                      : `Pedido ${cancelEnvioPedido.numero} devolvido ao vendedor.`)
+                    window.location.reload()
+                  } catch (err: any) {
+                    showToast('error', err?.message || 'Falha ao cancelar envio.')
+                  } finally {
+                    setCancelEnvioLoading(false)
+                    setCancelEnvioPedido(null)
+                  }
+                }}
+                className="px-3.5 py-1.5 bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white text-xs font-semibold rounded-lg transition-colors"
+              >
+                {cancelEnvioLoading ? 'Processando…' : cancelEnvioAcao === 'cancelar' ? 'Cancelar pedido' : 'Devolver ao vendedor'}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {/* Painel de parâmetros Omie (pedido integrado) */}

@@ -1,0 +1,1192 @@
+[
+  {
+    "numero": "PED-718132",
+    "data": "2026-07-15T19:45:18.132Z",
+    "cliente": "JOANA ELODIA DE MAGALHAES",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "bonificacao",
+    "valor": "0.5",
+    "kg": "5",
+    "erro": "Pedido 171 já foi enviado ao Omie (código: 9682429697)"
+  },
+  {
+    "numero": "PED-508412",
+    "data": "2026-07-16T14:35:08.412Z",
+    "cliente": "PARAISO DOS SORVETES INDUSTRIA E COMERCIO DE ALIMENTOS LTDA",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "bonificacao",
+    "valor": "0.4",
+    "kg": "4",
+    "erro": "Pedido 172 já foi enviado ao Omie (código: 9682863403)"
+  },
+  {
+    "numero": "PED-899463",
+    "data": "2026-07-16T18:51:39.463Z",
+    "cliente": "J D A ROCHA SERENA SORVETES",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "venda",
+    "valor": "5012.5",
+    "kg": "250",
+    "erro": "Pedido 176 já foi enviado ao Omie (código: 9682863379)"
+  },
+  {
+    "numero": "PED-341708",
+    "data": "2026-07-21T22:02:21.708Z",
+    "cliente": "FAUSTINIANO JONAS CARDOSO LOPES",
+    "vendedor": "Antônio Ferreira",
+    "tipo": "bonificacao",
+    "valor": "4",
+    "kg": "4",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 09208153000101 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-998619",
+    "data": "2026-07-21T22:13:18.619Z",
+    "cliente": "HIPER MERCADO CORACAO LTDA",
+    "vendedor": "Antônio Ferreira",
+    "tipo": "bonificacao",
+    "valor": "0",
+    "kg": "3",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 26390676000203 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-460634",
+    "data": "2026-07-21T22:21:00.634Z",
+    "cliente": "COMERCIAL DE ALIMENTOS UNIAO - MERCFRUT LTDA",
+    "vendedor": "Antônio Ferreira",
+    "tipo": "bonificacao",
+    "valor": "0.3",
+    "kg": "3",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 07900464000101 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-931046",
+    "data": "2026-07-22T15:08:51.046Z",
+    "cliente": "GRUPO THE BEST FRANCHISING LTDA",
+    "vendedor": "Eridiane Couto",
+    "tipo": "bonificacao",
+    "valor": "0.2",
+    "kg": "2",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 28967949000184 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-953117",
+    "data": "2026-07-22T18:45:53.117Z",
+    "cliente": "ADELZI ALVES DA SILVA NUNES",
+    "vendedor": "Antônio Ferreira",
+    "tipo": "bonificacao",
+    "valor": "0",
+    "kg": "3",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 13900242000183 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-542420",
+    "data": "2026-07-22T18:55:42.421Z",
+    "cliente": "RITA ALINE SOUZA LIMA LTDA",
+    "vendedor": "Antônio Ferreira",
+    "tipo": "bonificacao",
+    "valor": "0",
+    "kg": "3",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 61940393000108 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-176442",
+    "data": "2026-07-22T19:22:56.442Z",
+    "cliente": "MACIA ALENCAR SOUSA",
+    "vendedor": "Antônio Ferreira",
+    "tipo": "bonificacao",
+    "valor": "0",
+    "kg": "3",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 01714019000162 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-049351",
+    "data": "2026-07-22T19:37:29.352Z",
+    "cliente": "JOSE MENDES FILHO DE PRESIDENTE DUTRA",
+    "vendedor": "Antônio Ferreira",
+    "tipo": "bonificacao",
+    "valor": "0",
+    "kg": "3",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 73999005000143 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-407475",
+    "data": "2026-07-23T02:40:07.475Z",
+    "cliente": "JACKSON DE SOUSA SILVA",
+    "vendedor": "Rafael",
+    "tipo": "bonificacao",
+    "valor": "3.05",
+    "kg": "31",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 26649740000147 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-112981",
+    "data": "2026-07-23T02:51:52.981Z",
+    "cliente": "R M GARCIA REPRESENTACOES LTDA",
+    "vendedor": "Rafael",
+    "tipo": "bonificacao",
+    "valor": "5.78",
+    "kg": "57",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 54012496000142 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-630814",
+    "data": "2026-07-23T03:00:30.814Z",
+    "cliente": "JEFERSON FREITAS DE MELO ",
+    "vendedor": "Rafael",
+    "tipo": "bonificacao",
+    "valor": "3.1",
+    "kg": "31",
+    "erro": "Cliente 22710 (JEFERSON FREITAS DE MELO ) não tem CNPJ. Cadastre o CNPJ primeiro."
+  },
+  {
+    "numero": "PED-068635",
+    "data": "2026-07-23T03:07:48.635Z",
+    "cliente": "MARCELO DE SOUZA FERNANDES",
+    "vendedor": "Rafael",
+    "tipo": "bonificacao",
+    "valor": "5.5",
+    "kg": "57",
+    "erro": "Cliente 22711 (MARCELO DE SOUZA FERNANDES) não tem CNPJ. Cadastre o CNPJ primeiro."
+  },
+  {
+    "numero": "PED-566238",
+    "data": "2026-07-23T03:16:06.238Z",
+    "cliente": "C. V. E. REPRESENTACOES E COMERCIO LTDA",
+    "vendedor": "Rafael",
+    "tipo": "bonificacao",
+    "valor": "3.7",
+    "kg": "37",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 17102695000115 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-522208",
+    "data": "2026-07-23T18:32:02.208Z",
+    "cliente": "CINDERELA SORVETES LTDA",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "venda",
+    "valor": "2620",
+    "kg": "100",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 27379072000148 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-394498",
+    "data": "2026-07-24T11:09:54.498Z",
+    "cliente": "CANASTRA QUEIJO E MEL LTDA",
+    "vendedor": "Ursulla lopes",
+    "tipo": "venda",
+    "valor": "621.75",
+    "kg": "25",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 43562522000190 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-144292",
+    "data": "2026-07-29T13:19:04.292Z",
+    "cliente": "ATLANTICA ACAI LTDA",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "venda",
+    "valor": "2890.95",
+    "kg": "205",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 50105616000103 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-459972",
+    "data": "2026-07-29T18:07:39.972Z",
+    "cliente": "CAZARINE & BELLUZZO INDUSTRIA E COMERCIO DE DOCES LTDA",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "venda",
+    "valor": "13515",
+    "kg": "500",
+    "erro": "Cliente 22765 (CAZARINE & BELLUZZO INDUSTRIA E COMERCIO DE DOCES LTDA) não tem CNPJ. Cadastre o CNPJ primeiro."
+  },
+  {
+    "numero": "PED-032992",
+    "data": "2026-08-04T14:00:32.992Z",
+    "cliente": "Odair da Silva",
+    "vendedor": "Eridiane Couto",
+    "tipo": "venda",
+    "valor": "175",
+    "kg": "5",
+    "erro": "Cliente 22830 (Odair da Silva) não tem CNPJ. Cadastre o CNPJ primeiro."
+  },
+  {
+    "numero": "PED-118633",
+    "data": "2026-08-04T18:28:38.633Z",
+    "cliente": "THAMARA MARIANA DOS SANTOS 10829417605",
+    "vendedor": "Eridiane Couto",
+    "tipo": "venda",
+    "valor": "1006.2",
+    "kg": "60",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 40906701000109 no Omie: Omie ListarClientes: ERROR: Consumo redundante detectado. Aguarde 55 segundos para tentar novamente (REDUNDANT)."
+  },
+  {
+    "numero": "PED-838208",
+    "data": "2026-08-06T19:17:18.208Z",
+    "cliente": "LUNAR DISTRIBUIDORA LTDA",
+    "vendedor": "Vendas 05",
+    "tipo": "bonificacao",
+    "valor": "0.5",
+    "kg": "5",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 02904113000147 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-733173",
+    "data": "2026-08-07T17:45:33.173Z",
+    "cliente": "SILVANIA SILVEIRA SOARES 97999679615",
+    "vendedor": "Eridiane Couto",
+    "tipo": "venda",
+    "valor": "7605",
+    "kg": "500",
+    "erro": "Cliente 22849 (SILVANIA SILVEIRA SOARES 97999679615) não tem CNPJ. Cadastre o CNPJ primeiro."
+  },
+  {
+    "numero": "PED-473718",
+    "data": "2026-08-11T12:14:33.718Z",
+    "cliente": "AÇAI DIVINO SABOR  EIRELLI",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "venda",
+    "valor": "4098",
+    "kg": "200",
+    "erro": "Cliente 22855 (AÇAI DIVINO SABOR  EIRELLI) não tem CNPJ. Cadastre o CNPJ primeiro."
+  },
+  {
+    "numero": "PED-707222",
+    "data": "2026-08-12T14:41:47.222Z",
+    "cliente": "PICOLE DOM VERANNO LTDA",
+    "vendedor": "Eridiane Couto",
+    "tipo": "venda",
+    "valor": "4300",
+    "kg": "250",
+    "erro": "UF inválida ou não informada: \"\""
+  },
+  {
+    "numero": "PED-594046",
+    "data": "2026-08-12T19:06:34.046Z",
+    "cliente": "C G SANTANA DE OLIVEIRA FILHO",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "venda",
+    "valor": "12323.75",
+    "kg": "875",
+    "erro": "Omie IncluirPedido: ERROR: O produto [12300002] está inativo !(Id: 2071050289 / Integração: ) - Tag: [codigo_produto]"
+  },
+  {
+    "numero": "PED-237391",
+    "data": "2026-08-14T10:43:57.391Z",
+    "cliente": "SOULMUSCLE COMERCIO E INDUSTRIA LTDA",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "venda",
+    "valor": "5010",
+    "kg": "200",
+    "erro": "Cliente 22763 (SOULMUSCLE COMERCIO E INDUSTRIA LTDA) não tem CNPJ. Cadastre o CNPJ primeiro."
+  },
+  {
+    "numero": "PED-443017",
+    "data": "2026-08-19T14:57:23.017Z",
+    "cliente": "ALVIM ALVIM SORVETES LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "1.8",
+    "kg": "18",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 43305410000153 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-709244",
+    "data": "2026-08-24T17:31:49.244Z",
+    "cliente": "ACAI BH DISTRIBUIDORA E COMERCIO LTDA",
+    "vendedor": "Eridiane Couto",
+    "tipo": "bonificacao",
+    "valor": "0.1",
+    "kg": "1",
+    "erro": "Omie IncluirPedido: ERROR: Cliente está inativo ! - tag: [codigo_cliente]"
+  },
+  {
+    "numero": "PED-998451",
+    "data": "2026-08-24T17:36:38.451Z",
+    "cliente": "DNA AÇAÍ",
+    "vendedor": "Eridiane Couto",
+    "tipo": "bonificacao",
+    "valor": "0.1",
+    "kg": "1",
+    "erro": "Cliente 22498 (DNA AÇAÍ) não tem CNPJ. Cadastre o CNPJ primeiro."
+  },
+  {
+    "numero": "PED-157364",
+    "data": "2026-08-27T18:42:37.364Z",
+    "cliente": "JULIA & VITORIA ACAI, SORVETERIA E LANCHES LTDA",
+    "vendedor": "Eridiane Couto",
+    "tipo": "bonificacao",
+    "valor": "0.1",
+    "kg": "1",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 28957859000102 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-519455",
+    "data": "2026-09-02T22:18:39.455Z",
+    "cliente": "S.O.S EMBALAGENS LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.2",
+    "kg": "2",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 50070968000162 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-852052",
+    "data": "2026-09-03T11:10:52.052Z",
+    "cliente": "S.O.S EMBALAGENS LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.1",
+    "kg": "1",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 50070968000162 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-164795",
+    "data": "2026-09-03T11:49:24.795Z",
+    "cliente": "FABRICA DE PICOLES ESPUMONE LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "1.1",
+    "kg": "11",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 25123159000124 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-346906",
+    "data": "2026-09-03T11:52:26.906Z",
+    "cliente": "EDMO MARTINS MAIA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.4",
+    "kg": "4",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 07824762000151 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-267553",
+    "data": "2026-09-03T12:07:47.553Z",
+    "cliente": "VALDIRENE CARLA LOPES DE FREITAS ROCHA LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.7",
+    "kg": "7",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 24337295000154 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-061296",
+    "data": "2026-09-03T12:37:41.296Z",
+    "cliente": "PROGRESSO ALIMENTOS E SORVETES LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.1",
+    "kg": "1",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 23248503000186 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-294800",
+    "data": "2026-09-03T12:41:34.801Z",
+    "cliente": "PROGRESSO ALIMENTOS E SORVETES LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.1",
+    "kg": "1",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 23248503000186 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-808302",
+    "data": "2026-09-03T13:40:08.302Z",
+    "cliente": "LIFE MORANGUINHO LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.2",
+    "kg": "2",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 23342682000116 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-022742",
+    "data": "2026-09-03T13:43:42.742Z",
+    "cliente": "CLAUDIO MOREIRA DOS ANJOS",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.4",
+    "kg": "4",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 50773212000180 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-248591",
+    "data": "2026-09-03T13:47:28.591Z",
+    "cliente": "KAIKO SORVETES LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.3",
+    "kg": "3",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 33266637000183 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-682636",
+    "data": "2026-09-03T14:11:22.636Z",
+    "cliente": "IRMAOS HENDGES COMERCIO DE ALIMENTOS LTDA",
+    "vendedor": "Vendas 05",
+    "tipo": "bonificacao",
+    "valor": "0.5",
+    "kg": "5",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 15068421000121 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-579248",
+    "data": "2026-09-03T15:32:59.248Z",
+    "cliente": "MARCOS DA SILVA COSTA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.2",
+    "kg": "2",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 11206796000150 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-752140",
+    "data": "2026-09-03T16:59:12.140Z",
+    "cliente": "SORVETERIA GOELA GELADA LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.1",
+    "kg": "1",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 08472675000145 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-579885",
+    "data": "2026-09-03T17:29:39.885Z",
+    "cliente": "SORVETES LA CREMER LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.2",
+    "kg": "2",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 43688501000115 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-229899",
+    "data": "2026-09-03T17:57:09.899Z",
+    "cliente": "SOCIEDADE COMERCIAL FERREIRA E BARBOSA LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.2",
+    "kg": "2",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 65316976000113 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-910690",
+    "data": "2026-09-03T19:48:30.690Z",
+    "cliente": "47.029.492 WANDELISON ALVES DE SOUZA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.6",
+    "kg": "6",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 47029492000101 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-523164",
+    "data": "2026-09-03T20:32:03.164Z",
+    "cliente": "CANADENSE INDUSTRIA DE ALIMENTOS LTDA",
+    "vendedor": "Vendas 05",
+    "tipo": "bonificacao",
+    "valor": "0.3",
+    "kg": "3",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 08868725000108 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-091910",
+    "data": "2026-09-10T23:31:31.910Z",
+    "cliente": "JAPAN REPRESENTACOES COMERCIAIS LTDA",
+    "vendedor": "Vendas 05",
+    "tipo": "bonificacao",
+    "valor": "0.3",
+    "kg": "3",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 03977604000180 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-386966",
+    "data": "2026-09-10T23:53:06.966Z",
+    "cliente": "LIMA & BULLA LTDA",
+    "vendedor": "Vendas 05",
+    "tipo": "bonificacao",
+    "valor": "0.3",
+    "kg": "3",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 03640054000100 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-351497",
+    "data": "2026-09-11T12:22:31.497Z",
+    "cliente": "P S DISTRIBUIDORA LTDA",
+    "vendedor": "Vendas 05",
+    "tipo": "bonificacao",
+    "valor": "0.1",
+    "kg": "1",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 54675836000115 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-775359",
+    "data": "2026-09-14T16:52:55.359Z",
+    "cliente": "CALOR VERAO SORVETES LTDA",
+    "vendedor": "Vendas 05",
+    "tipo": "bonificacao",
+    "valor": "0.3",
+    "kg": "3",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 04011262000102 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-522176",
+    "data": "2026-09-14T22:38:42.176Z",
+    "cliente": "MSD COMERCIO DE ALIMENTOS LTDA",
+    "vendedor": "Vendas 05",
+    "tipo": "bonificacao",
+    "valor": "0.3",
+    "kg": "3",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 10466414000164 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-810089",
+    "data": "2026-09-15T21:46:50.090Z",
+    "cliente": "ROCA DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
+    "vendedor": "Vendas 05",
+    "tipo": "bonificacao",
+    "valor": "0.1",
+    "kg": "1",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 46118949000191 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-972812",
+    "data": "2026-09-16T01:42:52.812Z",
+    "cliente": "SORVETERIA KI-SABOR VARGEM GRANDE LTDA",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "bonificacao",
+    "valor": "0.3",
+    "kg": "3",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 52891836000127 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-365045",
+    "data": "2026-09-16T01:49:25.045Z",
+    "cliente": "SIRLEI PINHEIRO JACOMEL VAZ",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "bonificacao",
+    "valor": "0.8",
+    "kg": "8",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 01446709000188 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-614120",
+    "data": "2026-09-16T01:53:34.120Z",
+    "cliente": "DOVO PICOLES E SORVETES LTDA",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "bonificacao",
+    "valor": "0.2",
+    "kg": "2",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 22376963000127 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-886788",
+    "data": "2026-09-16T01:58:06.789Z",
+    "cliente": "SORVETES GLORIA LTDA",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "bonificacao",
+    "valor": "0.2",
+    "kg": "2",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 47805349000164 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-095826",
+    "data": "2026-09-16T02:01:35.827Z",
+    "cliente": "DAIANE CAMPOS RODRIGUES LTDA",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "bonificacao",
+    "valor": "0.4",
+    "kg": "4",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 33786181000182 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-269809",
+    "data": "2026-09-16T02:04:29.810Z",
+    "cliente": "SORVETERIA GELLIN LTDA",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "bonificacao",
+    "valor": "0.5",
+    "kg": "5",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 07769046000119 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-401345",
+    "data": "2026-09-16T02:06:41.345Z",
+    "cliente": "ALESSANDRA & RICHARDE SORVETERIA LTDA",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "bonificacao",
+    "valor": "0.3",
+    "kg": "3",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 09647627000103 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-817086",
+    "data": "2026-09-16T12:13:37.086Z",
+    "cliente": "IZIDÓRIO DOS SANTOS MONGELO ",
+    "vendedor": "Bernardo Nery",
+    "tipo": "bonificacao",
+    "valor": "5",
+    "kg": "50",
+    "erro": "Cliente 23363 (IZIDÓRIO DOS SANTOS MONGELO ) não tem CNPJ. Cadastre o CNPJ primeiro."
+  },
+  {
+    "numero": "PED-062444",
+    "data": "2026-09-16T18:07:42.444Z",
+    "cliente": "PICOLE DOM VERANNO LTDA",
+    "vendedor": "Eridiane Couto",
+    "tipo": "venda",
+    "valor": "4300",
+    "kg": "250",
+    "erro": "UF inválida ou não informada: \"\""
+  },
+  {
+    "numero": "PED-750161",
+    "data": "2026-09-16T22:12:30.161Z",
+    "cliente": "LUCIA A. DA ROCHA NUNES SORVETERIA",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "bonificacao",
+    "valor": "0.2",
+    "kg": "2",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 16513968000151 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-323504",
+    "data": "2026-09-17T01:25:23.504Z",
+    "cliente": "SORVETERIA PAIAKAN LTDA",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "bonificacao",
+    "valor": "0.2",
+    "kg": "2",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 65951302000190 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-010003",
+    "data": "2026-09-17T01:36:50.003Z",
+    "cliente": "SORVETES ELIGEL LTDA",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "bonificacao",
+    "valor": "0.4",
+    "kg": "4",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 01764672000136 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-139101",
+    "data": "2026-09-17T01:38:59.101Z",
+    "cliente": "MANANCIAL SORVETERIA LTDA",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "bonificacao",
+    "valor": "0.3",
+    "kg": "3",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 55206796000125 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-276657",
+    "data": "2026-09-17T01:41:16.657Z",
+    "cliente": "JANER FERNANDO DE PINHO",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "bonificacao",
+    "valor": "0.5",
+    "kg": "5",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 71508535000116 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-075744",
+    "data": "2026-09-17T14:24:35.744Z",
+    "cliente": "SORVETERIA FLOCOS DE NEVE LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "1.2",
+    "kg": "12",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 12100611000190 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-366376",
+    "data": "2026-09-17T14:29:26.376Z",
+    "cliente": "JOAO BATISTA TORMIM DA SILVA 09273897622",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.4",
+    "kg": "4",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 13373658000190 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-438672",
+    "data": "2026-09-17T14:30:38.672Z",
+    "cliente": "VOVO SORVETES LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.6",
+    "kg": "6",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 30756072000124 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-499032",
+    "data": "2026-09-17T14:31:39.032Z",
+    "cliente": "JABES BERNARDES DE OLIVEIRA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.1",
+    "kg": "1",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 86651783000199 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-563240",
+    "data": "2026-09-17T14:32:43.240Z",
+    "cliente": "JOAO ALVES FERREIRA SORVETERIA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.1",
+    "kg": "1",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 16829498000130 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-668167",
+    "data": "2026-09-17T14:34:28.167Z",
+    "cliente": "OZORIO ROBERTO DE QUEIROZ",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.2",
+    "kg": "2",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 17000157000110 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-722879",
+    "data": "2026-09-17T14:35:22.879Z",
+    "cliente": "FIUZA E FIUZA LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.5",
+    "kg": "5",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 00431506000155 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-799480",
+    "data": "2026-09-17T14:36:39.480Z",
+    "cliente": "MEGA SORVETES ITURAMA LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.3",
+    "kg": "3",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 53396668000247 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-861208",
+    "data": "2026-09-17T14:37:41.208Z",
+    "cliente": "VINICIUS ALVES VENANCIO 07779376621",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.3",
+    "kg": "3",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 45056832000168 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-901384",
+    "data": "2026-09-17T14:38:21.384Z",
+    "cliente": "GELO KI DOCURA LAMOUNIER MARTINS LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.1",
+    "kg": "1",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 20463045000290 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-962104",
+    "data": "2026-09-17T14:39:22.104Z",
+    "cliente": "DOCE MANIA SORVETES E ACAI LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.4",
+    "kg": "4",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 44530001000113 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-026392",
+    "data": "2026-09-17T14:40:26.392Z",
+    "cliente": "WNJ SORVETES LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.4",
+    "kg": "4",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 53709201000129 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-120264",
+    "data": "2026-09-17T14:42:00.264Z",
+    "cliente": "SORVETERIA TACA DE OURO LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.4",
+    "kg": "4",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 18424994000139 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-269200",
+    "data": "2026-09-17T14:44:29.201Z",
+    "cliente": "SORVETERIA COPA DE OURO LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.4",
+    "kg": "4",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 13865168000101 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-432825",
+    "data": "2026-09-17T14:47:12.825Z",
+    "cliente": "MACA VERDE SORVETES LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.9",
+    "kg": "9",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 63603270000107 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-511015",
+    "data": "2026-09-17T14:48:31.015Z",
+    "cliente": "J&L INDUSTRIA E COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.3",
+    "kg": "3",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 26398524000176 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-773136",
+    "data": "2026-09-17T14:52:53.136Z",
+    "cliente": "BELLINI COMERCIO E CONSULTORIA LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.3",
+    "kg": "3",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 51400194000153 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-811232",
+    "data": "2026-09-17T14:53:31.232Z",
+    "cliente": "VALDOMIRO DAVID CAETANO 30660149168",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.4",
+    "kg": "4",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 16734249000160 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-864537",
+    "data": "2026-09-17T14:54:24.537Z",
+    "cliente": "SORVETES VITORIA MONTE CARMELO LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.4",
+    "kg": "4",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 19183657000160 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-949752",
+    "data": "2026-09-17T14:55:49.752Z",
+    "cliente": "SORVETERIA E ACAITERIA TROPICAL LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.4",
+    "kg": "4",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 38385127000149 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-017320",
+    "data": "2026-09-17T14:56:57.320Z",
+    "cliente": "SORVETERIA CHANTILLY DE FRUTAL LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.3",
+    "kg": "3",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 11239742000190 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-797468",
+    "data": "2026-09-17T16:16:37.468Z",
+    "cliente": "FRUTOS DO BOSQUE SORVETES LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.4",
+    "kg": "4",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 29568674000179 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-885123",
+    "data": "2026-09-17T16:18:05.123Z",
+    "cliente": "CREMIATTA SORVETES LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.7",
+    "kg": "7",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 09674927000181 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-028147",
+    "data": "2026-09-17T16:20:28.147Z",
+    "cliente": "SORVETE E CIA ROMARIA LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.1",
+    "kg": "1",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 63846512000193 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-531985",
+    "data": "2026-09-18T18:35:31.985Z",
+    "cliente": "JOAO PEDRO SANTANA RIBEIRO",
+    "vendedor": "Vendas 05",
+    "tipo": "bonificacao",
+    "valor": "1.2",
+    "kg": "12",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 11079528000114 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-777053",
+    "data": "2026-09-23T13:06:17.053Z",
+    "cliente": "FRIOBOM SORVETES LTDA",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "bonificacao",
+    "valor": "0.3",
+    "kg": "3",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 23200128000102 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-941211",
+    "data": "2026-09-23T13:09:01.211Z",
+    "cliente": "NEVASCA DO VALE LTDA",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "bonificacao",
+    "valor": "0.2",
+    "kg": "2",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 28276318000119 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-130887",
+    "data": "2026-09-23T13:12:10.888Z",
+    "cliente": "SORVFRUTAS INDUSTRIA E COMERCIO DE SORVETES LTDA",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "bonificacao",
+    "valor": "0.3",
+    "kg": "3",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 19387986000122 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-241788",
+    "data": "2026-09-23T13:14:01.788Z",
+    "cliente": "SORVILLA SANTANA DO PARAISO LTDA",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "bonificacao",
+    "valor": "0.4",
+    "kg": "4",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 64369828000102 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-411199",
+    "data": "2026-09-23T13:16:51.199Z",
+    "cliente": "MINAS FRUIT FOOD SERVICE LTDA",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "bonificacao",
+    "valor": "0.1",
+    "kg": "1",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 39448671000236 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-074126",
+    "data": "2026-09-23T14:01:14.126Z",
+    "cliente": "DELICIUS INDUSTRIA DE ALIMENTOS LTDA",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "bonificacao",
+    "valor": "0.5",
+    "kg": "5",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 07737933000105 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-835583",
+    "data": "2026-09-24T01:20:35.583Z",
+    "cliente": "ARITA SORVETES & ACAI LTDA",
+    "vendedor": "Glayvson Timoteo",
+    "tipo": "bonificacao",
+    "valor": "0.1",
+    "kg": "1",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 00645361000195 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-961892",
+    "data": "2026-09-24T16:39:21.892Z",
+    "cliente": "ALS COMERCIO ATACADISTA VAREJISTA DE ALIMENTOS E EMBALAGENS LTDA",
+    "vendedor": "Glayvson Timoteo",
+    "tipo": "bonificacao",
+    "valor": "0.3",
+    "kg": "3",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 44389167000161 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-828993",
+    "data": "2026-09-28T17:00:28.993Z",
+    "cliente": "AÇAI DIVINO SABOR  EIRELLI",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "venda",
+    "valor": "2510",
+    "kg": "125",
+    "erro": "Cliente 22857 (AÇAI DIVINO SABOR  EIRELLI) não tem CNPJ. Cadastre o CNPJ primeiro."
+  },
+  {
+    "numero": "PED-313202",
+    "data": "2026-09-29T16:28:33.202Z",
+    "cliente": "DISTRIPANI COMERCIO DE ALIMENTOS LTDA",
+    "vendedor": "Eridiane Couto",
+    "tipo": "venda",
+    "valor": "12431.25",
+    "kg": "625",
+    "erro": "Cliente 23490 (DISTRIPANI COMERCIO DE ALIMENTOS LTDA) não tem CNPJ. Cadastre o CNPJ primeiro."
+  },
+  {
+    "numero": "PED-380599",
+    "data": "2026-10-01T12:23:00.599Z",
+    "cliente": "KERO MAIS SORVETES LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.9",
+    "kg": "9",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 11211070000105 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-325912",
+    "data": "2026-10-01T13:12:05.912Z",
+    "cliente": "TOLEDO & PIRES SORVETES LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.2",
+    "kg": "2",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 15866375000106 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-028246",
+    "data": "2026-10-01T13:23:48.246Z",
+    "cliente": "SORVETES CASCATA LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.3",
+    "kg": "3",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 16964611000190 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-853231",
+    "data": "2026-10-01T14:44:13.231Z",
+    "cliente": "M. NAVES ARAUJO - FROZEN FRUIT YOGURTERIA & ACAI",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.3",
+    "kg": "3",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 20316189000133 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-338815",
+    "data": "2026-10-01T19:18:58.815Z",
+    "cliente": "IMPERIO PICOLES E SORVETES LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.4",
+    "kg": "4",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 55749863000158 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-227158",
+    "data": "2026-10-01T19:33:47.158Z",
+    "cliente": "GLEIDES MESQUITA DE ANDRADE PRADO",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.2",
+    "kg": "2",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 07260742000103 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-101191",
+    "data": "2026-10-01T19:48:21.191Z",
+    "cliente": "PAULA FERNANDA LINO MENDONCA ",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.1",
+    "kg": "1",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 39242761000195 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-823903",
+    "data": "2026-10-01T20:17:03.903Z",
+    "cliente": "LAURA FUZINAGA PEREIRA OLIVEIRA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.2",
+    "kg": "2",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 21323519000180 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-136878",
+    "data": "2026-10-06T15:55:36.878Z",
+    "cliente": "FABRICA TROPICAL SORVETES LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "1.6",
+    "kg": "16",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 01466793000100 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-021892",
+    "data": "2026-10-07T10:30:21.892Z",
+    "cliente": "NILO SERGIO COSTA VOANA",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "venda",
+    "valor": "1487",
+    "kg": "100",
+    "erro": "Cliente 23577 (NILO SERGIO COSTA VOANA) não tem CNPJ. Cadastre o CNPJ primeiro."
+  },
+  {
+    "numero": "PED-453717",
+    "data": "2026-10-15T12:14:13.717Z",
+    "cliente": "E&R COMERCIO E SERVICOS LTDA",
+    "vendedor": "Izidório dos Santos",
+    "tipo": "bonificacao",
+    "valor": "0.1",
+    "kg": "1",
+    "erro": "Não foi possível consultar o cliente pelo CNPJ 04304361000182 no Omie: Omie ListarClientes: ERROR: Não existem registros para a página [1]!"
+  },
+  {
+    "numero": "PED-854143",
+    "data": "2026-10-15T17:20:54.143Z",
+    "cliente": "SORVETERIA SIMOES LTDA",
+    "vendedor": "Wiliam Rodrigues",
+    "tipo": "venda",
+    "valor": "4087.5",
+    "kg": "250",
+    "erro": "Cliente 22741 (SORVETERIA SIMOES LTDA) não tem CNPJ. Cadastre o CNPJ primeiro."
+  },
+  {
+    "numero": "PED-079667",
+    "data": "2026-10-27T12:27:59.667Z",
+    "cliente": "SUMMERLAND INDUSTRIA E COMERCIO LTDA",
+    "vendedor": "Eridiane Couto",
+    "tipo": "venda",
+    "valor": "2117.75",
+    "kg": "125",
+    "erro": "Pedido 910 já foi enviado ao Omie (código: 9731794007)"
+  },
+  {
+    "numero": "PED-308083",
+    "data": "2026-10-29T22:01:48.083Z",
+    "cliente": "ERLAN S/A - EM RECUPERACAO JUDICIAL EM RECUPERACAO JUDICIAL",
+    "vendedor": "Flavia Batista",
+    "tipo": "venda",
+    "valor": "3885",
+    "kg": "150",
+    "erro": "Cliente 23973 (ERLAN S/A - EM RECUPERACAO JUDICIAL EM RECUPERACAO JUDICIAL) não tem CNPJ nem CPF. Cadastre um documento primeiro."
+  },
+  {
+    "numero": "PED-830249",
+    "data": "2026-11-05T20:17:10.249Z",
+    "cliente": "BASTO MESQUITA DISTRIBUICAO E LOGISTICA LTDA",
+    "vendedor": "Bernardo Nery",
+    "tipo": "venda",
+    "valor": "154280",
+    "kg": "7000",
+    "erro": "Pedido 990 já foi enviado ao Omie (código: 9735181879)"
+  }
+]

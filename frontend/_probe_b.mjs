@@ -1,0 +1,27 @@
+import { chromium } from 'playwright'
+const browser = await chromium.launch({ headless: true })
+const page = await browser.newPage({ viewport: { width: 1365, height: 900 } })
+await page.goto('https://crm-grupomfparis.netlify.app', { waitUntil: 'networkidle', timeout: 60000 })
+await page.locator('input[type=email]').fill('rafael@mfparis.com.br')
+await page.locator('input[type=password]').fill('MFParis2024!')
+await page.getByRole('button', { name: 'Entrar' }).click()
+await page.waitForTimeout(9000)
+const crmBtn = page.locator('text=/^CRM/').first()
+if (await crmBtn.count()) { await crmBtn.click().catch(() => {}); await page.waitForTimeout(5000) }
+await page.evaluate(() => { const el = [...document.querySelectorAll('span,button,a')].find(e => e.innerText?.trim() === 'Clientes'); el?.click() })
+await page.waitForTimeout(5000)
+// abrir primeiro cliente
+await page.locator('text=JANNY ACAITERIA').first().click({ force: true }).catch(() => {})
+await page.waitForTimeout(5000)
+// abrir edicao de cadastro
+await page.waitForTimeout(2000)
+await page.evaluate(() => { const el = [...document.querySelectorAll('button')].find(e => /^\s*Editar\s*$/i.test(e.innerText || '') || /Editar cadastro/i.test(e.innerText || '')); el?.click() })
+await page.waitForTimeout(3000)
+const html = await page.locator('body').innerHTML()
+console.log('B - input email comprador:', /contatoComprasEmail|E-mail do comprador/i.test(html))
+console.log('B - input email financeiro:', /contatoFinanceiroEmail|E-mail do financeiro/i.test(html))
+console.log('B - campo setor compras ainda existe (deve ser false):', /contatoComprasSetor/.test(html))
+const txt = await page.locator('body').innerText()
+console.log('B - titulos:', /Contato comprador/i.test(txt), /Contato financeiro/i.test(txt))
+await page.screenshot({ path: '_probe_b.png' })
+await browser.close()

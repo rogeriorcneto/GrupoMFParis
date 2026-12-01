@@ -120,8 +120,8 @@ describe('mapFormaPagamentoToCodigoParcelaOmie', () => {
     expect((await mapFormaPagamentoToCodigoParcelaOmie('28 dias', CREDS)).codigo).toBe('P028')
     // full array match 30/60/90
     expect((await mapFormaPagamentoToCodigoParcelaOmie('30/60/90', CREDS)).codigo).toBe('P306090')
-    // no match -> 999
-    expect((await mapFormaPagamentoToCodigoParcelaOmie('999 bizarro', CREDS)).usarListaParcelas).toBe(true)
+    // no match -> erro bloqueante (item B.5b: pedido não é enviado)
+    await expect(mapFormaPagamentoToCodigoParcelaOmie('999 bizarro', CREDS)).rejects.toThrow('não cadastrada no Omie')
   })
 })
 

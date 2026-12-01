@@ -481,7 +481,7 @@ export interface Pedido {
   vendedorId: number
   itens: ItemPedido[]
   observacoes: string
-  status: 'rascunho' | 'enviado' | 'confirmado' | 'cancelado' | 'cancelamento_solicitado'
+  status: 'rascunho' | 'enviado' | 'confirmado' | 'cancelado' | 'cancelamento_solicitado' | 'recusado'
   dataCriacao: string
   dataEnvio?: string
   dataAprovacao?: string

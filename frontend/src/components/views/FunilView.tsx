@@ -763,7 +763,6 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
     }
   }
 
-  const alertCount = useMemo(() => clientesFiltrados.filter(c => getCardUrgencia(c) !== 'normal').length, [clientesFiltrados])
 
   // Mobile: descobre qual coluna está centralizada no scroll horizontal
   const handleKanbanScroll = () => {
@@ -818,12 +817,7 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
             <p className="text-sm font-semibold text-gray-900 dark:text-gray-100 leading-none mt-0.5 tabular-nums">{tempoMedio} dias</p>
           </div>
         </div>
-        {alertCount > 0 && (
-          <div className="flex items-center gap-1.5 bg-red-50/90 dark:bg-red-500/10 border border-red-200/80 dark:border-red-500/25 rounded-xl px-3.5 py-2 ml-auto">
-            <ExclamationTriangleIcon className="h-4 w-4 text-red-600 dark:text-red-400" />
-            <span className="text-xs font-semibold text-red-700 dark:text-red-300 tabular-nums">{alertCount} vencendo</span>
-          </div>
-        )}
+
       </div>
 
       {/* Toolbar */}
@@ -1121,15 +1115,27 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
                           }
 
                           const proposta = historico[0]
+                          // Item C.6a (lote 30/11): o selo acompanha o status real do pedido —
+                          // recusado vira selo vermelho "Recusado" com o motivo; "Aguardando aprovação"
+                          // só enquanto o pedido estiver de fato na fila (enviado).
+                          const pedidoRecente = infoPedidoCard?.latest
+                          const pedidoRecusado = pedidoRecente?.status === 'recusado'
+                          const pedidoNaFila = pedidoRecente?.status === 'enviado'
                           return (
                             <div className="mt-2 p-2 bg-[#F5F5F7] dark:bg-[#2C2C30] rounded-lg border border-black/[0.05] dark:border-white/[0.06] space-y-1">
                               <div className="flex items-center gap-1.5 flex-wrap">
                                 <span className="inline-flex items-center px-1.5 py-0.5 text-[9px] font-semibold rounded-md bg-indigo-100 text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-200">
                                   PROPOSTA
                                 </span>
-                                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[9px] font-semibold rounded-md bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
-                                  <ClockIcon className="h-3 w-3" /> Aguardando aprovação
-                                </span>
+                                {pedidoRecusado ? (
+                                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[9px] font-semibold rounded-md bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-300" title={pedidoRecente?.motivoRecusa ? `Motivo: ${pedidoRecente.motivoRecusa}` : 'Pedido recusado na aprovação'}>
+                                    <XCircleIcon className="h-3 w-3" /> Recusado{pedidoRecente?.motivoRecusa ? ` — ${pedidoRecente.motivoRecusa}` : ''}
+                                  </span>
+                                ) : pedidoNaFila ? (
+                                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[9px] font-semibold rounded-md bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+                                    <ClockIcon className="h-3 w-3" /> Aguardando aprovação
+                                  </span>
+                                ) : null}
                               </div>
                               <p className="text-[13px] font-bold text-gray-900 dark:text-gray-100 tracking-tight tabular-nums">#{proposta.numero}</p>
                               {proposta.itens && proposta.itens.length > 0 && (
@@ -1251,12 +1257,6 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
                           )
                         })()}
                         {nextAction && cliente.etapa !== 'follow_up' && cliente.etapa !== 'arquivado' && <p className={`text-[10px] font-medium mt-1.5 leading-snug ${nextAction.color}`}>{nextAction.text}</p>}
-                        {cliente.produtosInteresse && cliente.produtosInteresse.length > 0 && cliente.etapa !== 'follow_up' && cliente.etapa !== 'arquivado' && cliente.etapa !== 'amostra' && cliente.etapa !== 'amostra_perdida' && (
-                          <div className="flex flex-wrap gap-1 mt-1.5">
-                            {cliente.produtosInteresse.slice(0, 3).map(p => (<span key={p} className="px-1.5 py-0.5 text-[9px] bg-black/[0.04] dark:bg-white/[0.06] text-gray-700 dark:text-gray-300 rounded-md truncate max-w-[104px]">{p}</span>))}
-                            {cliente.produtosInteresse.length > 3 && <span className="text-[9px] text-gray-400">+{cliente.produtosInteresse.length - 3}</span>}
-                          </div>
-                        )}
                       </div>
                     )
                   })}

@@ -619,19 +619,11 @@ describe('Omie Pedidos', () => {
       })
 
       await criarPedidoOmie(1)
-      const parcelas = captured.payload.lista_parcelas.parcela
-      const hoje = new Date()
-
-      expect(parcelas).toHaveLength(4)
-      const dias = [7, 14, 21, 28]
-      parcelas.forEach((parc: any, i: number) => {
-        expect(parc.numero_parcela).toBe(i + 1)
-        expect(parc.data_vencimento).toBe(fmtData(addDays(hoje, dias[i])))
-        expect(parc.percentual).toBeCloseTo(25, 2)
-      })
-      // Soma dos valores = total (ajuste de centavos na última parcela)
-      const soma = parcelas.reduce((s: number, x: any) => s + x.valor, 0)
-      expect(soma).toBeCloseTo(1000, 2)
+      // Item B.5 (30/11): prazo vai como código da condição cadastrada no Omie;
+      // o Omie gera as parcelas. Não enviamos lista_parcelas nem qtde_parcelas.
+      expect(captured.payload.cabecalho.codigo_parcela).toBe('WVI')
+      expect(captured.payload.lista_parcelas).toBeUndefined()
+      expect(captured.payload.cabecalho.qtde_parcelas).toBeUndefined()
     })
 
     it('"28 dias" gera uma única parcela a 28 dias da venda', async () => {
@@ -649,10 +641,8 @@ describe('Omie Pedidos', () => {
       })
 
       await criarPedidoOmie(1)
-      const parcelas = captured.payload.lista_parcelas.parcela
-      expect(parcelas).toHaveLength(1)
-      expect(parcelas[0].data_vencimento).toBe(fmtData(addDays(new Date(), 28)))
-      expect(parcelas[0].valor).toBe(1000)
+      expect(captured.payload.cabecalho.codigo_parcela).toBe('A28')
+      expect(captured.payload.lista_parcelas).toBeUndefined()
     })
 
     it('produto vendido por unidade: 1kg por volume, bruto pela tara do cadastro', async () => {
@@ -809,10 +799,8 @@ describe('Omie Pedidos', () => {
       await criarPedidoOmie(1)
       const p = captured.payload
       expect(p.cabecalho.codigo_parcela).toBe('S20')
-      expect(p.cabecalho.qtde_parcelas).toBe(2)
-      expect(p.lista_parcelas.parcela).toHaveLength(2)
-      expect(p.lista_parcelas.parcela[0].quantidade_dias).toBe(7)
-      expect(p.lista_parcelas.parcela[1].quantidade_dias).toBe(14)
+      expect(p.cabecalho.qtde_parcelas).toBeUndefined()
+      expect(p.lista_parcelas).toBeUndefined()
     })
 
     it('Parte 3: envia condicao oficial no cabecalho para 14/21/28 (S21), 21/28/35 (S03) e À vista (000), mantendo parcelas exatas', async () => {
@@ -827,9 +815,8 @@ describe('Omie Pedidos', () => {
       })
       await criarPedidoOmie(1)
       expect(cap142128.payload.cabecalho.codigo_parcela).toBe('S21')
-      expect(cap142128.payload.cabecalho.qtde_parcelas).toBe(3)
-      expect(cap142128.payload.lista_parcelas.parcela.map((x: any) => x.quantidade_dias)).toEqual([14, 21, 28])
-      expect(cap142128.payload.lista_parcelas.parcela.map((x: any) => x.valor)).toEqual([500, 500, 500])
+      expect(cap142128.payload.cabecalho.qtde_parcelas).toBeUndefined()
+      expect(cap142128.payload.lista_parcelas).toBeUndefined()
 
       // 2) 21/28/35 -> S03 + 3 parcelas (vencimentos +21d, +28d, +35d)
       clearCache()
@@ -842,7 +829,7 @@ describe('Omie Pedidos', () => {
       })
       await criarPedidoOmie(1)
       expect(cap212835.payload.cabecalho.codigo_parcela).toBe('S03')
-      expect(cap212835.payload.lista_parcelas.parcela.map((x: any) => x.quantidade_dias)).toEqual([21, 28, 35])
+      expect(cap212835.payload.lista_parcelas).toBeUndefined()
 
       // 3) À vista -> 000 (sem lista_parcelas)
       clearCache()
@@ -858,37 +845,37 @@ describe('Omie Pedidos', () => {
       expect(capAVista.payload.lista_parcelas).toBeUndefined()
     })
 
-    it('Parte 3: se o prazo nao existir no Omie (ex.: 15/30/35), cadastra via IncluirParcela e usa o novo codigo no cabecalho; se a API recusar, nunca bloqueia e usa 999', async () => {
-      // Caso A: IncluirParcela disponível -> cadastra "15/30/35" e envia com cCodParcela="N35"
+    it('Item B.5b: prazo sem condição correspondente no Omie bloqueia o envio com mensagem clara', async () => {
+      // Prazo "15/30/35" não existe no Omie -> o pedido NÃO é enviado (nunca mais
+      // cadastra via IncluirParcela nem cai no código 999 com qtde digitada)
       clearCache()
-      const capCriada = setupHappyPath({
+      setupHappyPath({
         itens: [{ produto_id: 7, quantidade: 100, preco: 15 }],
         produtos: { 7: { id: 7, nome: 'OKEY LAC PRO 25KG', unidade: 'kg', peso_kg: 25, omie_codigo: '2071041102' } },
         consultaOmiePorProduto: { 7: { codigo_produto: 2071041102, descricao: 'OKEY LAC PRO 25KG', unidade: 'KG', peso_bruto: 1.003, peso_liq: 1 } },
         formaPagamento: '15/30/35',
         totalValor: 1500,
       })
-      await criarPedidoOmie(1)
-      expect(capCriada.incluirParcela).toEqual({ cParcela: '15/30/35' })
-      expect(capCriada.payload.cabecalho.codigo_parcela).toBe('N35')
-      expect(capCriada.payload.lista_parcelas.parcela.map((x: any) => x.quantidade_dias)).toEqual([15, 30, 35])
-
-      // Caso B: API do Omie recusa IncluirParcela -> NUNCA bloqueia o pedido, usa '999' + lista_parcelas
-      clearCache()
-      const capFallback = setupHappyPath({
-        itens: [{ produto_id: 7, quantidade: 100, preco: 15 }],
-        produtos: { 7: { id: 7, nome: 'OKEY LAC PRO 25KG', unidade: 'kg', peso_kg: 25, omie_codigo: '2071041102' } },
-        consultaOmiePorProduto: { 7: { codigo_produto: 2071041102, descricao: 'OKEY LAC PRO 25KG', unidade: 'KG', peso_bruto: 1.003, peso_liq: 1 } },
-        formaPagamento: '15/30/35',
-        incluirParcelaError: 'Método não habilitado',
-        totalValor: 1500,
-      })
-      await criarPedidoOmie(1)
-      expect(capFallback.payload.cabecalho.codigo_parcela).toBe('999')
-      expect(capFallback.payload.lista_parcelas.parcela.map((x: any) => x.quantidade_dias)).toEqual([15, 30, 35])
+      await expect(criarPedidoOmie(1)).rejects.toThrow('Condição de pagamento 15/30/35 não cadastrada no Omie')
     })
 
-    it('forma de pagamento "N dias <texto>" gera 1 parcela no prazo correto', async () => {
+    it('forma de pagamento "N dias <texto>" sem condição no Omie bloqueia o envio', async () => {
+      setupHappyPath({
+        itens: [{ produto_id: 7, quantidade: 10, preco: 100 }],
+        produtos: {
+          7: { id: 7, nome: 'OKEY LAC PRO 25KG', unidade: 'kg', peso_kg: 25, omie_codigo: '2071041102' },
+        },
+        consultaOmiePorProduto: {
+          7: { codigo_produto: 2071041102, descricao: 'OKEY LAC PRO 25kG', unidade: 'KG', peso_bruto: 1.003, peso_liq: 1 },
+        },
+        formaPagamento: '43 dias exclusivo',
+        totalValor: 1000,
+      })
+
+      await expect(criarPedidoOmie(1)).rejects.toThrow('não cadastrada no Omie')
+    })
+
+    it('forma de pagamento "45 dias exclusivo" usa a condição de dia único cadastrada (A45)', async () => {
       const captured = setupHappyPath({
         itens: [{ produto_id: 7, quantidade: 10, preco: 100 }],
         produtos: {
@@ -902,10 +889,27 @@ describe('Omie Pedidos', () => {
       })
 
       await criarPedidoOmie(1)
-      const parcelas = captured.payload.lista_parcelas.parcela
-      expect(parcelas).toHaveLength(1)
-      expect(parcelas[0].quantidade_dias).toBe(45)
-      expect(parcelas[0].data_vencimento).toBe(fmtData(addDays(new Date(), 45)))
+      expect(captured.payload.cabecalho.codigo_parcela).toBe('A45')
+      expect(captured.payload.lista_parcelas).toBeUndefined()
+    })
+
+    it('forma de pagamento "28 dias" com condição cadastrada usa o código dela', async () => {
+      const captured = setupHappyPath({
+        itens: [{ produto_id: 7, quantidade: 10, preco: 100 }],
+        produtos: {
+          7: { id: 7, nome: 'OKEY LAC PRO 25KG', unidade: 'kg', peso_kg: 25, omie_codigo: '2071041102' },
+        },
+        consultaOmiePorProduto: {
+          7: { codigo_produto: 2071041102, descricao: 'OKEY LAC PRO 25kG', unidade: 'KG', peso_bruto: 1.003, peso_liq: 1 },
+        },
+        formaPagamento: '28 dias',
+        parcelasOmie: [{ codigo: 'A28', descricao: '28 DIAS' }],
+        totalValor: 1000,
+      })
+
+      await criarPedidoOmie(1)
+      expect(captured.payload.cabecalho.codigo_parcela).toBe('A28')
+      expect(captured.payload.lista_parcelas).toBeUndefined()
     })
 
     // ─── Cadastro automático do cliente + CPF ───
