@@ -34,7 +34,7 @@ export interface OpcaoParametro {
 export interface LogParametro {
   data: string
   usuario: string
-  lista: ListaParametroKey | 'comissao'
+  lista: ListaParametroKey | 'comissao' | 'geracao_tarefas'
   acao: 'adicionar' | 'renomear' | 'reordenar' | 'ativar' | 'desativar'
   detalhe: string
 }
@@ -48,6 +48,12 @@ export interface ParametrosState {
   tarefasPadraoCadastro: TarefasPadraoCadastroConfig
   /** Item D.15 (lote 30/11): período em dias da aba Pedidos (padrão 90, editável só pelo gerente). */
   periodoAbaPedidosDias?: number
+  /**
+   * Chave master da geração automática de tarefas.
+   * Padrão seguro: DESLIGADA. Somente o valor explícito `true` liga os pontos autônomos;
+   * criação manual, importação manual, retorno e próximo passo não passam por esta chave.
+   */
+  geracaoAutomaticaTarefas?: boolean
 }
 
 const STORE_TIPO = 'store:parametros_listas'
@@ -150,6 +156,7 @@ export function buildDefaultParametros(): ParametrosState {
       incluirProdutos: TITULO_PADRAO_TAREFA_PRODUTOS,
       completarCadastro: TITULO_PADRAO_TAREFA_CADASTRO,
     },
+    geracaoAutomaticaTarefas: false,
   }
 }
 
@@ -178,6 +185,8 @@ function mergeWithDefaults(raw: any): ParametrosState {
       completarCadastro: String(tarefasRaw.completarCadastro || '').trim() || TITULO_PADRAO_TAREFA_CADASTRO,
     },
     periodoAbaPedidosDias: Number(raw.periodoAbaPedidosDias) > 0 ? Number(raw.periodoAbaPedidosDias) : 90,
+    // Chave master: ausente/indefinida significa DESLIGADA (padrão seguro).
+    geracaoAutomaticaTarefas: raw.geracaoAutomaticaTarefas === true,
   }
 }
 

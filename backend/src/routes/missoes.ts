@@ -4,6 +4,7 @@ import { log } from '../logger.js'
 import { CONFIG } from '../config.js'
 import { getVendedorByAuthId } from '../database.js'
 import { requireAuth, requireGerente } from '../middleware/auth.js'
+import { geracaoAutomaticaTarefasAtiva } from '../tarefas-automaticas.js'
 
 export const missoesRouter = Router()
 missoesRouter.use(requireAuth)
@@ -1404,6 +1405,13 @@ missoesRouter.post('/:id/roteiro', async (req: any, res: any) => {
     const visitas: any[] = req.body.visitas
     if (!Array.isArray(visitas) || visitas.length === 0) {
       res.status(400).json({ success: false, error: 'visitas (array) é obrigatório' })
+      return
+    }
+
+    // Chave master: as tarefas de visita geradas em lote pelo roteiro são criação operacional autônoma.
+    // O cadastro/edição manual da missão e suas despesas/check-ins continuam funcionando normalmente.
+    if (!(await geracaoAutomaticaTarefasAtiva())) {
+      res.json({ success: true, data: [], geracaoAutomaticaTarefas: false, message: 'Geração automática de tarefas desligada em Parâmetros; roteiro não gerou tarefas.' })
       return
     }
 

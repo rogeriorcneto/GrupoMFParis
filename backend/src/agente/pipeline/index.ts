@@ -13,6 +13,7 @@ import { sortearVariacao, verificarVariacao } from '../variacao.js'
 import { channel } from '../canais/index.js'
 import { logEvento } from '../eventos.js'
 import type { AgenteIA, AgenteLead, CanalNome, Intencao, VariacaoEscolhida } from '../types.js'
+import { geracaoAutomaticaTarefasAtiva } from '../../tarefas-automaticas.js'
 
 const ESCALA_HUMANO: Intencao[] = ['pediu_humano', 'pediu_preco', 'lead_quente']
 
@@ -217,13 +218,16 @@ export async function replyHandlerCallback(ctx: {
       await supabase.from('agente_leads').update({ status: 'reuniao' }).eq('id', ctx.leadId)
       // Fase 1: cria tarefa p/ o humano confirmar horário — sem calendário
       try {
-        await supabase.from('tarefas').insert({
-          titulo: `Reunião quente: ${lead.razao_social || lead.nome_fantasia || ctx.telefone}`,
-          descricao: `Lead respondeu ao agente ${agente.nome} e demonstrou interesse em reunião. Resumo: ${cls.resumo}. Confirmar horário com o lead.`,
-          tipo: 'reuniao', status: 'pendente', prioridade: 'alta',
-          vendedor_id: 1, // gerente default — refine com responsável do agente depois
-          data: new Date().toISOString().slice(0, 10),
-        })
+        // Chave master: tarefa de "Reunião quente" é iniciativa autônoma do motor de IA.
+        if (await geracaoAutomaticaTarefasAtiva()) {
+          await supabase.from('tarefas').insert({
+            titulo: `Reunião quente: ${lead.razao_social || lead.nome_fantasia || ctx.telefone}`,
+            descricao: `Lead respondeu ao agente ${agente.nome} e demonstrou interesse em reunião. Resumo: ${cls.resumo}. Confirmar horário com o lead.`,
+            tipo: 'reuniao', status: 'pendente', prioridade: 'alta',
+            vendedor_id: 1, // gerente default — refine com responsável do agente depois
+            data: new Date().toISOString().slice(0, 10),
+          })
+        }
       } catch (e) { log.warn({ e }, 'tarefa reuniao falhou') }
     }
     return

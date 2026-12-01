@@ -3,6 +3,7 @@ import { sendWhatsAppMessage, getWhatsAppStatus } from './whatsapp.js'
 import { sendUserWhatsAppMessage, getUserWhatsAppStatus } from './whatsapp-multi.js'
 import { sendEmail, getEmailStatus } from './email.js'
 import { log } from './logger.js'
+import { geracaoAutomaticaTarefasAtiva } from './tarefas-automaticas.js'
 
 /**
  * Processa jobs de automação pendentes.
@@ -137,6 +138,8 @@ async function executarAcoes(a: AutomacaoRow, clienteId: number | null, ctx: any
         })
       } else if (acao.tipo === 'criar_tarefa') {
         if (!clienteId) continue
+        // Chave master: ação criar_tarefa do construtor de automações é autônoma.
+        if (!(await geracaoAutomaticaTarefasAtiva())) continue
         const cliente = await db.fetchClienteById(clienteId)
         await db.insertTarefa({
           titulo: (cfg.titulo || `Tarefa — ${a.nome}`).replace('{cliente}', cliente?.razaoSocial || ''),

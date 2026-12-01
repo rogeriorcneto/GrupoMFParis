@@ -55,6 +55,7 @@ export default function ParametrosView({ loggedUser, showToast, produtos = [], v
           listas: parametros.listas,
           camposCadastroObrigatorios: parametros.camposCadastroObrigatorios,
           tarefasPadraoCadastro: parametros.tarefasPadraoCadastro,
+          geracaoAutomaticaTarefas: parametros.geracaoAutomaticaTarefas === true,
           periodoAbaPedidosDias: n,
           auditoria: [
             { data: agora, usuario, lista: 'comissao' as const, acao: 'renomear' as const, detalhe: 'Período da aba Pedidos alterado de ' + anterior + ' para ' + n + ' dias' },
@@ -114,6 +115,7 @@ export default function ParametrosView({ loggedUser, showToast, produtos = [], v
           },
           camposCadastroObrigatorios: parametros.camposCadastroObrigatorios,
           tarefasPadraoCadastro: parametros.tarefasPadraoCadastro,
+          geracaoAutomaticaTarefas: parametros.geracaoAutomaticaTarefas === true,
           auditoria: [
             { data: agora, usuario, lista: abaAtiva as ListaParametroKey, acao, detalhe },
             ...(parametros.auditoria || []),
@@ -225,6 +227,7 @@ export default function ParametrosView({ loggedUser, showToast, produtos = [], v
           listas: parametros.listas,
           camposCadastroObrigatorios: novos,
           tarefasPadraoCadastro: parametros.tarefasPadraoCadastro,
+          geracaoAutomaticaTarefas: parametros.geracaoAutomaticaTarefas === true,
           auditoria: [
             { data: new Date().toISOString(), usuario, lista: 'segmento_cliente' as ListaParametroKey, acao: (atuais.includes(campo) ? 'desativar' : 'ativar') as 'ativar' | 'desativar', detalhe: `${atuais.includes(campo) ? 'Retirado' : 'Incluído'} campo obrigatório do cadastro: ${campo}` },
             ...(parametros.auditoria || []),
@@ -235,6 +238,40 @@ export default function ParametrosView({ loggedUser, showToast, produtos = [], v
       showToast('success', 'Lista de campos do cadastro atualizada. As situações serão recalculadas nas telas.')
     } catch (err: any) {
       showToast('error', `Erro ao salvar campos do cadastro: ${err?.message || 'falha de rede'}`)
+    } finally {
+      setSalvando(false)
+    }
+  }
+
+  const handleToggleGeracaoAutomaticaTarefas = async () => {
+    if (salvando) return
+    const anterior = parametros.geracaoAutomaticaTarefas === true
+    const novo = !anterior
+    setSalvando(true)
+    try {
+      await saveParametrosListas(
+        {
+          listas: parametros.listas,
+          camposCadastroObrigatorios: parametros.camposCadastroObrigatorios,
+          tarefasPadraoCadastro: parametros.tarefasPadraoCadastro,
+          periodoAbaPedidosDias: parametros.periodoAbaPedidosDias,
+          geracaoAutomaticaTarefas: novo,
+          auditoria: [
+            {
+              data: new Date().toISOString(),
+              usuario,
+              lista: 'geracao_tarefas' as const,
+              acao: (novo ? 'ativar' : 'desativar') as 'ativar' | 'desativar',
+              detalhe: `Geração automática de tarefas ${anterior ? 'LIGADA' : 'DESLIGADA'} → ${novo ? 'LIGADA' : 'DESLIGADA'}`,
+            },
+            ...(parametros.auditoria || []),
+          ].slice(0, 300),
+        },
+        usuario
+      )
+      showToast('success', `Geração automática de tarefas ${novo ? 'ligada' : 'desligada'}!`)
+    } catch (err: any) {
+      showToast('error', `Erro ao salvar chave master: ${err?.message || 'falha de rede'}`)
     } finally {
       setSalvando(false)
     }
@@ -252,6 +289,7 @@ export default function ParametrosView({ loggedUser, showToast, produtos = [], v
           listas: parametros.listas,
           camposCadastroObrigatorios: parametros.camposCadastroObrigatorios,
           tarefasPadraoCadastro: { incluirProdutos, completarCadastro },
+          geracaoAutomaticaTarefas: parametros.geracaoAutomaticaTarefas === true,
           auditoria: [
             {
               data: new Date().toISOString(),
@@ -548,6 +586,28 @@ export default function ParametrosView({ loggedUser, showToast, produtos = [], v
         </div>
       </div>
 
+      {/* Chave master — desliga/liga TODA geração automática autônoma de tarefas */}
+      <div className="bg-white dark:bg-gray-900 rounded-apple border border-gray-200 dark:border-gray-700 p-4 sm:p-6 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <h3 className="text-sm font-bold text-gray-900 dark:text-gray-100">Geração automática de tarefas</h3>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+              Chave master dos pontos autônomos: cadastro inicial, regras/automações, sync logístico, cron, IA autônoma e roteiros de missão.
+              Próximo passo, fluxo de Retorno, criação manual/importação manual e pedidos explícitos à IA continuam sempre disponíveis.
+            </p>
+            <p className="text-[11px] text-gray-400 mt-1">Padrão do sistema: desligada. Toda mudança entra no histórico abaixo com usuário e data.</p>
+          </div>
+          <button
+            type="button"
+            onClick={handleToggleGeracaoAutomaticaTarefas}
+            disabled={salvando}
+            className={`px-4 py-2 rounded-apple text-sm font-semibold transition-colors disabled:opacity-50 ${parametros.geracaoAutomaticaTarefas === true ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-100 hover:bg-gray-300 dark:hover:bg-gray-600'}`}
+          >
+            {parametros.geracaoAutomaticaTarefas === true ? 'Ligada — clique para desligar' : 'Desligada — clique para ligar'}
+          </button>
+        </div>
+      </div>
+
       {/* Nomes das duas tarefas automáticas criadas ao cadastrar cliente novo */}
       <div className="bg-white dark:bg-gray-900 rounded-apple border border-gray-200 dark:border-gray-700 p-4 sm:p-6 space-y-3">
         <div>
@@ -597,7 +657,7 @@ export default function ParametrosView({ loggedUser, showToast, produtos = [], v
             {parametros.auditoria.slice(0, 40).map((log, i) => (
               <div key={i} className="py-2 flex items-center justify-between gap-2 flex-wrap">
                 <div>
-                  <span className="font-semibold text-gray-800 dark:text-gray-200">{LISTA_META[log.lista]?.titulo || log.lista}:</span>{' '}
+                  <span className="font-semibold text-gray-800 dark:text-gray-200">{log.lista === 'geracao_tarefas' ? 'Geração automática de tarefas' : (LISTA_META[log.lista as ListaParametroKey]?.titulo || log.lista)}:</span>{' '}
                   <span className="text-gray-600 dark:text-gray-300">{log.detalhe}</span>
                 </div>
                 <span className="text-[11px] text-gray-400">

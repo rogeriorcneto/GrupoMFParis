@@ -1291,6 +1291,8 @@ export async function criarTarefasAutomaticasNovosClientes(
   const validos = novosClientes.filter(c => !c.novoCiclo && !c.arquivadoDuplicata && !!c.vendedorId)
   if (validos.length === 0) return []
   const parametros = await loadParametrosListas().catch(() => null)
+  // Chave master (Parâmetros): desligada por padrão. Cadastro inicial/redistribuição são geração autônoma.
+  if (parametros?.geracaoAutomaticaTarefas !== true) return []
   const aCriar: Omit<Tarefa, 'id'>[] = []
   for (const cli of validos) {
     const iniciais = montarTarefasIniciaisCliente(cli, {
@@ -2462,7 +2464,11 @@ export async function processarRegrasAutomacao(
   tarefasExistentes?: Tarefa[]
 ): Promise<Tarefa[]> {
   const tarefasCriadas: Tarefa[] = []
-  
+
+  // Chave master (Parâmetros): motor de regras é geração autônoma.
+  const parametros = await loadParametrosListas().catch(() => null)
+  if (parametros?.geracaoAutomaticaTarefas !== true) return tarefasCriadas
+
   try {
     // Buscar regras ativas para esta etapa
     const { data: regras, error } = await supabase
@@ -2551,6 +2557,11 @@ export async function processarRegrasTarefaConcluida(
   tarefasExistentes?: Tarefa[]
 ): Promise<Tarefa[]> {
   const tarefasCriadas: Tarefa[] = []
+
+  // Chave master (Parâmetros): motor de regras é geração autônoma.
+  // Não afeta o próximo passo preenchido pelo usuário, que é criado fora desta função.
+  const parametros = await loadParametrosListas().catch(() => null)
+  if (parametros?.geracaoAutomaticaTarefas !== true) return tarefasCriadas
 
   try {
     const { data: regras, error } = await supabase

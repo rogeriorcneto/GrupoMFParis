@@ -1,6 +1,7 @@
 import { omieCall, getOmieCredentials, getOmieEmpresas } from './client.js'
 import { supabase } from '../supabase.js'
 import { log } from '../logger.js'
+import { geracaoAutomaticaTarefasAtiva } from '../tarefas-automaticas.js'
 
 // ============================================
 // Sync Omie Logistics → CRM (orientado a PEDIDOS)
@@ -327,22 +328,26 @@ export async function syncOmieLogistics(): Promise<SyncLogisticsResult> {
                   enviarPesquisaSac(pedido.id, cli.id, pedido.numero)
                 ).catch(err => log.warn({ err, pedidoId: pedido.id }, 'SAC: falha ao disparar pesquisa'))
                 try {
-                  const { data: existente } = await supabase
-                    .from('tarefas')
-                    .select('id')
-                    .eq('cliente_id', cli.id)
-                    .ilike('titulo', 'Coletar satisfação:%')
-                    .in('status', ['pendente', 'em_andamento'])
-                    .limit(1)
-                  if (!existente || existente.length === 0) {
-                    await supabase.from('tarefas').insert({
-                      titulo: `Coletar satisfação: ${cliFull?.razao_social || 'cliente'}`,
-                      descricao: 'Pedido entregue — coletar feedback de satisfação do cliente.',
-                      cliente_id: cli.id, vendedor_id: cli.vendedor_id || null,
-                      tipo: 'ligacao', objetivo: 'pos_venda', origem: 'automatica', criado_por: 'Automação',
-                      prioridade: 'alta', status: 'pendente',
-                      data: new Date(Date.now() + 7 * 86400000).toISOString().split('T')[0],
-                    })
+                  // Chave master: satisfação pós-entrega é tarefa autônoma do sync.
+                  // Com a chave OFF não cria a tarefa; a pesquisa SAC/notificação acima continuam ativas.
+                  if (await geracaoAutomaticaTarefasAtiva()) {
+                    const { data: existente } = await supabase
+                      .from('tarefas')
+                      .select('id')
+                      .eq('cliente_id', cli.id)
+                      .ilike('titulo', 'Coletar satisfação:%')
+                      .in('status', ['pendente', 'em_andamento'])
+                      .limit(1)
+                    if (!existente || existente.length === 0) {
+                      await supabase.from('tarefas').insert({
+                        titulo: `Coletar satisfação: ${cliFull?.razao_social || 'cliente'}`,
+                        descricao: 'Pedido entregue — coletar feedback de satisfação do cliente.',
+                        cliente_id: cli.id, vendedor_id: cli.vendedor_id || null,
+                        tipo: 'ligacao', objetivo: 'pos_venda', origem: 'automatica', criado_por: 'Automação',
+                        prioridade: 'alta', status: 'pendente',
+                        data: new Date(Date.now() + 7 * 86400000).toISOString().split('T')[0],
+                      })
+                    }
                   }
                 } catch { /* non-critical */ }
               }

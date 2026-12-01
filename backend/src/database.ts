@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js'
 import { CONFIG } from './config.js'
 import { log } from './logger.js'
 import { formatBrazilianPhone, generateBrazilianPhoneVariations } from './whatsapp-multi.js'
+import { geracaoAutomaticaTarefasAtiva } from './tarefas-automaticas.js'
 
 // ============================================
 // Types (réplica simplificada do frontend)
@@ -730,6 +731,8 @@ function camposFaltantesCadastroRow(row: any, camposObrigatorios: string[]): str
 }
 
 export async function criarTarefasAutomaticasNovoCliente(clienteOuRow: any): Promise<void> {
+  // Chave master (Parâmetros): desligada por padrão. Cadastro inicial é geração autônoma.
+  if (!(await geracaoAutomaticaTarefasAtiva())) return
   const clienteId = Number(clienteOuRow?.id)
   if (!clienteId) return
   const vendedorId = clienteOuRow?.vendedorId ?? clienteOuRow?.vendedor_id ?? null

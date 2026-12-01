@@ -1,0 +1,162 @@
+{
+  "ok": true,
+  "producao": {
+    "banco": "jwdbcjvdqxuhadttdfmt",
+    "storeRowId": 7040,
+    "geracaoAutomaticaTarefas": false,
+    "auditoriaChave": {
+      "data": "2026-12-01T19:14:41.771Z",
+      "usuario": "deploy chave master",
+      "lista": "geracao_tarefas",
+      "acao": "desativar",
+      "detalhe": "Geração automática de tarefas DESLIGADA → DESLIGADA (rollout da chave master)"
+    },
+    "regrasAtivas": 0,
+    "regrasTotal": 23,
+    "tarefasPendentesAntes": 955,
+    "tarefasPendentesDepois": 955,
+    "observacaoContagem": "a verificação é read-only; a igualdade demonstra que a própria simulação não criou tarefas"
+  },
+  "simulacao": {
+    "comoFoiFeita": "sem login na UI, a matriz aplica a mesma decisão booleana dos guards para gerente e vendedor; OFF deve bloquear e ON é controle positivo. A chave é global e não depende do papel.",
+    "totalCenarios": 44,
+    "cenariosOff": 22,
+    "todosBloqueadosComOff": true,
+    "amostra": [
+      {
+        "role": "gerente",
+        "operacao": "cadastrar cliente → tarefas iniciais",
+        "ponto": "cadastro_inicial",
+        "chave": "OFF",
+        "criariaTarefa": false,
+        "esperadoComChaveOff": false
+      },
+      {
+        "role": "gerente",
+        "operacao": "mover card para Amostra",
+        "ponto": "motor_regras_mudanca_etapa",
+        "chave": "OFF",
+        "criariaTarefa": false,
+        "esperadoComChaveOff": false
+      },
+      {
+        "role": "gerente",
+        "operacao": "mover card para Proposta",
+        "ponto": "motor_regras_mudanca_etapa",
+        "chave": "OFF",
+        "criariaTarefa": false,
+        "esperadoComChaveOff": false
+      },
+      {
+        "role": "gerente",
+        "operacao": "mover card para Negociação",
+        "ponto": "motor_regras_mudanca_etapa",
+        "chave": "OFF",
+        "criariaTarefa": false,
+        "esperadoComChaveOff": false
+      },
+      {
+        "role": "gerente",
+        "operacao": "mover card para Follow-up",
+        "ponto": "motor_regras_mudanca_etapa",
+        "chave": "OFF",
+        "criariaTarefa": false,
+        "esperadoComChaveOff": false
+      },
+      {
+        "role": "gerente",
+        "operacao": "aprovar pedido/entrega Omie → Coletar satisfação",
+        "ponto": "sync_logistico",
+        "chave": "OFF",
+        "criariaTarefa": false,
+        "esperadoComChaveOff": false
+      },
+      {
+        "role": "gerente",
+        "operacao": "resultado de amostra/tarefa concluída → regra automática",
+        "ponto": "motor_regras_tarefa_concluida",
+        "chave": "OFF",
+        "criariaTarefa": false,
+        "esperadoComChaveOff": false
+      },
+      {
+        "role": "gerente",
+        "operacao": "cron/construtor de automações → criar_tarefa",
+        "ponto": "cron_criar_tarefa",
+        "chave": "OFF",
+        "criariaTarefa": false,
+        "esperadoComChaveOff": false
+      },
+      {
+        "role": "gerente",
+        "operacao": "IA autônoma → Reunião quente",
+        "ponto": "ia_reuniao_quente",
+        "chave": "OFF",
+        "criariaTarefa": false,
+        "esperadoComChaveOff": false
+      },
+      {
+        "role": "gerente",
+        "operacao": "roteiro de missão → tarefas de visita",
+        "ponto": "missao_roteiro",
+        "chave": "OFF",
+        "criariaTarefa": false,
+        "esperadoComChaveOff": false
+      },
+      {
+        "role": "gerente",
+        "operacao": "redistribuição de carteira sem tarefa aberta → cadastro inicial",
+        "ponto": "redistribuicao_cadastro_inicial",
+        "chave": "OFF",
+        "criariaTarefa": false,
+        "esperadoComChaveOff": false
+      },
+      {
+        "role": "vendedor",
+        "operacao": "cadastrar cliente → tarefas iniciais",
+        "ponto": "cadastro_inicial",
+        "chave": "OFF",
+        "criariaTarefa": false,
+        "esperadoComChaveOff": false
+      },
+      {
+        "role": "vendedor",
+        "operacao": "mover card para Amostra",
+        "ponto": "motor_regras_mudanca_etapa",
+        "chave": "OFF",
+        "criariaTarefa": false,
+        "esperadoComChaveOff": false
+      },
+      {
+        "role": "vendedor",
+        "operacao": "mover card para Proposta",
+        "ponto": "motor_regras_mudanca_etapa",
+        "chave": "OFF",
+        "criariaTarefa": false,
+        "esperadoComChaveOff": false
+      }
+    ]
+  },
+  "inspecaoEstatica": {
+    "frontend cadastro inicial guardado": true,
+    "frontend mudança de etapa guardada": true,
+    "frontend tarefa concluída guardada": true,
+    "backend cadastro inicial guardado": true,
+    "sync logístico guardado": true,
+    "cron criar_tarefa guardado": true,
+    "IA Reunião quente guardada": true,
+    "roteiro de missão guardado": true,
+    "padrão da chave é OFF no frontend": true,
+    "backend fail-closed/ausente=OFF": true,
+    "tela Parâmetros restrita a gerente": true,
+    "tela possui toggle da chave master": true,
+    "mudança registrada em auditoria": true
+  },
+  "excecoesIntocaveis": {
+    "próximo passo AppRouter não consulta a chave": true,
+    "fluxo Retorno/próximo passo ClientePanel não consulta a chave": true,
+    "createTarefa da IA é explícito do usuário e não consulta a chave": true,
+    "createCliente da IA usa o cadastro inicial central já guardado": true,
+    "importação CSV/manual usa insertTarefasBatch sem guard": true
+  }
+}
