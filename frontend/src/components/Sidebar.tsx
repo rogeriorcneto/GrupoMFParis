@@ -64,8 +64,6 @@ const navItems: { id: ViewType; icon: React.ElementType; label: string }[] = [
   { id: 'equipe', icon: UserGroupIcon, label: 'Equipe' },
   { id: 'ia', icon: SparklesIcon, label: 'Assistente IA' },
   { id: 'sac', icon: ChatBubbleLeftIcon, label: 'SAC' },
-  { id: 'templates', icon: DocumentTextIcon, label: 'Templates' },
-  { id: 'configuracao-mensagens', icon: ChatBubbleLeftIcon, label: 'Mensagens Auto' },
   { id: 'licitacoes', icon: BuildingLibraryIcon, label: 'Licitações' },
   { id: 'trafico', icon: ChartBarIcon, label: 'Tráfego Pago' },
   { id: 'protocolos', icon: DocumentTextIcon, label: 'Protocolos' },

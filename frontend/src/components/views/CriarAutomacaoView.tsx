@@ -67,42 +67,42 @@ const CriarAutomacaoView: React.FC<CriarAutomacaoViewProps> = ({ loggedUser }) =
       nome: 'Mensagem Automática',
       descricao: 'Enviar mensagens automáticas para clientes',
       icon: ChatBubbleLeftRightIcon,
-      cor: 'bg-blue-50 text-blue-600'
+      cor: 'bg-gray-100 text-gray-600'
     },
     {
       id: 'tarefa',
       nome: 'Criação de Tarefas',
       descricao: 'Criar tarefas automaticamente para vendedores',
       icon: DocumentTextIcon,
-      cor: 'bg-green-50 text-green-600'
+      cor: 'bg-gray-100 text-gray-600'
     },
     {
       id: 'etapa',
       nome: 'Movimentação de Etapa',
       descricao: 'Mover clientes entre etapas do funil',
       icon: FunnelIcon,
-      cor: 'bg-purple-50 text-purple-600'
+      cor: 'bg-gray-100 text-gray-600'
     },
     {
       id: 'notificacao',
       nome: 'Notificação',
       descricao: 'Enviar notificações para a equipe',
       icon: BellIcon,
-      cor: 'bg-yellow-50 text-yellow-600'
+      cor: 'bg-gray-100 text-gray-600'
     },
     {
       id: 'email',
       nome: 'E-mail Marketing',
       descricao: 'Enviar e-mails marketing automáticos',
       icon: EnvelopeIcon,
-      cor: 'bg-indigo-50 text-indigo-600'
+      cor: 'bg-gray-100 text-gray-600'
     },
     {
       id: 'whatsapp',
       nome: 'WhatsApp',
       descricao: 'Enviar mensagens via WhatsApp',
       icon: ChatBubbleLeftRightIcon,
-      cor: 'bg-emerald-50 text-emerald-600'
+      cor: 'bg-gray-100 text-gray-600'
     }
   ]
 
@@ -461,14 +461,9 @@ Como posso ajudar você hoje?`
       {/* Header */}
       <div>
         <div className="flex items-center justify-between mb-2">
-          <div className="flex items-center gap-3">
-            <div className="p-2 bg-indigo-100 rounded-lg">
-              <CogIcon className="h-6 w-6 text-indigo-600" />
-            </div>
-            <div>
-              <h1 className="text-2xl font-bold text-gray-900">Criação de Automações</h1>
-              <p className="text-sm text-gray-500">Configure automações para otimizar processos de vendas</p>
-            </div>
+          <div>
+            <h1 className="text-lg font-bold text-gray-900">Criação de Automações</h1>
+            <p className="text-xs text-gray-500">Configure automações para otimizar processos de vendas</p>
           </div>
           <button
             onClick={() => abrirChatComContexto()}
@@ -488,7 +483,7 @@ Como posso ajudar você hoje?`
             onClick={() => setAbaAtiva('criar')}
             className={`flex-1 py-3 px-4 text-center font-medium transition-colors ${
               abaAtiva === 'criar'
-                ? 'text-indigo-600 border-b-2 border-indigo-600 bg-indigo-50'
+                ? 'text-primary-600 border-b-2 border-primary-600 bg-primary-50'
                 : 'text-gray-500 hover:text-gray-700'
             }`}
           >
@@ -499,7 +494,7 @@ Como posso ajudar você hoje?`
             onClick={() => setAbaAtiva('gerenciar')}
             className={`flex-1 py-3 px-4 text-center font-medium transition-colors ${
               abaAtiva === 'gerenciar'
-                ? 'text-indigo-600 border-b-2 border-indigo-600 bg-indigo-50'
+                ? 'text-primary-600 border-b-2 border-primary-600 bg-primary-50'
                 : 'text-gray-500 hover:text-gray-700'
             }`}
           >
@@ -524,7 +519,7 @@ Como posso ajudar você hoje?`
                           setFormData(prev => ({ ...prev, tipo: tipo.id as Automacao['tipo'] }))
                           setMostrarEditor(true)
                         }}
-                        className="p-4 border border-gray-200 rounded-lg hover:border-indigo-300 hover:bg-indigo-50 transition-all text-left"
+                        className="p-4 border border-gray-200 rounded-lg hover:border-primary-300 hover:bg-primary-50 transition-all text-left"
                       >
                         <div className={`inline-flex p-2 rounded-lg mb-3 ${tipo.cor}`}>
                           <tipo.icon className="h-6 w-6" />
@@ -542,8 +537,8 @@ Como posso ajudar você hoje?`
                 {/* Header do Editor com Botão Fechar */}
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 bg-indigo-100 rounded-lg">
-                      <CogIcon className="h-6 w-6 text-indigo-600" />
+                    <div className="p-2 bg-primary-100 rounded-lg">
+                      <CogIcon className="h-6 w-6 text-primary-600" />
                     </div>
                     <div>
                       <h3 className="text-lg font-semibold text-gray-900">
@@ -612,7 +607,7 @@ Como posso ajudar você hoje?`
                         type="text"
                         value={formData.nome}
                         onChange={(e) => setFormData(prev => ({ ...prev, nome: e.target.value }))}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                         placeholder="Ex: Boas-vindas Novos Clientes"
                       />
                     </div>
@@ -623,7 +618,7 @@ Como posso ajudar você hoje?`
                       <select
                         value={formData.tipo}
                         onChange={(e) => setFormData(prev => ({ ...prev, tipo: e.target.value as Automacao['tipo'] }))}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                       >
                         {tiposAutomacao.map(tipo => (
                           <option key={tipo.id} value={tipo.id}>{tipo.nome}</option>
@@ -639,7 +634,7 @@ Como posso ajudar você hoje?`
                       value={formData.descricao}
                       onChange={(e) => setFormData(prev => ({ ...prev, descricao: e.target.value }))}
                       rows={3}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                       placeholder="Descreva como esta automação funciona..."
                     />
                   </div>
@@ -664,7 +659,7 @@ Como posso ajudar você hoje?`
                         }))}
                         className={`p-4 border rounded-lg transition-all text-left ${
                           formData.gatilhoTipo === tipo.id
-                            ? 'border-indigo-300 bg-indigo-50'
+                            ? 'border-primary-300 bg-primary-50'
                             : 'border-gray-200 hover:border-gray-300'
                         }`}
                       >
@@ -689,7 +684,7 @@ Como posso ajudar você hoje?`
                           ...prev,
                           gatilhoConfig: { ...prev.gatilhoConfig, intervalo_minutos: Math.max(5, Number(e.target.value) || 60) },
                         }))}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary-500"
                       />
                     </div>
                   )}
@@ -705,7 +700,7 @@ Como posso ajudar você hoje?`
                             ...prev,
                             gatilhoConfig: { ...prev.gatilhoConfig, evento: e.target.value },
                           }))}
-                          className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                          className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary-500"
                         >
                           <option value="mudanca_etapa">Mudança de etapa do cliente</option>
                           <option value="tarefa_concluida">Tarefa concluída</option>
@@ -721,7 +716,7 @@ Como posso ajudar você hoje?`
                               ...prev,
                               gatilhoConfig: { ...prev.gatilhoConfig, evento: (prev.gatilhoConfig as any)?.evento || 'mudanca_etapa', etapa: e.target.value },
                             }))}
-                            className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary-500"
                           >
                             <option value="">Qualquer etapa</option>
                             <option value="prospecção">Prospecção</option>
@@ -743,7 +738,7 @@ Como posso ajudar você hoje?`
                     <h3 className="text-lg font-semibold text-gray-900">Ações</h3>
                     <button
                       onClick={adicionarAcao}
-                      className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
+                      className="flex items-center gap-2 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors"
                     >
                       <PlusIcon className="h-4 w-4" />
                       Adicionar Ação
@@ -762,7 +757,7 @@ Como posso ajudar você hoje?`
                         <div key={index} className="bg-gray-50 p-4 rounded-lg">
                           <div className="flex items-start justify-between mb-3">
                             <div className="flex items-center gap-2">
-                              <span className="flex items-center justify-center w-6 h-6 bg-indigo-100 text-indigo-600 text-sm font-medium rounded-full">
+                              <span className="flex items-center justify-center w-6 h-6 bg-primary-100 text-primary-600 text-sm font-medium rounded-full">
                                 {index + 1}
                               </span>
                               <h4 className="font-medium text-gray-900">Ação {index + 1}</h4>
@@ -783,7 +778,7 @@ Como posso ajudar você hoje?`
                               <select
                                 value={acao.tipo}
                                 onChange={(e) => atualizarAcao(index, 'tipo', e.target.value)}
-                                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                               >
                                 <option value="">Selecione...</option>
                                 {tiposAcoes.map(tipo => (
@@ -801,7 +796,7 @@ Como posso ajudar você hoje?`
                                   value={acao.configuracao.mensagem || ''}
                                   onChange={(e) => atualizarAcao(index, 'configuracao', { ...acao.configuracao, mensagem: e.target.value })}
                                   rows={2}
-                                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                                   placeholder="Digite a mensagem (ex.: Olá {{nome}}, tudo bem?)..."
                                 />
                               </div>
@@ -815,7 +810,7 @@ Como posso ajudar você hoje?`
                                     type="text"
                                     value={acao.configuracao.assunto || ''}
                                     onChange={(e) => atualizarAcao(index, 'configuracao', { ...acao.configuracao, assunto: e.target.value })}
-                                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
                                     placeholder="Assunto..."
                                   />
                                 </div>
@@ -825,7 +820,7 @@ Como posso ajudar você hoje?`
                                     value={acao.configuracao.mensagem || ''}
                                     onChange={(e) => atualizarAcao(index, 'configuracao', { ...acao.configuracao, mensagem: e.target.value })}
                                     rows={2}
-                                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
                                     placeholder="Mensagem do e-mail..."
                                   />
                                 </div>
@@ -841,7 +836,7 @@ Como posso ajudar você hoje?`
                                     aria-label="Título da tarefa automática"
                                     value={acao.configuracao.titulo || ''}
                                     onChange={(e) => atualizarAcao(index, 'configuracao', { ...acao.configuracao, titulo: e.target.value })}
-                                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
                                     placeholder="Ex.: Ligar para {cliente}"
                                   />
                                 </div>
@@ -879,7 +874,7 @@ Como posso ajudar você hoje?`
                                   aria-label="Etapa de destino da ação"
                                   value={acao.configuracao.etapa || ''}
                                   onChange={(e) => atualizarAcao(index, 'configuracao', { ...acao.configuracao, etapa: e.target.value })}
-                                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary-500"
                                 >
                                   <option value="">Selecione a etapa...</option>
                                   <option value="prospecção">Prospecção</option>
@@ -1021,7 +1016,7 @@ Como posso ajudar você hoje?`
           <div className="p-6">
             {carregando ? (
               <div className="text-center py-8">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600 mx-auto"></div>
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600 mx-auto"></div>
                 <p className="text-gray-500 mt-2">Carregando automações...</p>
               </div>
             ) : automacoes.length === 0 ? (
@@ -1031,7 +1026,7 @@ Como posso ajudar você hoje?`
                 <p className="text-gray-500">Crie sua primeira automação para começar a otimizar processos.</p>
                 <button
                   onClick={() => setAbaAtiva('criar')}
-                  className="mt-4 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
+                  className="mt-4 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors"
                 >
                   Criar Primeira Automação
                 </button>
@@ -1177,7 +1172,7 @@ Como posso ajudar você hoje?`
                     <div
                       className={`max-w-[80%] rounded-lg px-4 py-3 ${
                         mensagem.role === 'user'
-                          ? 'bg-indigo-600 text-white'
+                          ? 'bg-primary-600 text-white'
                           : 'bg-gray-100 text-gray-900'
                       }`}
                     >
@@ -1193,7 +1188,7 @@ Como posso ajudar você hoje?`
                 <div className="flex justify-start">
                   <div className="bg-gray-100 rounded-lg px-4 py-3">
                     <div className="flex items-center gap-2">
-                      <div className="animate-spin rounded-full h-4 w-4 border-2 border-gray-300 border-t-indigo-600"></div>
+                      <div className="animate-spin rounded-full h-4 w-4 border-2 border-gray-300 border-t-primary-600"></div>
                       <span className="text-sm text-gray-600">Pensando...</span>
                     </div>
                   </div>
@@ -1210,13 +1205,13 @@ Como posso ajudar você hoje?`
                   onChange={(e) => setInputChat(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && !e.shiftKey && enviarMensagemChat()}
                   placeholder="Digite sua pergunta sobre automações..."
-                  className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+                  className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm"
                   disabled={carregandoChat}
                 />
                 <button
                   onClick={enviarMensagemChat}
                   disabled={carregandoChat || !inputChat.trim()}
-                  className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <PaperAirplaneIcon className="h-4 w-4" />
                 </button>

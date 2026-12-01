@@ -7,9 +7,8 @@ import type {
 import {
   DashboardView, DashboardVendedorView, AprovacaoView, FunilView, ClientesView, TarefasView,
   ProspeccaoView, AutomacoesUnificadoView, MapaView,
-  IntegracoesView, VendedoresView, RelatoriosView, TemplatesView, ProtocolosView, SacView, TabelaPrecosView, ParametrosView,
+  IntegracoesView, VendedoresView, RelatoriosView, ProtocolosView, SacView, TabelaPrecosView, ParametrosView,
   ProdutosView, AssistenteIAView, IAContextoView, OmieView, TrafegoPagoView, BaseLeadsView, LicitacoesView, TreinamentoView,
-  ConfiguracaoMensagensView,
   MissaoView, EmailView, PedidosListaView
 } from './views'
 import type { ClientePanelFocus } from './ClientePanel'
@@ -122,6 +121,19 @@ export default function AppRouter({
         </div>
       </div>
     )
+  }
+
+  const handleAddTemplate = async (t: Omit<Template, 'id'>) => {
+    try {
+      const saved = await db.insertTemplate(t)
+      setTemplates(prev => [...prev, saved])
+    } catch (err) { logger.error('Erro ao criar template:', err) }
+  }
+  const handleDeleteTemplate = async (id: number) => {
+    try {
+      await db.deleteTemplate(id)
+      setTemplates(prev => prev.filter(t => t.id !== id))
+    } catch (err) { logger.error('Erro ao deletar template:', err) }
   }
 
   switch (activeView) {
@@ -604,7 +616,7 @@ export default function AppRouter({
         }}
       />
     case 'automacoes':
-      return <AutomacoesUnificadoView abaInicial="disparos" clientes={clientes} vendedores={vendedores} templates={templatesMsgs} loggedUser={loggedUser} showToast={showToast} onAction={handleQuickAction} />
+      return <AutomacoesUnificadoView abaInicial="disparos" clientes={clientes} vendedores={vendedores} templates={templatesMsgs} loggedUser={loggedUser} showToast={showToast} onAction={handleQuickAction} templatesCrud={templates} onAddTemplate={handleAddTemplate} onDeleteTemplate={handleDeleteTemplate} />
     case 'mapa':
       return <MapaView clientes={clientes} vendedores={vendedores} tarefas={tarefas} pedidos={pedidos} loggedUser={loggedUser} showToast={showToast} />
     case 'prospeccao':
@@ -849,20 +861,7 @@ export default function AppRouter({
     case 'parametros':
       return loggedUser ? <ParametrosView loggedUser={loggedUser} showToast={showToast} produtos={produtos} vendedores={vendedores} /> : null
     case 'templates':
-      return <TemplatesView templates={templates}
-        onAdd={async (t) => {
-          try {
-            const saved = await db.insertTemplate(t)
-            setTemplates(prev => [...prev, saved])
-          } catch (err) { logger.error('Erro ao criar template:', err) }
-        }}
-        onDelete={async (id) => {
-          try {
-            await db.deleteTemplate(id)
-            setTemplates(prev => prev.filter(t => t.id !== id))
-          } catch (err) { logger.error('Erro ao deletar template:', err) }
-        }}
-      />
+      return <AutomacoesUnificadoView abaInicial="templates" clientes={clientes} vendedores={vendedores} templates={templatesMsgs} loggedUser={loggedUser} showToast={showToast} onAction={handleQuickAction} templatesCrud={templates} onAddTemplate={handleAddTemplate} onDeleteTemplate={handleDeleteTemplate} />
     case 'produtos':
       return <ProdutosView produtos={produtos}
         onAdd={async (p) => {
@@ -909,9 +908,9 @@ export default function AppRouter({
         produtos={produtos}
       />
     case 'configuracao-tarefas':
-      return <AutomacoesUnificadoView abaInicial="regras" clientes={clientes} vendedores={vendedores} templates={templatesMsgs} loggedUser={loggedUser} showToast={showToast} onAction={handleQuickAction} />
+      return <AutomacoesUnificadoView abaInicial="regras" clientes={clientes} vendedores={vendedores} templates={templatesMsgs} loggedUser={loggedUser} showToast={showToast} onAction={handleQuickAction} templatesCrud={templates} onAddTemplate={handleAddTemplate} onDeleteTemplate={handleDeleteTemplate} />
     case 'configuracao-mensagens':
-      return <ConfiguracaoMensagensView loggedUser={loggedUser} />
+      return <AutomacoesUnificadoView abaInicial="mensagens" clientes={clientes} vendedores={vendedores} templates={templatesMsgs} loggedUser={loggedUser} showToast={showToast} onAction={handleQuickAction} templatesCrud={templates} onAddTemplate={handleAddTemplate} onDeleteTemplate={handleDeleteTemplate} />
     case 'omie':
       // Renderizado abaixo como componente persistente
       return null
@@ -930,7 +929,7 @@ export default function AppRouter({
     case 'ia-contexto':
       return <IAContextoView loggedUser={loggedUser} />
     case 'criar-automacao':
-      return <AutomacoesUnificadoView abaInicial="construtor" clientes={clientes} vendedores={vendedores} templates={templatesMsgs} loggedUser={loggedUser} showToast={showToast} onAction={handleQuickAction} />
+      return <AutomacoesUnificadoView abaInicial="construtor" clientes={clientes} vendedores={vendedores} templates={templatesMsgs} loggedUser={loggedUser} showToast={showToast} onAction={handleQuickAction} templatesCrud={templates} onAddTemplate={handleAddTemplate} onDeleteTemplate={handleDeleteTemplate} />
     case 'missao':
       return (
         <MissaoView
