@@ -16,7 +16,7 @@ export const transicoesPermitidas: Record<string, string[]> = {
   'amostra': ['amostra_perdida'],
   'amostra_perdida': ['amostra', 'perdido'],
   'proposta': ['amostra', 'negociacao', 'perdido'],
-  'negociacao': ['follow_up', 'perdido'],
+  'negociacao': ['follow_up', 'perdido', 'amostra'],
   'follow_up': [],
   'inativo': ['prospecção', 'proposta'],
   'perdido': ['prospecção', 'proposta']

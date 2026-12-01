@@ -994,7 +994,7 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
                     const urgencia = getCardUrgencia(cliente)
                     const infoPedidoCard = getClientePedidoInfo(cliente)
                     const freteAmostraCard = cliente.etapa === 'amostra' || cliente.etapa === 'amostra_perdida' ? infoPedidoCard?.latest?.tipoFrete : undefined
-                    const nextAction = getNextAction(cliente, freteAmostraCard)
+                    const nextAction = getNextAction(cliente, freteAmostraCard, cliente.etapa === 'amostra' || cliente.etapa === 'amostra_perdida' ? infoPedidoCard?.latest?.status : undefined)
                     const vendedor = cliente.vendedorId ? vendedorMap.get(cliente.vendedorId) : undefined
                     return (
                       <div

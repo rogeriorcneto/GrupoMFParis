@@ -53,7 +53,12 @@ export function useFunilActions({
     existeCardAtivoNoFunil(lista || clientesRef.current.atuais, cliente, etapas)
   const inserirNovoCiclo = async (cliente: Cliente, novoCard: Omit<Cliente, 'id'>) => {
     const atuais = clientesRef.current.atuais
-    const conflito = buscarCardAtivo(cliente, ['proposta', 'negociacao'], atuais)
+    // Regra de coexistência: card de AMOSTRA pode coexistir com card comercial aberto
+    // (Proposta/Negociação) do mesmo cliente. A trava de card único continua valendo
+    // para cards comerciais (proposta/negociacao) — só é ignorada quando o NOVO card
+    // é de amostra, porque amostra é uma trilha paralela que não concorre com a venda.
+    const novoCardEhAmostra = novoCard.etapa === 'amostra'
+    const conflito = novoCardEhAmostra ? undefined : buscarCardAtivo(cliente, ['proposta', 'negociacao'], atuais)
     if (conflito) {
       onConflictCard?.(conflito)
       throw new Error(`Já existe um card ativo em ${stageLabels[conflito.etapa] || conflito.etapa} para este cliente. Abrindo o card existente.`)
@@ -573,6 +578,29 @@ export function useFunilActions({
       const isRetry = item.fromStage === 'amostra_perdida'
       const tentativa = isRetry ? Math.max((item.cliente.tentativaAmostra || 1) + 1, 2) : Math.max(item.cliente.tentativaAmostra || 0, 1)
       const clienteOriginal = item.cliente
+      // Regra de coexistência: card de amostra pode coexistir com outro card aberto
+      // (Proposta/Negociação/Follow-up etc.). Se a amostra parte de um card que NÃO
+      // está em prospecção/proposta/amostra_perdida (ex.: Negociação em andamento),
+      // o card original NÃO é movido — cria-se um card novo exclusivo de amostra,
+      // preservando a negociação/venda em andamento.
+      if (!['prospecção', 'proposta', 'amostra_perdida'].includes(item.fromStage) && item.fromStage !== 'amostra') {
+        try {
+          const cardAmostra = await criarNovoCiclo(clienteOriginal, {
+            dataEnvioAmostra: modalAmostraData,
+            statusAmostra: 'solicitada',
+            tentativaAmostra: tentativa,
+            resultadoAmostra: undefined,
+            dataResultadoAmostra: undefined,
+            motivoReprovacao: undefined,
+          }, 'amostra')
+          addNotificacao('success', '📦 Card de amostra criado', `${clienteOriginal.razaoSocial}: amostra em card próprio — o card em ${stageLabels[item.fromStage] || item.fromStage} continua aberto.`, cardAmostra.id)
+        } catch (e: any) {
+          logger.error('Erro ao criar card de amostra paralelo:', e)
+          addNotificacao('error', 'Falha ao enviar amostra', e?.message || `Não foi possível criar o card de amostra de ${clienteOriginal.razaoSocial}.`, clienteOriginal.id)
+        }
+        setDraggedItem(null); setPendingDrop(null); setShowModalAmostra(false)
+        return
+      }
       // moverCliente já cria automaticamente o card em Proposta quando parte de prospecção/proposta
       await moverCliente(clienteOriginal.id, 'amostra', {
         dataEnvioAmostra: modalAmostraData,

@@ -154,7 +154,7 @@ export function getCardUrgencia(cliente: Cliente): 'normal' | 'atencao' | 'criti
   return 'normal'
 }
 
-export function getNextAction(cliente: Cliente, freteAmostra?: string): { text: string; color: string } | null {
+export function getNextAction(cliente: Cliente, freteAmostra?: string, pedidoAmostraStatus?: string | null): { text: string; color: string } | null {
   const diasInativo = cliente.diasInativo || 0
   const diasEtapa = diasDesde(cliente.dataEntradaEtapa)
   switch (cliente.etapa) {
@@ -165,7 +165,24 @@ export function getNextAction(cliente: Cliente, freteAmostra?: string): { text: 
       return { text: '📧 Enviar apresentação', color: 'text-green-600' }
     case 'amostra': {
       const sub = cliente.statusAmostra
-      if (sub === 'solicitada') return { text: '⏳ Aguardando aprovação gerente', color: 'text-yellow-600' }
+      if (sub === 'solicitada') {
+        // Selo "Aguardando aprovação gerente" só quando o pedido de amostra está DE FATO
+        // na fila de Aprovação de Pedidos (mesma condição da fila: status 'enviado').
+        // Quando o chamador informa o status do pedido de bonificação mais recente e ele
+        // não é 'enviado', o statusAmostra do card ficou travado (ex.: pedido já aprovado/
+        // recusado) — exibe o estado real em vez de mentir a fila. Se o status não foi
+        // informado (undefined), mantém o comportamento antigo por compatibilidade.
+        if (pedidoAmostraStatus === undefined || pedidoAmostraStatus === null || pedidoAmostraStatus === 'enviado') {
+          return { text: '⏳ Aguardando aprovação gerente', color: 'text-yellow-600' }
+        }
+        if (pedidoAmostraStatus === 'confirmado') {
+          if ((freteAmostra || '').toUpperCase() === 'VISITA') return { text: 'Aguardando resultado', color: 'text-blue-600' }
+          return { text: 'Aguardando faturamento', color: 'text-blue-600' }
+        }
+        if (pedidoAmostraStatus === 'recusado' || pedidoAmostraStatus === 'cancelado') {
+          return { text: '❌ Amostra não aprovada — verificar pedido', color: 'text-red-600' }
+        }
+      }
       if (sub === 'aguardando_gerente') return { text: '👤 Gerente precisa aprovar', color: 'text-orange-600' }
       if (sub === 'liberada') {
         // Item D.10 (lote 30/11): amostra VISITA é entregue pelo vendedor e não passa por faturamento.

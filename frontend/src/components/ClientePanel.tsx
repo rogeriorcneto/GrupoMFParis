@@ -1720,6 +1720,11 @@ export default function ClientePanel({
               {c.etapa === 'negociacao' && (
                 <>
                   <button
+                    onClick={() => { onTriggerAmostra(c); onClose() }}
+                    className="px-3 py-1.5 text-xs font-medium bg-[#EFEFF4] dark:bg-[#2C2C30] text-gray-800 dark:text-gray-200 rounded-lg hover:bg-black/[0.08]"
+                    title="Enviar amostra em card próprio — a negociação continua aberta"
+                  >Enviar amostra</button>
+                  <button
                     disabled={ganhouLoading || pedidoAguardandoAprovacao}
                     onClick={async () => {
                       if (ganhouLoading || pedidoAguardandoAprovacao) return
