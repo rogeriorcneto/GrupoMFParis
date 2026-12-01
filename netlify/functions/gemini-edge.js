@@ -143,7 +143,7 @@ function generateContextKey(messages, systemInstruction) {
 
 // Chamar Gemini streaming
 async function callGeminiStream(apiKey, messages, systemInstruction) {
-  const model = 'gemini-2.5-flash'
+  const model = 'gemini-3-flash-preview'
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent`
   
   const contents = messages.map(m => ({
