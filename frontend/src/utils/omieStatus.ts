@@ -29,22 +29,43 @@ const STATUS_DISPLAY: Record<string, Omit<OmieStatusDisplay, 'recognized' | 'raw
 }
 
 /**
- * Etapas brutas do kanban de faturamento do Omie observadas nesta instalação.
- * Os códigos 10–50 são colunas configuráveis no Omie; esta tabela reflete o
- * mapeamento usado pelos scripts de verificação do backend deste repositório.
+ * TABELA APROVADA (item 6 — fonte: ListarEtapasFaturamento da DMS, nomes customizados):
+ *   código 10 "Pedidos"             → Análise Financeira
+ *   código 20 "Faturar"             → Faturar
+ *   código 50 "Separado no Estoque" → Separado no Estoque
+ *   código 60 "Faturado"            → Faturado
+ *   código 70 "Coletado"            → Coletado
+ *   código 80 "Entregue"            → Entregue
+ *   00/90/99 = cancelado/proposta (inativos); 30/40 não existem no kanban de pedidos.
+ * A tradução primária é PELO NOME da etapa (se o nome customizado mudar no Omie,
+ * o CRM segue o nome); o código numérico é fallback para nomes desconhecidos.
  */
 export const OMIE_NUMERIC_ETAPA_TO_STATUS: Record<string, string> = {
   '10': 'analise_financeiro',
   '20': 'faturar',
-  '30': 'separado_no_estoque',
-  '40': 'faturado',
-  '50': 'coletado',
-  '60': 'entregue',
-  '70': 'entregue',
+  '50': 'separado_no_estoque',
+  '60': 'faturado',
+  '70': 'coletado',
   '80': 'entregue',
   '00': 'cancelado',
   '90': 'cancelado',
   '99': 'cancelado',
+}
+
+/** Nome customizado da etapa na DMS (normalizado) → status canônico CRM */
+export const OMIE_ETAPA_NOME_TO_STATUS: Record<string, string> = {
+  pedidos: 'analise_financeiro',
+  pedido_de_venda: 'analise_financeiro',
+  analise_financeira: 'analise_financeiro',
+  analise_financeiro: 'analise_financeiro',
+  faturar: 'faturar',
+  separado_no_estoque: 'separado_no_estoque',
+  separar_estoque: 'separado_no_estoque',
+  faturado: 'faturado',
+  coletado: 'coletado',
+  entrega: 'coletado',
+  entregue: 'entregue',
+  proposta: 'cancelado',
 }
 
 /** Valores canônicos/legados que o CRM já persistiu em pedidos.omie_status. */
@@ -89,7 +110,11 @@ export function getOmieStatusDisplay(rawStatus?: string | null): OmieStatusDispl
   const raw = String(rawStatus ?? '').trim()
   const numericKey = OMIE_NUMERIC_ETAPA_TO_STATUS[raw]
   const normalized = normalizeStatus(raw)
-  const key = numericKey || OMIE_LEGACY_STATUS_TO_STATUS[normalized] || STATUS_DISPLAY[normalized]?.key || 'desconhecido'
+  const key = numericKey
+    || OMIE_ETAPA_NOME_TO_STATUS[normalized]
+    || OMIE_LEGACY_STATUS_TO_STATUS[normalized]
+    || STATUS_DISPLAY[normalized]?.key
+    || 'desconhecido'
   const display = STATUS_DISPLAY[key] || STATUS_DISPLAY.desconhecido
 
   return {
@@ -97,4 +122,32 @@ export function getOmieStatusDisplay(rawStatus?: string | null): OmieStatusDispl
     recognized: key !== 'desconhecido',
     raw,
   }
+}
+
+/**
+ * FONTE ÚNICA (item 6): resolve o selo Omie de um PEDIDO do CRM.
+ * Prioridade: nome customizado da etapa (omieEtapaNome) → código bruto da
+ * etapa (omieEtapa) → status canônico gravado (omieStatus).
+ * Todos os pontos de exibição (aba Pedidos, card do funil, ficha, ERP view)
+ * devem usar esta função para nunca divergirem.
+ */
+export function getOmiePedidoDisplay(pedido: {
+  omieEtapaNome?: string | null
+  omieEtapa?: string | null
+  omieStatus?: string | null
+}): OmieStatusDisplay {
+  const nome = String(pedido.omieEtapaNome ?? '').trim()
+  if (nome) {
+    const key = OMIE_ETAPA_NOME_TO_STATUS[normalizeStatus(nome)]
+    if (key) {
+      const display = STATUS_DISPLAY[key] || STATUS_DISPLAY.desconhecido
+      return { ...display, recognized: key !== 'desconhecido', raw: nome }
+    }
+  }
+  const etapa = String(pedido.omieEtapa ?? '').trim()
+  if (etapa) {
+    const byCodigo = getOmieStatusDisplay(etapa)
+    if (byCodigo.recognized) return byCodigo
+  }
+  return getOmieStatusDisplay(pedido.omieStatus)
 }

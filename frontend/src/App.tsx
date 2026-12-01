@@ -898,7 +898,7 @@ function App({ preloadedUser, onVoltarPortal }: { preloadedUser?: Vendedor | nul
             }}
             onSolicitarCancelamentoPedido={async (pedidoId, motivo) => {
               await db.solicitarCancelamentoPedido(pedidoId, motivo)
-              setPedidos(prev => prev.map(p => p.id === pedidoId ? { ...p, status: 'cancelamento_solicitado', motivoRecusa: motivo } : p))
+              setPedidos(prev => prev.map(p => p.id === pedidoId ? { ...p, status: 'cancelamento_solicitado', motivoSolicitacaoCancelamento: motivo, statusAnteriorCancelamento: p.status !== 'cancelamento_solicitado' ? p.status : p.statusAnteriorCancelamento, motivoRecusaCancelamento: undefined } : p))
             }}
             onEditarPedido={async (pedidoId, fields) => {
               const atualizado = await db.updatePedido(pedidoId, fields)

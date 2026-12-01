@@ -16,7 +16,7 @@ import {
 import type { Cliente, Vendedor, Interacao, Pedido, FunilViewProps, PropostaHistorico } from '../../types'
 import { diasDesde, getCardUrgencia, getNextAction, mapEtapaAgendor, mapCategoriaPerdaAgendor, sortCards, prazosEtapa } from '../../utils/funil-logic'
 import { stageLabels, subStatusAmostraLabels, transicoesPermitidas } from '../../utils/constants'
-import { getOmieStatusDisplay } from '../../utils/omieStatus'
+import { getOmieStatusDisplay, getOmiePedidoDisplay } from '../../utils/omieStatus'
 import { getAmostraLocked, getFollowUpLocked } from '../../utils/business-rules'
 import { PESO_PIPELINE, criarMapaUltimaProposta, valorPropostaAtivaCard } from '../../utils/indicadores-comerciais'
 import { classificarSituacaoCompra, pedidoContaComoVenda, SITUACAO_COMPRA_CONFIG, type SituacaoCompra } from '../../utils/situacaoCompra'
@@ -85,7 +85,7 @@ function abreviarProduto(nome: string): string {
   return partes.join(' ')
 }
 
-function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas = [], loggedUser, onDragStart, onDragOver, onDrop, onQuickAction, onClickCliente, isGerente = false, onImportNegocios, moverCliente, onNovoCiclo, onMoveCliente, onColetarSatisfacao }: FunilViewProps & { onColetarSatisfacao?: (cliente: Cliente) => Promise<void>; onClickCliente?: (c: Cliente) => void; isGerente?: boolean; propostas?: PropostaHistorico[]; onMoveCliente?: (cliente: Cliente, fromStage: string, toStage: string) => void }) {
+function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas = [], loggedUser, onDragStart, onDragOver, onDrop, onQuickAction, onClickCliente, isGerente = false, onImportNegocios, moverCliente, onMoveCliente, onColetarSatisfacao }: FunilViewProps & { onColetarSatisfacao?: (cliente: Cliente) => Promise<void>; onClickCliente?: (c: Cliente) => void; isGerente?: boolean; propostas?: PropostaHistorico[]; onMoveCliente?: (cliente: Cliente, fromStage: string, toStage: string) => void }) {
   // ─── Mobile kanban: chips de etapa + scroll por coluna ───
   const kanbanScrollRef = useRef<HTMLDivElement>(null)
   const colRefs = useRef<Map<string, HTMLDivElement>>(new Map())
@@ -181,8 +181,6 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
 
   const situacaoCompraDoCard = (cliente: Cliente) =>
     situacaoPorCardId.get(cliente.id) || { situacao: 'prospecto' as SituacaoCompra, dias: null }
-  const [showNovosCiclos, setShowNovosCiclos] = useState(false)
-  const [novoCicloEscondidos, setNovoCicloEscondidos] = useState<Set<number>>(new Set())
   // Lock detection: clients in amostra 45+ days or follow_up entregue 45+ days
   const amostraLockedClients = useMemo(() => {
     if (!loggedUser || isGerente) return []
@@ -478,39 +476,14 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
     displayedStages.forEach(s => m.set(s.key, []))
     clientesFiltrados.forEach(c => {
       if (isFollowUpFinalizado(c)) return
-      const arr = m.get(c.etapa)
+      // Regra D3 (defensiva para estado local otimista): Prospecção sem vendedor
+      // é exibida no Banco/Leads até receber responsável.
+      const etapaVisual = c.etapa === 'prospecção' && !c.vendedorId ? 'lead' : c.etapa
+      const arr = m.get(etapaVisual)
       if (arr) arr.push(c)
     })
     return m
   }, [clientesFiltrados, displayedStages])
-
-  // P0 Performance: O(N) lookup em vez de O(N²) com existeCardAtivoNoFunil por cliente
-  const clientesNovoCiclo = useMemo(() => {
-    const rootsAtivosPropNeg = new Set<number>()
-    for (const c of clientesFiltradosVendedor) {
-      if (!c.arquivadoDuplicata && (c.etapa === 'proposta' || c.etapa === 'negociacao')) {
-        const r = rootByCardId.get(c.id)
-        if (r !== undefined) rootsAtivosPropNeg.add(r)
-      }
-    }
-    const base = clientesFiltradosVendedor.filter(c => {
-      if (c.arquivadoDuplicata) return false
-      const r = rootByCardId.get(c.id)
-      if (r !== undefined && rootsAtivosPropNeg.has(r)) return false
-      if (c.etapa === 'follow_up' && c.statusFollowUp !== 'aguardando_aprovacao_gerente' && c.statusFollowUp !== 'novo_ciclo_iniciado') return true
-      if (c.etapa === 'perdido' && c.etapaAnterior === 'negociacao' && (c.statusFollowUp as string) === 'perdido_negociacao') return true
-      return false
-    })
-    if (search.trim()) {
-      const q = search.toLowerCase()
-      return base.filter(c =>
-        c.razaoSocial.toLowerCase().includes(q) ||
-        (c.nomeFantasia || '').toLowerCase().includes(q) ||
-        (c.contatoNome || '').toLowerCase().includes(q)
-      )
-    }
-    return base
-  }, [clientesFiltradosVendedor, search, rootByCardId])
 
   const mapaUltimaProposta = useMemo(
     () => criarMapaUltimaProposta(propostas.length > 0 ? propostas : propostasLoaded),
@@ -933,8 +906,6 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
             const stageClientesVisiveis = stageClientes.slice(0, limiteCol)
             const restantesCol = Math.max(0, stageClientes.length - stageClientesVisiveis.length)
             const stageValor = stageClientesAtivos.reduce((s, c) => s + valorPropostaAtivaCard(c, mapaUltimaProposta), 0)
-            const isProposta = stage.key === 'proposta'
-            const novoCicloCount = isProposta ? clientesNovoCiclo.length : 0
             return (
               <div
                 key={stage.key}
@@ -951,15 +922,6 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
                       <h3 className="font-semibold text-gray-900 dark:text-gray-100 text-[13px] truncate leading-none tracking-tight">{stage.title}</h3>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      {isProposta && novoCicloCount > 0 && (
-                        <button
-                          onClick={() => setShowNovosCiclos(v => !v)}
-                          className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border transition-colors ${showNovosCiclos ? 'bg-primary-50 text-primary-700 border-primary-200' : 'bg-black/[0.04] dark:bg-white/[0.06] text-gray-600 dark:text-gray-300 border-transparent hover:bg-black/[0.08]'}`}
-                          title={showNovosCiclos ? 'Ocultar clientes em novo ciclo (Follow-up)' : `Mostrar ${novoCicloCount} cliente(s) prontos para novo ciclo`}
-                        >
-                          <ArrowPathIcon className="h-3 w-3" /> {novoCicloCount}
-                        </button>
-                      )}
                       {isFollowUp && (
                         <button
                           type="button"
@@ -1179,8 +1141,10 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
                           if (!info) return null
                           const p = info.latest
                           const isFollowUpCard = cliente.etapa === 'follow_up' || cliente.etapa === 'arquivado'
-                          const omieRaw = cliente.omieStatusLogistico || p.omieStatus
-                          const omie = getOmieStatusDisplay(omieRaw)
+                          // Item 6: selo Omie deriva do PEDIDO exibido (etapa nome/codigo/status),
+                          // mesma fonte da aba Pedidos — nunca mais do cliente (omieStatusLogistico).
+                          const omie = getOmiePedidoDisplay(p)
+                          const omieRaw = omie.raw
                           const statusLabel: Record<string, string> = { rascunho: 'Rascunho', enviado: 'Aguardando aprovação', confirmado: 'Confirmado', cancelado: 'Cancelado', recusado: 'Não aprovado' }
                           return (
                             <div className="mt-2 p-2 bg-[#F5F5F7] dark:bg-[#2C2C30] rounded-lg border border-black/[0.05] dark:border-white/[0.06] space-y-1">
@@ -1250,6 +1214,10 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
                           )
                         })()}
                         {nextAction && cliente.etapa !== 'follow_up' && cliente.etapa !== 'arquivado' && <p className={`text-[10px] font-medium mt-1.5 leading-snug ${nextAction.color}`}>{nextAction.text}</p>}
+                        {/* Item 15: cancelamento de amostra recusado pelo gerente — vendedor vê no card */}
+                        {cliente.motivoRecusaCancelamentoAmostra && cliente.statusAmostra !== 'cancelamento_pendente' && (cliente.etapa === 'amostra' || cliente.etapa === 'amostra_perdida') && (
+                          <p className="text-[10px] font-medium mt-1.5 leading-snug text-red-600">Cancelamento recusado pelo gerente: {cliente.motivoRecusaCancelamentoAmostra}</p>
+                        )}
                       </div>
                     )
                   })}
@@ -1262,57 +1230,7 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
                       Mostrar mais ({restantesCol} restantes)
                     </button>
                   )}
-                  {stageClientes.length === 0 && !showNovosCiclos && !search.trim() && <div className="p-6 text-center text-gray-400 dark:text-gray-600 text-xs">Arraste clientes aqui</div>}
-
-                  {/* Novos ciclos: todos juntos, ocultos por padrão, botão 🔄 no header para mostrar — auto-mostrar quando pesquisa encontra */}
-                  {isProposta && (showNovosCiclos || search.trim()) && (() => {
-                    const todos = clientesNovoCiclo.filter(c => !novoCicloEscondidos.has(c.id))
-                    if (todos.length === 0) return <div className="p-4 text-center text-gray-400 text-[11px]">Arraste clientes aqui</div>
-                    return (
-                      <>
-                        {stageClientes.length > 0 && (
-                          <div className="flex items-center gap-2 py-1">
-                            <div className="flex-1 h-px bg-gray-200" />
-                            <span className="text-[9px] text-gray-400 uppercase tracking-wide whitespace-nowrap">{todos.length} novo{todos.length > 1 ? 's' : ''} ciclo{todos.length > 1 ? 's' : ''}</span>
-                            <div className="flex-1 h-px bg-gray-200" />
-                          </div>
-                        )}
-                        {todos.map((cliente) => {
-                          const vendedor = cliente.vendedorId ? vendedorMap.get(cliente.vendedorId) : undefined
-                          const handleClick = () => onNovoCiclo ? onNovoCiclo(cliente) : onClickCliente?.(cliente)
-                          return (
-                            <div
-                              key={`nc-${cliente.id}`}
-                              className="p-3 rounded-lg bg-white hover:shadow-md transition-all duration-150 group border border-gray-200 hover:border-gray-300 relative"
-                            >
-                              <button
-                                onClick={(e) => { e.stopPropagation(); setNovoCicloEscondidos(prev => new Set([...prev, cliente.id])) }}
-                                className="absolute top-1 right-1 w-5 h-5 flex items-center justify-center rounded-full bg-gray-100 text-gray-400 hover:bg-gray-200 hover:text-gray-600 opacity-0 group-hover:opacity-100 transition-opacity text-[9px]"
-                                title="Esconder"
-                              >✕</button>
-                              <div onClick={handleClick} className="cursor-pointer">
-                                <div className="flex items-start justify-between gap-1.5 pr-5">
-                                  <h4 className="font-bold text-[13px] text-gray-900 leading-snug line-clamp-2">{cliente.razaoSocial}</h4>
-                                  <span className="text-[10px] font-bold text-gray-400 flex-shrink-0">{cliente.score}</span>
-                                </div>
-                                <div className="flex items-center justify-between mt-1.5 gap-1">
-                                  <span className="px-1.5 py-0.5 text-[10px] font-semibold bg-gray-100 text-gray-700 rounded-md border border-gray-200">
-                                    Ciclo {cliente.cicloNumero || 2}
-                                  </span>
-                                  {vendedor && <span className="text-[10px] text-primary-500 font-medium flex-shrink-0">{vendedor.nome.split(' ')[0]}</span>}
-                                </div>
-                                {cliente.valorEstimado ? <p className="text-[11px] font-bold text-primary-600 mt-1.5">R$ {cliente.valorEstimado.toLocaleString('pt-BR')}</p> : null}
-                              </div>
-                            </div>
-                          )
-                        })}
-                      </>
-                    )
-                  })()}
-
-                  {isProposta && (showNovosCiclos || search.trim()) && novoCicloCount === 0 && stageClientes.length === 0 && (
-                    <div className="p-4 text-center text-gray-400 text-[11px]">Arraste clientes aqui</div>
-                  )}
+                  {stageClientes.length === 0 && <div className="p-6 text-center text-gray-400 dark:text-gray-600 text-xs">Arraste clientes aqui</div>}
                 </div>
               </div>
             )

@@ -2115,6 +2115,73 @@ app.put('/api/pedidos/:id/editar', requireAuth, async (req, res) => {
 
 // ─── Pedido → Omie (automático ao aprovar) ───
 
+/**
+ * Item 16: ao confirmar/aprovar um pedido (venda ou amostra/bonificação), cada produto
+ * do pedido que ainda não estiver em "Produtos de interesse" do cliente entra
+ * automaticamente, com consumo mensal em branco (nenhuma entrada em produtos_quantidades_mensais).
+ * - Produto já existente: não duplica, não altera consumo.
+ * - Matching pelo nome normalizado (itens_pedido guardam nome_produto; produtos_interesse é string[]).
+ * - Histórico do cliente: "Produto de interesse incluído pelo pedido PED-XXXXX".
+ */
+async function incluirProdutosInteresseDoPedido(pedidoId: number): Promise<void> {
+  const { data: pedido } = await supabase
+    .from('pedidos')
+    .select('id, numero, cliente_id, status')
+    .eq('id', pedidoId)
+    .single()
+  if (!pedido || !pedido.cliente_id) return
+  // Só inclui se o pedido continua confirmado (recusado/cancelado/revertido não inclui nada)
+  if (pedido.status !== 'confirmado') return
+
+  const { data: itens } = await supabase
+    .from('itens_pedido')
+    .select('nome_produto')
+    .eq('pedido_id', pedidoId)
+  const nomesItens = Array.from(new Set(
+    (itens || []).map(i => String(i.nome_produto || '').trim()).filter(n => n.length > 0)
+  ))
+  if (nomesItens.length === 0) return
+
+  const { data: cliente } = await supabase
+    .from('clientes')
+    .select('id, produtos_interesse')
+    .eq('id', pedido.cliente_id)
+    .single()
+  if (!cliente) return
+
+  const atuais: string[] = Array.isArray(cliente.produtos_interesse) ? cliente.produtos_interesse : []
+  const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, ' ')
+  const existentesNorm = new Set(atuais.map(norm))
+  const novos = nomesItens.filter(n => !existentesNorm.has(norm(n)))
+  if (novos.length === 0) return
+
+  const novaLista = [...atuais, ...novos]
+  const { error: upErr } = await supabase
+    .from('clientes')
+    .update({ produtos_interesse: novaLista })
+    .eq('id', pedido.cliente_id)
+  if (upErr) {
+    log.warn({ upErr, pedidoId }, 'Erro ao atualizar produtos_interesse do cliente')
+    return
+  }
+
+  // Histórico do cliente — um registro por produto incluído
+  const agora = new Date().toISOString()
+  for (const nome of novos) {
+    try {
+      await supabase.from('interacoes').insert({
+        cliente_id: pedido.cliente_id,
+        tipo: 'nota',
+        data: agora,
+        assunto: `Produto de interesse incluído pelo pedido ${pedido.numero}`,
+        descricao: `Produto de interesse incluído pelo pedido ${pedido.numero}: ${nome} (consumo mensal em branco — vendedor preenche depois).`,
+        automatico: true,
+      })
+    } catch { /* não-crítico */ }
+  }
+  log.info({ pedidoId, clienteId: pedido.cliente_id, incluidos: novos.length }, '✅ Produtos de interesse incluídos automaticamente')
+}
+
 app.post('/api/pedidos/:id/aprovar', requireAuth, requireGerente, async (req, res) => {
   const pedidoId = parseInt(req.params.id, 10)
   if (isNaN(pedidoId)) { res.status(400).json({ success: false, error: 'ID inválido' }); return }
@@ -2185,6 +2252,10 @@ app.post('/api/pedidos/:id/aprovar', requireAuth, requireGerente, async (req, re
       try {
         if (omieResult.success) {
           await supabase.from('pedidos').update({ omie_erro: null, omie_codigo: omieResult.omie_codigo || null }).eq('id', pedidoId)
+          // Item 16: pedido efetivamente confirmado → produtos do pedido entram
+          // automaticamente em "Produtos de interesse" do cliente (consumo em branco).
+          // Pedido recusado/cancelado ou rejeitado pelo Omie não inclui nada.
+          incluirProdutosInteresseDoPedido(pedidoId).catch((e) => log.warn({ e, pedidoId }, 'Falha ao incluir produtos de interesse (não-crítico)'))
         } else {
           await supabase.from('pedidos').update({
             omie_erro: omieResult.error || 'Erro desconhecido ao enviar para o Omie',

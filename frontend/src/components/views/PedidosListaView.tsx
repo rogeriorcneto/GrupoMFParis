@@ -3,23 +3,18 @@ import { XMarkIcon, MagnifyingGlassIcon, ArrowDownTrayIcon } from '@heroicons/re
 import type { Pedido, Cliente, Vendedor, Tarefa } from '../../types'
 import { useParametrosListas } from '../../lib/parametrosListas'
 import { gerarPropostaPDF } from '../../utils/pdfGenerator'
+import { getOmiePedidoDisplay } from '../../utils/omieStatus'
+import { formatCNPJ } from '../../utils/validators'
 
 // Itens D.12-21 (lote 30/11): aba Pedidos — espelho somente-leitura dos pedidos de venda
 // enviados ao Omie com sucesso. Nada é criado, editado ou reenviado por aqui.
 
 const dig = (s?: string) => (s || '').replace(/\D/g, '')
 
-/** Item D.16: rótulo e cor do status Omie conforme combinado */
+/** Item D.16 / item 6: rótulo e cor do status Omie — fonte única em utils/omieStatus */
 function statusOmie(p: Pedido): { label: string; cls: string } {
-  const et = (p.omieEtapa || '').trim()
-  const st = p.omieStatus || ''
-  // etapa bruta tem prioridade quando existe (vem da sincronização)
-  if (et === '80' || st === 'entregue') return { label: 'Entregue', cls: 'bg-green-100 text-green-800 border-green-300' }
-  if (et === '70' || st === 'expedido') return { label: 'Coletado', cls: 'bg-green-50 text-green-600 border-green-200' }
-  if (et === '50' || et === '60' || st === 'faturado') return { label: 'Faturado', cls: 'bg-blue-100 text-blue-800 border-blue-300' }
-  if (et === '40') return { label: 'Faturar', cls: 'bg-yellow-100 text-yellow-800 border-yellow-300' }
-  if (et === '20' || et === '30' || st === 'em_producao') return { label: 'Separado no Estoque', cls: 'bg-yellow-100 text-yellow-800 border-yellow-300' }
-  return { label: 'Análise Financeira', cls: 'bg-amber-100 text-amber-800 border-amber-300' }
+  const display = getOmiePedidoDisplay(p)
+  return { label: display.label, cls: display.classes }
 }
 
 const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro']
@@ -230,7 +225,7 @@ export default function PedidosListaView({ pedidos, clientes, vendedores, tarefa
                       )}
                     </span>
                   </td>
-                  <td className="px-3 py-2.5 text-gray-600 dark:text-gray-300 whitespace-nowrap">{cli?.cnpj || cli?.cpf || '—'}</td>
+                  <td className="px-3 py-2.5 text-gray-600 dark:text-gray-300 whitespace-nowrap">{(cli?.cnpj ? formatCNPJ(cli.cnpj) : '') || cli?.cpf || '—'}</td>
                   <td className="px-3 py-2.5">
                     {/* Item D.18: número abre o espelho na própria tela, sem baixar arquivo */}
                     <button onClick={() => setEspelho(p)} className="text-blue-700 dark:text-blue-400 hover:underline font-mono text-xs">{p.omieNumero}</button>

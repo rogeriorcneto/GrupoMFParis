@@ -55,21 +55,6 @@ export const subStatusFollowUpLabels: Record<string, string> = {
   'cancelado': 'Cancelado (Omie)',
 }
 
-/** Status do kanban de pedidos no Omie: etapa crua (10-80) ou canônica → label */
-export const omieEtapaLabels: Record<string, string> = {
-  '10': 'Pedido Aprovado',
-  '20': 'Em Produção',
-  '30': 'Em Produção',
-  '40': 'Faturado',
-  '50': 'Faturado',
-  '60': 'Faturado',
-  '70': 'Expedido',
-  '80': 'Entregue',
-  analise_financeiro: 'Análise Financeiro',
-  faturar: 'Faturar',
-  separado_no_estoque: 'Separado no Estoque',
-  faturado: 'Faturado',
-  coletado: 'Coletado',
-  entregue: 'Entregue',
-}
-export const labelOmieEtapa = (s?: string | null) => (s ? omieEtapaLabels[s] || s : s)
+// Item 6: o mapa de etapas Omie foi centralizado em utils/omieStatus.ts
+// (tradução por NOME da etapa com fallback por código — tabela aprovada).
+// Os mapas duplicados omieEtapaLabels/labelOmieEtapa foram removidos (estavam mortos/divergentes).

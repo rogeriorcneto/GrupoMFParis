@@ -51,9 +51,10 @@ interface AprovacaoViewProps {
   onAprovar: (pedido: Pedido, tabela?: 'A' | 'B') => Promise<void>
   onRecusar: (pedido: Pedido, motivo: string) => Promise<void>
   onConfirmarCancelamento?: (pedido: Pedido) => Promise<void>
-  onRejeitarCancelamento?: (pedido: Pedido) => Promise<void>
+  onRejeitarCancelamento?: (pedido: Pedido, motivoGerente: string) => Promise<void>
   onReenviarOmie?: (pedido: Pedido) => Promise<void>
   onAprovarCancelamentoAmostra?: (cliente: Cliente) => Promise<void>
+  onRecusarCancelamentoAmostra?: (cliente: Cliente, motivoGerente: string) => Promise<void>
   onClickCliente?: (cliente: Cliente) => void
   onVerNoFunil?: (cliente: Cliente) => void
   showToast: (tipo: 'success' | 'error', texto: string) => void
@@ -70,7 +71,7 @@ const catLabel: Record<string, string> = {
 export default function AprovacaoView({
   pedidos, produtos = [], dataLoading = false, dataError = null, clientes, vendedores, loggedUser, onAprovar, onRecusar,
   onConfirmarCancelamento, onRejeitarCancelamento, onReenviarOmie,
-  onAprovarCancelamentoAmostra, onClickCliente, onVerNoFunil, showToast,
+  onAprovarCancelamentoAmostra, onRecusarCancelamentoAmostra, onClickCliente, onVerNoFunil, showToast,
 }: AprovacaoViewProps) {
   const [loadingId, setLoadingId] = useState<number | null>(null)
   const [recusandoId, setRecusandoId] = useState<number | null>(null)
@@ -85,6 +86,11 @@ export default function AprovacaoView({
   const [busca, setBusca] = useState('')
   const [activeTab, setActiveTab] = useState<'pendentes' | 'cancelamentos' | 'amostras' | 'historico' | 'parametros'>('pendentes')
   const [loadingCancelId, setLoadingCancelId] = useState<number | null>(null)
+  // Item 15: modal de recusa de cancelamento com motivo obrigatorio do gerente
+  const [recusaCancelPedido, setRecusaCancelPedido] = useState<Pedido | null>(null)
+  const [recusaCancelAmostra, setRecusaCancelAmostra] = useState<Cliente | null>(null)
+  const [motivoRecusaCancel, setMotivoRecusaCancel] = useState('')
+  const [recusaCancelLoading, setRecusaCancelLoading] = useState(false)
   const [pdfLoadingId, setPdfLoadingId] = useState<number | null>(null)
   // Tabela de preço Omie (A/B) por pedido — afeta comissões
   const [tabelaPorPedido, setTabelaPorPedido] = useState<Record<number, 'A' | 'B'>>({})
@@ -937,6 +943,12 @@ export default function AprovacaoView({
                             <span>·</span>
                             {cliente.dataEnvioAmostra && <span>Envio da amostra: {new Date(cliente.dataEnvioAmostra).toLocaleDateString('pt-BR')}</span>}
                           </div>
+                          {cliente.motivoSolicitacaoCancelamentoAmostra && (
+                            <div className="mt-2 p-2.5 bg-amber-50 rounded-lg border border-amber-200">
+                              <p className="text-[11px] font-semibold text-amber-700 mb-0.5">Motivo do cancelamento (vendedor):</p>
+                              <p className="text-xs text-amber-900">{cliente.motivoSolicitacaoCancelamentoAmostra}</p>
+                            </div>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -956,6 +968,13 @@ export default function AprovacaoView({
                         className="flex-1 py-2.5 bg-amber-600 hover:bg-amber-700 disabled:opacity-60 text-white text-sm font-semibold rounded-apple transition-colors"
                       >
                         {isLoading ? '⏳ Processando...' : 'Aprovar Cancelamento'}
+                      </button>
+                      <button
+                        onClick={() => { setRecusaCancelAmostra(cliente); setMotivoRecusaCancel('') }}
+                        disabled={isLoading}
+                        className="flex-1 py-2.5 bg-gray-100 hover:bg-gray-200 disabled:opacity-60 text-gray-700 border border-gray-300 text-sm font-semibold rounded-apple transition-colors"
+                      >
+                        ↩ Recusar Cancelamento
                       </button>
                     </div>
                   </div>
@@ -988,10 +1007,10 @@ export default function AprovacaoView({
                         <p className="text-xs text-gray-400">{pedido.itens.length} produto(s)</p>
                       </div>
                     </div>
-                    {pedido.motivoRecusa && (
+                    {(pedido.motivoSolicitacaoCancelamento || pedido.motivoRecusa) && (
                       <div className="mb-3 p-3 bg-red-50 rounded-apple border border-red-200">
-                        <p className="text-xs font-semibold text-red-700 mb-0.5">Motivo do cancelamento:</p>
-                        <p className="text-sm text-red-800">{pedido.motivoRecusa}</p>
+                        <p className="text-xs font-semibold text-red-700 mb-0.5">Motivo do cancelamento (vendedor):</p>
+                        <p className="text-sm text-red-800">{pedido.motivoSolicitacaoCancelamento || pedido.motivoRecusa}</p>
                       </div>
                     )}
                     <div className="flex gap-3 pt-3 border-t border-gray-100">
@@ -1011,19 +1030,11 @@ export default function AprovacaoView({
                         {isLoading ? '⏳ Processando...' : 'Confirmar Cancelamento'}
                       </button>
                       <button
-                        onClick={async () => {
-                          setLoadingCancelId(pedido.id)
-                          try {
-                            await onRejeitarCancelamento?.(pedido)
-                            showToast('success', `Cancelamento do pedido ${pedido.numero} rejeitado. Pedido restaurado.`)
-                          } catch {
-                            showToast('error', 'Erro ao rejeitar cancelamento.')
-                          } finally { setLoadingCancelId(null) }
-                        }}
+                        onClick={() => { setRecusaCancelPedido(pedido); setMotivoRecusaCancel('') }}
                         disabled={isLoading}
                         className="flex-1 py-2.5 bg-gray-100 hover:bg-gray-200 disabled:opacity-60 text-gray-700 border border-gray-300 text-sm font-semibold rounded-apple transition-colors"
                       >
-                        ↩ Rejeitar (Manter Pedido)
+                        ↩ Recusar Cancelamento
                       </button>
                     </div>
                   </div>
@@ -1149,6 +1160,64 @@ export default function AprovacaoView({
                 className="px-3.5 py-1.5 bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white text-xs font-semibold rounded-lg transition-colors"
               >
                 {cancelEnvioLoading ? 'Processando…' : cancelEnvioAcao === 'cancelar' ? 'Cancelar pedido' : 'Devolver ao vendedor'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Item 15: Modal de recusa de cancelamento — motivo do gerente obrigatório */}
+      {(recusaCancelPedido || recusaCancelAmostra) && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => { if (!recusaCancelLoading) { setRecusaCancelPedido(null); setRecusaCancelAmostra(null) } }}>
+          <div className="bg-white dark:bg-[#1C1C1E] rounded-2xl shadow-2xl w-full max-w-md p-5" onClick={e => e.stopPropagation()}>
+            <h3 className="text-sm font-bold text-gray-900 dark:text-white">
+              Recusar cancelamento — {recusaCancelPedido ? `pedido ${recusaCancelPedido.numero}` : `amostra de ${recusaCancelAmostra?.razaoSocial}`}
+            </h3>
+            <p className="text-xs text-gray-500 mt-1">
+              {recusaCancelPedido
+                ? 'O pedido voltará exatamente à situação anterior à solicitação de cancelamento.'
+                : 'A amostra voltará exatamente à situação anterior à solicitação de cancelamento.'}
+              {' '}O vendedor verá a recusa e o motivo.
+            </p>
+            <textarea
+              value={motivoRecusaCancel}
+              onChange={e => setMotivoRecusaCancel(e.target.value)}
+              placeholder="Motivo da recusa (obrigatório)"
+              rows={3}
+              className="mt-3 w-full px-3 py-2 border border-black/[0.09] dark:border-white/[0.12] bg-white dark:bg-[#2C2C2E] rounded-lg text-xs text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500/25 resize-none"
+            />
+            <div className="mt-4 flex justify-end gap-2">
+              <button
+                onClick={() => { setRecusaCancelPedido(null); setRecusaCancelAmostra(null) }}
+                disabled={recusaCancelLoading}
+                className="px-3.5 py-1.5 text-xs font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 rounded-lg transition-colors"
+              >
+                Voltar
+              </button>
+              <button
+                disabled={recusaCancelLoading || !motivoRecusaCancel.trim()}
+                onClick={async () => {
+                  if (!motivoRecusaCancel.trim()) return
+                  setRecusaCancelLoading(true)
+                  try {
+                    if (recusaCancelPedido) {
+                      await onRejeitarCancelamento?.(recusaCancelPedido, motivoRecusaCancel.trim())
+                      showToast('success', `Cancelamento do pedido ${recusaCancelPedido.numero} recusado. Pedido restaurado à situação anterior.`)
+                    } else if (recusaCancelAmostra) {
+                      await onRecusarCancelamentoAmostra?.(recusaCancelAmostra, motivoRecusaCancel.trim())
+                      showToast('success', `Cancelamento da amostra de ${recusaCancelAmostra.razaoSocial} recusado. Amostra restaurada à situação anterior.`)
+                    }
+                    setRecusaCancelPedido(null)
+                    setRecusaCancelAmostra(null)
+                  } catch {
+                    showToast('error', 'Erro ao recusar cancelamento.')
+                  } finally {
+                    setRecusaCancelLoading(false)
+                  }
+                }}
+                className="px-3.5 py-1.5 bg-gray-700 hover:bg-gray-800 disabled:opacity-50 text-white text-xs font-semibold rounded-lg transition-colors"
+              >
+                {recusaCancelLoading ? 'Processando…' : 'Confirmar recusa'}
               </button>
             </div>
           </div>

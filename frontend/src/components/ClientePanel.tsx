@@ -16,7 +16,7 @@ import CallRecorder from './CallRecorder'
 import TimePicker5Min, { isDataHoraNoPassado, arredondarHora5Min } from './TimePicker5Min'
 import { DEFAULT_PAYMENT_TERM } from '../constants/paymentTerms'
 import { useParametrosListas } from '../lib/parametrosListas'
-import { getOmieStatusDisplay } from '../utils/omieStatus'
+import { getOmiePedidoDisplay } from '../utils/omieStatus'
 import CadastroCompletoModal from './CadastroCompletoModal'
 import SimuladorPrecoPanel from './SimuladorPrecoPanel'
 import FinalizarTarefaInline from './FinalizarTarefaInline'
@@ -169,7 +169,7 @@ const tipoInteracaoCor: Record<string, { bg: string; border: string; dot: string
 
 // Item 7/15 — selo colorido do status do pedido no Omie (mesmas cores do item 15)
 function omieSeloPedido(p: Pedido): { label: string; cls: string } | null {
-  const display = getOmieStatusDisplay(p.omieStatus)
+  const display = getOmiePedidoDisplay(p)
   if (!display) return null
   return { label: display.label, cls: display.classes }
 }
@@ -528,6 +528,11 @@ export default function ClientePanel({
   const [editPedidoProdutoSel, setEditPedidoProdutoSel] = useState<number | ''>('')
   const [editPedidoSaving, setEditPedidoSaving] = useState(false)
   const [ganhouLoading, setGanhouLoading] = useState(false)
+
+  // Item 15: modal de solicitação de cancelamento de amostra (motivo obrigatório)
+  const [showCancelAmostraModal, setShowCancelAmostraModal] = useState(false)
+  const [cancelAmostraMotivo, setCancelAmostraMotivo] = useState('')
+  const [cancelAmostraSaving, setCancelAmostraSaving] = useState(false)
 
   // Modal aprovação por item de amostra
   const [showAvaliarAmostra, setShowAvaliarAmostra] = useState(false)
@@ -1651,6 +1656,13 @@ export default function ClientePanel({
               )}
               {c.etapa === 'amostra' && (
                 <>
+                  {c.motivoRecusaCancelamentoAmostra && c.statusAmostra !== 'cancelamento_pendente' && (
+                    <div className="w-full bg-red-50 border border-red-200 rounded-lg p-2.5">
+                      <p className="text-xs font-semibold text-red-800">Cancelamento recusado pelo gerente — a amostra voltou à situação anterior.</p>
+                      <p className="text-xs text-red-700 mt-0.5">Motivo: {c.motivoRecusaCancelamentoAmostra}</p>
+                    </div>
+                  )}
+
                   {c.statusAmostra !== 'cancelamento_pendente' && (
                     <>
                       <button
@@ -1686,12 +1698,19 @@ export default function ClientePanel({
                     </div>
                   )}
                   {c.statusAmostra !== 'cancelamento_pendente' && !['aprovada', 'reprovada', 'faturado', 'expedido', 'entregue'].includes(c.statusAmostra || '') && (
-                    <button onClick={async () => { if (confirm(`Solicitar cancelamento do envio de amostra para ${c.razaoSocial}?`)) { try { await db.updateCliente(c.id, { statusAmostra: 'cancelamento_pendente' }); setClientes(prev => prev.map(cl => cl.id === c.id ? { ...cl, statusAmostra: 'cancelamento_pendente' } : cl)); addNotificacao('warning', 'Cancelamento solicitado', `${c.razaoSocial}: aguardando aprovação do gerente`, c.id); onClose() } catch { addNotificacao('error', 'Erro', 'Falha ao solicitar cancelamento', c.id) } } }} className="px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 rounded-lg">Cancelar envio</button>
+                    <button onClick={() => { setCancelAmostraMotivo(''); setShowCancelAmostraModal(true) }} className="px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 rounded-lg">Cancelar envio</button>
                   )}
                 </>
               )}
               {c.etapa === 'amostra_perdida' && (
                 <>
+                  {c.motivoRecusaCancelamentoAmostra && c.statusAmostra !== 'cancelamento_pendente' && (
+                    <div className="w-full bg-red-50 border border-red-200 rounded-lg p-2.5">
+                      <p className="text-xs font-semibold text-red-800">Cancelamento recusado pelo gerente — a amostra voltou à situação anterior.</p>
+                      <p className="text-xs text-red-700 mt-0.5">Motivo: {c.motivoRecusaCancelamentoAmostra}</p>
+                    </div>
+                  )}
+
                   {(c.tentativaAmostra || 1) < 2 && !c.resultadoAmostra && (
                     <button
                       onClick={() => { onTriggerAmostra(c); onClose() }}
@@ -1707,7 +1726,7 @@ export default function ClientePanel({
                     </div>
                   )}
                   {c.statusAmostra !== 'cancelamento_pendente' && (
-                    <button onClick={async () => { if (confirm(`Solicitar cancelamento do envio de amostra para ${c.razaoSocial}?`)) { try { await db.updateCliente(c.id, { statusAmostra: 'cancelamento_pendente' }); setClientes(prev => prev.map(cl => cl.id === c.id ? { ...cl, statusAmostra: 'cancelamento_pendente' } : cl)); addNotificacao('warning', 'Cancelamento solicitado', `${c.razaoSocial}: aguardando aprovação do gerente`, c.id); onClose() } catch { addNotificacao('error', 'Erro', 'Falha ao solicitar cancelamento', c.id) } } }} className="px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 rounded-lg">Cancelar envio</button>
+                    <button onClick={() => { setCancelAmostraMotivo(''); setShowCancelAmostraModal(true) }} className="px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 rounded-lg">Cancelar envio</button>
                   )}
                 </>
               )}
@@ -2933,6 +2952,11 @@ export default function ClientePanel({
                           {p.motivoRecusa && p.status === 'recusado' && (
                             <p className="text-[11px] text-red-700 bg-red-50 border border-red-200 rounded px-2 py-1 mt-1.5">
                               <strong>Motivo da recusa:</strong> {p.motivoRecusa}
+                            </p>
+                          )}
+                          {p.motivoRecusaCancelamento && (
+                            <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded px-2 py-1 mt-1.5">
+                              <strong>Cancelamento recusado pelo gerente:</strong> {p.motivoRecusaCancelamento}
                             </p>
                           )}
                           {p.itens && p.itens.length > 0 && (
@@ -4404,6 +4428,68 @@ export default function ClientePanel({
         </div>
       )}
 
+      {/* Item 15: Modal — Solicitar Cancelamento de Amostra (motivo obrigatório) */}
+      {showCancelAmostraModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[60] p-4" onClick={() => !cancelAmostraSaving && setShowCancelAmostraModal(false)}>
+          <div className="bg-white rounded-apple shadow-apple-lg max-w-md w-full p-6" onClick={e => e.stopPropagation()}>
+            <h2 className="text-lg font-semibold text-gray-900 mb-1">Solicitar Cancelamento de Amostra</h2>
+            <p className="text-sm text-gray-500 mb-4">A solicitação será enviada para aprovação do gerente. A amostra só será cancelada após confirmação.</p>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Motivo do cancelamento <span className="text-red-500">*</span></label>
+            <textarea
+              value={cancelAmostraMotivo}
+              onChange={e => setCancelAmostraMotivo(e.target.value)}
+              rows={3}
+              placeholder="Descreva o motivo do cancelamento..."
+              className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-red-500 mb-4 text-sm resize-none"
+            />
+            <div className="flex justify-end gap-3">
+              <button onClick={() => setShowCancelAmostraModal(false)} disabled={cancelAmostraSaving} className="px-4 py-2 bg-white border border-gray-300 rounded-apple hover:bg-gray-50 text-sm">Voltar</button>
+              <button
+                disabled={!cancelAmostraMotivo.trim() || cancelAmostraSaving}
+                onClick={async () => {
+                  if (!cancelAmostraMotivo.trim()) {
+                    addNotificacao('error', 'Erro', 'Informe o motivo do cancelamento.', c.id)
+                    return
+                  }
+                  setCancelAmostraSaving(true)
+                  try {
+                    const motivo = cancelAmostraMotivo.trim()
+                    const statusAnterior = c.statusAmostra || 'solicitada'
+                    await db.updateCliente(c.id, {
+                      statusAmostra: 'cancelamento_pendente',
+                      motivoSolicitacaoCancelamentoAmostra: motivo,
+                      statusAmostraAnteriorCancelamento: statusAnterior,
+                      motivoRecusaCancelamentoAmostra: null as any,
+                    } as any)
+                    setClientes(prev => prev.map(cl => cl.id === c.id ? { ...cl, statusAmostra: 'cancelamento_pendente', motivoSolicitacaoCancelamentoAmostra: motivo, statusAmostraAnteriorCancelamento: statusAnterior, motivoRecusaCancelamentoAmostra: undefined } : cl))
+                    addNotificacao('warning', 'Cancelamento solicitado', `${c.razaoSocial}: aguardando aprovação do gerente`, c.id)
+                    // Item 15: histórico do cliente — quem pediu e o motivo
+                    try {
+                      const savedI = await db.insertInteracao({
+                        clienteId: c.id, tipo: 'nota', data: new Date().toISOString(),
+                        assunto: 'Cancelamento de amostra solicitado',
+                        descricao: `${loggedUser?.nome || 'Vendedor'} solicitou o cancelamento do envio de amostra em ${new Date().toLocaleString('pt-BR')}.\nMotivo: ${motivo}\nAguardando decisão do gerente.`,
+                        automatico: true,
+                      })
+                      setInteracoes(prev => [savedI, ...prev])
+                    } catch { /* non-critical */ }
+                    setShowCancelAmostraModal(false)
+                    onClose()
+                  } catch {
+                    addNotificacao('error', 'Erro', 'Falha ao solicitar cancelamento', c.id)
+                  } finally {
+                    setCancelAmostraSaving(false)
+                  }
+                }}
+                className="px-4 py-2 bg-red-600 text-white rounded-apple hover:bg-red-700 text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {cancelAmostraSaving ? '⏳ Enviando...' : 'Solicitar Cancelamento'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Modal: Solicitar Cancelamento de Pedido */}
       {showCancelModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[60] p-4" onClick={() => setShowCancelModal(false)}>
@@ -4436,6 +4522,17 @@ export default function ClientePanel({
                   try {
                     await onSolicitarCancelamentoPedido(cancelPedidoId, cancelMotivo.trim())
                     addNotificacao('info', 'Cancelamento solicitado', `Aguardando aprovação do gerente para cancelar o pedido de ${c.razaoSocial}.`, c.id)
+                    // Item 15: histórico do cliente — quem pediu e o motivo
+                    try {
+                      const pedidoCancel = (todosPedidos || []).find(p => p.id === cancelPedidoId)
+                      const savedI = await db.insertInteracao({
+                        clienteId: c.id, tipo: 'nota', data: new Date().toISOString(),
+                        assunto: `Cancelamento do pedido ${pedidoCancel?.numero || cancelPedidoId} solicitado`,
+                        descricao: `${loggedUser?.nome || 'Vendedor'} solicitou o cancelamento do pedido ${pedidoCancel?.numero || cancelPedidoId} em ${new Date().toLocaleString('pt-BR')}.\nMotivo: ${cancelMotivo.trim()}\nAguardando decisão do gerente.`,
+                        automatico: true,
+                      })
+                      setInteracoes(prev => [savedI, ...prev])
+                    } catch { /* non-critical */ }
                     setShowCancelModal(false)
                   } catch (err) {
                     console.error('Erro ao solicitar cancelamento:', err)

@@ -65,6 +65,12 @@ export interface Cliente {
   origemLead?: string
   dataEnvioAmostra?: string
   statusAmostra?: 'solicitada' | 'aguardando_gerente' | 'liberada' | 'coletada' | 'entregue' | 'em_teste' | 'aprovada' | 'reprovada' | 'cancelamento_pendente'
+  /** Item 15: motivo do vendedor ao solicitar cancelamento da amostra */
+  motivoSolicitacaoCancelamentoAmostra?: string
+  /** Item 15: motivo do gerente ao recusar o cancelamento da amostra */
+  motivoRecusaCancelamentoAmostra?: string
+  /** Item 15: statusAmostra antes da solicitação de cancelamento (para restauração) */
+  statusAmostraAnteriorCancelamento?: string
   dataHomologacao?: string
   proximoPedidoPrevisto?: string
   dataProposta?: string
@@ -509,6 +515,12 @@ export interface Pedido {
   dataAprovacao?: string
   totalValor: number
   motivoRecusa?: string
+  /** Item 15: motivo informado pelo vendedor ao solicitar o cancelamento */
+  motivoSolicitacaoCancelamento?: string
+  /** Item 15: motivo informado pelo gerente ao recusar o cancelamento */
+  motivoRecusaCancelamento?: string
+  /** Item 15: status do pedido antes da solicitação de cancelamento (para restauração) */
+  statusAnteriorCancelamento?: string
   aprovadoPor?: number
   omieCodigo?: string
   omieNumero?: string
@@ -517,6 +529,7 @@ export interface Pedido {
   dataEnvioOmie?: string
   dataFaturamento?: string
   omieEtapa?: string
+  omieEtapaNome?: string
   omieNotaFiscal?: string
   tipo?: 'venda' | 'bonificacao'
   formaPagamento?: string

@@ -19,6 +19,10 @@ export function clienteFromDb(row: any): Cliente {
     (row.nome_fantasia || '').trim() ||
     (row.contato_nome || '').trim() ||
     (row.cpf ? `CPF ${row.cpf}` : `Cliente #${row.id ?? ''}`)
+  // Regra D3: Prospecção sem vendedor é Banco de Prospectos e deve se comportar
+  // como Leads no funil. A leitura normalizada cobre também registros futuros/legados
+  // que ainda não tenham sido movidos fisicamente no banco.
+  const etapaEfetiva = row.etapa === 'prospecção' && row.vendedor_id == null ? 'lead' : row.etapa
   return {
     id: row.id,
     razaoSocial: tituloResolvido,
@@ -53,7 +57,7 @@ export function clienteFromDb(row: any): Cliente {
     whatsapp: row.whatsapp ?? undefined,
     omieCodigo: row.omie_codigo ?? undefined,
     agendorCodigo: row.agendor_codigo ?? undefined,
-    etapa: row.etapa,
+    etapa: etapaEfetiva,
     etapaAnterior: row.etapa_anterior ?? undefined,
     dataEntradaEtapa: row.data_entrada_etapa ?? undefined,
     vendedorId: row.vendedor_id,
@@ -64,6 +68,9 @@ export function clienteFromDb(row: any): Cliente {
     diasInativo: row.dias_inativo ?? 0,
     dataEnvioAmostra: row.data_envio_amostra ?? undefined,
     statusAmostra: row.status_amostra ?? undefined,
+    motivoSolicitacaoCancelamentoAmostra: row.motivo_solicitacao_cancelamento_amostra ?? undefined,
+    motivoRecusaCancelamentoAmostra: row.motivo_recusa_cancelamento_amostra ?? undefined,
+    statusAmostraAnteriorCancelamento: row.status_amostra_anterior_cancelamento ?? undefined,
     dataHomologacao: row.data_homologacao ?? undefined,
     proximoPedidoPrevisto: row.proximo_pedido_previsto ?? undefined,
     valorProposta: row.valor_proposta ?? undefined,
@@ -192,6 +199,9 @@ function clienteToDb(c: Partial<Cliente>): any {
   if (c.diasInativo !== undefined) row.dias_inativo = c.diasInativo
   if (c.dataEnvioAmostra !== undefined) row.data_envio_amostra = c.dataEnvioAmostra || null
   if (c.statusAmostra !== undefined) row.status_amostra = c.statusAmostra
+  if ((c as any).motivoSolicitacaoCancelamentoAmostra !== undefined) row.motivo_solicitacao_cancelamento_amostra = (c as any).motivoSolicitacaoCancelamentoAmostra
+  if ((c as any).motivoRecusaCancelamentoAmostra !== undefined) row.motivo_recusa_cancelamento_amostra = (c as any).motivoRecusaCancelamentoAmostra
+  if ((c as any).statusAmostraAnteriorCancelamento !== undefined) row.status_amostra_anterior_cancelamento = (c as any).statusAmostraAnteriorCancelamento
   if (c.dataHomologacao !== undefined) row.data_homologacao = c.dataHomologacao || null
   if (c.proximoPedidoPrevisto !== undefined) row.proximo_pedido_previsto = c.proximoPedidoPrevisto || null
   if (c.valorProposta !== undefined) row.valor_proposta = c.valorProposta
@@ -391,6 +401,9 @@ export function pedidoFromDb(row: any, itens: any[] = []): Pedido {
     dataEnvio: row.data_envio || '',
     dataAprovacao: row.data_aprovacao || undefined,
     motivoRecusa: row.motivo_recusa || undefined,
+    motivoSolicitacaoCancelamento: row.motivo_solicitacao_cancelamento || undefined,
+    motivoRecusaCancelamento: row.motivo_recusa_cancelamento || undefined,
+    statusAnteriorCancelamento: row.status_anterior_cancelamento || undefined,
     aprovadoPor: row.aprovado_por || undefined,
     omieCodigo: row.omie_codigo || undefined,
     omieNumero: row.omie_numero || undefined,
@@ -399,6 +412,7 @@ export function pedidoFromDb(row: any, itens: any[] = []): Pedido {
     dataEnvioOmie: row.data_envio_omie || undefined,
     dataFaturamento: row.data_faturamento || undefined,
     omieEtapa: row.omie_etapa || undefined,
+    omieEtapaNome: row.omie_etapa_nome || undefined,
     omieNotaFiscal: row.omie_nota_fiscal || undefined,
     tipo: row.tipo || 'venda',
     formaPagamento: row.forma_pagamento || 'À vista',
@@ -1723,9 +1737,17 @@ export async function recusarPedido(id: number, motivoRecusa: string): Promise<v
 }
 
 export async function solicitarCancelamentoPedido(id: number, motivo: string): Promise<void> {
+  // Item 15: motivo do vendedor é obrigatório — sem motivo a solicitação não é enviada
+  if (!motivo || !motivo.trim()) throw new Error('Motivo do cancelamento é obrigatório')
+  // Guarda o status anterior para restauração exata em caso de recusa do gerente
+  const { data: atual, error: readErr } = await supabase.from('pedidos').select('status').eq('id', id).single()
+  if (readErr) throw readErr
+  const statusAnterior = (atual?.status && atual.status !== 'cancelamento_solicitado') ? atual.status : 'confirmado'
   const { error } = await supabase.from('pedidos').update({
     status: 'cancelamento_solicitado',
-    motivo_recusa: motivo,
+    motivo_solicitacao_cancelamento: motivo.trim(),
+    status_anterior_cancelamento: statusAnterior,
+    motivo_recusa_cancelamento: null,
   }).eq('id', id)
   if (error) throw error
 }
@@ -1737,12 +1759,20 @@ export async function confirmarCancelamentoPedido(id: number): Promise<void> {
   if (error) throw error
 }
 
-export async function rejeitarCancelamentoPedido(id: number): Promise<void> {
+export async function rejeitarCancelamentoPedido(id: number, motivoGerente: string): Promise<string> {
+  // Item 15: motivo do gerente é obrigatório na recusa do cancelamento
+  if (!motivoGerente || !motivoGerente.trim()) throw new Error('Motivo da recusa é obrigatório')
+  // Restaura EXATAMENTE a situação anterior à solicitação (fallback: confirmado)
+  const { data: atual, error: readErr } = await supabase.from('pedidos').select('status_anterior_cancelamento').eq('id', id).single()
+  if (readErr) throw readErr
+  const restaurado = (atual?.status_anterior_cancelamento as string) || 'confirmado'
   const { error } = await supabase.from('pedidos').update({
-    status: 'confirmado',
+    status: restaurado,
     motivo_recusa: null,
+    motivo_recusa_cancelamento: motivoGerente.trim(),
   }).eq('id', id)
   if (error) throw error
+  return restaurado
 }
 
 /** Edita conteúdo de um pedido (item 4.6). Pedidos já integrados ao Omie

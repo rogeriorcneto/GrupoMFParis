@@ -1,4 +1,5 @@
 import React from 'react'
+import { formatCNPJ } from '../../utils/validators'
 import { PlusIcon, MagnifyingGlassIcon, EllipsisVerticalIcon, FunnelIcon, ArrowsUpDownIcon, ViewColumnsIcon, CheckIcon, PencilIcon, ArrowDownTrayIcon, ArrowUpTrayIcon, DocumentTextIcon, TrashIcon, ExclamationTriangleIcon, XMarkIcon, ClipboardDocumentListIcon } from '@heroicons/react/24/outline'
 import type { ClientesViewProps, Cliente } from '../../types'
 import { useDebounce } from '../../hooks/useDebounce'
@@ -1166,7 +1167,7 @@ const ClientesView: React.FC<ClientesViewProps> = ({ clientes, vendedores, logge
                       </p>
                     </td>
                     {visibleCols.cnpj && (
-                      <td className="py-3 px-4 text-sm text-gray-600 whitespace-nowrap">{cliente.cnpj || cliente.cpf || <span className="text-gray-300">—</span>}</td>
+                      <td className="py-3 px-4 text-sm text-gray-600 whitespace-nowrap">{cliente.cnpj ? formatCNPJ(cliente.cnpj) : (cliente.cpf || <span className="text-gray-300">—</span>)}</td>
                     )}
                     {isGerente && visibleCols.vendedor && (
                       <td className="py-3 px-4" onClick={e => e.stopPropagation()}>
@@ -1309,7 +1310,7 @@ const ClientesView: React.FC<ClientesViewProps> = ({ clientes, vendedores, logge
                 </div>
                 <div className="flex items-center gap-2 mt-2">
                   {(cliente.cnpj || cliente.cpf) && (
-                    <span className="text-[10px] text-gray-500 font-mono">{cliente.cnpj || cliente.cpf}</span>
+                    <span className="text-[10px] text-gray-500 font-mono">{cliente.cnpj ? formatCNPJ(cliente.cnpj) : cliente.cpf}</span>
                   )}
                   <span className="text-[10px] text-gray-400" onClick={e => e.stopPropagation()}>
                     {editingVendedor === cliente.id ? (

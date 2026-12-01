@@ -318,6 +318,19 @@ export default function AppRouter({
             await db.confirmarCancelamentoPedido(pedido.id)
             setPedidos(prev => prev.map(p => p.id === pedido.id ? { ...p, status: 'cancelado' } : p))
             addNotificacao('info', 'Pedido cancelado', `Pedido ${pedido.numero} cancelado pelo gerente.`, pedido.clienteId)
+            // Item 15: histórico do cliente — quem pediu, motivo, quem decidiu, decisão e data
+            try {
+              const vendSol = vendedores.find(v => v.id === pedido.vendedorId)
+              const savedInter = await db.insertInteracao({
+                clienteId: pedido.clienteId,
+                tipo: 'nota',
+                data: new Date().toISOString(),
+                assunto: `Cancelamento do pedido ${pedido.numero} aprovado`,
+                descricao: `Cancelamento solicitado por ${vendSol?.nome || 'vendedor'}${pedido.motivoSolicitacaoCancelamento ? ` — motivo: ${pedido.motivoSolicitacaoCancelamento}` : ''}.\nDecisão: APROVADO por ${loggedUser?.nome || 'Gerência'} em ${new Date().toLocaleString('pt-BR')}. Pedido cancelado.`,
+                automatico: true,
+              })
+              setInteracoes(prev => [savedInter, ...prev])
+            } catch { /* non-critical */ }
             const cli = clientes.find(c => c.id === pedido.clienteId)
             if (cli) {
               try {
@@ -351,11 +364,25 @@ export default function AppRouter({
             }
           } catch (err) { logger.error('Erro ao confirmar cancelamento:', err); throw err }
         }}
-        onRejeitarCancelamento={async (pedido) => {
+        onRejeitarCancelamento={async (pedido, motivoGerente) => {
           try {
-            await db.rejeitarCancelamentoPedido(pedido.id)
-            setPedidos(prev => prev.map(p => p.id === pedido.id ? { ...p, status: 'confirmado', motivoRecusa: undefined } : p))
-            addNotificacao('info', 'Cancelamento rejeitado', `Pedido ${pedido.numero} mantido. Cancelamento rejeitado pelo gerente.`, pedido.clienteId)
+            // Item 15: recusa com motivo obrigatório do gerente — restaura EXATAMENTE o status anterior à solicitação
+            const statusRestaurado = await db.rejeitarCancelamentoPedido(pedido.id, motivoGerente)
+            setPedidos(prev => prev.map(p => p.id === pedido.id ? { ...p, status: statusRestaurado as any, motivoRecusa: undefined, motivoRecusaCancelamento: motivoGerente } : p))
+            addNotificacao('info', 'Cancelamento recusado', `Pedido ${pedido.numero} mantido (${statusRestaurado}). Cancelamento recusado pelo gerente.`, pedido.clienteId)
+            // Histórico do cliente: quem pediu, motivo, quem decidiu, decisão e data
+            try {
+              const vendRecusa = vendedores.find(v => v.id === pedido.vendedorId)
+              const savedInter = await db.insertInteracao({
+                clienteId: pedido.clienteId,
+                tipo: 'nota',
+                data: new Date().toISOString(),
+                assunto: `Cancelamento do pedido ${pedido.numero} recusado`,
+                descricao: `Cancelamento solicitado por ${vendRecusa?.nome || 'vendedor'}${pedido.motivoSolicitacaoCancelamento ? ` — motivo: ${pedido.motivoSolicitacaoCancelamento}` : ''}.\nDecisão: RECUSADO por ${loggedUser?.nome || 'Gerência'} em ${new Date().toLocaleString('pt-BR')}.\nMotivo da recusa: ${motivoGerente}\nPedido restaurado para a situação anterior (${statusRestaurado}).`,
+                automatico: true,
+              })
+              setInteracoes(prev => [savedInter, ...prev])
+            } catch { /* non-critical */ }
           } catch (err) { logger.error('Erro ao rejeitar cancelamento:', err); throw err }
         }}
         onReenviarOmie={async (pedido) => {
@@ -385,11 +412,53 @@ export default function AppRouter({
             dataEnvioAmostra: null as any,
             resultadoAmostra: null as any,
             dataResultadoAmostra: null as any,
-          })
+            motivoSolicitacaoCancelamentoAmostra: null as any,
+            motivoRecusaCancelamentoAmostra: null as any,
+            statusAmostraAnteriorCancelamento: null as any,
+          } as any)
           setClientes(prev => prev.map(c => c.id === cliente.id
-            ? { ...c, statusAmostra: undefined, dataEnvioAmostra: undefined, resultadoAmostra: undefined, dataResultadoAmostra: undefined }
+            ? { ...c, statusAmostra: undefined, dataEnvioAmostra: undefined, resultadoAmostra: undefined, dataResultadoAmostra: undefined, motivoSolicitacaoCancelamentoAmostra: undefined, motivoRecusaCancelamentoAmostra: undefined, statusAmostraAnteriorCancelamento: undefined }
             : c
           ))
+          // Item 15: histórico do cliente — quem pediu, motivo, quem decidiu, decisão e data
+          try {
+            const vendA = vendedores.find(v => v.id === cliente.vendedorId)
+            const savedInter = await db.insertInteracao({
+              clienteId: cliente.id,
+              tipo: 'nota',
+              data: new Date().toISOString(),
+              assunto: 'Cancelamento de amostra aprovado',
+              descricao: `Cancelamento da amostra solicitado por ${vendA?.nome || 'vendedor'}${cliente.motivoSolicitacaoCancelamentoAmostra ? ` — motivo: ${cliente.motivoSolicitacaoCancelamentoAmostra}` : ''}.\nDecisão: APROVADO por ${loggedUser?.nome || 'Gerência'} em ${new Date().toLocaleString('pt-BR')}. Cliente voltou para Prospecção.`,
+              automatico: true,
+            })
+            setInteracoes(prev => [savedInter, ...prev])
+          } catch { /* non-critical */ }
+        }}
+        onRecusarCancelamentoAmostra={async (cliente, motivoGerente) => {
+          // Item 15: recusa com motivo obrigatório do gerente — restaura EXATAMENTE o statusAmostra anterior à solicitação
+          const restaurado = (cliente.statusAmostraAnteriorCancelamento as any) || 'solicitada'
+          await db.updateCliente(cliente.id, {
+            statusAmostra: restaurado,
+            motivoRecusaCancelamentoAmostra: motivoGerente,
+          } as any)
+          setClientes(prev => prev.map(c => c.id === cliente.id
+            ? { ...c, statusAmostra: restaurado, motivoRecusaCancelamentoAmostra: motivoGerente }
+            : c
+          ))
+          addNotificacao('info', 'Cancelamento recusado', `${cliente.razaoSocial}: cancelamento da amostra recusado pelo gerente. Motivo: ${motivoGerente}`, cliente.id)
+          // Histórico do cliente
+          try {
+            const vendR = vendedores.find(v => v.id === cliente.vendedorId)
+            const savedInter = await db.insertInteracao({
+              clienteId: cliente.id,
+              tipo: 'nota',
+              data: new Date().toISOString(),
+              assunto: 'Cancelamento de amostra recusado',
+              descricao: `Cancelamento da amostra solicitado por ${vendR?.nome || 'vendedor'}${cliente.motivoSolicitacaoCancelamentoAmostra ? ` — motivo: ${cliente.motivoSolicitacaoCancelamentoAmostra}` : ''}.\nDecisão: RECUSADO por ${loggedUser?.nome || 'Gerência'} em ${new Date().toLocaleString('pt-BR')}.\nMotivo da recusa: ${motivoGerente}\nAmostra restaurada para a situação anterior (${restaurado}).`,
+              automatico: true,
+            })
+            setInteracoes(prev => [savedInter, ...prev])
+          } catch { /* non-critical */ }
         }}
       />
     case 'trafico':

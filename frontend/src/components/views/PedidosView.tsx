@@ -593,6 +593,11 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
                       <p className="text-[10px] font-semibold text-red-700">Motivo: <span className="font-normal text-red-600">{pedido.motivoRecusa}</span></p>
                     </div>
                   )}
+                  {pedido.motivoRecusaCancelamento && (
+                    <div className="mt-2 p-2 bg-amber-50 rounded-lg border border-amber-200">
+                      <p className="text-[10px] font-semibold text-amber-800">Cancelamento recusado pelo gerente: <span className="font-normal text-amber-700">{pedido.motivoRecusaCancelamento}</span></p>
+                    </div>
+                  )}
                   {/* Action buttons */}
                   {(
                     (isGerente && pedido.status === 'enviado') ||

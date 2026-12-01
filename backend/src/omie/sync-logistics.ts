@@ -20,24 +20,93 @@ export interface SyncLogisticsResult {
   erros: { pedidoId: number; erro: string }[]
 }
 
-/** Mapeia etapa Omie → sub-status do card */
-function mapEtapaFollowUp(etapa: string): string | null {
-  const e = etapa.trim()
-  const l = e.toLowerCase()
-  if (e === '20' || e === '30') return 'em_producao'
-  if (e === '40' || e === '50' || e === '60') return 'faturado'
-  if (e === '70') return 'expedido'
-  if (e === '80') return 'entregue'
-  if (e === '10') return 'pedido_aprovado'
-  if (l.includes('faturad') || l.includes('faturar')) return 'faturado'
-  if (l.includes('separ') || l.includes('produ')) return 'em_producao'
-  if (l.includes('exped') || l.includes('trânsito') || l.includes('transit') || l.includes('coletado')) return 'expedido'
-  if (l.includes('entreg') || l.includes('finaliz') || l.includes('encerr')) return 'entregue'
+// ============================================
+// Tradução de etapas Omie PELO NOME (tabela aprovada — item 6)
+// O kanban de pedidos da DMS usa nomes customizados:
+//   10 "Pedidos"             → Análise Financeira
+//   20 "Faturar"             → Faturar
+//   50 "Separado no Estoque" → Separado no Estoque
+//   60 "Faturado"            → Faturado
+//   70 "Coletado"            → Coletado
+//   80 "Entregue"            → Entregue
+//   00/90/99                 → cancelado/proposta (inativos)
+// A tradução primária é pelo NOME da etapa (se o nome customizado mudar no
+// Omie, o CRM segue o nome); o código numérico é fallback para nomes
+// desconhecidos. Valores canônicos gravados em pedidos.omie_status:
+// analise_financeiro / faturar / separado_no_estoque / faturado / coletado /
+// entregue / cancelado.
+// ============================================
+
+function normalizeEtapaTexto(s: string): string {
+  return s.trim().toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/[\s\-/.]+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '')
+}
+
+/** Nome da etapa (normalizado) → status canônico CRM */
+const ETAPA_NOME_TO_STATUS: Record<string, string> = {
+  pedidos: 'analise_financeiro',
+  pedido_de_venda: 'analise_financeiro',
+  analise_financeira: 'analise_financeiro',
+  analise_financeiro: 'analise_financeiro',
+  faturar: 'faturar',
+  separado_no_estoque: 'separado_no_estoque',
+  separar_estoque: 'separado_no_estoque',
+  faturado: 'faturado',
+  coletado: 'coletado',
+  entrega: 'coletado',
+  entregue: 'entregue',
+  proposta: 'cancelado',
+}
+
+/** Código numérico → status canônico CRM (fallback para nomes desconhecidos) */
+const ETAPA_CODIGO_TO_STATUS: Record<string, string> = {
+  '10': 'analise_financeiro',
+  '20': 'faturar',
+  '50': 'separado_no_estoque',
+  '60': 'faturado',
+  '70': 'coletado',
+  '80': 'entregue',
+  '00': 'cancelado',
+  '90': 'cancelado',
+  '99': 'cancelado',
+}
+
+/** Resolve status canônico: prioriza o NOME da etapa; cai no código se desconhecido */
+export function resolveOmieStatusCanonico(etapaCodigo: string, etapaNome?: string): string | null {
+  const nome = normalizeEtapaTexto(etapaNome || '')
+  if (nome && ETAPA_NOME_TO_STATUS[nome]) return ETAPA_NOME_TO_STATUS[nome]
+  const cod = (etapaCodigo || '').trim()
+  if (ETAPA_CODIGO_TO_STATUS[cod]) return ETAPA_CODIGO_TO_STATUS[cod]
+  if (nome) {
+    // heurística final por texto livre
+    if (nome.includes('faturad') || nome.includes('faturar')) return 'faturado'
+    if (nome.includes('separ') || nome.includes('produ')) return 'separado_no_estoque'
+    if (nome.includes('exped') || nome.includes('transit') || nome.includes('coletad')) return 'coletado'
+    if (nome.includes('entreg') || nome.includes('finaliz') || nome.includes('encerr')) return 'entregue'
+  }
   return null
 }
 
-function mapEtapaAmostra(etapa: string): string | null {
-  const f = mapEtapaFollowUp(etapa)
+/** Status canônico → sub-status do card (funil follow-up) */
+const CANONICO_TO_FOLLOWUP: Record<string, string> = {
+  analise_financeiro: 'pedido_aprovado',
+  faturar: 'em_producao',
+  separado_no_estoque: 'em_producao',
+  faturado: 'faturado',
+  coletado: 'expedido',
+  entregue: 'entregue',
+}
+
+/** Mapeia etapa Omie (código + nome) → sub-status do card */
+function mapEtapaFollowUp(etapa: string, etapaNome?: string): string | null {
+  const canonico = resolveOmieStatusCanonico(etapa, etapaNome)
+  if (!canonico || canonico === 'cancelado') return null
+  return CANONICO_TO_FOLLOWUP[canonico] || null
+}
+
+function mapEtapaAmostra(etapa: string, etapaNome?: string): string | null {
+  const f = mapEtapaFollowUp(etapa, etapaNome)
   if (f === 'em_producao') return 'liberada'
   if (f === 'pedido_aprovado') return 'liberada'
   return f // faturado / expedido / entregue valem igual em amostra
@@ -83,12 +152,58 @@ export async function syncOmieLogistics(): Promise<SyncLogisticsResult> {
   let naoEncontrados = 0
   const erros: { pedidoId: number; erro: string }[] = []
 
+  // Mapa código → nome customizado da etapa (ListarEtapasFaturamento), 1x por execução.
+  // Os nomes são customizáveis por empresa; mescla os cadastros de todas as empresas
+  // ativas (o kanban de pedidos de venda é o mesmo conjunto de códigos).
+  const etapaNomes = new Map<string, string>()
+  for (const creds of credList) {
+    try {
+      const r = await omieCall<any>(
+        '/produtos/etapafat/',
+        'ListarEtapasFaturamento',
+        [{ pagina: 1, registros_por_pagina: 100 }],
+        { credentials: creds, skipCache: true }
+      )
+      // ListarEtapasFaturamento devolve cadastros por tipo de documento (serviço,
+      // compra, devolução...). O kanban de PEDIDOS é o cadastro "Venda de Produto"
+      // (cCodOperacao 11); fallback: cadastro cuja etapa 10 tem padrão "Pedido de Venda".
+      const cadastros = r?.cadastros || []
+      const cadPedidoVenda = cadastros.find((c: any) => String(c?.cCodOperacao || c?.keys?.cCodOperacao || '') === '11')
+        || cadastros.find((c: any) => (c?.etapas || []).some((e: any) => e?.cCodigo === '10' && /pedido de venda/i.test(e?.cDescrPadrao || '')))
+      for (const et of (cadPedidoVenda?.etapas || [])) {
+        const cod = String(et?.cCodigo || '').trim()
+        const nome = String(et?.cDescricao || et?.cDescrPadrao || '').trim()
+        if (cod && nome && nome !== '<disponível>' && !etapaNomes.has(cod)) {
+          etapaNomes.set(cod, nome)
+        }
+      }
+    } catch (e: any) {
+      log.warn({ erro: e?.message }, 'syncOmieLogistics: falha ao listar etapas de faturamento — seguindo com fallback por código')
+    }
+  }
+
   for (const pedido of pedidos) {
     try {
-      // Consulta o pedido EXATO em cada empresa até encontrar
+      // Consulta o pedido EXATO em cada empresa até encontrar.
+      // StatusPedido é a fonte primária: traz etapa real + ListaNfe (NF).
+      // ConsultarPedido fica como fallback para dados complementares.
       let omiePedido: any = null
+      let statusPedido: any = null
       let soNaoCadastrado = true
       for (const creds of credList) {
+        try {
+          const st = await omieCall<any>(
+            '/produtos/pedido/',
+            'StatusPedido',
+            [{ codigo_pedido: Number(pedido.omie_codigo) }],
+            { credentials: creds, skipCache: true }
+          )
+          if (st?.codigo_pedido) statusPedido = st
+        } catch (e: any) {
+          if (!/n[ãa]o cadastrado|n[ãa]o encontrado|not found/i.test(e?.message || '')) {
+            soNaoCadastrado = false
+          }
+        }
         try {
           const r = await omieCall<any>(
             '/produtos/pedido/',
@@ -103,6 +218,11 @@ export async function syncOmieLogistics(): Promise<SyncLogisticsResult> {
             soNaoCadastrado = false
           }
         }
+      }
+
+      if (!omiePedido && statusPedido) {
+        // StatusPedido encontrou mas ConsultarPedido falhou — usa dados mínimos do status
+        omiePedido = { cabecalho: { codigo_pedido: statusPedido.codigo_pedido, etapa: statusPedido.etapa }, infoCadastro: {}, transporte: {} }
       }
 
       if (!omiePedido) {
@@ -120,24 +240,32 @@ export async function syncOmieLogistics(): Promise<SyncLogisticsResult> {
       const cab = omiePedido.cabecalho || {}
       const info = omiePedido.infoCadastro || {}
       const tr = omiePedido.transporte || {}
-      const etapa = String(cab.etapa || info.cEtapa || '').trim()
+      // Etapa: StatusPedido é a fonte primária; ConsultarPedido é fallback
+      const etapa = String(statusPedido?.etapa || cab.etapa || info.cEtapa || '').trim()
+      // Nome customizado da etapa na DMS (ListarEtapasFaturamento)
+      const etapaNome = etapaNomes.get(etapa) || ''
       const rastreio = tr.codigo_rastreio || cab.codigo_rastreio || ''
-      const nf = info.nNumeroNF ? String(info.nNumeroNF) : (cab.numero_nf || '')
-      const dataFat = brToIso(info.dDataFaturamento || info.dDtFat || '')
+      // NF real: vem de StatusPedido.ListaNfe[0].numero_nfe (os campos
+      // infoCadastro.nNumeroNF/cabecalho.numero_nf não existem na API)
+      const nfLista = Array.isArray(statusPedido?.ListaNfe) ? statusPedido.ListaNfe : []
+      const nf = nfLista.length > 0 && nfLista[0]?.numero_nfe ? String(nfLista[0].numero_nfe) : ''
+      const dataFat = brToIso(nfLista[0]?.data_fatura || info.dDataFaturamento || info.dDtFat || '')
       const dataPrev = brToIso(cab.data_previsao || '')
       // Pedido cancelado no Omie mantém a etapa original (ex.: 60 faturado) —
-      // o cancelamento vem em infoCadastro.cancelado/denegado, não na etapa.
-      const cancelado = CANCELADO(etapa) || info.cancelado === 'S' || info.denegado === 'S'
+      // o cancelamento vem em infoCadastro.cancelado/denegado ou StatusPedido.cancelada, não na etapa.
+      const cancelado = CANCELADO(etapa) || info.cancelado === 'S' || info.denegado === 'S' || statusPedido?.cancelada === 'S'
 
-      // Status textual do pedido no CRM
-      const followUpStatus = mapEtapaFollowUp(etapa)
-      const amostraStatus = mapEtapaAmostra(etapa)
-      const omieStatusLabel = cancelado ? 'cancelado' : (followUpStatus || pedido.omie_status || 'enviado')
+      // Status canônico do pedido no CRM — derivado do NOME da etapa (fallback: código)
+      const canonico = resolveOmieStatusCanonico(etapa, etapaNome)
+      const followUpStatus = mapEtapaFollowUp(etapa, etapaNome)
+      const amostraStatus = mapEtapaAmostra(etapa, etapaNome)
+      const omieStatusLabel = cancelado ? 'cancelado' : (canonico || pedido.omie_status || 'enviado')
 
       // 1) Atualizar o pedido no CRM
       const pedUpdates: Record<string, any> = {}
       if (omieStatusLabel !== pedido.omie_status) pedUpdates.omie_status = omieStatusLabel
       if (etapa) pedUpdates.omie_etapa = etapa
+      if (etapaNome) pedUpdates.omie_etapa_nome = etapaNome
       if (nf) pedUpdates.omie_nota_fiscal = nf
       if (cancelado && pedido.status !== 'cancelado') pedUpdates.status = 'cancelado'
       if (Object.keys(pedUpdates).length > 0) {

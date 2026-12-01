@@ -4,6 +4,7 @@ import {
   fetchEmpresasOmie, listarPedidosOmie, atualizarRastreioOmie, lancarRastreioPorNF,
   formatMoney
 } from '../../lib/omieMulti'
+import { getOmieStatusDisplay } from '../../utils/omieStatus'
 
 export default function PedidosOmieView() {
   const [empresas, setEmpresas] = useState<EmpresaOmie[]>([])
@@ -282,18 +283,13 @@ function Td({ children, className = '', title }: { children: React.ReactNode; cl
   return <td title={title} className={`px-3 py-2 text-gray-900 whitespace-nowrap ${className}`}>{children}</td>
 }
 
-const ETAPAS: Record<string, { label: string; cor: string }> = {
-  '10': { label: 'Em proposta',  cor: 'bg-gray-100 text-gray-700' },
-  '20': { label: 'A faturar',    cor: 'bg-blue-100 text-blue-700' },
-  '50': { label: 'Faturado',     cor: 'bg-green-100 text-green-700' },
-  '60': { label: 'Encerrado',    cor: 'bg-purple-100 text-purple-700' },
-  '70': { label: 'Reprovado',    cor: 'bg-red-100 text-red-700' },
-  '80': { label: 'Pré-venda',    cor: 'bg-yellow-100 text-yellow-700' },
-}
+// Item 6: rótulos de etapa vêm da fonte única (utils/omieStatus) — tabela aprovada
+// pelo nome customizado da DMS, com fallback por código.
 function Etapa({ codigo }: { codigo?: string }) {
   if (!codigo) return <span className="text-xs text-gray-400">—</span>
-  const info = ETAPAS[codigo] || { label: codigo, cor: 'bg-gray-100 text-gray-700' }
-  return <span className={`px-2 py-0.5 rounded text-xs font-medium ${info.cor}`}>{info.label}</span>
+  const display = getOmieStatusDisplay(codigo)
+  const label = display.recognized ? display.label : codigo
+  return <span className={`px-2 py-0.5 rounded text-xs font-medium ${display.classes}`}>{label}</span>
 }
 
 function RastreioModal({ empresaId, pedido, onClose, onSaved }: {
