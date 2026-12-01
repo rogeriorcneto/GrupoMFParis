@@ -100,7 +100,6 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
   const segmentosAtivos = opcoesAtivas('segmento_cliente')
   const categoriasPerdaAtivas = opcoesAtivas('categoria_perda')
   const [hidePerdidos, setHidePerdidos] = React.useState(true)
-  const [hideInativos, setHideInativos] = React.useState(true)
   const [hideAmostraPerdida, setHideAmostraPerdida] = React.useState(true)
   const [showFollowUpFinalizados, setShowFollowUpFinalizados] = React.useState(false)
   const [filterSegmento, setFilterSegmento] = React.useState('')
@@ -407,8 +406,8 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
   const isFollowUpFinalizado = (c: Cliente) =>
     (c.etapa === 'follow_up' && c.statusFollowUp === 'concluido') || c.etapa === 'arquivado'
 
-  const VENDEDOR_ETAPAS = new Set(['prospecção', 'amostra', 'amostra_perdida', 'proposta', 'negociacao', 'follow_up', 'inativo'])
-  const GERENTE_ETAPAS = new Set(['lead', 'prospecção', 'amostra', 'amostra_perdida', 'proposta', 'negociacao', 'follow_up', 'inativo'])
+  const VENDEDOR_ETAPAS = new Set(['prospecção', 'amostra', 'amostra_perdida', 'proposta', 'negociacao', 'follow_up'])
+  const GERENTE_ETAPAS = new Set(['lead', 'prospecção', 'amostra', 'amostra_perdida', 'proposta', 'negociacao', 'follow_up'])
   const FUNIL_ETAPAS = isGerente ? GERENTE_ETAPAS : VENDEDOR_ETAPAS
 
   const allStages = [
@@ -416,7 +415,6 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
     { title: 'Prospecção', key: 'prospecção', dot: 'bg-sky-500', badge: 'bg-black/[0.05] dark:bg-white/[0.08] text-gray-700 dark:text-gray-200', icon: '', prob: 0.10, gerenteOnly: false },
     { title: 'Amostra', key: 'amostra', dot: 'bg-amber-500', badge: 'bg-black/[0.05] dark:bg-white/[0.08] text-gray-700 dark:text-gray-200', icon: '', prob: 0.25, gerenteOnly: false },
     { title: 'Amostra Finalizada', key: 'amostra_perdida', dot: 'bg-orange-500', badge: 'bg-black/[0.05] dark:bg-white/[0.08] text-gray-700 dark:text-gray-200', icon: '', prob: 0.05, gerenteOnly: false },
-    { title: 'Inativos', key: 'inativo', dot: 'bg-gray-400', badge: 'bg-black/[0.05] dark:bg-white/[0.08] text-gray-700 dark:text-gray-200', icon: '', prob: 0.10, gerenteOnly: false },
     { title: 'Proposta', key: 'proposta', dot: 'bg-indigo-500', badge: 'bg-black/[0.05] dark:bg-white/[0.08] text-gray-700 dark:text-gray-200', icon: '', prob: PESO_PIPELINE.proposta, gerenteOnly: false },
     { title: 'Negociação', key: 'negociacao', dot: 'bg-violet-500', badge: 'bg-black/[0.05] dark:bg-white/[0.08] text-gray-700 dark:text-gray-200', icon: '', prob: PESO_PIPELINE.negociacao, gerenteOnly: false },
     { title: 'Follow-up', key: 'follow_up', dot: 'bg-blue-500', badge: 'bg-black/[0.05] dark:bg-white/[0.08] text-gray-700 dark:text-gray-200', icon: '', prob: 0.80, gerenteOnly: false },
@@ -428,11 +426,10 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
   const displayedStages = useMemo(() => {
     return stages.filter(stage => {
       if (hidePerdidos && stage.key === 'perdido') return false
-      if (hideInativos && stage.key === 'inativo') return false
       if (hideAmostraPerdida && stage.key === 'amostra_perdida') return false
       return true
     })
-  }, [hideAmostraPerdida, hideInativos, hidePerdidos, isGerente])
+  }, [hideAmostraPerdida, hidePerdidos, isGerente])
 
   // P1-2: O(1) vendedor lookup instead of O(m) find per card
   const vendedorMap = useMemo(() => {
@@ -862,10 +859,6 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
         <button onClick={() => setHideAmostraPerdida(v => !v)} className={`h-7 px-2 flex items-center gap-1 rounded-lg text-[11px] font-medium border transition-colors ${hideAmostraPerdida ? 'bg-white dark:bg-[#1C1C1E] border-black/[0.09] dark:border-white/[0.10] text-gray-500 hover:text-gray-800' : 'bg-orange-50 text-orange-700 border-orange-200'}`} title={hideAmostraPerdida ? 'Mostrar Amostra Perdida' : 'Ocultar Amostra Perdida'}>
           <NoSymbolIcon className="h-3.5 w-3.5" />
           <span className="hidden lg:inline">Am. Perdida</span>
-        </button>
-        <button onClick={() => setHideInativos(v => !v)} className={`h-7 px-2 flex items-center gap-1 rounded-lg text-[11px] font-medium border transition-colors ${hideInativos ? 'bg-white dark:bg-[#1C1C1E] border-black/[0.09] dark:border-white/[0.10] text-gray-500 hover:text-gray-800' : 'bg-gray-200 text-gray-800 border-gray-300'}`} title={hideInativos ? 'Mostrar Inativos' : 'Ocultar Inativos'}>
-          <PauseCircleIcon className="h-3.5 w-3.5" />
-          <span className="hidden lg:inline">Inativos</span>
         </button>
         <button onClick={() => setHidePerdidos(v => !v)} className={`h-7 px-2 flex items-center gap-1 rounded-lg text-[11px] font-medium border transition-colors ${hidePerdidos ? 'bg-white dark:bg-[#1C1C1E] border-black/[0.09] dark:border-white/[0.10] text-gray-500 hover:text-gray-800' : 'bg-red-50 text-red-700 border-red-200'}`} title={hidePerdidos ? 'Mostrar Perdidos' : 'Ocultar Perdidos'}>
           <EyeSlashIcon className="h-3.5 w-3.5" />

@@ -1,0 +1,386 @@
+[
+  {
+    "id": "23871",
+    "cliente": "INDUSTRIA E COMERCIO DE SORVETES E PICOLES LTDA",
+    "vendedor_antes": "6",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22689",
+    "cliente": "BRA ALIMENTOS LTDA",
+    "vendedor_antes": null,
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "18582",
+    "cliente": "LECACAU CHOCOLATES LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22714",
+    "cliente": "ACAI TROPICAL INDUSTRIA E COMERCIO LTDA",
+    "vendedor_antes": null,
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "18346",
+    "cliente": "UAU SORVETE E ACAI LTDA",
+    "vendedor_antes": null,
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22598",
+    "cliente": "ROTTA DISTRIBUIDORA DE ALIMENTOS LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22560",
+    "cliente": "CINDREIA-COMERCIO DE ALIMENTOS LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22521",
+    "cliente": "C G D SILVA COMERCIO",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22530",
+    "cliente": "STOCK PACK DISTRIBUIDORA LTDA.",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22606",
+    "cliente": "SILVANIA DA SILVEIRA 85112380691",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "18579",
+    "cliente": "MINASMEX SORVETES LTDA",
+    "vendedor_antes": null,
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22617",
+    "cliente": "CREAM PURPLE INDUSTRIA E COMERCIO DE ACAI, SORVETES E PICOLES LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22609",
+    "cliente": "DISTRAL SORVETES E PANIFICACAO",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22629",
+    "cliente": "LOURENCO CARLOS SOUZA DOS SANTOS 07436984608",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "18583",
+    "cliente": "SORVETES BEGUETTO LTDA",
+    "vendedor_antes": null,
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22545",
+    "cliente": "DIVINA CEREJA LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22450",
+    "cliente": "M. G. Lanchonete e Comercio de Sorvete LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22554",
+    "cliente": "SILVEIRA BUENO & JESUATTO COMERCIAL LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22440",
+    "cliente": "HILAPLAST",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22597",
+    "cliente": "Lírio e Coutinho Ltda",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22468",
+    "cliente": "a G Calisto Varejista Ltda",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22559",
+    "cliente": "PLASTBAG COMERCIO DE EMBALAGENS LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22564",
+    "cliente": "JL CASA DAS EMBALAGENS LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22552",
+    "cliente": "CAMPOS & SOARES COM VAREJISTA DE ALIMENTOS LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22547",
+    "cliente": "COMERCIO DE FRUTAS SUPER FRUTAS LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22622",
+    "cliente": "ACAI DELICIAS LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "18585",
+    "cliente": "SORVETERIA ERATURF AICILED LTDA",
+    "vendedor_antes": null,
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22490",
+    "cliente": "Lagos Distribuidora De Açaí Frutal",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22467",
+    "cliente": "Acai Brasil Ltda",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22561",
+    "cliente": "LUCAS DE BRITO RIBEIRO",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22499",
+    "cliente": "F R INDUSTRIA DE POLPA DE FRUTAS IMPORTACAO E EXPORTACAO LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22449",
+    "cliente": "GELADUS",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "18581",
+    "cliente": "MAXIBOM ALIMENTOS LTDA",
+    "vendedor_antes": null,
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "18580",
+    "cliente": "ALINE APARECIDA MACHADO",
+    "vendedor_antes": null,
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22542",
+    "cliente": "M.M. DE SOUZA DISTRIBUIDORA DE ALIMENTOS E DESCARTAVEIS LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22502",
+    "cliente": "TERRA DISTRIBUIDORA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22604",
+    "cliente": "REIS E LELLO COMERCIO LTDA.",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22618",
+    "cliente": "GLEYDSON DIEGO ELOI DE LIMA 08261373690",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22524",
+    "cliente": "JS Açai Congelados Distribuidora",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22454",
+    "cliente": "Vezal Comercio e Distribuidora de Alimentos LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22525",
+    "cliente": "PRIME DISTRIBUIDORA LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22516",
+    "cliente": "O REI DO ACAI LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22590",
+    "cliente": "JUCELMA NUNES FERREIRA 11205070656",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22591",
+    "cliente": "E49 COMERCIO DE EMBALAGENS E ALIMENTOS LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22624",
+    "cliente": "DELICIA GELADA ACAI LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22555",
+    "cliente": "ITAMAR MESQUITA DA SILVA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22527",
+    "cliente": "COMERCIAL CHOCOLESTE LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22514",
+    "cliente": "CAMPOS CORREA E CORREA ACAI LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22523",
+    "cliente": "PRIME COMERCIO DE ALIMENTOS LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22526",
+    "cliente": "PLASTICOS MARANHENSE SLZ LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "18578",
+    "cliente": "CAMPOS E PAIVA INDUSTRIA E COMERCIO LTDA",
+    "vendedor_antes": null,
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22543",
+    "cliente": "MLL DISTRIBUIDORA LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "18586",
+    "cliente": "WILSON PRELA CANDIDO",
+    "vendedor_antes": null,
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "18584",
+    "cliente": "LIAN SORVETES LTDA.",
+    "vendedor_antes": null,
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22448",
+    "cliente": "ENERGY FRUIT",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22571",
+    "cliente": "ABILIO JOSE FERNANDES",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22603",
+    "cliente": "52.740.279 MARIA PAULA DA CRUZ DELFINO",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22633",
+    "cliente": "APARECIDA DE FATIMA QUEIROZ LOPES",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22568",
+    "cliente": "JG ESPACO DO CHEF LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22625",
+    "cliente": "R&A COMERCIO DE ARTIGOS PARA FESTA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22517",
+    "cliente": "INOVA MERCEARIA E LATICINIO LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22528",
+    "cliente": "DICOPLAST DISTRIBUIDORA E COMERCIO DE PLASTICOS LTDA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22585",
+    "cliente": "CARLOS HENRIQUE FERREIRA",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  },
+  {
+    "id": "22635",
+    "cliente": "Pontilhão Produtos para Sorveteria e Confeitaria",
+    "vendedor_antes": "2",
+    "destino": "Banco de Prospectos"
+  }
+]
