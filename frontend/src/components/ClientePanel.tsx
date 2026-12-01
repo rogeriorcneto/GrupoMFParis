@@ -2267,6 +2267,9 @@ export default function ClientePanel({
                 }
               }
             }
+            // Item E.25 (lote 30/11): homologados importados da carteira Omie entram por união, sem remover os derivados de pedidos
+            familia.forEach(cl => (cl.produtosHomologados || []).forEach(h => { if (h.nome && !denegadosUnificados.has(h.nome)) nomesHomologados.add(h.nome) }))
+            ;(c.produtosHomologados || []).forEach(h => { if (h.nome && !denegadosUnificados.has(h.nome)) nomesHomologados.add(h.nome) })
             const lista = Array.from(nomesHomologados)
             return (
               <div className="bg-white dark:bg-[#1C1C1E] rounded-apple border border-gray-200 p-4 space-y-2 shadow-apple-sm">

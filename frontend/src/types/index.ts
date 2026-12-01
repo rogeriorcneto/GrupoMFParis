@@ -135,6 +135,9 @@ export interface Cliente {
   // Produtos de Interesse — consumo mensal estruturado (kg/mês + metadados) ou legado numérico
   produtosQuantidadesMensais?: ProdutosConsumoMap
   produtosDenegados?: string[]
+  produtosHomologados?: { sku: string; nome: string; lote?: string }[]
+  dataPrimeiraVenda?: string
+  loteImportacao?: string
   // Inativação detalhada
   motivoInativacao?: string
   dataInativacao?: string
