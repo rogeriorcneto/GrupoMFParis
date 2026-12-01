@@ -1,4 +1,4 @@
-export type ViewType = 'dashboard' | 'funil' | 'aprovacao' | 'clientes' | 'email' | 'automacoes' | 'mapa' | 'prospeccao' | 'tarefas' | 'social' | 'integracoes' | 'equipe' | 'relatorios' | 'templates' | 'produtos' | 'ia' | 'ia-contexto' | 'criar-automacao' | 'omie' | 'trafico' | 'baseleads' | 'licitacoes' | 'treinamento' | 'configuracao-tarefas' | 'configuracao-mensagens' | 'missao' | 'protocolos' | 'sac' | 'tabela-precos' | 'parametros'
+export type ViewType = 'dashboard' | 'funil' | 'aprovacao' | 'pedidos' | 'clientes' | 'email' | 'automacoes' | 'mapa' | 'prospeccao' | 'tarefas' | 'social' | 'integracoes' | 'equipe' | 'relatorios' | 'templates' | 'produtos' | 'ia' | 'ia-contexto' | 'criar-automacao' | 'omie' | 'trafico' | 'baseleads' | 'licitacoes' | 'treinamento' | 'configuracao-tarefas' | 'configuracao-mensagens' | 'missao' | 'protocolos' | 'sac' | 'tabela-precos' | 'parametros'
 
 export interface HistoricoEtapa {
   etapa: string
@@ -497,6 +497,8 @@ export interface Pedido {
   omieErro?: string
   dataEnvioOmie?: string
   dataFaturamento?: string
+  omieEtapa?: string
+  omieNotaFiscal?: string
   tipo?: 'venda' | 'bonificacao'
   formaPagamento?: string
   tipoFrete?: 'CIF' | 'FOB' | 'VISITA'

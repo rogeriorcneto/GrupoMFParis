@@ -398,6 +398,8 @@ export function pedidoFromDb(row: any, itens: any[] = []): Pedido {
     omieErro: row.omie_erro || undefined,
     dataEnvioOmie: row.data_envio_omie || undefined,
     dataFaturamento: row.data_faturamento || undefined,
+    omieEtapa: row.omie_etapa || undefined,
+    omieNotaFiscal: row.omie_nota_fiscal || undefined,
     tipo: row.tipo || 'venda',
     formaPagamento: row.forma_pagamento || 'À vista',
     tipoFrete: row.tipo_frete || undefined,

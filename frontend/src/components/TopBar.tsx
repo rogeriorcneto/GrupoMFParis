@@ -6,6 +6,7 @@ import { useNetworkStatus } from '../hooks/useNetworkStatus'
 const viewTitles: Record<ViewType, string> = {
   dashboard: 'Dashboard',
   aprovacao: 'Aprovação de Pedidos',
+  pedidos: 'Pedidos',
   email: 'Caixa de E-mail',
   funil: 'Funil Comercial',
   clientes: 'Clientes',

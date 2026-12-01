@@ -10,7 +10,7 @@ import {
   IntegracoesView, VendedoresView, RelatoriosView, TemplatesView, ProtocolosView, SacView, TabelaPrecosView, ParametrosView,
   ProdutosView, AssistenteIAView, IAContextoView, CriarAutomacaoView, OmieView, TrafegoPagoView, BaseLeadsView, LicitacoesView, TreinamentoView,
   ConfiguracaoTarefasView, ConfiguracaoMensagensView,
-  MissaoView, EmailView
+  MissaoView, EmailView, PedidosListaView
 } from './views'
 import type { ClientePanelFocus } from './ClientePanel'
 import * as db from '../lib/database'
@@ -145,6 +145,15 @@ export default function AppRouter({
       )
     case 'email':
       return <EmailView loggedUser={loggedUser} clientes={clientes} showToast={showToast} onUnreadChange={onEmailUnreadChange} />
+    case 'pedidos':
+      return <PedidosListaView
+        pedidos={pedidos}
+        clientes={clientes}
+        vendedores={vendedores}
+        tarefas={tarefas}
+        loggedUser={loggedUser || { id: 0, nome: 'Sistema', email: '', cargo: 'gerente', ativo: true, metaVendas: 0, metaLeads: 0, metaConversao: 0 } as Vendedor}
+        onVerNoFunil={onVerNoFunil}
+      />
     case 'aprovacao':
       return <AprovacaoView
         pedidos={pedidos}

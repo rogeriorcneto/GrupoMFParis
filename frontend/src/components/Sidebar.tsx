@@ -39,8 +39,8 @@ interface SidebarProps {
 }
 
 const viewsPermitidas: Record<Vendedor['cargo'], ViewType[]> = {
-  gerente: ['dashboard', 'aprovacao', 'email', 'funil', 'clientes', 'automacoes', 'mapa', 'prospeccao', 'baseleads', 'tarefas', 'missao', 'social', 'integracoes', 'equipe', 'relatorios', 'omie', 'trafico', 'licitacoes', 'templates', 'treinamento', 'produtos', 'ia', 'ia-contexto', 'criar-automacao', 'configuracao-tarefas', 'configuracao-mensagens', 'protocolos', 'sac', 'tabela-precos', 'parametros'],
-  vendedor: ['dashboard', 'ia', 'email', 'funil', 'clientes', 'relatorios', 'tarefas', 'missao', 'mapa', 'templates', 'treinamento', 'equipe', 'protocolos', 'tabela-precos'],
+  gerente: ['dashboard', 'aprovacao', 'pedidos', 'email', 'funil', 'clientes', 'automacoes', 'mapa', 'prospeccao', 'baseleads', 'tarefas', 'missao', 'social', 'integracoes', 'equipe', 'relatorios', 'omie', 'trafico', 'licitacoes', 'templates', 'treinamento', 'produtos', 'ia', 'ia-contexto', 'criar-automacao', 'configuracao-tarefas', 'configuracao-mensagens', 'protocolos', 'sac', 'tabela-precos', 'parametros'],
+  vendedor: ['dashboard', 'ia', 'pedidos', 'email', 'funil', 'clientes', 'relatorios', 'tarefas', 'missao', 'mapa', 'templates', 'treinamento', 'equipe', 'protocolos', 'tabela-precos'],
   sdr: ['ia', 'email', 'funil', 'clientes', 'mapa', 'prospeccao', 'baseleads', 'tarefas', 'templates', 'treinamento', 'protocolos', 'tabela-precos'],
 }
 
@@ -48,6 +48,7 @@ const viewsPermitidas: Record<Vendedor['cargo'], ViewType[]> = {
 const navItems: { id: ViewType; icon: React.ElementType; label: string }[] = [
   { id: 'dashboard', icon: HomeIcon, label: 'Dashboard' },
   { id: 'aprovacao', icon: ClipboardDocumentCheckIcon, label: 'Aprovação de Pedidos' },
+  { id: 'pedidos', icon: ShoppingCartIcon, label: 'Pedidos' },
   { id: 'email', icon: EnvelopeIcon, label: 'Caixa de E-mail' },
   { id: 'funil', icon: FunnelIcon, label: 'Funil Comercial' },
   { id: 'tarefas', icon: ChartBarIcon, label: 'Tarefas' },

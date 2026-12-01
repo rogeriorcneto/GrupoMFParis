@@ -40,6 +40,36 @@ export default function ParametrosView({ loggedUser, showToast, produtos = [], v
   const [salvando, setSalvando] = useState(false)
   const [nomeTarefaProdutos, setNomeTarefaProdutos] = useState(parametros.tarefasPadraoCadastro?.incluirProdutos || '')
   const [nomeTarefaCadastro, setNomeTarefaCadastro] = useState(parametros.tarefasPadraoCadastro?.completarCadastro || '')
+  // Item D.15 (lote 30/11): período em dias da aba Pedidos — padrão 90, editável só pelo gerente (tela restrita)
+  const [periodoPedidos, setPeriodoPedidos] = useState<string>(String(parametros.periodoAbaPedidosDias ?? 90))
+  React.useEffect(() => { setPeriodoPedidos(String(parametros.periodoAbaPedidosDias ?? 90)) }, [parametros.periodoAbaPedidosDias])
+  const salvarPeriodoPedidos = async () => {
+    const n = Number(periodoPedidos)
+    if (!Number.isFinite(n) || n < 1 || salvando) return
+    setSalvando(true)
+    try {
+      const agora = new Date().toISOString()
+      const anterior = parametros.periodoAbaPedidosDias ?? 90
+      await saveParametrosListas(
+        {
+          listas: parametros.listas,
+          camposCadastroObrigatorios: parametros.camposCadastroObrigatorios,
+          tarefasPadraoCadastro: parametros.tarefasPadraoCadastro,
+          periodoAbaPedidosDias: n,
+          auditoria: [
+            { data: agora, usuario, lista: 'comissao' as const, acao: 'renomear' as const, detalhe: 'Período da aba Pedidos alterado de ' + anterior + ' para ' + n + ' dias' },
+            ...(parametros.auditoria || []),
+          ].slice(0, 300),
+        },
+        usuario
+      )
+      showToast('success', 'Período da aba Pedidos atualizado!')
+    } catch (err: any) {
+      showToast('error', 'Erro ao salvar período: ' + (err?.message || 'falha de rede'))
+    } finally {
+      setSalvando(false)
+    }
+  }
 
   React.useEffect(() => {
     setNomeTarefaProdutos(parametros.tarefasPadraoCadastro?.incluirProdutos || 'Incluir produtos de interesse do cliente')
@@ -263,6 +293,19 @@ export default function ParametrosView({ loggedUser, showToast, produtos = [], v
             Os pedidos do CRM são enviados sempre para a 1ª empresa ativa do Omie. Qualquer alteração na ordem fica registrada em log com data e autor.
           </p>
         </div>
+      </div>
+
+      {/* Item D.15 (lote 30/11): período da aba Pedidos em dias — alteração registrada em log */}
+      <div className="bg-white dark:bg-gray-900 rounded-apple border border-gray-200 dark:border-gray-700 p-4 flex flex-wrap items-center gap-3">
+        <span className="w-2.5 h-2.5 rounded-full bg-blue-500 flex-shrink-0" />
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">Período da aba Pedidos (dias)</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400">A aba Pedidos carrega só os pedidos dentro desse período. Ao aumentar, aparecem as abas dos meses a mais.</p>
+        </div>
+        <input type="number" min={1} value={periodoPedidos} onChange={e => setPeriodoPedidos(e.target.value)}
+          className="w-24 px-3 py-2 text-sm border border-gray-200 dark:border-gray-700 rounded-apple bg-white dark:bg-gray-800 text-center" />
+        <button type="button" onClick={salvarPeriodoPedidos} disabled={salvando}
+          className="px-4 py-2 text-sm font-semibold bg-primary-600 text-white rounded-apple hover:bg-primary-700 disabled:opacity-50">Salvar</button>
       </div>
 
       {/* Abas das 5 listas */}

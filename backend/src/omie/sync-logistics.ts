@@ -137,6 +137,8 @@ export async function syncOmieLogistics(): Promise<SyncLogisticsResult> {
       // 1) Atualizar o pedido no CRM
       const pedUpdates: Record<string, any> = {}
       if (omieStatusLabel !== pedido.omie_status) pedUpdates.omie_status = omieStatusLabel
+      if (etapa) pedUpdates.omie_etapa = etapa
+      if (nf) pedUpdates.omie_nota_fiscal = nf
       if (cancelado && pedido.status !== 'cancelado') pedUpdates.status = 'cancelado'
       if (Object.keys(pedUpdates).length > 0) {
         const { error: e1 } = await supabase.from('pedidos').update(pedUpdates).eq('id', pedido.id)

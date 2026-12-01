@@ -46,6 +46,8 @@ export interface ParametrosState {
   camposCadastroObrigatorios: CampoCadastroKey[]
   /** Nomes editáveis das duas tarefas automáticas criadas no cadastro de cliente novo. */
   tarefasPadraoCadastro: TarefasPadraoCadastroConfig
+  /** Item D.15 (lote 30/11): período em dias da aba Pedidos (padrão 90, editável só pelo gerente). */
+  periodoAbaPedidosDias?: number
 }
 
 const STORE_TIPO = 'store:parametros_listas'
@@ -175,6 +177,7 @@ function mergeWithDefaults(raw: any): ParametrosState {
       incluirProdutos: String(tarefasRaw.incluirProdutos || '').trim() || TITULO_PADRAO_TAREFA_PRODUTOS,
       completarCadastro: String(tarefasRaw.completarCadastro || '').trim() || TITULO_PADRAO_TAREFA_CADASTRO,
     },
+    periodoAbaPedidosDias: Number(raw.periodoAbaPedidosDias) > 0 ? Number(raw.periodoAbaPedidosDias) : 90,
   }
 }
 
