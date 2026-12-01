@@ -197,7 +197,7 @@ async function callGeminiWA(
   contents: any[],
   tools?: any[],
 ): Promise<any> {
-  const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`
+  const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`
   const body: any = {
     contents,
     generationConfig: { temperature: 0.7, maxOutputTokens: 2048 },

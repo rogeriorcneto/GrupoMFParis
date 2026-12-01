@@ -1185,7 +1185,7 @@ Responda APENAS com um JSON válido (sem markdown \`\`\`) neste formato exato:
   "proximoPrazo": "YYYY-MM-DD se houver data/prazo mencionado, ou vazio"
 }`
 
-    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`
+    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`
     const geminiRes = await fetch(geminiUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

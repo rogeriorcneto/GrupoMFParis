@@ -23,7 +23,7 @@ async function* callGeminiStream(
   contents: any[],
   systemInstruction?: string,
 ): AsyncGenerator<StreamChunk, void, unknown> {
-  const model = 'gemini-2.5-flash'
+  const model = 'gemini-3-flash-preview'
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent`
   
   const body: any = {

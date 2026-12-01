@@ -339,7 +339,7 @@ app.post('/api/ai/suggest-message', requireAuth, rateLimit(30, 60_000), async (r
         : 'Não há texto base. Gere uma sugestão inicial adequada ao canal e contexto.',
     ].filter(Boolean).join('\n')
 
-    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`
+    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`
     const geminiRes = await fetch(geminiUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -419,7 +419,7 @@ app.post('/api/ai/transcribe/:id', requireAuth, rateLimit(10, 60_000), async (re
     const mimeType = call.arquivo_path.endsWith('.webm') ? 'audio/webm' : 'audio/mp4'
 
     // Call Gemini with audio
-    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`
+    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`
     const geminiRes = await fetch(geminiUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -1207,7 +1207,7 @@ app.post('/api/whatsapp/user/ai', requireAuth, rateLimit(30, 60_000), async (req
       { role: 'user', parts: [{ text: message }] },
     ]
 
-    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`
+    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`
     const geminiRes = await fetch(geminiUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
