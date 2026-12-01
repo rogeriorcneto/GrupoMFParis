@@ -463,7 +463,7 @@ motorIaRouter.post('/persona/sugerir', async (req: any, res) => {
   try {
     const { callGeminiJson } = await import('../gemini.js')
     const { json } = await callGeminiJson({
-      system: `Você é um especialista em escrever a personalidade de agentes SDR virtuais de WhatsApp para vendas B2B de software (CRM para PMEs).
+      system: `Você é um especialista em escrever a personalidade de agentes virtuais de WhatsApp do Grupo MF Paris (distribuidora de ingredientes e produtos Okey Lac para sorveterias, laticínios e padarias).
 Regras invioláveis que a personalidade NUNCA pode violar:
 - O agente se identifica como assistente virtual na primeira mensagem (nunca finge ser humano)
 - Tom de WhatsApp: curto, natural, brasileiro — nunca e-mail formal
@@ -475,6 +475,90 @@ Escreva em pt-BR, máx 4 frases, em 2ª pessoa ("você é..."). JSON: {"sugestao
       temperature: 0.8,
     })
     res.json({ success: true, sugestao: json?.sugestao || null, mudancas: json?.mudancas || null })
+  } catch (e: any) {
+    res.status(500).json({ success: false, error: e.message })
+  }
+})
+
+
+// ─── Recorrência de compra — motor de recompra ───────────────
+// GET /recompras — clientes com 1+ vendas confirmadas, ciclo e contagem regressiva
+motorIaRouter.get('/recompras', async (_req, res) => {
+  try {
+    const { data: vendas, error: errV } = await supabase
+      .from('pedidos')
+      .select('cliente_id, data_criacao')
+      .eq('tipo', 'venda')
+      .eq('status', 'confirmado')
+      .order('data_criacao', { ascending: true })
+    if (errV) throw errV
+
+    const porCliente = new Map<number, string[]>()
+    for (const v of vendas || []) {
+      if (!porCliente.has(v.cliente_id)) porCliente.set(v.cliente_id, [])
+      porCliente.get(v.cliente_id)!.push(v.data_criacao)
+    }
+
+    const ids = Array.from(porCliente.keys())
+    if (ids.length === 0) return res.json({ success: true, recompras: [] })
+
+    const { data: clientes, error: errC } = await supabase
+      .from('clientes')
+      .select('id, razao_social, nome_fantasia, cnpj, vendedor_id, endereco_cidade, endereco_estado, whatsapp, contato_telefone, produtos_homologados')
+      .in('id', ids)
+    if (errC) throw errC
+    const cliMap = new Map((clientes || []).map((c: any) => [c.id, c]))
+
+    const vendIds = Array.from(new Set((clientes || []).map((c: any) => c.vendedor_id).filter(Boolean)))
+    const { data: vendedores } = await supabase.from('vendedores').select('id, nome').in('id', vendIds.length ? vendIds : [0])
+    const vendMap = new Map((vendedores || []).map((v: any) => [v.id, v.nome]))
+
+    const hoje = new Date()
+    const recompras = ids.map(id => {
+      const datas = porCliente.get(id)!.map(d => new Date(d)).sort((a, b) => a.getTime() - b.getTime())
+      const numCompras = datas.length
+      const ultima = datas[datas.length - 1]
+      let cicloMedio: number | null = null
+      let confianca = 'insuficiente'
+      if (numCompras >= 2) {
+        const intervalos: number[] = []
+        for (let i = 1; i < datas.length; i++) {
+          intervalos.push((datas[i].getTime() - datas[i - 1].getTime()) / 86400000)
+        }
+        intervalos.sort((a, b) => a - b)
+        cicloMedio = Math.round(intervalos[Math.floor(intervalos.length / 2)])
+        if (numCompras >= 4) {
+          const media = intervalos.reduce((a, b) => a + b, 0) / intervalos.length
+          const desvio = Math.sqrt(intervalos.reduce((a, b) => a + (b - media) ** 2, 0) / intervalos.length)
+          confianca = desvio / media < 0.35 ? 'alta' : 'media'
+        } else {
+          confianca = 'media'
+        }
+      }
+      const proxima = cicloMedio ? new Date(ultima.getTime() + cicloMedio * 86400000) : null
+      const diasParaProxima = proxima ? Math.ceil((proxima.getTime() - hoje.getTime()) / 86400000) : null
+      const cli: any = cliMap.get(id) || {}
+      return {
+        cliente_id: id,
+        razao_social: cli.razao_social || '',
+        nome_fantasia: cli.nome_fantasia || '',
+        cnpj: cli.cnpj || '',
+        cidade: cli.endereco_cidade || '',
+        uf: cli.endereco_estado || '',
+        vendedor: vendMap.get(cli.vendedor_id) || 'Banco de Clientes',
+        vendedor_id: cli.vendedor_id || null,
+        whatsapp: cli.whatsapp || cli.contato_telefone || '',
+        num_compras: numCompras,
+        ciclo_medio_dias: cicloMedio,
+        confianca,
+        ultima_compra: ultima.toISOString().slice(0, 10),
+        proxima_prevista: proxima ? proxima.toISOString().slice(0, 10) : null,
+        dias_para_proxima: diasParaProxima,
+        produtos_homologados: cli.produtos_homologados || null,
+      }
+    }).sort((a, b) => (a.dias_para_proxima ?? 9999) - (b.dias_para_proxima ?? 9999))
+
+    res.json({ success: true, recompras })
   } catch (e: any) {
     res.status(500).json({ success: false, error: e.message })
   }

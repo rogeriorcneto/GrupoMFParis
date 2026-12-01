@@ -7,6 +7,7 @@ import {
   BeakerIcon, BoltIcon, ClockIcon, ChevronLeftIcon, ChevronRightIcon,
 } from '@heroicons/react/24/outline'
 import { authFetch } from '../../lib/botApi'
+import RecomprasPanel from './RecomprasPanel'
 import { supabase } from '../../lib/supabase'
 import type { Vendedor } from '../../types'
 
@@ -106,7 +107,7 @@ function pensamento(e: any): { icon: string; titulo: string; cor: string } | nul
   }
 }
 
-type Aba = 'decisoes' | 'conversas' | 'agentes' | 'leads' | 'reunioes' | 'desempenho' | 'conformidade' | 'simulador'
+type Aba = 'decisoes' | 'conversas' | 'agentes' | 'leads' | 'reunioes' | 'recompras' | 'desempenho' | 'conformidade' | 'simulador'
 
 export default function MotorIAView({ loggedUser, showToast }: Props) {
   const [aba, setAba] = useState<Aba>('decisoes')
@@ -435,6 +436,7 @@ export default function MotorIAView({ loggedUser, showToast }: Props) {
           ['agentes', 'Agentes'],
           ['leads', 'Leads'],
           ['reunioes', 'Reuniões'],
+          ['recompras', 'Recompras'],
           ['desempenho', 'Desempenho'],
           ['conformidade', 'Conformidade'],
           ['simulador', '🧪 Simulador'],
@@ -447,6 +449,9 @@ export default function MotorIAView({ loggedUser, showToast }: Props) {
       </div>
 
       <div className="flex-1 min-h-0 overflow-y-auto">
+        {aba === 'recompras' && (
+          <div className="p-4"><RecomprasPanel /></div>
+        )}
         {/* ════════════ DECISÕES (tela inicial — spec: supervisionar) ════════════ */}
         {aba === 'decisoes' && (
           <div className="grid grid-cols-12 h-full min-h-[560px]">
