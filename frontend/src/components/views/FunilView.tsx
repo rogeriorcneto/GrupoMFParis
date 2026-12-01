@@ -1181,7 +1181,7 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
                           const isFollowUpCard = cliente.etapa === 'follow_up' || cliente.etapa === 'arquivado'
                           const omieRaw = cliente.omieStatusLogistico || p.omieStatus
                           const omie = getOmieStatusDisplay(omieRaw)
-                          const statusLabel: Record<string, string> = { rascunho: 'Rascunho', enviado: 'Aguardando aprovação', confirmado: 'Confirmado', cancelado: 'Não aprovado' }
+                          const statusLabel: Record<string, string> = { rascunho: 'Rascunho', enviado: 'Aguardando aprovação', confirmado: 'Confirmado', cancelado: 'Cancelado', recusado: 'Não aprovado' }
                           return (
                             <div className="mt-2 p-2 bg-[#F5F5F7] dark:bg-[#2C2C30] rounded-lg border border-black/[0.05] dark:border-white/[0.06] space-y-1">
                               <div className="flex items-center gap-1.5 flex-wrap">
@@ -1189,7 +1189,7 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
                                   {p.tipo === 'bonificacao' ? (p.numero?.toUpperCase().startsWith('BON-') ? 'Bonificação' : 'Amostra') : (isFollowUpCard ? 'VENDA' : 'Venda')}
                                 </span>
                                 {!isFollowUpCard && (
-                                  <span className={`px-1.5 py-0.5 text-[9px] font-medium rounded-md ${p.status === 'confirmado' ? 'bg-emerald-100 text-emerald-800' : p.status === 'enviado' ? 'bg-amber-100 text-amber-800' : p.status === 'cancelado' ? 'bg-red-100 text-red-800' : 'bg-gray-200 text-gray-700'}`}>
+                                  <span className={`px-1.5 py-0.5 text-[9px] font-medium rounded-md ${p.status === 'confirmado' ? 'bg-emerald-100 text-emerald-800' : p.status === 'enviado' ? 'bg-amber-100 text-amber-800' : (p.status === 'cancelado' || p.status === 'recusado') ? 'bg-red-100 text-red-800' : 'bg-gray-200 text-gray-700'}`}>
                                     {statusLabel[p.status] || p.status}
                                   </span>
                                 )}

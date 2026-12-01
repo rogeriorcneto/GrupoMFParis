@@ -54,6 +54,10 @@ export interface AgenteIA {
   modo_teste: boolean
   numeros_permitidos: string[]
   limiar_similaridade: number
+  // ── Recompra ──
+  recompra_fator: number
+  recompra_tentativas_max: number
+  recompra_intervalo_dias: number
 }
 
 export type AgenteLeadStatus =
@@ -83,6 +87,9 @@ export interface AgenteLead {
   email: string | null
   email_valido: boolean | null
   passo_atual: number
+  // ── Recompra ──
+  cliente_id: number | null
+  recompra_ciclo_ref: string | null
 }
 
 export type RascunhoTipo = 'abertura' | 'resposta' | 'followup'

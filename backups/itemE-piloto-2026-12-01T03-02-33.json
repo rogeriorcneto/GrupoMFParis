@@ -1,0 +1,327 @@
+{
+  "lote": "CARTEIRA1911",
+  "piloto": [
+    "Ítalo Rodrigo",
+    "Samara Coelho"
+  ],
+  "executadoEm": "2026-12-01T03:02:33.275Z",
+  "resumo": {
+    "clientesPiloto": 42,
+    "criados": 26,
+    "atualizados": 14,
+    "mudancasVendedor": 3,
+    "notasCriadas": 42,
+    "homologadosInseridos": 102,
+    "puladosIdempotentes": 0,
+    "erros": 0
+  },
+  "contagemDepois": {
+    "tarefas": "9312",
+    "cards": "2210",
+    "pedidos": "860",
+    "propostas": "778",
+    "notificacoes": "81"
+  },
+  "detalhe": {
+    "criados": [
+      {
+        "doc": "12464051000234",
+        "cliente": "BASTO MESQUITA DISTRIBUICAO E LOGISTICA LTDA",
+        "id": "24684",
+        "titular": "Ítalo Rodrigo"
+      },
+      {
+        "doc": "16102823000168",
+        "cliente": "DISTRIBUIDORA PUREZZA",
+        "id": "24685",
+        "titular": "Ítalo Rodrigo"
+      },
+      {
+        "doc": "27949911000116",
+        "cliente": "DISTRIBUIDORA PUREZZA - TERESINA-PI",
+        "id": "24686",
+        "titular": "Ítalo Rodrigo"
+      },
+      {
+        "doc": "44097336000190",
+        "cliente": "DISTRIBUIDORA ALIMENTAR",
+        "id": "24687",
+        "titular": "Ítalo Rodrigo"
+      },
+      {
+        "doc": "07068224000184",
+        "cliente": "COMABEL - COMERCIO DE PRODUTOS DA CESTA BASICA LTDA",
+        "id": "24688",
+        "titular": "Ítalo Rodrigo"
+      },
+      {
+        "doc": "01208692000120",
+        "cliente": "TRIWAY",
+        "id": "24689",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "01335877703",
+        "cliente": "SORVETERIA LARRUBIA",
+        "id": "24690",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "05354054000179",
+        "cliente": "ART FRUIT",
+        "id": "24691",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "11623458000113",
+        "cliente": "OTTO SORVETES FINOS",
+        "id": "24692",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "13882379707",
+        "cliente": "INSTANLEY JULIASSE BASTOS",
+        "id": "24693",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "14463424000105",
+        "cliente": "HEROIS DO ACAI",
+        "id": "24694",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "17038251000168",
+        "cliente": "MALTES SORVETES",
+        "id": "24695",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "17707928000103",
+        "cliente": "PICOLE DA ILHA LTDA",
+        "id": "24696",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "29676793000145",
+        "cliente": "LÊ FRUIT´S PICOLÉ SORVETE E AÇAI",
+        "id": "24697",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "30314306000264",
+        "cliente": "SORVETERIA ARAPONGA LTDA",
+        "id": "24698",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "31783551000100",
+        "cliente": "GELARTE ACAI MIX",
+        "id": "24699",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "32968832000192",
+        "cliente": "SORVETE CARIOCA",
+        "id": "24700",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "33758271000160",
+        "cliente": "DUVALLE ACAI",
+        "id": "24701",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "36536956000150",
+        "cliente": "BK ACAITERIA E SORVETERIA",
+        "id": "24702",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "37528368000137",
+        "cliente": "MARCELE GOMES DO ESPIRITO SANTO 07390517760",
+        "id": "24703",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "41095447000179",
+        "cliente": "MISTER ACAI",
+        "id": "24704",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "47927019000141",
+        "cliente": "GELADOS TAKI",
+        "id": "24705",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "48229787000194",
+        "cliente": "LECOXINHA",
+        "id": "24706",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "50578216000107",
+        "cliente": "MAGNO",
+        "id": "24707",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "52783732000107",
+        "cliente": "REI DOS GELATOS REGIAO DOS LAGOS",
+        "id": "24708",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "59104818000105",
+        "cliente": "BF",
+        "id": "24709",
+        "titular": "Samara Coelho"
+      }
+    ],
+    "atualizados": [
+      {
+        "doc": "12464051000153",
+        "cliente": "FRIOBOM",
+        "id": "24122",
+        "campos": [
+          "contato_telefone"
+        ]
+      },
+      {
+        "doc": "25320829000100",
+        "cliente": "ACAI PARA",
+        "id": "24605",
+        "campos": [
+          "contato_telefone",
+          "whatsapp"
+        ]
+      },
+      {
+        "doc": "19406301000148",
+        "cliente": "LEITE E FRUTA SORVETES E PRODUTOS ALIMENTICIOS LTDA",
+        "id": "24585",
+        "campos": [
+          "contato_telefone"
+        ]
+      },
+      {
+        "doc": "20370280000137",
+        "cliente": "LATICINIO DO ZUZU",
+        "id": "23870",
+        "campos": [
+          "contato_telefone",
+          "whatsapp"
+        ]
+      },
+      {
+        "doc": "21388843000187",
+        "cliente": "AÇAI BOM E GOSTOSO",
+        "id": "24223",
+        "campos": [
+          "whatsapp"
+        ]
+      },
+      {
+        "doc": "34264752000181",
+        "cliente": "SORVETERIA EL SHADAI",
+        "id": "24447",
+        "campos": [
+          "whatsapp"
+        ]
+      },
+      {
+        "doc": "37539720000130",
+        "cliente": "ACAITERIA PAINEIRAS",
+        "id": "24449",
+        "campos": [
+          "whatsapp"
+        ]
+      },
+      {
+        "doc": "40929629000135",
+        "cliente": "POPEYE NILOPOLIS",
+        "id": "24540",
+        "campos": [
+          "contato_telefone",
+          "whatsapp"
+        ]
+      },
+      {
+        "doc": "44699697000106",
+        "cliente": "GRIFUS ACAI DISTRIBUIDORA",
+        "id": "24666",
+        "campos": [
+          "whatsapp"
+        ]
+      },
+      {
+        "doc": "44902547000158",
+        "cliente": "PALETAS RIO",
+        "id": "24661",
+        "campos": [
+          "whatsapp"
+        ]
+      },
+      {
+        "doc": "53319623000198",
+        "cliente": "BEIJO FRIO",
+        "id": "24198",
+        "campos": [
+          "contato_telefone",
+          "whatsapp"
+        ]
+      },
+      {
+        "doc": "55257049000116",
+        "cliente": "ACARAMELADA SORVETES",
+        "id": "24539",
+        "campos": [
+          "whatsapp"
+        ]
+      },
+      {
+        "doc": "57487294000145",
+        "cliente": "MTL DISTRIBUIDORA",
+        "id": "24592",
+        "campos": [
+          "contato_telefone"
+        ]
+      },
+      {
+        "doc": "57825454000119",
+        "cliente": "SORVETERIA JIRE",
+        "id": "24567",
+        "campos": [
+          "whatsapp"
+        ]
+      }
+    ],
+    "mudancaVendedor": [
+      {
+        "doc": "12464051000153",
+        "cliente": "FRIOBOM",
+        "de": "Bernardo Nery",
+        "para": "Ítalo Rodrigo"
+      },
+      {
+        "doc": "11490138000132",
+        "cliente": "SORVETE CARIOCA",
+        "de": "Wiliam Rodrigues",
+        "para": "Samara Coelho"
+      },
+      {
+        "doc": "53319623000198",
+        "cliente": "BEIJO FRIO",
+        "de": "Wiliam Rodrigues",
+        "para": "Samara Coelho"
+      }
+    ],
+    "notasCriadas": 42,
+    "homologadosInseridos": 102,
+    "erros": [],
+    "puladosIdempotentes": 0
+  }
+}

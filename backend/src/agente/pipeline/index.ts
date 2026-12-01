@@ -7,7 +7,7 @@
 
 import { log } from '../../logger.js'
 import { classificarIntencao } from './classifier.js'
-import { gerarMensagem, baseAprovada, getUltimosItensBase } from './generator.js'
+import { gerarMensagem, baseAprovada, getUltimosItensBase, contextoRecompraTexto } from './generator.js'
 import { validarMensagem } from './validator.js'
 import { sortearVariacao, verificarVariacao } from '../variacao.js'
 import { channel } from '../canais/index.js'
@@ -100,8 +100,10 @@ export async function criarRascunho(opts: {
     }
   }
 
-  const base = await baseAprovada(opts.lead.segmento)
-  await logEvento({ agente_id: opts.agente.id, agente_lead_id: opts.lead.id, tipo: 'base_consultada', payload: { itens: getUltimosItensBase() } })
+  const baseInstitucional = await baseAprovada(opts.lead.segmento)
+  const contextoCliente = opts.agente.objetivo === 'recompra' ? await contextoRecompraTexto(opts.lead) : ''
+  const base = [baseInstitucional, contextoCliente].filter(Boolean).join('\n---\n')
+  await logEvento({ agente_id: opts.agente.id, agente_lead_id: opts.lead.id, tipo: 'base_consultada', payload: { itens: getUltimosItensBase(), contexto_recompra: !!contextoCliente } })
   let val = await validarMensagem({ agenteId: opts.agente.id, leadId: opts.lead.id, mensagem, base, tipo: opts.tipo })
   if (!val.aprovado) {
     const regen = await gerarMensagem({
@@ -147,12 +149,20 @@ export async function criarRascunho(opts: {
  *  Canal: whatsapp_primeiro_toque=true (só em modo_teste) → WhatsApp;
  *  senão, primeiro canal de canais_ordem (default e-mail — stub na Fase 2,
  *  o que produz rascunho 'canal_indisponivel' de prévia, nunca enviável). */
-export async function draftGeneratorCallback(agente: AgenteIA, lead: AgenteLead) {
-  const canal: CanalNome = agente.whatsapp_primeiro_toque === true
-    ? 'whatsapp'
-    : (agente.canais_ordem?.[0] || 'whatsapp')
-  const r = await criarRascunho({ agente, lead, tipo: 'abertura', canal })
+export async function draftGeneratorCallback(
+  agente: AgenteIA,
+  lead: AgenteLead,
+  opcoes?: { tipo?: 'abertura' | 'followup'; passo?: number },
+) {
+  const canal: CanalNome = agente.objetivo === 'recompra'
+    ? 'whatsapp' // recompra é conversa de WhatsApp com cliente recorrente; nunca usa stub de e-mail
+    : agente.whatsapp_primeiro_toque === true
+      ? 'whatsapp'
+      : (agente.canais_ordem?.[0] || 'whatsapp')
+  const tipo = opcoes?.tipo || 'abertura'
+  const r = await criarRascunho({ agente, lead, tipo, passo: opcoes?.passo ?? 0, canal })
   if (!r.ok) throw new Error(r.erro || 'falha rascunho')
+  return r
 }
 
 /** Chamado pelo inbound após debounce — resposta a mensagem do lead. */

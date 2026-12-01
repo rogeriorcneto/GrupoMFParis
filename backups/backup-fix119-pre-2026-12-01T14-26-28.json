@@ -1,0 +1,1073 @@
+[
+ {
+  "id": 545,
+  "numero": "PED-972812",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 171,
+  "numero": "PED-718132",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": "000000000011996",
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 560,
+  "numero": "PED-750161",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 576,
+  "numero": "PED-026392",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 600,
+  "numero": "PED-531985",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 679,
+  "numero": "PED-338815",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.91519+00:00"
+ },
+ {
+  "id": 681,
+  "numero": "PED-101191",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.91519+00:00"
+ },
+ {
+  "id": 713,
+  "numero": "PED-021892",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.91519+00:00"
+ },
+ {
+  "id": 268,
+  "numero": "PED-459972",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 610,
+  "numero": "PED-074126",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 990,
+  "numero": "PED-830249",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": "000000000013170",
+  "data_envio_omie": "2026-11-05T20:17:21.989+00:00",
+  "updated_at": "2026-11-05T20:17:10.32669+00:00"
+ },
+ {
+  "id": 172,
+  "numero": "PED-508412",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": "000000000012005",
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 176,
+  "numero": "PED-899463",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": "000000000012004",
+  "data_envio_omie": "2026-07-16T19:08:45.06+00:00",
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 192,
+  "numero": "PED-341708",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 193,
+  "numero": "PED-998619",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 194,
+  "numero": "PED-460634",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 200,
+  "numero": "PED-931046",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 202,
+  "numero": "PED-953117",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 203,
+  "numero": "PED-542420",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 204,
+  "numero": "PED-176442",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 205,
+  "numero": "PED-049351",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 209,
+  "numero": "PED-407475",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 210,
+  "numero": "PED-112981",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 211,
+  "numero": "PED-630814",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 213,
+  "numero": "PED-068635",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 215,
+  "numero": "PED-566238",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 219,
+  "numero": "PED-522208",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 223,
+  "numero": "PED-394498",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 250,
+  "numero": "PED-144292",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 284,
+  "numero": "PED-032992",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 286,
+  "numero": "PED-118633",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 307,
+  "numero": "PED-838208",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 314,
+  "numero": "PED-733173",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 321,
+  "numero": "PED-473718",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 328,
+  "numero": "PED-707222",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 332,
+  "numero": "PED-594046",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 340,
+  "numero": "PED-237391",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 356,
+  "numero": "PED-443017",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 385,
+  "numero": "PED-709244",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 386,
+  "numero": "PED-998451",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 405,
+  "numero": "PED-157364",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 461,
+  "numero": "PED-519455",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 465,
+  "numero": "PED-852052",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 474,
+  "numero": "PED-164795",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 475,
+  "numero": "PED-346906",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 476,
+  "numero": "PED-267553",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 477,
+  "numero": "PED-061296",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 478,
+  "numero": "PED-294800",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 479,
+  "numero": "PED-808302",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 480,
+  "numero": "PED-022742",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 481,
+  "numero": "PED-248591",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 482,
+  "numero": "PED-682636",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 486,
+  "numero": "PED-579248",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 490,
+  "numero": "PED-752140",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 491,
+  "numero": "PED-579885",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 492,
+  "numero": "PED-229899",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 494,
+  "numero": "PED-910690",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 495,
+  "numero": "PED-523164",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 514,
+  "numero": "PED-091910",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 516,
+  "numero": "PED-386966",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 517,
+  "numero": "PED-351497",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 531,
+  "numero": "PED-775359",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 532,
+  "numero": "PED-522176",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 542,
+  "numero": "PED-810089",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 547,
+  "numero": "PED-365045",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 548,
+  "numero": "PED-614120",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 549,
+  "numero": "PED-886788",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 550,
+  "numero": "PED-095826",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 551,
+  "numero": "PED-269809",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 552,
+  "numero": "PED-401345",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 554,
+  "numero": "PED-817086",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 558,
+  "numero": "PED-062444",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 561,
+  "numero": "PED-323504",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 562,
+  "numero": "PED-010003",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 563,
+  "numero": "PED-139101",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 564,
+  "numero": "PED-276657",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 565,
+  "numero": "PED-075744",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 566,
+  "numero": "PED-366376",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 567,
+  "numero": "PED-438672",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 568,
+  "numero": "PED-499032",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 569,
+  "numero": "PED-563240",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 570,
+  "numero": "PED-668167",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 571,
+  "numero": "PED-722879",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 572,
+  "numero": "PED-799480",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 573,
+  "numero": "PED-861208",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 574,
+  "numero": "PED-901384",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 575,
+  "numero": "PED-962104",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 577,
+  "numero": "PED-120264",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 578,
+  "numero": "PED-269200",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 579,
+  "numero": "PED-432825",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 580,
+  "numero": "PED-511015",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 581,
+  "numero": "PED-773136",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 582,
+  "numero": "PED-811232",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 583,
+  "numero": "PED-864537",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 584,
+  "numero": "PED-949752",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 585,
+  "numero": "PED-017320",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 586,
+  "numero": "PED-797468",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 587,
+  "numero": "PED-885123",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 588,
+  "numero": "PED-028147",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 604,
+  "numero": "PED-777053",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.91519+00:00"
+ },
+ {
+  "id": 606,
+  "numero": "PED-941211",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 607,
+  "numero": "PED-130887",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 608,
+  "numero": "PED-241788",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.91519+00:00"
+ },
+ {
+  "id": 609,
+  "numero": "PED-411199",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.91519+00:00"
+ },
+ {
+  "id": 616,
+  "numero": "PED-835583",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.91519+00:00"
+ },
+ {
+  "id": 622,
+  "numero": "PED-961892",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.91519+00:00"
+ },
+ {
+  "id": 639,
+  "numero": "PED-828993",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 650,
+  "numero": "PED-313202",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 666,
+  "numero": "PED-380599",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ },
+ {
+  "id": 670,
+  "numero": "PED-325912",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.91519+00:00"
+ },
+ {
+  "id": 671,
+  "numero": "PED-028246",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.91519+00:00"
+ },
+ {
+  "id": 673,
+  "numero": "PED-853231",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.91519+00:00"
+ },
+ {
+  "id": 680,
+  "numero": "PED-227158",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.91519+00:00"
+ },
+ {
+  "id": 683,
+  "numero": "PED-823903",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.91519+00:00"
+ },
+ {
+  "id": 708,
+  "numero": "PED-136878",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.91519+00:00"
+ },
+ {
+  "id": 763,
+  "numero": "PED-453717",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.91519+00:00"
+ },
+ {
+  "id": 780,
+  "numero": "PED-854143",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.91519+00:00"
+ },
+ {
+  "id": 910,
+  "numero": "PED-079667",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": "000000000013045",
+  "data_envio_omie": "2026-10-27T12:51:15.374+00:00",
+  "updated_at": "2026-11-04T00:52:40.91519+00:00"
+ },
+ {
+  "id": 956,
+  "numero": "PED-308083",
+  "status": "cancelado",
+  "motivo_recusa": "Cancelado na regularização de 30/11 — falha de envio ao Omie",
+  "omie_numero": null,
+  "data_envio_omie": null,
+  "updated_at": "2026-11-04T00:52:40.681708+00:00"
+ }
+]

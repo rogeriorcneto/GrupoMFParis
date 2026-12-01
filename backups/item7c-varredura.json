@@ -1,0 +1,68 @@
+[
+  {
+    "id": "22584",
+    "cliente": "S & J DISTRIBUIDORA DE EMBALAGENS LTDA",
+    "doc": "08268657000146",
+    "tem_card_comercial": false
+  },
+  {
+    "id": "23282",
+    "cliente": "INDUSTRIA DE SORVETES E PICOLES AMOR NO PALITO LTDA",
+    "doc": "28207146000121",
+    "tem_card_comercial": false
+  },
+  {
+    "id": "23267",
+    "cliente": "FERRAZ E RODRIGUES LTDA",
+    "doc": "21350954000102",
+    "tem_card_comercial": false
+  },
+  {
+    "id": "23317",
+    "cliente": "P S DISTRIBUIDORA LTDA",
+    "doc": "54675836000115",
+    "tem_card_comercial": false
+  },
+  {
+    "id": "22355",
+    "cliente": "SORVDOCE COMERCIAL DE ALIMENTOS LTDA",
+    "doc": "26074725000207",
+    "tem_card_comercial": false
+  },
+  {
+    "id": "23382",
+    "cliente": "MANANCIAL SORVETERIA LTDA",
+    "doc": "55206796000125",
+    "tem_card_comercial": false
+  },
+  {
+    "id": "23397",
+    "cliente": "MENDONCA & ARAUJO LTDA",
+    "doc": "00890581000184",
+    "tem_card_comercial": false
+  },
+  {
+    "id": "18373",
+    "cliente": "MAIS AMOR ALIMENTOS CONGELADOS LTDA.",
+    "doc": "34774421000191",
+    "tem_card_comercial": false
+  },
+  {
+    "id": "23271",
+    "cliente": "SORVETERIA TROPICAL ATACADISTA E VAREJO LTDA",
+    "doc": "53570824000163",
+    "tem_card_comercial": false
+  },
+  {
+    "id": "18597",
+    "cliente": "SORVETERIA SIMOES LTDA",
+    "doc": "32416636000105",
+    "tem_card_comercial": false
+  },
+  {
+    "id": "23284",
+    "cliente": "S.O.S EMBALAGENS LTDA",
+    "doc": "50070968000162",
+    "tem_card_comercial": false
+  }
+]

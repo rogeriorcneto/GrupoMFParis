@@ -1,0 +1,34 @@
+{
+  "lote": "CARTEIRA1911",
+  "piloto": [
+    "Ítalo Rodrigo",
+    "Samara Coelho"
+  ],
+  "executadoEm": "2026-12-01T03:04:46.334Z",
+  "resumo": {
+    "clientesPiloto": 42,
+    "criados": 0,
+    "atualizados": 0,
+    "mudancasVendedor": 0,
+    "notasCriadas": 0,
+    "homologadosInseridos": 0,
+    "puladosIdempotentes": 42,
+    "erros": 0
+  },
+  "contagemDepois": {
+    "tarefas": "9312",
+    "cards": "2210",
+    "pedidos": "860",
+    "propostas": "778",
+    "notificacoes": "85"
+  },
+  "detalhe": {
+    "criados": [],
+    "atualizados": [],
+    "mudancaVendedor": [],
+    "notasCriadas": 0,
+    "homologadosInseridos": 0,
+    "erros": [],
+    "puladosIdempotentes": 42
+  }
+}

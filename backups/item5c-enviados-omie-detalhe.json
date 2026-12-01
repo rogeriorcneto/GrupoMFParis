@@ -1,0 +1,172 @@
+[
+  {
+    "numero": "PED-130212",
+    "omie_numero": "000000000013369",
+    "cliente": "AÇAI DIVINO SABOR  EIRELLI",
+    "prazo_crm": "21/28/35",
+    "codigo_parcela_omie": "999",
+    "qtde_parcelas_omie": 3,
+    "parcelas": "21/12/2026:R$820.00; 28/12/2026:R$820.00; 04/01/2027:R$820.00",
+    "enviado_em": "2026-11-30T15:10:44.100Z"
+  },
+  {
+    "numero": "PED-376462",
+    "omie_numero": "000000000013370",
+    "cliente": "MALLIBU ACAI E CAFE",
+    "prazo_crm": "28/35/42/49/56",
+    "codigo_parcela_omie": "999",
+    "qtde_parcelas_omie": 5,
+    "parcelas": "28/12/2026:R$2130.00; 04/01/2027:R$2130.00; 11/01/2027:R$2130.00; 18/01/2027:R$2130.00; 25/01/2027:R$2130.00",
+    "enviado_em": "2026-11-30T15:11:01.270Z"
+  },
+  {
+    "numero": "PED-946919",
+    "omie_numero": "000000000013371",
+    "cliente": "MILLENIUM ACAI",
+    "prazo_crm": "À vista",
+    "codigo_parcela_omie": "000",
+    "qtde_parcelas_omie": 1,
+    "parcelas": "08/12/2026:R$4417.50",
+    "enviado_em": "2026-11-30T15:11:21.404Z"
+  },
+  {
+    "numero": "PED-385604",
+    "omie_numero": "000000000013372",
+    "cliente": "Cremosy do Brasil",
+    "prazo_crm": "21/28",
+    "codigo_parcela_omie": "999",
+    "qtde_parcelas_omie": 2,
+    "parcelas": "21/12/2026:R$6875.00; 28/12/2026:R$6875.00",
+    "enviado_em": "2026-11-30T15:11:45.293Z"
+  },
+  {
+    "numero": "PED-479747",
+    "omie_numero": "000000000013373",
+    "cliente": "DistriValle Alimentos (SUMMER AÇAÍ)",
+    "prazo_crm": "21/28",
+    "codigo_parcela_omie": "999",
+    "qtde_parcelas_omie": 2,
+    "parcelas": "21/12/2026:R$1541.25; 28/12/2026:R$1541.25",
+    "enviado_em": "2026-11-30T15:12:32.430Z"
+  },
+  {
+    "numero": "PED-925238",
+    "omie_numero": "000000000013374",
+    "cliente": "65.578.275 KENNEDY CRISTOFF PEREIRA LACERDA",
+    "prazo_crm": "À vista",
+    "codigo_parcela_omie": "000",
+    "qtde_parcelas_omie": 1,
+    "parcelas": "08/12/2026:R$1511.25",
+    "enviado_em": "2026-11-30T15:12:44.972Z"
+  },
+  {
+    "numero": "PED-431084",
+    "omie_numero": "000000000013375",
+    "cliente": "DUDAMEL SORVETES E PICOLES NATURAL DA CHAPADA",
+    "prazo_crm": "21/28",
+    "codigo_parcela_omie": "999",
+    "qtde_parcelas_omie": 2,
+    "parcelas": "21/12/2026:R$3950.00; 28/12/2026:R$3950.00",
+    "enviado_em": "2026-11-30T15:12:50.835Z"
+  },
+  {
+    "numero": "PED-572831",
+    "omie_numero": "000000000013376",
+    "cliente": "M CASTRO DISTRIBUIDORA",
+    "prazo_crm": "21/28/35",
+    "codigo_parcela_omie": "999",
+    "qtde_parcelas_omie": 3,
+    "parcelas": "21/12/2026:R$2074.00; 28/12/2026:R$2074.00; 04/01/2027:R$2074.00",
+    "enviado_em": "2026-11-30T15:13:09.971Z"
+  },
+  {
+    "numero": "PED-597511",
+    "omie_numero": "000000000013377",
+    "cliente": "Paletas Rio",
+    "prazo_crm": "14/28/42",
+    "codigo_parcela_omie": "999",
+    "qtde_parcelas_omie": 3,
+    "parcelas": "14/12/2026:R$650.00; 28/12/2026:R$650.00; 11/01/2027:R$650.00",
+    "enviado_em": "2026-11-30T15:13:21.037Z"
+  },
+  {
+    "numero": "PED-077092",
+    "omie_numero": "000000000013378",
+    "cliente": "FOFINHO ALIMENTOS LTDA",
+    "prazo_crm": "28/35",
+    "codigo_parcela_omie": "999",
+    "qtde_parcelas_omie": 2,
+    "parcelas": "28/12/2026:R$3580.00; 04/01/2027:R$3580.00",
+    "enviado_em": "2026-11-30T15:13:33.327Z"
+  },
+  {
+    "numero": "PED-140132",
+    "omie_numero": "000000000013379",
+    "cliente": "DONA DINDA",
+    "prazo_crm": "28/35",
+    "codigo_parcela_omie": "999",
+    "qtde_parcelas_omie": 2,
+    "parcelas": "28/12/2026:R$6712.50; 04/01/2027:R$6712.50",
+    "enviado_em": "2026-11-30T15:13:39.981Z"
+  },
+  {
+    "numero": "PED-361059",
+    "omie_numero": "000000000013380",
+    "cliente": "Sorvetes Serena",
+    "prazo_crm": "À vista",
+    "codigo_parcela_omie": "000",
+    "qtde_parcelas_omie": 1,
+    "parcelas": "08/12/2026:R$10270.00",
+    "enviado_em": "2026-11-30T15:13:48.547Z"
+  },
+  {
+    "numero": "PED-365854",
+    "omie_numero": "000000000013381",
+    "cliente": "MAX TRIGO",
+    "prazo_crm": "21/28",
+    "codigo_parcela_omie": "999",
+    "qtde_parcelas_omie": 2,
+    "parcelas": "21/12/2026:R$1975.00; 28/12/2026:R$1975.00",
+    "enviado_em": "2026-11-30T15:16:32.579Z"
+  },
+  {
+    "numero": "PED-709784",
+    "omie_numero": "000000000013382",
+    "cliente": "GRIFUS",
+    "prazo_crm": "21/28/35",
+    "codigo_parcela_omie": "999",
+    "qtde_parcelas_omie": 3,
+    "parcelas": "21/12/2026:R$1729.17; 28/12/2026:R$1729.17; 04/01/2027:R$1729.16",
+    "enviado_em": "2026-11-30T16:42:06.546Z"
+  },
+  {
+    "numero": "PED-229729",
+    "omie_numero": "000000000013397",
+    "cliente": "JANNY ACAI",
+    "prazo_crm": "À vista",
+    "codigo_parcela_omie": "000",
+    "qtde_parcelas_omie": 1,
+    "parcelas": "08/12/2026:R$8675.00",
+    "enviado_em": "2026-11-30T20:53:05.445Z"
+  },
+  {
+    "numero": "PED-433163",
+    "omie_numero": "000000000013398",
+    "cliente": "SUMMERLAND",
+    "prazo_crm": "À vista",
+    "codigo_parcela_omie": "000",
+    "qtde_parcelas_omie": 1,
+    "parcelas": "08/12/2026:R$3989.50",
+    "enviado_em": "2026-11-30T20:53:13.296Z"
+  },
+  {
+    "numero": "PED-384655",
+    "omie_numero": "000000000013399",
+    "cliente": "VIAMEL",
+    "prazo_crm": "28/35",
+    "codigo_parcela_omie": "999",
+    "qtde_parcelas_omie": 2,
+    "parcelas": "28/12/2026:R$4650.00; 04/01/2027:R$4650.00",
+    "enviado_em": "2026-11-30T20:53:20.925Z"
+  }
+]

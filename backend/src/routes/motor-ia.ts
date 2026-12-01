@@ -9,7 +9,8 @@ import { requireAuth, requireGerente } from '../middleware/auth.js'
 import { connectAgenteSession, disconnectAgenteSession, getAgenteStatus, getAgenteQR, checkNumberAgente } from '../agente/sessions.js'
 import { startWorker, stopWorker } from '../agente/worker.js'
 import { enviarRascunho } from '../agente/send.js'
-import { criarRascunho } from '../agente/pipeline/index.js'
+import { criarRascunho, draftGeneratorCallback } from '../agente/pipeline/index.js'
+import { calcularRecompras } from '../agente/recompra.js'
 import { compilarRegra } from '../agente/autonomia.js'
 import { validarConfigAgente } from '../agente/config.js'
 import { channel, CANAIS_VALIDOS } from '../agente/canais/index.js'
@@ -85,6 +86,8 @@ motorIaRouter.put('/agentes/:id', async (req: any, res) => {
     'autonomia', 'canais_ordem', 'whatsapp_primeiro_toque', 'teto_por_canal',
     'regras_escalonamento', 'ab_alocacao', 'modo_teste', 'numeros_permitidos',
     'limiar_similaridade',
+    // Recompra
+    'recompra_fator', 'recompra_tentativas_max', 'recompra_intervalo_dias',
   ]
   const upd: any = { updated_at: new Date().toISOString() }
   for (const k of permitidos) if (k in b) upd[k] = b[k]
@@ -485,81 +488,106 @@ Escreva em pt-BR, máx 4 frases, em 2ª pessoa ("você é..."). JSON: {"sugestao
 // GET /recompras — clientes com 1+ vendas confirmadas, ciclo e contagem regressiva
 motorIaRouter.get('/recompras', async (_req, res) => {
   try {
-    const { data: vendas, error: errV } = await supabase
-      .from('pedidos')
-      .select('cliente_id, data_criacao')
-      .eq('tipo', 'venda')
-      .eq('status', 'confirmado')
-      .order('data_criacao', { ascending: true })
-    if (errV) throw errV
-
-    const porCliente = new Map<number, string[]>()
-    for (const v of vendas || []) {
-      if (!porCliente.has(v.cliente_id)) porCliente.set(v.cliente_id, [])
-      porCliente.get(v.cliente_id)!.push(v.data_criacao)
-    }
-
-    const ids = Array.from(porCliente.keys())
-    if (ids.length === 0) return res.json({ success: true, recompras: [] })
-
-    const { data: clientes, error: errC } = await supabase
-      .from('clientes')
-      .select('id, razao_social, nome_fantasia, cnpj, vendedor_id, endereco_cidade, endereco_estado, whatsapp, contato_telefone, produtos_homologados')
-      .in('id', ids)
-    if (errC) throw errC
-    const cliMap = new Map((clientes || []).map((c: any) => [c.id, c]))
-
-    const vendIds = Array.from(new Set((clientes || []).map((c: any) => c.vendedor_id).filter(Boolean)))
-    const { data: vendedores } = await supabase.from('vendedores').select('id, nome').in('id', vendIds.length ? vendIds : [0])
-    const vendMap = new Map((vendedores || []).map((v: any) => [v.id, v.nome]))
-
-    const hoje = new Date()
-    const recompras = ids.map(id => {
-      const datas = porCliente.get(id)!.map(d => new Date(d)).sort((a, b) => a.getTime() - b.getTime())
-      const numCompras = datas.length
-      const ultima = datas[datas.length - 1]
-      let cicloMedio: number | null = null
-      let confianca = 'insuficiente'
-      if (numCompras >= 2) {
-        const intervalos: number[] = []
-        for (let i = 1; i < datas.length; i++) {
-          intervalos.push((datas[i].getTime() - datas[i - 1].getTime()) / 86400000)
-        }
-        intervalos.sort((a, b) => a - b)
-        cicloMedio = Math.round(intervalos[Math.floor(intervalos.length / 2)])
-        if (numCompras >= 4) {
-          const media = intervalos.reduce((a, b) => a + b, 0) / intervalos.length
-          const desvio = Math.sqrt(intervalos.reduce((a, b) => a + (b - media) ** 2, 0) / intervalos.length)
-          confianca = desvio / media < 0.35 ? 'alta' : 'media'
-        } else {
-          confianca = 'media'
-        }
-      }
-      const proxima = cicloMedio ? new Date(ultima.getTime() + cicloMedio * 86400000) : null
-      const diasParaProxima = proxima ? Math.ceil((proxima.getTime() - hoje.getTime()) / 86400000) : null
-      const cli: any = cliMap.get(id) || {}
-      return {
-        cliente_id: id,
-        razao_social: cli.razao_social || '',
-        nome_fantasia: cli.nome_fantasia || '',
-        cnpj: cli.cnpj || '',
-        cidade: cli.endereco_cidade || '',
-        uf: cli.endereco_estado || '',
-        vendedor: vendMap.get(cli.vendedor_id) || 'Banco de Clientes',
-        vendedor_id: cli.vendedor_id || null,
-        whatsapp: cli.whatsapp || cli.contato_telefone || '',
-        num_compras: numCompras,
-        ciclo_medio_dias: cicloMedio,
-        confianca,
-        ultima_compra: ultima.toISOString().slice(0, 10),
-        proxima_prevista: proxima ? proxima.toISOString().slice(0, 10) : null,
-        dias_para_proxima: diasParaProxima,
-        produtos_homologados: cli.produtos_homologados || null,
-      }
-    }).sort((a, b) => (a.dias_para_proxima ?? 9999) - (b.dias_para_proxima ?? 9999))
-
+    const recompras = await calcularRecompras()
     res.json({ success: true, recompras })
   } catch (e: any) {
     res.status(500).json({ success: false, error: e.message })
+  }
+})
+
+function normalizarTelefoneRecompra(raw?: string | null): string | null {
+  let d = String(raw || '').replace(/\D/g, '')
+  if (!d) return null
+  if (d.startsWith('0') && !d.startsWith('00')) d = d.slice(1)
+
+  let local = d
+  if (d.startsWith('55')) {
+    if (d.length < 12 || d.length > 13) return null
+    local = d.slice(2)
+  }
+  if (![10, 11].includes(local.length)) return null
+  const ddd = Number(local.slice(0, 2))
+  const numero = local.slice(2)
+  if (ddd < 11 || ddd > 99 || ![8, 9].includes(numero.length)) return null
+  return `55${local}`
+}
+
+function telefoneValidoDoCliente(cliente: any): string | null {
+  for (const raw of [cliente.whatsapp, cliente.contato_telefone]) {
+    const tel = normalizarTelefoneRecompra(raw)
+    if (tel) return tel
+  }
+  return null
+}
+
+// POST /recompra/contatar — transforma um cliente recorrente em lead do agente
+// e gera APENAS rascunho para a fila de decisões (nunca envia direto).
+motorIaRouter.post('/recompra/contatar', async (req: any, res) => {
+  const clienteId = Number(req.body?.cliente_id)
+  const agenteId = Number(req.body?.agente_id)
+  if (!Number.isFinite(clienteId) || !Number.isFinite(agenteId)) {
+    return res.status(400).json({ success: false, error: 'cliente_id e agente_id são obrigatórios' })
+  }
+
+  const [{ data: cliente, error: errC }, { data: agente, error: errA }] = await Promise.all([
+    supabase.from('clientes')
+      .select('id, whatsapp, contato_telefone, contato_nome, razao_social, nome_fantasia, endereco_cidade, endereco_estado')
+      .eq('id', clienteId).maybeSingle(),
+    supabase.from('agentes_ia').select('*').eq('id', agenteId).maybeSingle(),
+  ])
+  if (errC) return res.status(400).json({ success: false, error: errC.message })
+  if (errA) return res.status(400).json({ success: false, error: errA.message })
+  if (!cliente) return res.status(404).json({ success: false, error: 'Cliente não encontrado' })
+  if (!agente) return res.status(404).json({ success: false, error: 'Agente não encontrado' })
+
+  const telefone = telefoneValidoDoCliente(cliente)
+  if (!telefone) {
+    return res.status(400).json({ success: false, error: 'Cliente sem telefone válido: informe WhatsApp ou telefone com DDD e número' })
+  }
+
+  const agora = new Date().toISOString()
+  const leadRow = {
+    agente_id: agenteId,
+    cliente_id: clienteId,
+    telefone_normalizado: telefone,
+    socio_nome: cliente.contato_nome || null,
+    razao_social: cliente.razao_social || null,
+    nome_fantasia: cliente.nome_fantasia || null,
+    municipio: cliente.endereco_cidade || null,
+    uf: cliente.endereco_estado || null,
+    whatsapp_valido: true,
+    status: 'validado',
+    updated_at: agora,
+  }
+
+  const { data: lead, error: errLead } = await supabase.from('agente_leads')
+    .upsert(leadRow, { onConflict: 'agente_id,telefone_normalizado' })
+    .select('*').single()
+  if (errLead || !lead) {
+    return res.status(400).json({ success: false, error: errLead?.message || 'Falha ao criar lead de recompra' })
+  }
+
+  try {
+    const r = await draftGeneratorCallback(agente as any, lead as any)
+    const recs = await calcularRecompras([clienteId]).catch(() => [])
+    await supabase.from('agente_leads').update({
+      status: 'aprovacao_pendente',
+      tentativas: Math.max(1, Number((lead as any).tentativas || 0)),
+      recompra_ciclo_ref: recs[0]?.ultima_compra || (lead as any).recompra_ciclo_ref || null,
+      ultimo_evento_em: agora,
+      updated_at: new Date().toISOString(),
+    }).eq('id', lead.id)
+
+    return res.json({
+      success: true,
+      lead_id: lead.id,
+      rascunho: { id: r.rascunhoId, mensagem: r.mensagem },
+    })
+  } catch (e: any) {
+    return res.status(500).json({
+      success: false,
+      error: `Lead criado/atualizado, mas falhou ao gerar rascunho: ${e.message}`,
+      lead_id: lead.id,
+    })
   }
 })

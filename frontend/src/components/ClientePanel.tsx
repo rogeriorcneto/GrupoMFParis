@@ -575,7 +575,7 @@ export default function ClientePanel({
   const pedidoAguardandoAprovacao = (todosPedidos || []).some(p => p.clienteId === c.id && p.status === 'enviado')
   const pedidoRecusadoEditavel = React.useMemo(() => {
     const recusados = (todosPedidos || [])
-      .filter(p => p.clienteId === c.id && p.status === 'cancelado' && Boolean(p.motivoRecusa) && !p.omieCodigo)
+      .filter(p => p.clienteId === c.id && p.status === 'recusado' && Boolean(p.motivoRecusa) && !p.omieCodigo)
       .sort((a, b) => new Date(b.dataCriacao).getTime() - new Date(a.dataCriacao).getTime())
     return recusados[0] || null
   }, [todosPedidos, c.id])
@@ -2925,7 +2925,7 @@ export default function ClientePanel({
                               )}
                             </div>
                           </div>
-                          {p.motivoRecusa && p.status === 'cancelado' && (
+                          {p.motivoRecusa && p.status === 'recusado' && (
                             <p className="text-[11px] text-red-700 bg-red-50 border border-red-200 rounded px-2 py-1 mt-1.5">
                               <strong>Motivo da recusa:</strong> {p.motivoRecusa}
                             </p>
@@ -4545,7 +4545,7 @@ export default function ClientePanel({
                     onClick={async () => {
                       if (!onEditarPedido) { addNotificacao('error', 'Erro', 'Função de edição não disponível.', c.id); return }
                       setEditPedidoSaving(true)
-                      const ehReenvioRecusado = editPedido.status === 'cancelado'
+                      const ehReenvioRecusado = editPedido.status === 'recusado'
                       try {
                         await onEditarPedido(editPedido.id, {
                           observacoes: editPedidoObs.trim(),
@@ -4576,7 +4576,7 @@ export default function ClientePanel({
                     }}
                     className="px-4 py-2 bg-indigo-600 text-white rounded-apple hover:bg-indigo-700 text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    {editPedidoSaving ? '⏳ Salvando...' : editPedido.status === 'cancelado' ? 'Salvar e Reenviar' : 'Salvar alterações'}
+                    {editPedidoSaving ? '⏳ Salvando...' : editPedido.status === 'recusado' ? 'Salvar e Reenviar' : 'Salvar alterações'}
                   </button>
                 </div>
               </div>

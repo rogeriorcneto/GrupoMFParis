@@ -1,0 +1,172 @@
+[
+  {
+    "numero": "PED-130212",
+    "omie_numero": "000000000013369",
+    "forma_pagamento": "21/28/35",
+    "data_envio_omie": "2026-11-30T15:10:44.100Z",
+    "status": "confirmado",
+    "omie_status": "em_producao",
+    "nome_fantasia": "AÇAI DIVINO SABOR  EIRELLI",
+    "razao_social": "AÇAI DIVINO SABOR  EIRELLI"
+  },
+  {
+    "numero": "PED-376462",
+    "omie_numero": "000000000013370",
+    "forma_pagamento": "28/35/42/49/56",
+    "data_envio_omie": "2026-11-30T15:11:01.270Z",
+    "status": "confirmado",
+    "omie_status": "em_producao",
+    "nome_fantasia": "MALLIBU ACAI E CAFE",
+    "razao_social": "C G SANTANA DE OLIVEIRA FILHO"
+  },
+  {
+    "numero": "PED-946919",
+    "omie_numero": "000000000013371",
+    "forma_pagamento": "À vista",
+    "data_envio_omie": "2026-11-30T15:11:21.404Z",
+    "status": "confirmado",
+    "omie_status": "em_producao",
+    "nome_fantasia": "MILLENIUM ACAI",
+    "razao_social": "MILLENIUM ACAI SORVETES E CREMES LTDA"
+  },
+  {
+    "numero": "PED-385604",
+    "omie_numero": "000000000013372",
+    "forma_pagamento": "21/28",
+    "data_envio_omie": "2026-11-30T15:11:45.293Z",
+    "status": "confirmado",
+    "omie_status": "em_producao",
+    "nome_fantasia": "Cremosy do Brasil",
+    "razao_social": "KABODE COMERCIO DE ALIMENTOS LTDA"
+  },
+  {
+    "numero": "PED-479747",
+    "omie_numero": "000000000013373",
+    "forma_pagamento": "21/28",
+    "data_envio_omie": "2026-11-30T15:12:32.430Z",
+    "status": "confirmado",
+    "omie_status": "em_producao",
+    "nome_fantasia": "DistriValle Alimentos (SUMMER AÇAÍ)",
+    "razao_social": "JULIANA ESPOSITO DA SILVA"
+  },
+  {
+    "numero": "PED-925238",
+    "omie_numero": "000000000013374",
+    "forma_pagamento": "À vista",
+    "data_envio_omie": "2026-11-30T15:12:44.972Z",
+    "status": "confirmado",
+    "omie_status": "em_producao",
+    "nome_fantasia": "",
+    "razao_social": "65.578.275 KENNEDY CRISTOFF PEREIRA LACERDA"
+  },
+  {
+    "numero": "PED-431084",
+    "omie_numero": "000000000013375",
+    "forma_pagamento": "21/28",
+    "data_envio_omie": "2026-11-30T15:12:50.835Z",
+    "status": "confirmado",
+    "omie_status": "em_producao",
+    "nome_fantasia": "DUDAMEL SORVETES E PICOLES NATURAL DA CHAPADA",
+    "razao_social": "ALIOMAR PEREIRA MENDES LTDA"
+  },
+  {
+    "numero": "PED-572831",
+    "omie_numero": "000000000013376",
+    "forma_pagamento": "21/28/35",
+    "data_envio_omie": "2026-11-30T15:13:09.971Z",
+    "status": "confirmado",
+    "omie_status": "em_producao",
+    "nome_fantasia": "M CASTRO DISTRIBUIDORA",
+    "razao_social": "MARCO ANTONIO CASTRO 57432384720"
+  },
+  {
+    "numero": "PED-597511",
+    "omie_numero": "000000000013377",
+    "forma_pagamento": "14/28/42",
+    "data_envio_omie": "2026-11-30T15:13:21.037Z",
+    "status": "confirmado",
+    "omie_status": "em_producao",
+    "nome_fantasia": "Paletas Rio",
+    "razao_social": "Guacira Pereira dos Santos"
+  },
+  {
+    "numero": "PED-077092",
+    "omie_numero": "000000000013378",
+    "forma_pagamento": "28/35",
+    "data_envio_omie": "2026-11-30T15:13:33.327Z",
+    "status": "confirmado",
+    "omie_status": "em_producao",
+    "nome_fantasia": "",
+    "razao_social": "FOFINHO ALIMENTOS LTDA"
+  },
+  {
+    "numero": "PED-140132",
+    "omie_numero": "000000000013379",
+    "forma_pagamento": "28/35",
+    "data_envio_omie": "2026-11-30T15:13:39.981Z",
+    "status": "confirmado",
+    "omie_status": "pedido_aprovado",
+    "nome_fantasia": "DONA DINDA",
+    "razao_social": "DONA DINDA COMERCIO E PRODUCAO DE ALIMENTOS LTDA"
+  },
+  {
+    "numero": "PED-361059",
+    "omie_numero": "000000000013380",
+    "forma_pagamento": "À vista",
+    "data_envio_omie": "2026-11-30T15:13:48.547Z",
+    "status": "confirmado",
+    "omie_status": "em_producao",
+    "nome_fantasia": "Sorvetes Serena",
+    "razao_social": "J D A ROCHA SERENA SORVETES"
+  },
+  {
+    "numero": "PED-365854",
+    "omie_numero": "000000000013381",
+    "forma_pagamento": "21/28",
+    "data_envio_omie": "2026-11-30T15:16:32.579Z",
+    "status": "confirmado",
+    "omie_status": "em_producao",
+    "nome_fantasia": "MAX TRIGO",
+    "razao_social": "M & V COMERCIO VAREJISTA DE CEREAIS LTDA"
+  },
+  {
+    "numero": "PED-709784",
+    "omie_numero": "000000000013382",
+    "forma_pagamento": "21/28/35",
+    "data_envio_omie": "2026-11-30T16:42:06.546Z",
+    "status": "confirmado",
+    "omie_status": "em_producao",
+    "nome_fantasia": "GRIFUS",
+    "razao_social": "GRIFUS ACAI DISTRIBUIDORA"
+  },
+  {
+    "numero": "PED-229729",
+    "omie_numero": "000000000013397",
+    "forma_pagamento": "À vista",
+    "data_envio_omie": "2026-11-30T20:53:05.445Z",
+    "status": "confirmado",
+    "omie_status": "pedido_aprovado",
+    "nome_fantasia": "JANNY ACAI",
+    "razao_social": "JANNY ACAITERIA & SORVETERIA LTDA"
+  },
+  {
+    "numero": "PED-433163",
+    "omie_numero": "000000000013398",
+    "forma_pagamento": "À vista",
+    "data_envio_omie": "2026-11-30T20:53:13.296Z",
+    "status": "confirmado",
+    "omie_status": "pedido_aprovado",
+    "nome_fantasia": "SUMMERLAND",
+    "razao_social": "SUMMERLAND INDUSTRIA E COMERCIO LTDA"
+  },
+  {
+    "numero": "PED-384655",
+    "omie_numero": "000000000013399",
+    "forma_pagamento": "28/35",
+    "data_envio_omie": "2026-11-30T20:53:20.925Z",
+    "status": "confirmado",
+    "omie_status": "pedido_aprovado",
+    "nome_fantasia": "VIAMEL",
+    "razao_social": "GABRIEL DISTRIBUIDORA LTDA"
+  }
+]

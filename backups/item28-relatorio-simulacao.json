@@ -1,0 +1,2708 @@
+{
+  "geradoEm": "2026-12-01T02:34:42.210Z",
+  "contagemAtualCrm": {
+    "tarefas": "9312",
+    "cards": "2184",
+    "pedidos": "860",
+    "propostas": "778"
+  },
+  "clientesNaPlanilha": 801,
+  "clientesPorVendedor": {
+    "planilha": {
+      "Artur Parente": 9,
+      "Rafael": 36,
+      "Banco de Clientes": 105,
+      "Bernardo Nery": 50,
+      "Eridiane Couto": 164,
+      "Flavia Batista": 152,
+      "Gabriel Vieira": 23,
+      "Ítalo Rodrigo": 6,
+      "Izidório dos Santos": 56,
+      "Samara Coelho": 36,
+      "Wiliam Rodrigues": 164
+    },
+    "crmHoje": {
+      "Izidório dos Santos": 272,
+      "Bernardo Nery": 41,
+      "Eridiane Couto": 345,
+      "Banco de Clientes": 359,
+      "Samara Coelho": 15,
+      "Gabriel Vieira": 139,
+      "Wiliam Rodrigues": 264,
+      "Flavia Batista": 60,
+      "Ursulla lopes": 25,
+      "Glayvson Timoteo": 59,
+      "Artur Parente": 7,
+      "Rafael": 18,
+      "Antônio Ferreira": 10,
+      "Rogério Reis": 1
+    }
+  },
+  "clientesNovos": {
+    "total": 328,
+    "lista": [
+      {
+        "doc": "52250557000184",
+        "cliente": "REI DO LATICINIO",
+        "titular": "Artur Parente"
+      },
+      {
+        "doc": "54011891000100",
+        "cliente": "DOMINGOS III",
+        "titular": "Artur Parente"
+      },
+      {
+        "doc": "04190350000119",
+        "cliente": "AMAZON MILK INDUSTRIA E COMERCIO",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "01224335000156",
+        "cliente": "ORGANIZACAO PAPA DE ANJO LTDA",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "01442280000150",
+        "cliente": "NUTRIFAZ CESTA LTDA",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "01928075004600",
+        "cliente": "DMA DISTRIBUIDORA S/A",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "02208424000171",
+        "cliente": "GALATO",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "02379189000109",
+        "cliente": "COMERCIAL AMILAN",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "03476733000195",
+        "cliente": "EMBRAPAN",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "05267926000161",
+        "cliente": "VIA LACTEA",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "05466100000121",
+        "cliente": "BALDINI ALIMENTOS S/A",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "07532421000102",
+        "cliente": "PAO DE QUEIJO CHICO MINEIRO COUTO LTDA",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "08272640000162",
+        "cliente": "IORGUTE CREMINHO",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "09118873000178",
+        "cliente": "YOBA SORVETES",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "09567313000109",
+        "cliente": "PAO DE QUEIJO DO SERRO",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "10543788000136",
+        "cliente": "CAICO DISTRBUIDORA DE FRIOS",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "10927794000197",
+        "cliente": "SORVEPANI- COMERCIO DE PRODUTOS DE PANIFICACAO E SORVETERIA LTDA",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "12012871000104",
+        "cliente": "SORVETE DE IOGURTE FRUTINHO",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "12315832000186",
+        "cliente": "SORVETERIA BOLA DE NEVE",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "14269469000135",
+        "cliente": "REI DE MINAS CONGELADOS",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "15069380000198",
+        "cliente": "JULIA SALGADOS",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "16737316000109",
+        "cliente": "WE FOOD",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "16956984000119",
+        "cliente": "VERONA COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "17330083000180",
+        "cliente": "DANIEL GUSTAVO PINTO",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "18805968000150",
+        "cliente": "GOSTOSO & CIA",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "18812253000125",
+        "cliente": "FORNERIA MINEIRA",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "21565990000185",
+        "cliente": "CIA DA CARNE E DESCARTAVEIS EM GERAL LTDA",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "21661795000159",
+        "cliente": "FORNO FOOD",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "22240148000136",
+        "cliente": "PÃO DE QUIJO REI DE MINAS",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "24119827000187",
+        "cliente": "SORVETERIA VANDO",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "24745425000198",
+        "cliente": "SABORES DO MARANHAO",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "26316103000159",
+        "cliente": "YOLITO",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "27551578000192",
+        "cliente": "VOVO GILDA ALIMENTOS",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "30479981000162",
+        "cliente": "J C SOARES",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "33044284000177",
+        "cliente": "SORVETES VERAO VIVO LTDA",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "33568696000106",
+        "cliente": "PRIME DISTRIBUIDORA",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "35163522000199",
+        "cliente": "35.163.522 ISABELLA CAROLINE BATISTA SAMORA",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "42996470000105",
+        "cliente": "PANIFICACAO TOCANTINS LTDA",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "43036886000136",
+        "cliente": "CREMOSINHO O ORIGINAL - SAO LUIS-MA",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "43789199000191",
+        "cliente": "ANDREZA MODAS E ACESSORIOS, NOVAK SORVETES",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "44016976000128",
+        "cliente": "CANTINHO DISTRIBUIDORA",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "45431721000194",
+        "cliente": "ICE DREAM",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "46006684000130",
+        "cliente": "BONNY BRASIL",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "46766654000121",
+        "cliente": "G&M DISTRIBUIDORA",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "48274969000187",
+        "cliente": "V & L ALIMENTOS LTDA.",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "48740215000175",
+        "cliente": "VINICIUS ROBERTO DA SILVA",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "50785036000104",
+        "cliente": "EXCELENCIA COMERCIO E SERVICOS",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "52389309000119",
+        "cliente": "FOODEMPIRE ATACADO",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "52653320000144",
+        "cliente": "DISTRIBUIDORA SAMPAIO",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "55489756000138",
+        "cliente": "55.489.756 MARIA EDUARDA APARECIDA ALVES",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "56009427000105",
+        "cliente": "YPY SORVETES",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "56988297000108",
+        "cliente": "ATAKADAO DOS FOODS",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "58468987000153",
+        "cliente": "CORONATO SORVETES ARTESANAIS",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "63089440687",
+        "cliente": "VANILDA DO PRADO RAMOS",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "66446774000159",
+        "cliente": "A NUCLEO DO SER",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "67364703000170",
+        "cliente": "SORVETES SKIMEL",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "79400545000145",
+        "cliente": "POLAR SORVETES",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "79743357000110",
+        "cliente": "SORVETERIA GURI",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "85496362000178",
+        "cliente": "SORVETES VENETO",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "35339096000100",
+        "cliente": "MILLK",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "13615705000165",
+        "cliente": "SORVETERIA TRADICAO",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "30116751000139",
+        "cliente": "PICOLE & SORVETE KARIKO",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "59546287000100",
+        "cliente": "GELATERIA E CAFETERIA DOCE MANIA",
+        "titular": "Banco de Clientes"
+      },
+      {
+        "doc": "00978238000196",
+        "cliente": "BETOP",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "47746304000166",
+        "cliente": "47.746.304 BERNARDO NERY BATISTA DA SILVA",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "01564322000479",
+        "cliente": "SABOR E ART - SÃO JOAQUIM DE BICAS-MG",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "01564322000711",
+        "cliente": "SABOR & ART - CARMO DO PARANAIBA (MG)",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "02487988000190",
+        "cliente": "FERMONTES COMERCIO",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "02951662000172",
+        "cliente": "CERRADO ALIMENTOS",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "03160100003008",
+        "cliente": "MAIS SABOR - GOIAS",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "03859488000790",
+        "cliente": "2G2M RESTAURANTES",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "04108518000102",
+        "cliente": "CESTA BASICA BRASIL",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "04433578000192",
+        "cliente": "VITORIA DISTRIBUIDORA",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "04840004000139",
+        "cliente": "CARNIELLI DISTRIBUIDORA",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "07958307000149",
+        "cliente": "MERENQUALY - O COMERCIO DA VILA",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "12984827000166",
+        "cliente": "PC ATACADISTA LTDA",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "14151109000304",
+        "cliente": "NUTRIQUALITY ALIMENTOS LTDA",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "16125791000116",
+        "cliente": "CHALE REFEICOES LTDA",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "16926846000197",
+        "cliente": "UNIFRIOS DISTRIBUIDORA",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "17813148000148",
+        "cliente": "NUTRIDORES",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "17977724000192",
+        "cliente": "DIVINUS FOOD",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "19626560000184",
+        "cliente": "MERENQUALY ATACADO",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "26172250000100",
+        "cliente": "DISTRIBUIDORA REDE MIX",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "28110516000108",
+        "cliente": "NUTRI COMERCIO LTDA",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "28649665000140",
+        "cliente": "BENTO CESTAS",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "30019425000103",
+        "cliente": "COMERCIAL CARIACICA MULTIMODAL LTDA",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "32069228000124",
+        "cliente": "SATELITE COMERCIO DE ALIMENTOS",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "33873004000133",
+        "cliente": "CAPITAL DAS CESTAS LTDA",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "34023234000176",
+        "cliente": "COMERCIO DE GENEROS ALIMENTICIOS DA CHAPADA LTDA",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "35660230000161",
+        "cliente": "MIX CESTAS",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "39648061000103",
+        "cliente": "L S ALIMENTOS - MANAUS-AM",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "45132324000111",
+        "cliente": "CESTA DO BEM COMERCIO LTDA",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "46653513000100",
+        "cliente": "NUTRILAR",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "50937032000196",
+        "cliente": "JRM COMERCIO VAREJISTA E ATACADISTA",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "51303778000100",
+        "cliente": "ARIZONA COMERCIAL LTDA",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "57065923000149",
+        "cliente": "CASA DO SORVETEIRO LTDA",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "59073927000285",
+        "cliente": "CESTAS PERSONA",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "86519915000123",
+        "cliente": "DISTRIBUIDORA SEGUNDO EIRELI",
+        "titular": "Bernardo Nery"
+      },
+      {
+        "doc": "01613879000100",
+        "cliente": "DELMA ALIMENTOS",
+        "titular": "Eridiane Couto"
+      },
+      {
+        "doc": "01629945676",
+        "cliente": "ERIDIANE GOMES DO COUTO",
+        "titular": "Eridiane Couto"
+      },
+      {
+        "doc": "04131465612",
+        "cliente": "EDMILSON DA SILVA ARAUJO",
+        "titular": "Eridiane Couto"
+      },
+      {
+        "doc": "12439562670",
+        "cliente": "GABRIEL BARBOSA OLIVEIRA",
+        "titular": "Eridiane Couto"
+      },
+      {
+        "doc": "26855558000142",
+        "cliente": "GRAO DE MINAS",
+        "titular": "Eridiane Couto"
+      },
+      {
+        "doc": "28606780000137",
+        "cliente": "SORVETES E PICOLES LARINHA",
+        "titular": "Eridiane Couto"
+      },
+      {
+        "doc": "30518230000108",
+        "cliente": "SORVETERIA DA PRACA",
+        "titular": "Eridiane Couto"
+      },
+      {
+        "doc": "31940548000145",
+        "cliente": "R&A DISTRIBUIDORA",
+        "titular": "Eridiane Couto"
+      },
+      {
+        "doc": "24005928000127",
+        "cliente": "SUPERMERCADOS PARANAIBA",
+        "titular": "Eridiane Couto"
+      },
+      {
+        "doc": "24180979000195",
+        "cliente": "CASSIA ELETO MISSON",
+        "titular": "Eridiane Couto"
+      },
+      {
+        "doc": "24271187000126",
+        "cliente": "BHMINAS CESTAS",
+        "titular": "Eridiane Couto"
+      },
+      {
+        "doc": "24654133000220",
+        "cliente": "PLIMAX IMP. E EXP. - CONTAGEM-MG",
+        "titular": "Eridiane Couto"
+      },
+      {
+        "doc": "25424777000104",
+        "cliente": "ROYAL INDUSTRIA E COMERCIO DE ALIMENTOS E REPRESENTACAO LTDA.",
+        "titular": "Eridiane Couto"
+      },
+      {
+        "doc": "25776097000150",
+        "cliente": "MIXPAN",
+        "titular": "Eridiane Couto"
+      },
+      {
+        "doc": "25776097000400",
+        "cliente": "MIXPAN",
+        "titular": "Eridiane Couto"
+      },
+      {
+        "doc": "32998233000111",
+        "cliente": "MUNDO GELLATO",
+        "titular": "Eridiane Couto"
+      },
+      {
+        "doc": "35098761000102",
+        "cliente": "SORVETERIA MR. WAL",
+        "titular": "Eridiane Couto"
+      },
+      {
+        "doc": "36737794000118",
+        "cliente": "ACAITERIA E SORVETERIA NEPOMUCENO",
+        "titular": "Eridiane Couto"
+      },
+      {
+        "doc": "38058532000152",
+        "cliente": "38.058.532 DAVID HENRIQUE DA SILVA",
+        "titular": "Eridiane Couto"
+      },
+      {
+        "doc": "42400065000174",
+        "cliente": "MC ACAI",
+        "titular": "Eridiane Couto"
+      },
+      {
+        "doc": "54164523000100",
+        "cliente": "MINAS CAPITAL COMERCIO DE ALIMENTOS - MG",
+        "titular": "Eridiane Couto"
+      },
+      {
+        "doc": "59611173000199",
+        "cliente": "PABLO DISTRIBUIDOR",
+        "titular": "Eridiane Couto"
+      },
+      {
+        "doc": "65428865000107",
+        "cliente": "PABLO DISTRIBUIDOR",
+        "titular": "Eridiane Couto"
+      },
+      {
+        "doc": "66075050663",
+        "cliente": "ROMULO LUIZ DA SILVEIRA",
+        "titular": "Eridiane Couto"
+      },
+      {
+        "doc": "17528823000197",
+        "cliente": "ACCJ",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "00934439000191",
+        "cliente": "GELOMEL",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "01564322000550",
+        "cliente": "MAIS SABOR - ARCOS-MG",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "01623779677",
+        "cliente": "LUIZ GUSTAVO PEREIRA SILVA",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "01920583637",
+        "cliente": "ALINE MONTEIRO DA CRUZ",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "02940621000180",
+        "cliente": "DOCES DIN DAN ITOBI LTDA",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "03823107000128",
+        "cliente": "O MERCADAO",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "05017780002301",
+        "cliente": "PIF PAF",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "05416332000175",
+        "cliente": "LISBOA INGREDIENTES",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "05747178000114",
+        "cliente": "SORVETES DU BOM",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "05788360000113",
+        "cliente": "BAHIA CESTAS",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "05880726000180",
+        "cliente": "SUDESTE",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "06986218000143",
+        "cliente": "PAO DE QUEIJO TATI MINAS",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "08241158000165",
+        "cliente": "QUIT ALIMENTOS",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "08753415604",
+        "cliente": "HELIO JOSE MARTINS",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "09413857601",
+        "cliente": "JORGE PEREIRA DA SILVA NETO",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "10255253000160",
+        "cliente": "PANATTOS ALIMENTOS",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "10913330000121",
+        "cliente": "JR PRADO INDUSTRIA E COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "11483174000179",
+        "cliente": "RARO INDUSTRIA DE ALIMENTOS LTDA",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "12998790000125",
+        "cliente": "MAIS ACAI",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "13437130000138",
+        "cliente": "DEVORE SORVETES E PICOLES",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "14332037000121",
+        "cliente": "BORDO (QUIT ALIMENTOS)",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "05361807000173",
+        "cliente": "SORVETERIA PAIS & FILHOS",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "14865737626",
+        "cliente": "PEDRO HENRIQUE NEVES MARQUES",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "15523465000102",
+        "cliente": "ALFA - DISTRIBUIDORA DE CESTAS BASICAS E NATALINAS LTDA",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "16874425000160",
+        "cliente": "FLAVIA DA COSTA SILVA 04601161690",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "10288906000107",
+        "cliente": "DIVINISSIMO ALIMENTOS",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "17285793000135",
+        "cliente": "ACAIDERA MIX",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "17565366000100",
+        "cliente": "CENTAURO DISTRIBUIDOR",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "14854867000119",
+        "cliente": "PAO DE QUEIJO TRIANGULO MINEIRO",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "17682600000180",
+        "cliente": "IND E COM DE PRODUTOS ALIMENTICIOS SAO LOURENCO LTDA",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "21483359001028",
+        "cliente": "COGRAN",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "23932676000119",
+        "cliente": "MAGELATTO SORVETES",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "26840145000194",
+        "cliente": "INDUSTRIA IACA",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "33399434000165",
+        "cliente": "ACAI NO PONTO DISTRIBUIDORA",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "21880196000126",
+        "cliente": "SILVANT ALIMENTOS",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "22169569000118",
+        "cliente": "VENCEDORA",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "22752337000198",
+        "cliente": "BEATRIZ MARIA DOS SANTOS BARBOSA 03534643682",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "39796781000108",
+        "cliente": "SOMBRERO",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "39861108000104",
+        "cliente": "39.861.108 DAYSIANE CARDOSO DAMAS",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "44113265000171",
+        "cliente": "LISMELLOW",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "24330777000182",
+        "cliente": "ADONAI DISTRIBUIDORA DE CESTAS BASICAS",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "46436539000199",
+        "cliente": "TMMM ALIMENTOS",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "25205395000190",
+        "cliente": "ATAKAREJO NEVES",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "50337164000187",
+        "cliente": "MB INDUSTRIA DE ALIMENTOS LTDA",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "52139016000183",
+        "cliente": "PROFI ALIMENTOS",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "59675285000103",
+        "cliente": "MARIAS SALGADOS",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "77917680005104",
+        "cliente": "ZAELI",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "27547941000287",
+        "cliente": "BRASQUIM BRASIL",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "27748430000142",
+        "cliente": "SORVETE SHOW",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "28046973000180",
+        "cliente": "LIS MELO",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "28530573000146",
+        "cliente": "MIX AMBIENTAL",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "30195479000200",
+        "cliente": "SABOR TROPICAL",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "32039160000130",
+        "cliente": "DANKEL",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "32144556000148",
+        "cliente": "SORVETERIA ICE TASTY - JUATUBA",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "34654815000106",
+        "cliente": "CREMORE GELATERIA E ACAI",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "37282204000172",
+        "cliente": "LO SABORES",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "38163927000115",
+        "cliente": "ICE TASTY",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "38420179000109",
+        "cliente": "SORVETERIA ICE TASTY- MATEUS LEME",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "39525723000140",
+        "cliente": "SORVETERIA OVELHINHA",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "40053573000106",
+        "cliente": "REI DA PICANHA LTDA",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "40866563000181",
+        "cliente": "DC INGREDIENTES E REPRESENTACOES COMERCIAIS LTDA",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "41669595000150",
+        "cliente": "41.669.595 DAFNE JAIANE FAYE CUSTODIO DE OLIVEIRA",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "42297682000196",
+        "cliente": "DONA DETE INDUSTRIA DE ALIMENTOS CONGELADOS",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "43869744000150",
+        "cliente": "PAO DE QUEIJO PARA DE MINAS",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "45319222000100",
+        "cliente": "LA CASA D ACAI E SORVETERIA",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "45925926000126",
+        "cliente": "DIMANA INDUSTRIA E COMERCIO",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "46848165000119",
+        "cliente": "MILK LAT LTDA",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "48594062000103",
+        "cliente": "MARIAS ALIMENTOS",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "48671695000160",
+        "cliente": "COLD FRUIT",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "49006566000110",
+        "cliente": "WCM INDUSTRIA E COMERCIO DE ALIMENTOS",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "49911853000174",
+        "cliente": "MIO DI MINAS",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "52502507000147",
+        "cliente": "MOCOCA S/A PRODUTOS ALIMENTICIOS -",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "53087366000106",
+        "cliente": "DISTRIBUIDORA IRMAOS VIEIRA LTDA",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "54073601000153",
+        "cliente": "CESTA 2 AMIGOS",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "54438013000338",
+        "cliente": "BENICIO SUPERMERCADO (FILIAL ARACAJU)",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "54665940000129",
+        "cliente": "SORVETERIA ICE TASTY SARZEDO",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "56386924000122",
+        "cliente": "NATU BURITIS LTDA",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "58215666000147",
+        "cliente": "CONFEITEIRO PRO",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "58259211000123",
+        "cliente": "IOC INDUSTRIA E COMERCIO LTDA",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "59844171000140",
+        "cliente": "59.844.171 SEBASTIAO DE MORAIS COELHO JUNIOR",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "64831041000102",
+        "cliente": "64.831.041 GISELLE MOREIRA NUNES ALVES",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "75222901000127",
+        "cliente": "ITAMARATY",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "77595395000902",
+        "cliente": "FRIMESA",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "78290031653",
+        "cliente": "MAURICIO SILVIO DE ARAUJO",
+        "titular": "Flavia Batista"
+      },
+      {
+        "doc": "00270411000105",
+        "cliente": "OTTIMA ALIMENTOS BASICOS LTDA",
+        "titular": "Gabriel Vieira"
+      },
+      {
+        "doc": "02292213000160",
+        "cliente": "SORVETERIA ERATURF AICILED LTDA",
+        "titular": "Gabriel Vieira"
+      },
+      {
+        "doc": "03027085700",
+        "cliente": "ADRIANA DIAS BATISTA",
+        "titular": "Gabriel Vieira"
+      },
+      {
+        "doc": "24934405000165",
+        "cliente": "SAMUEL DOS SANTOS BATISTA JUNIOR 11780540710",
+        "titular": "Gabriel Vieira"
+      },
+      {
+        "doc": "26555160000190",
+        "cliente": "FARLLEY RIBEIRO MADEIRA",
+        "titular": "Gabriel Vieira"
+      },
+      {
+        "doc": "35110869000173",
+        "cliente": "COMERCIO DE INGREDIENTES ONLINE NEOVITA LTDA.",
+        "titular": "Gabriel Vieira"
+      },
+      {
+        "doc": "35597101000176",
+        "cliente": "VAGNER DA SILVA MACEDO 13422800751",
+        "titular": "Gabriel Vieira"
+      },
+      {
+        "doc": "40639625000112",
+        "cliente": "ACAI DO MARUJO",
+        "titular": "Gabriel Vieira"
+      },
+      {
+        "doc": "42014869000135",
+        "cliente": "SORVETES FINO SABOR",
+        "titular": "Gabriel Vieira"
+      },
+      {
+        "doc": "42258982000166",
+        "cliente": "THIAGO RUFINO DA SILVA 37789483854",
+        "titular": "Gabriel Vieira"
+      },
+      {
+        "doc": "44459275000163",
+        "cliente": "SORVETINO",
+        "titular": "Gabriel Vieira"
+      },
+      {
+        "doc": "51685531000104",
+        "cliente": "GOSTOSAO SORVETES",
+        "titular": "Gabriel Vieira"
+      },
+      {
+        "doc": "12464051000234",
+        "cliente": "BASTO MESQUITA DISTRIBUICAO E LOGISTICA LTDA",
+        "titular": "Ítalo Rodrigo"
+      },
+      {
+        "doc": "16102823000168",
+        "cliente": "DISTRIBUIDORA PUREZZA",
+        "titular": "Ítalo Rodrigo"
+      },
+      {
+        "doc": "27949911000116",
+        "cliente": "DISTRIBUIDORA PUREZZA - TERESINA-PI",
+        "titular": "Ítalo Rodrigo"
+      },
+      {
+        "doc": "44097336000190",
+        "cliente": "DISTRIBUIDORA ALIMENTAR",
+        "titular": "Ítalo Rodrigo"
+      },
+      {
+        "doc": "07068224000184",
+        "cliente": "COMABEL - COMERCIO DE PRODUTOS DA CESTA BASICA LTDA",
+        "titular": "Ítalo Rodrigo"
+      },
+      {
+        "doc": "01517912000106",
+        "cliente": "SORVETES SAN MIX",
+        "titular": "Izidório dos Santos"
+      },
+      {
+        "doc": "01723475000179",
+        "cliente": "SORVEX ALIMENTOS",
+        "titular": "Izidório dos Santos"
+      },
+      {
+        "doc": "02347141000100",
+        "cliente": "DELICIA & DELICIAS.",
+        "titular": "Izidório dos Santos"
+      },
+      {
+        "doc": "04356110000141",
+        "cliente": "TROPICAL POLPAS",
+        "titular": "Izidório dos Santos"
+      },
+      {
+        "doc": "08953321000112",
+        "cliente": "SORV-BEL",
+        "titular": "Izidório dos Santos"
+      },
+      {
+        "doc": "10472297000141",
+        "cliente": "BOMBONIERE CENTRAL",
+        "titular": "Izidório dos Santos"
+      },
+      {
+        "doc": "17133556000159",
+        "cliente": "PLANETA FESTAS",
+        "titular": "Izidório dos Santos"
+      },
+      {
+        "doc": "20080275000190",
+        "cliente": "ARTE PAES PANIFICADORA",
+        "titular": "Izidório dos Santos"
+      },
+      {
+        "doc": "20404783000186",
+        "cliente": "DEGUST",
+        "titular": "Izidório dos Santos"
+      },
+      {
+        "doc": "23145286000107",
+        "cliente": "NENO SORVERTES",
+        "titular": "Izidório dos Santos"
+      },
+      {
+        "doc": "27426792000117",
+        "cliente": "CHEILA ALVES DA COSTA SILVA 45275653115",
+        "titular": "Izidório dos Santos"
+      },
+      {
+        "doc": "30739636000110",
+        "cliente": "FRUTY & MILK SORVETES",
+        "titular": "Izidório dos Santos"
+      },
+      {
+        "doc": "30840026000109",
+        "cliente": "TROPICAL ACAI",
+        "titular": "Izidório dos Santos"
+      },
+      {
+        "doc": "28868043000102",
+        "cliente": "FORTE ATACADISTA",
+        "titular": "Izidório dos Santos"
+      },
+      {
+        "doc": "32650449000191",
+        "cliente": "PAO DE QUEIJO CENTRO-OESTE",
+        "titular": "Izidório dos Santos"
+      },
+      {
+        "doc": "33594601000129",
+        "cliente": "LUIS JUNIOR BERNARDES 10573412669",
+        "titular": "Izidório dos Santos"
+      },
+      {
+        "doc": "42931817000123",
+        "cliente": "DEGUST SORVETES",
+        "titular": "Izidório dos Santos"
+      },
+      {
+        "doc": "58148922000120",
+        "cliente": "SUPLE FOOD NUTRITION LTDA",
+        "titular": "Izidório dos Santos"
+      },
+      {
+        "doc": "01621399000786",
+        "cliente": "OGGI SORVETES LTDA",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "02627871000165",
+        "cliente": "TOTEM DO ACAI",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "02771903000100",
+        "cliente": "EMBOL",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "03121295000142",
+        "cliente": "ALIMENTOS N BONN LTDA",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "05867545000113",
+        "cliente": "GRUPO MONTENEGRO BRASIL",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "08627332000102",
+        "cliente": "BIG CESTA - MANAUS",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "10498270000128",
+        "cliente": "PRONTU",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "10552037000186",
+        "cliente": "PAPELANDIA",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "10989446000144",
+        "cliente": "DOCES RECANTO DA SERRA",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "13160907000160",
+        "cliente": "JEITO GELADO SORVETES",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "14907250673",
+        "cliente": "MIKAEL FERREIRA DE MAGALHAES",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "19411560000167",
+        "cliente": "COMERCIAL AZEVEDO",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "22335392000182",
+        "cliente": "DOCE TRIANGULO MINEIRO",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "27500106000100",
+        "cliente": "DIBARI ALIMENTOS LTDA",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "01988275636",
+        "cliente": "RAFAEL DE OLIVEIRA VARGAS",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "03081497000108",
+        "cliente": "DOCES NOPONTO",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "06281100000209",
+        "cliente": "SORVEMIX COMERCIO DE ALIMENTOS LTDA",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "10234139000153",
+        "cliente": "SNOWFRUIT",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "11682464660",
+        "cliente": "CLIENTE CPF TESTE 1792162667016",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "26930830000101",
+        "cliente": "VIPFRUIT INDUSTRIA DE CREMES E ACAI",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "26930830000292",
+        "cliente": "VIPFRUIT ALIMENTOS",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "54232060000169",
+        "cliente": "BJ EMBALAGENS ARTIGOS DE FESTAS LTDA",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "67849763000182",
+        "cliente": "EMPRESA TESTE UI 1792170214461",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "85254702000154",
+        "cliente": "EMPRESA TESTE UI 1792175109764",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "37985050000185",
+        "cliente": "TROPICAL POLPAS DE FRUTAS",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "39892061000146",
+        "cliente": "FORTMIX DISTRIBUIDORA",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "40499907000161",
+        "cliente": "NATURAL GURT",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "74619214000187",
+        "cliente": "SUPERMERCADO FERRI",
+        "titular": "Rafael"
+      },
+      {
+        "doc": "01208692000120",
+        "cliente": "TRIWAY",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "01335877703",
+        "cliente": "SORVETERIA LARRUBIA",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "05354054000179",
+        "cliente": "ART FRUIT",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "11623458000113",
+        "cliente": "OTTO SORVETES FINOS",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "13882379707",
+        "cliente": "INSTANLEY JULIASSE BASTOS",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "14463424000105",
+        "cliente": "HEROIS DO ACAI",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "17038251000168",
+        "cliente": "MALTES SORVETES",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "17707928000103",
+        "cliente": "PICOLE DA ILHA LTDA",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "29676793000145",
+        "cliente": "LÊ FRUIT´S PICOLÉ SORVETE E AÇAI",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "30314306000264",
+        "cliente": "SORVETERIA ARAPONGA LTDA",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "31783551000100",
+        "cliente": "GELARTE ACAI MIX",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "32968832000192",
+        "cliente": "SORVETE CARIOCA",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "33758271000160",
+        "cliente": "DUVALLE ACAI",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "36536956000150",
+        "cliente": "BK ACAITERIA E SORVETERIA",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "37528368000137",
+        "cliente": "MARCELE GOMES DO ESPIRITO SANTO 07390517760",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "41095447000179",
+        "cliente": "MISTER ACAI",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "47927019000141",
+        "cliente": "GELADOS TAKI",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "48229787000194",
+        "cliente": "LECOXINHA",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "50578216000107",
+        "cliente": "MAGNO",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "52783732000107",
+        "cliente": "REI DOS GELATOS REGIAO DOS LAGOS",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "59104818000105",
+        "cliente": "BF",
+        "titular": "Samara Coelho"
+      },
+      {
+        "doc": "01248647000108",
+        "cliente": "COMERCIAL DOCURA",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "02445251000105",
+        "cliente": "SD EMBALAGENS",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "02672246000135",
+        "cliente": "DOCES SAO JOAO",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "10883501000117",
+        "cliente": "SORVESHOPES COMERCIAL LTDA",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "11225531000107",
+        "cliente": "MERCEARIA COLIBRI",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "13192647000104",
+        "cliente": "PICOLE E SORVETE GAMA",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "14091253000122",
+        "cliente": "VALDIANE DA SILVA PAULITO SANTANA",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "16765975000140",
+        "cliente": "SO GELADOS",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "18404764000108",
+        "cliente": "MUNICIPIO DE PADRE PARAISO",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "20320503000909",
+        "cliente": "FUNARBE",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "21009355000383",
+        "cliente": "MUNDO DO ACAI",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "21549670000131",
+        "cliente": "CASTRO E FILHOS LTDA",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "22143034000178",
+        "cliente": "CASA DAS EMBALAGENS",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "22543768000144",
+        "cliente": "BOM DOCE",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "23683712000158",
+        "cliente": "IDEAL PAN ALIMENTOS",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "24071630000115",
+        "cliente": "FABRICA TRIBBU",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "24311891000165",
+        "cliente": "PACHECO EMBALAGENS",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "26202921000120",
+        "cliente": "GELATERIA E PALETERIA DE LA FRUTA",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "26712691000220",
+        "cliente": "COUSINS EMBALAGENS",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "27343534000177",
+        "cliente": "BEIJO FRIO",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "31977583000139",
+        "cliente": "PILLAR DOCES E EMBALAGENS",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "34487957000126",
+        "cliente": "VERSATIL FESTAS E EMBALAGENS",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "35003140000106",
+        "cliente": "CELIM EMBALAGENS",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "36240255000179",
+        "cliente": "TOP DISTRIBUIDORA",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "36563149000126",
+        "cliente": "FONT S PAN PRODUTOS PARA PANIFICACAO E CONFEITARIA LTDA",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "39825781000199",
+        "cliente": "BRASIL EMBALAGENS",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "41371970000180",
+        "cliente": "CAMPO GRANDE",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "47120119000161",
+        "cliente": "TOTAL EMBALAGENS LTDA",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "53763013000189",
+        "cliente": "GOLDMINAS INDUSTRIA E COMERCIO DE ALIMENTOS LTDA",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "54018939000102",
+        "cliente": "WM FESTAS",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "54184979000124",
+        "cliente": "HIPER COMEIA COMERCIO",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "55950357000122",
+        "cliente": "MUNDO VARIEDADES",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "55997597000182",
+        "cliente": "PALUTI PRODUTOS ALIMENTICIOS LTDA",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "56942417000128",
+        "cliente": "GENESIS DISTRIBUIDORA & LOG LTDA",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "70928650000187",
+        "cliente": "MARBRAN INDUSTRIA COMERCIO E TRANSPORTE LTDA",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "71300412000195",
+        "cliente": "ANDRADE INDUSTRIA",
+        "titular": "Wiliam Rodrigues"
+      },
+      {
+        "doc": "61822049000114",
+        "cliente": "61.822.049 RAPHAEL FERMINO DUARTE DOS SANTOS",
+        "titular": "Wiliam Rodrigues"
+      }
+    ]
+  },
+  "mudancasVendedor": {
+    "total": 82,
+    "lista": [
+      {
+        "doc": "06994686000160",
+        "cliente": "DISTRAL SORVETES E PANIFICACAO",
+        "de": "Banco de Clientes",
+        "para": "Bernardo Nery",
+        "cardId": "22609",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "05671160000186",
+        "cliente": "GOLD FOOD SERVICE",
+        "de": "Ursulla lopes",
+        "para": "Bernardo Nery",
+        "cardId": "23909",
+        "etapa": "proposta",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "06002532000144",
+        "cliente": "SVP COMERCIO DE ALIMENTOS LTDA",
+        "de": "Ursulla lopes",
+        "para": "Bernardo Nery",
+        "cardId": "23899",
+        "etapa": "proposta",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "07064875000104",
+        "cliente": "SPAN VALE COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
+        "de": "Eridiane Couto",
+        "para": "Bernardo Nery",
+        "cardId": "22334",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "07215414000187",
+        "cliente": "COMERCIO DE ALIMENTOS NOVO MEXICO LTDA",
+        "de": "Wiliam Rodrigues",
+        "para": "Bernardo Nery",
+        "cardId": "23739",
+        "etapa": "prospecção",
+        "tarefasAbertas": 1
+      },
+      {
+        "doc": "08876860000103",
+        "cliente": "CESTAS MAIS COMERCIO DE ALIMENTOS LTDA",
+        "de": "Banco de Clientes",
+        "para": "Bernardo Nery",
+        "cardId": "18401",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "09183504000169",
+        "cliente": "DORIVALI",
+        "de": "Banco de Clientes",
+        "para": "Bernardo Nery",
+        "cardId": "22531",
+        "etapa": "proposta",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "27729190000139",
+        "cliente": "CAMPOS DISTRIBUIDORA",
+        "de": "Banco de Clientes",
+        "para": "Bernardo Nery",
+        "cardId": "18578",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "28514713000192",
+        "cliente": "RAINHA CESTAS LTDA",
+        "de": "Eridiane Couto",
+        "para": "Bernardo Nery",
+        "cardId": "22395",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "42947333000172",
+        "cliente": "PRUDENTE REFEICOES LTDA",
+        "de": "Banco de Clientes",
+        "para": "Bernardo Nery",
+        "cardId": "18504",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "14201189000195",
+        "cliente": "SORVETERIA SORVELAK",
+        "de": "Izidório dos Santos",
+        "para": "Eridiane Couto",
+        "cardId": "24244",
+        "etapa": "proposta",
+        "tarefasAbertas": 2
+      },
+      {
+        "doc": "26074725000207",
+        "cliente": "SORVDOCE COMERCIAL DE ALIMENTOS LTDA",
+        "de": "Bernardo Nery",
+        "para": "Eridiane Couto",
+        "cardId": "23675",
+        "etapa": "perdido",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "27270817000136",
+        "cliente": "FAVO DE MEL SORVETES",
+        "de": "Banco de Clientes",
+        "para": "Eridiane Couto",
+        "cardId": "18482",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "41672701000154",
+        "cliente": "41.672.701 LUCAS HENRIQUE CORREA DOS REIS",
+        "de": "Wiliam Rodrigues",
+        "para": "Eridiane Couto",
+        "cardId": "24364",
+        "etapa": "proposta",
+        "tarefasAbertas": 3
+      },
+      {
+        "doc": "31164471000169",
+        "cliente": "TILONLON SORVETE",
+        "de": "Banco de Clientes",
+        "para": "Eridiane Couto",
+        "cardId": "18560",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "34618194000105",
+        "cliente": "KEROBOM SORVETES",
+        "de": "Izidório dos Santos",
+        "para": "Eridiane Couto",
+        "cardId": "22586",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "38501679000175",
+        "cliente": "ACAI DO PATRAO DELIVERY",
+        "de": "Banco de Clientes",
+        "para": "Eridiane Couto",
+        "cardId": "18441",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "40218565000164",
+        "cliente": "NOVATECH INDUSTRIA E COMERCIO LTDA.",
+        "de": "Banco de Clientes",
+        "para": "Eridiane Couto",
+        "cardId": "18485",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "42127082000180",
+        "cliente": "PICOLES GOOD",
+        "de": "Banco de Clientes",
+        "para": "Eridiane Couto",
+        "cardId": "18492",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "52740279000143",
+        "cliente": "52.740.279 MARIA PAULA DA CRUZ DELFINO",
+        "de": "Banco de Clientes",
+        "para": "Eridiane Couto",
+        "cardId": "22603",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "08943210000125",
+        "cliente": "PICOLE E SORVETE CAICOR",
+        "de": "Glayvson Timoteo",
+        "para": "Eridiane Couto",
+        "cardId": "24541",
+        "etapa": "proposta",
+        "tarefasAbertas": 2
+      },
+      {
+        "doc": "22839912000194",
+        "cliente": "GUTTOS SORVETES",
+        "de": "Glayvson Timoteo",
+        "para": "Eridiane Couto",
+        "cardId": "23451",
+        "etapa": "prospecção",
+        "tarefasAbertas": 6
+      },
+      {
+        "doc": "54675836000115",
+        "cliente": "PONTO DO SORVETEIRO",
+        "de": "Banco de Clientes",
+        "para": "Flavia Batista",
+        "cardId": "23317",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "03278519000124",
+        "cliente": "PROREGI",
+        "de": "Wiliam Rodrigues",
+        "para": "Flavia Batista",
+        "cardId": "18739",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "05167756000143",
+        "cliente": "MINDY",
+        "de": "Wiliam Rodrigues",
+        "para": "Flavia Batista",
+        "cardId": "18751",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "07212027000197",
+        "cliente": "N G DA SILVA FILHO DISTRIBUIDORA DE ALIMENTOS",
+        "de": "Eridiane Couto",
+        "para": "Flavia Batista",
+        "cardId": "22444",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "07944428000131",
+        "cliente": "SORVETERIA FASSANA",
+        "de": "Banco de Clientes",
+        "para": "Flavia Batista",
+        "cardId": "18489",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "13502024000190",
+        "cliente": "BISCOITOS SERRAS DE MINAS",
+        "de": "Banco de Clientes",
+        "para": "Flavia Batista",
+        "cardId": "18344",
+        "etapa": "prospecção",
+        "tarefasAbertas": 1
+      },
+      {
+        "doc": "19838804000192",
+        "cliente": "CORPLES",
+        "de": "Wiliam Rodrigues",
+        "para": "Flavia Batista",
+        "cardId": "18744",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "41876649000158",
+        "cliente": "BISCOITOS SABORES DE MINAS",
+        "de": "Banco de Clientes",
+        "para": "Flavia Batista",
+        "cardId": "24452",
+        "etapa": "proposta",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "33706688000189",
+        "cliente": "TATA BISCOITOS",
+        "de": "Banco de Clientes",
+        "para": "Flavia Batista",
+        "cardId": "18349",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "35523325000133",
+        "cliente": "MSA FEST",
+        "de": "Eridiane Couto",
+        "para": "Flavia Batista",
+        "cardId": "22600",
+        "etapa": "prospecção",
+        "tarefasAbertas": 1
+      },
+      {
+        "doc": "37042344000173",
+        "cliente": "JANAINA ALVES COUTINHO 08573526602",
+        "de": "Banco de Clientes",
+        "para": "Flavia Batista",
+        "cardId": "18505",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "38663972000139",
+        "cliente": "MIMU'S ACAI",
+        "de": "Eridiane Couto",
+        "para": "Flavia Batista",
+        "cardId": "24291",
+        "etapa": "proposta",
+        "tarefasAbertas": 1
+      },
+      {
+        "doc": "39420436000175",
+        "cliente": "FIX AROMAS E SABORES INDUSTRIA E COMERCIO LTDA",
+        "de": "Banco de Clientes",
+        "para": "Flavia Batista",
+        "cardId": "18446",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "42289608000128",
+        "cliente": "FORTMAIS - CENTRAL DE NEGOCIOS",
+        "de": "Banco de Clientes",
+        "para": "Flavia Batista",
+        "cardId": "18416",
+        "etapa": "prospecção",
+        "tarefasAbertas": 1
+      },
+      {
+        "doc": "42865923000156",
+        "cliente": "LEOFORT",
+        "de": "Banco de Clientes",
+        "para": "Flavia Batista",
+        "cardId": "18496",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "51384260000149",
+        "cliente": "SORVETERIA SABOROSA",
+        "de": "Wiliam Rodrigues",
+        "para": "Flavia Batista",
+        "cardId": "18674",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "53045031000125",
+        "cliente": "BIT FOODS",
+        "de": "Eridiane Couto",
+        "para": "Flavia Batista",
+        "cardId": "22476",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "56024493000154",
+        "cliente": "56.024.493 CARLOS EDUARDO MOREIRA MACHADO",
+        "de": "Eridiane Couto",
+        "para": "Flavia Batista",
+        "cardId": "22371",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "42776340000159",
+        "cliente": "STOCK EMBALAGENS",
+        "de": "Eridiane Couto",
+        "para": "Gabriel Vieira",
+        "cardId": "24336",
+        "etapa": "proposta",
+        "tarefasAbertas": 1
+      },
+      {
+        "doc": "47367850000196",
+        "cliente": "SORVETES Q'DELICIA",
+        "de": "Eridiane Couto",
+        "para": "Gabriel Vieira",
+        "cardId": "22551",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "12464051000153",
+        "cliente": "FRIOBOM",
+        "de": "Bernardo Nery",
+        "para": "Ítalo Rodrigo",
+        "cardId": "24122",
+        "etapa": "proposta",
+        "tarefasAbertas": 6
+      },
+      {
+        "doc": "07993706000140",
+        "cliente": "FRUTGEL",
+        "de": "Flavia Batista",
+        "para": "Izidório dos Santos",
+        "cardId": "24134",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "16719466000181",
+        "cliente": "FAST ACAI E SORVETE",
+        "de": "Banco de Clientes",
+        "para": "Izidório dos Santos",
+        "cardId": "18340",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "20507765000120",
+        "cliente": "SF BRASIL PROCESSOS INDUSTRIAIS LTDA",
+        "de": "Eridiane Couto",
+        "para": "Izidório dos Santos",
+        "cardId": "22577",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "25418716000134",
+        "cliente": "INDUSTRIA E COMERCIO DE DOCES TRIANGULO LTDA",
+        "de": "Wiliam Rodrigues",
+        "para": "Izidório dos Santos",
+        "cardId": "18732",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "29809520000121",
+        "cliente": "BRA SORVETES",
+        "de": "Banco de Clientes",
+        "para": "Izidório dos Santos",
+        "cardId": "22689",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "37156296000144",
+        "cliente": "PROTEINAS",
+        "de": "Eridiane Couto",
+        "para": "Izidório dos Santos",
+        "cardId": "22510",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "44142509000144",
+        "cliente": "ACAI DO CORACAO DISTRIBUIDORA DE GELATOS COMESTIVEIS",
+        "de": "Banco de Clientes",
+        "para": "Izidório dos Santos",
+        "cardId": "22688",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "45348295000120",
+        "cliente": "ACAIFOOD JANAS",
+        "de": "Banco de Clientes",
+        "para": "Izidório dos Santos",
+        "cardId": "24457",
+        "etapa": "proposta",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "48791884000176",
+        "cliente": "ACAI SABOR DE MINAS",
+        "de": "Eridiane Couto",
+        "para": "Izidório dos Santos",
+        "cardId": "22369",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "52193330000144",
+        "cliente": "KITOP ACAI DISTRIBUIDORA",
+        "de": "Eridiane Couto",
+        "para": "Izidório dos Santos",
+        "cardId": "22456",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "49247064000180",
+        "cliente": "ACAI LORD",
+        "de": "Banco de Clientes",
+        "para": "Rafael",
+        "cardId": "18501",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "03612196000163",
+        "cliente": "RMR AGROINDUSTRIA - FEIJAO TIO NECO",
+        "de": "Bernardo Nery",
+        "para": "Rafael",
+        "cardId": "24250",
+        "etapa": "prospecção",
+        "tarefasAbertas": 1
+      },
+      {
+        "doc": "12430555000314",
+        "cliente": "SORVETERIA DOCE SABOR",
+        "de": "Izidório dos Santos",
+        "para": "Rafael",
+        "cardId": "24610",
+        "etapa": "proposta",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "17837216000109",
+        "cliente": "MARLO'S",
+        "de": "Banco de Clientes",
+        "para": "Rafael",
+        "cardId": "18449",
+        "etapa": "prospecção",
+        "tarefasAbertas": 1
+      },
+      {
+        "doc": "28470362000165",
+        "cliente": "PAO DE QUEIJO VO REGINA",
+        "de": "Eridiane Couto",
+        "para": "Rafael",
+        "cardId": "24528",
+        "etapa": "proposta",
+        "tarefasAbertas": 4
+      },
+      {
+        "doc": "20251142000139",
+        "cliente": "INDUSTRIA DE SORVETES E GELO PIMPOLHO LTDA",
+        "de": "Izidório dos Santos",
+        "para": "Rafael",
+        "cardId": "24515",
+        "etapa": "negociacao",
+        "tarefasAbertas": 2
+      },
+      {
+        "doc": "30038898000158",
+        "cliente": "AÇAÍ FLASH",
+        "de": "Izidório dos Santos",
+        "para": "Rafael",
+        "cardId": "24331",
+        "etapa": "proposta",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "11490138000132",
+        "cliente": "SORVETE CARIOCA",
+        "de": "Wiliam Rodrigues",
+        "para": "Samara Coelho",
+        "cardId": "18722",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "53319623000198",
+        "cliente": "BEIJO FRIO",
+        "de": "Wiliam Rodrigues",
+        "para": "Samara Coelho",
+        "cardId": "24198",
+        "etapa": "proposta",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "15369946000105",
+        "cliente": "FRIPEL 3",
+        "de": "Eridiane Couto",
+        "para": "Wiliam Rodrigues",
+        "cardId": "22365",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "07005316000115",
+        "cliente": "FRIPEL",
+        "de": "Eridiane Couto",
+        "para": "Wiliam Rodrigues",
+        "cardId": "22536",
+        "etapa": "prospecção",
+        "tarefasAbertas": 1
+      },
+      {
+        "doc": "07005316000204",
+        "cliente": "FRIPEL 2",
+        "de": "Eridiane Couto",
+        "para": "Wiliam Rodrigues",
+        "cardId": "22366",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "09142223000168",
+        "cliente": "VIVARE - INDUSTRIA E COMERCIO LTDA",
+        "de": "Banco de Clientes",
+        "para": "Wiliam Rodrigues",
+        "cardId": "18557",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "11447875000152",
+        "cliente": "SABOR E SAUDE",
+        "de": "Eridiane Couto",
+        "para": "Wiliam Rodrigues",
+        "cardId": "22601",
+        "etapa": "prospecção",
+        "tarefasAbertas": 1
+      },
+      {
+        "doc": "13084176000110",
+        "cliente": "MINAS MAIS LTDA",
+        "de": "Banco de Clientes",
+        "para": "Wiliam Rodrigues",
+        "cardId": "18526",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "16682685000133",
+        "cliente": "SUELI RESENDE RODRIGUES LELES 07811747677",
+        "de": "Banco de Clientes",
+        "para": "Wiliam Rodrigues",
+        "cardId": "18368",
+        "etapa": "prospecção",
+        "tarefasAbertas": 1
+      },
+      {
+        "doc": "17531075000100",
+        "cliente": "BENTO ATACADO E VAREJO LTDA",
+        "de": "Eridiane Couto",
+        "para": "Wiliam Rodrigues",
+        "cardId": "22441",
+        "etapa": "prospecção",
+        "tarefasAbertas": 1
+      },
+      {
+        "doc": "19670537000197",
+        "cliente": "SPEED ACAI",
+        "de": "Banco de Clientes",
+        "para": "Wiliam Rodrigues",
+        "cardId": "22717",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "22558118000172",
+        "cliente": "AMARETTO",
+        "de": "Banco de Clientes",
+        "para": "Wiliam Rodrigues",
+        "cardId": "18515",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "26213626000170",
+        "cliente": "UAU SORVETES E ACAI",
+        "de": "Banco de Clientes",
+        "para": "Wiliam Rodrigues",
+        "cardId": "18346",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "31955215000190",
+        "cliente": "FRUTTOS GOURMET",
+        "de": "Banco de Clientes",
+        "para": "Wiliam Rodrigues",
+        "cardId": "18406",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "32530380000162",
+        "cliente": "BEM MINEIRO ALIMENTOS",
+        "de": "Banco de Clientes",
+        "para": "Wiliam Rodrigues",
+        "cardId": "18466",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "33698202000108",
+        "cliente": "CANTINHO DO ACAI VAREJISTA",
+        "de": "Eridiane Couto",
+        "para": "Wiliam Rodrigues",
+        "cardId": "22512",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "44026553000199",
+        "cliente": "FRUTAL RIO DAS OSTRAS MERCADO LTDA",
+        "de": "Eridiane Couto",
+        "para": "Wiliam Rodrigues",
+        "cardId": "22535",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "45351239000144",
+        "cliente": "ELY TEIXEIRA FIALHO 89952790600",
+        "de": "Flavia Batista",
+        "para": "Wiliam Rodrigues",
+        "cardId": "24148",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "02872002000104",
+        "cliente": "IOGURTE NAF",
+        "de": "Banco de Clientes",
+        "para": "Wiliam Rodrigues",
+        "cardId": "24499",
+        "etapa": "proposta",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "51398010000168",
+        "cliente": "ACAI IRAPUAN",
+        "de": "Eridiane Couto",
+        "para": "Wiliam Rodrigues",
+        "cardId": "22443",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "56128664000195",
+        "cliente": "RIBET",
+        "de": "Eridiane Couto",
+        "para": "Wiliam Rodrigues",
+        "cardId": "22379",
+        "etapa": "prospecção",
+        "tarefasAbertas": 0
+      },
+      {
+        "doc": "31210745000109",
+        "cliente": "PAO DE QUEIJO 3 IRMAOS - SABOR DE MINAS",
+        "de": "Banco de Clientes",
+        "para": "Wiliam Rodrigues",
+        "cardId": "24458",
+        "etapa": "proposta",
+        "tarefasAbertas": 0
+      }
+    ]
+  },
+  "duplaTitularidade": [
+    {
+      "doc": "04190350000119",
+      "cliente": "AMAZON MILK INDUSTRIA E COMERCIO",
+      "vendedores": [
+        "Banco de Clientes",
+        "Rafael"
+      ],
+      "resolvido": "sim: Rafael"
+    },
+    {
+      "doc": "04252502000160",
+      "cliente": "TIA TANIA",
+      "vendedores": [
+        "Banco de Clientes",
+        "Eridiane Couto"
+      ],
+      "resolvido": "sim: Banco de Clientes"
+    },
+    {
+      "doc": "05275945000130",
+      "cliente": "PASCOAL BUTINI INDUSTRIA E COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
+      "vendedores": [
+        "Banco de Clientes",
+        "Eridiane Couto"
+      ],
+      "resolvido": "sim: Banco de Clientes"
+    },
+    {
+      "doc": "48740215000175",
+      "cliente": "VINICIUS ROBERTO DA SILVA",
+      "vendedores": [
+        "Banco de Clientes",
+        "Eridiane Couto"
+      ],
+      "resolvido": "sim: Banco de Clientes"
+    },
+    {
+      "doc": "12984827000166",
+      "cliente": "PC ATACADISTA LTDA",
+      "vendedores": [
+        "Bernardo Nery",
+        "Wiliam Rodrigues"
+      ],
+      "resolvido": "sim: Bernardo Nery"
+    },
+    {
+      "doc": "00830863000196",
+      "cliente": "DUDAMEL SORVETES E PICOLES NATURAL DA CHAPADA",
+      "vendedores": [
+        "Izidório dos Santos",
+        "Rafael"
+      ],
+      "resolvido": "sim: Eridiane Couto"
+    }
+  ],
+  "linhasSemCnpj": {
+    "total": 2,
+    "clientes": [
+      "TROPICAL POLPAS"
+    ]
+  },
+  "cnpjInvalido": [],
+  "produtosSemSkuNoCrm": {
+    "total": 16,
+    "lista": [
+      {
+        "sku": "1210019",
+        "produto": "PO PARA PREPARO SABOR LEITE DUMONTE 200G"
+      },
+      {
+        "sku": "001",
+        "produto": "LEITE EM PO INTEGRAL 25KG"
+      },
+      {
+        "sku": "1110031",
+        "produto": "CAFE ALMOFADA GM EXTRAFORTE 250G"
+      },
+      {
+        "sku": "12100031",
+        "produto": "MISTURA LÁCTEA OKEY LAC GOURMET 40 - SACARIA  25KG"
+      },
+      {
+        "sku": "2071029200",
+        "produto": "OKEY LAC ACAI 1KG"
+      },
+      {
+        "sku": "3230001",
+        "produto": "SORO DE LEITE EM PO PARCIALMEMTE DESMINERALIZADO 25KG"
+      },
+      {
+        "sku": "3230000",
+        "produto": "PERMEADO DE SORO DE LEITE EM PO - 25KG"
+      },
+      {
+        "sku": "12100032",
+        "produto": "MISTURA LACTEA OKEY LAC GOURMET 40/10 - SACARIA 25KG"
+      },
+      {
+        "sku": "123092",
+        "produto": "CAFE VACUO VILLA RICA TRADICIONAL 250G"
+      },
+      {
+        "sku": "1240015",
+        "produto": "OKEY LAC PRO 1 KG"
+      },
+      {
+        "sku": "12300915",
+        "produto": "CD - MANIMALTO - 25KG"
+      },
+      {
+        "sku": "1120063",
+        "produto": "CAFE VACUO GM SUPERIOR 500G"
+      },
+      {
+        "sku": "1230071",
+        "produto": "COMPOSTO LACTEO HORIZONTE COM MALTODEXTRINA 200G"
+      },
+      {
+        "sku": "1110035",
+        "produto": "CAFE VACUO GM EXTRAFORTE 250G"
+      },
+      {
+        "sku": "3110013",
+        "produto": "RESIDUO ORGANICO"
+      },
+      {
+        "sku": "1230020",
+        "produto": "NINOLAC 25KG"
+      }
+    ]
+  },
+  "vendedoresCrm": [
+    {
+      "id": "3",
+      "nome": "Bernardo Nery",
+      "ativo": true
+    },
+    {
+      "id": "29",
+      "nome": "Samara Coelho",
+      "ativo": true
+    },
+    {
+      "id": "1",
+      "nome": "Rafael",
+      "ativo": true
+    },
+    {
+      "id": "9",
+      "nome": "Ricardo Goes",
+      "ativo": false
+    },
+    {
+      "id": "12",
+      "nome": "Ricardo Goes",
+      "ativo": false
+    },
+    {
+      "id": "7",
+      "nome": "Flavia Batista",
+      "ativo": true
+    },
+    {
+      "id": "6",
+      "nome": "Wiliam Rodrigues",
+      "ativo": true
+    },
+    {
+      "id": "8",
+      "nome": "Manoel Apigio",
+      "ativo": false
+    },
+    {
+      "id": "4",
+      "nome": "Laender",
+      "ativo": false
+    },
+    {
+      "id": "2",
+      "nome": "Eridiane Couto",
+      "ativo": true
+    },
+    {
+      "id": "18",
+      "nome": "Rogério Reis",
+      "ativo": false
+    },
+    {
+      "id": "15",
+      "nome": "El Shaday",
+      "ativo": false
+    },
+    {
+      "id": "25",
+      "nome": "Izidório dos Santos",
+      "ativo": true
+    },
+    {
+      "id": "20",
+      "nome": "Vicente",
+      "ativo": false
+    },
+    {
+      "id": "23",
+      "nome": "Antônio Ferreira",
+      "ativo": false
+    },
+    {
+      "id": "22",
+      "nome": "Isabella Ribeiro",
+      "ativo": false
+    },
+    {
+      "id": "10",
+      "nome": "Vendas 02",
+      "ativo": false
+    },
+    {
+      "id": "13",
+      "nome": "Ricardo Goes",
+      "ativo": false
+    },
+    {
+      "id": "16",
+      "nome": "Irno Zarbielli",
+      "ativo": false
+    },
+    {
+      "id": "27",
+      "nome": "Gabriel Vieira",
+      "ativo": true
+    },
+    {
+      "id": "14",
+      "nome": "Artur Parente",
+      "ativo": true
+    },
+    {
+      "id": "19",
+      "nome": "Uanderson Alcantara",
+      "ativo": false
+    },
+    {
+      "id": "28",
+      "nome": "Glayvson Timoteo",
+      "ativo": true
+    },
+    {
+      "id": "24",
+      "nome": "David Guanais",
+      "ativo": false
+    },
+    {
+      "id": "17",
+      "nome": "Jose Anderson",
+      "ativo": false
+    },
+    {
+      "id": "11",
+      "nome": "Vendas 05",
+      "ativo": false
+    },
+    {
+      "id": "5",
+      "nome": "Ursulla lopes",
+      "ativo": false
+    },
+    {
+      "id": "26",
+      "nome": "Rogério Reis",
+      "ativo": true
+    },
+    {
+      "id": "30",
+      "nome": "Ítalo Abreu",
+      "ativo": true
+    }
+  ]
+}

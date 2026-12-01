@@ -1319,7 +1319,29 @@ function AgenteDetalhe({ agente, leads, onFechar, onSalvar, onImportar, filtroIm
               <input type="number" className="mt-1 border rounded-lg p-2 text-sm w-32" value={draft.limite_diario} onChange={e => set('limite_diario', Number(e.target.value))} /></label>
             <label className="block text-sm"><span className="text-gray-500 text-xs">Limiar de similaridade (0.2–1.0, menor = mais exigente)</span>
               <input type="number" step="0.05" min={0.2} max={1} className="mt-1 border rounded-lg p-2 text-sm w-32" value={draft.limiar_similaridade ?? 0.6} onChange={e => set('limiar_similaridade', Number(e.target.value))} /></label>
-            <SalvarBtn onClick={() => onSalvar(agente.id, { horario_inicio: draft.horario_inicio, horario_fim: draft.horario_fim, dias_semana: draft.dias_semana, limite_diario: draft.limite_diario, limiar_similaridade: draft.limiar_similaridade })} />
+
+            {draft.objetivo === 'recompra' && (
+              <div className="border border-indigo-100 bg-indigo-50/50 rounded-lg p-3 space-y-3">
+                <div>
+                  <p className="text-sm font-semibold text-indigo-900">Recompra</p>
+                  <p className="text-xs text-indigo-500">Clientes entram na janela quando faltar no máximo o percentual do ciclo configurado abaixo.</p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <label className="block text-sm"><span className="text-gray-500 text-xs">Fator de antecedência</span>
+                    <input type="number" step="0.01" min={0.01} max={1} className="mt-1 border rounded-lg p-2 text-sm w-full" value={draft.recompra_fator ?? 0.15} onChange={e => set('recompra_fator', Number(e.target.value))} />
+                    <span className="block text-[11px] text-gray-400 mt-0.5">0,15 = 15% do ciclo</span>
+                  </label>
+                  <label className="block text-sm"><span className="text-gray-500 text-xs">Tentativas máximas</span>
+                    <input type="number" min={1} max={5} className="mt-1 border rounded-lg p-2 text-sm w-full" value={draft.recompra_tentativas_max ?? 2} onChange={e => set('recompra_tentativas_max', Number(e.target.value))} />
+                    <span className="block text-[11px] text-gray-400 mt-0.5">inclui a primeira</span>
+                  </label>
+                  <label className="block text-sm"><span className="text-gray-500 text-xs">Intervalo (dias)</span>
+                    <input type="number" min={1} max={30} className="mt-1 border rounded-lg p-2 text-sm w-full" value={draft.recompra_intervalo_dias ?? 4} onChange={e => set('recompra_intervalo_dias', Number(e.target.value))} />
+                  </label>
+                </div>
+              </div>
+            )}
+            <SalvarBtn onClick={() => onSalvar(agente.id, { horario_inicio: draft.horario_inicio, horario_fim: draft.horario_fim, dias_semana: draft.dias_semana, limite_diario: draft.limite_diario, limiar_similaridade: draft.limiar_similaridade, recompra_fator: draft.recompra_fator, recompra_tentativas_max: draft.recompra_tentativas_max, recompra_intervalo_dias: draft.recompra_intervalo_dias })} />
           </div>
         )}
 
