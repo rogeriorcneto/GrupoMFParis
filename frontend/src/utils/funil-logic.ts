@@ -342,7 +342,7 @@ export function existeCardAtivoNoFunil(lista: Cliente[], cliente: Cliente, etapa
 /**
  * Matriz oficial de unicidade/coexistência do funil.
  *
- * - lead conflita apenas com outro lead da mesma empresa (Banco não bloqueia o funil);
+ * - lead conflita com lead/prospecção/proposta/negociação (CNPJ completo, nos dois sentidos);
  * - prospecção conflita com prospecção/amostra/proposta/negociação;
  * - amostra conflita com prospecção/amostra, mas pode coexistir com proposta/negociação
  *   (exceção aprovada da Correção 4 — trilha técnica paralela à venda);
@@ -352,11 +352,14 @@ export function existeCardAtivoNoFunil(lista: Cliente[], cliente: Cliente, etapa
  */
 export function etapasConflitoCardUnico(etapaDestino?: string): string[] {
   switch (etapaDestino) {
-    case 'lead': return ['lead']
-    case 'prospecção': return ['prospecção', 'amostra', 'proposta', 'negociacao']
+    // Decisão 7 (lote dez/2026): Leads entra na conferência nos dois sentidos —
+    // o mesmo CNPJ completo não pode ter dois cards abertos em Leads/Prospecção/
+    // Proposta/Negociação, seja na mesma coluna ou em colunas diferentes.
+    case 'lead': return ['lead', 'prospecção', 'proposta', 'negociacao']
+    case 'prospecção': return ['lead', 'prospecção', 'amostra', 'proposta', 'negociacao']
     case 'amostra': return ['prospecção', 'amostra']
     case 'proposta':
-    case 'negociacao': return ['prospecção', 'proposta', 'negociacao']
+    case 'negociacao': return ['lead', 'prospecção', 'proposta', 'negociacao']
     default: return []
   }
 }
