@@ -1,0 +1,86 @@
+[
+ {
+  "card": 18701,
+  "amostraCriado": 25078,
+  "statusAmostra": "entregue",
+  "pedidoMovido": true
+ },
+ {
+  "card": 18772,
+  "amostraCriado": 25079,
+  "statusAmostra": "entregue",
+  "pedidoMovido": true
+ },
+ {
+  "card": 18779,
+  "amostraCriado": 25080,
+  "statusAmostra": "entregue",
+  "pedidoMovido": true
+ },
+ {
+  "card": 18780,
+  "amostraCriado": 25081,
+  "statusAmostra": "entregue",
+  "pedidoMovido": true
+ },
+ {
+  "card": 18785,
+  "amostraCriado": 25082,
+  "statusAmostra": "entregue",
+  "pedidoMovido": true
+ },
+ {
+  "card": 18789,
+  "amostraCriado": 25083,
+  "statusAmostra": "liberada",
+  "pedidoMovido": true
+ },
+ {
+  "card": 18791,
+  "amostraCriado": 25084,
+  "statusAmostra": "entregue",
+  "pedidoMovido": true
+ },
+ {
+  "card": 22272,
+  "amostraCriado": 25085,
+  "statusAmostra": "entregue",
+  "pedidoMovido": true
+ },
+ {
+  "card": 22504,
+  "amostraCriado": 25086,
+  "statusAmostra": "entregue",
+  "pedidoMovido": true
+ },
+ {
+  "card": 22531,
+  "amostraCriado": 25087,
+  "statusAmostra": "entregue",
+  "pedidoMovido": true
+ },
+ {
+  "card": 22589,
+  "amostraCriado": 25088,
+  "statusAmostra": "liberada",
+  "pedidoMovido": true
+ },
+ {
+  "card": 22611,
+  "amostraCriado": 25089,
+  "statusAmostra": "entregue",
+  "pedidoMovido": true
+ },
+ {
+  "card": 22666,
+  "amostraCriado": 25090,
+  "statusAmostra": "entregue",
+  "pedidoMovido": true
+ },
+ {
+  "card": 24161,
+  "amostraCriado": 25091,
+  "statusAmostra": "liberada",
+  "pedidoMovido": true
+ }
+]
