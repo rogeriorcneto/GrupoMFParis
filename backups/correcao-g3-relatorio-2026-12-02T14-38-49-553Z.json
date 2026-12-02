@@ -1,0 +1,90 @@
+{
+  "backupFile": "C:\\Users\\Rogério\\gm paris\\backups\\correcao-g3-pre-2026-12-02T14-38-00-123Z.json",
+  "nonSampleOk": 7,
+  "crossedOk": 7,
+  "legacyOk": 10,
+  "canceledOk": 3,
+  "errors": [],
+  "warnings": [
+    {
+      "oldSampleId": 24239,
+      "motivoNormalizado": true
+    },
+    {
+      "oldSampleId": 24226,
+      "motivoNormalizado": true
+    },
+    {
+      "oldSampleId": 24228,
+      "motivoNormalizado": true
+    },
+    {
+      "oldSampleId": 24232,
+      "motivoNormalizado": true
+    },
+    {
+      "oldSampleId": 24230,
+      "motivoNormalizado": true
+    },
+    {
+      "oldSampleId": 24237,
+      "motivoNormalizado": true
+    },
+    {
+      "oldSampleId": 24241,
+      "motivoNormalizado": true
+    }
+  ],
+  "createdSampleCards": [
+    {
+      "cliente": "Hydekel",
+      "comercial": 24182,
+      "amostra": "25062"
+    },
+    {
+      "cliente": "Hamasaki",
+      "comercial": 22841,
+      "amostra": "25063"
+    },
+    {
+      "cliente": "Quick Pan",
+      "comercial": 22846,
+      "amostra": "25064"
+    },
+    {
+      "cliente": "Vovo Mario",
+      "comercial": 18773,
+      "amostra": "25065"
+    },
+    {
+      "cliente": "Paraiso",
+      "comercial": 22270,
+      "amostra": "25066"
+    },
+    {
+      "cliente": "Serra Negra",
+      "comercial": 22836,
+      "amostra": "25067"
+    },
+    {
+      "cliente": "Rildo",
+      "comercial": 22840,
+      "amostra": "25068"
+    },
+    {
+      "cliente": "Tiago",
+      "comercial": 23281,
+      "amostra": "25069"
+    },
+    {
+      "cliente": "Casa Doce",
+      "comercial": 22549,
+      "amostra": "25070"
+    },
+    {
+      "cliente": "Faria",
+      "comercial": 22630,
+      "amostra": "25071"
+    }
+  ]
+}

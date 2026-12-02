@@ -1,0 +1,434 @@
+{
+  "geradoEm": "2026-12-01T15:10:44.327Z",
+  "fontes": [
+    "backups/item7-excecoes-2026-12-01T02-03-05.json",
+    "backups/item7-varredura-duplicados.json",
+    "backend/scripts/_item7-corrigir-v2.cjs:38-50",
+    "supabase/migrations/20261129000002_pedidos_integridade_atomica.sql:189-232",
+    "consulta atual a clientes/pedidos/itens_pedido"
+  ],
+  "total": 12,
+  "conclusaoComum": "Nas 12 exceções, o pedido bloqueante está confirmado como bonificação e tem 0 itens. Por isso a trava de integridade impede mover o pedido de cliente; o rollback preserva os dois cards ativos.",
+  "excecoes": [
+    {
+      "cliente": "CSA FABRICA DE GELADOS COMESTIVEIS LTDA",
+      "doc": "54650571000109",
+      "cnpjFormatado": "54.650.571/0001-09",
+      "cardQueSairia": {
+        "id": 24183,
+        "etapaNaVarredura": "amostra",
+        "ciclo": 1,
+        "etapaAtual": "amostra",
+        "vendedorAtual": "Wiliam Rodrigues",
+        "arquivadoDuplicataAtual": false,
+        "pedidosNaVarredura": 1,
+        "propostasNaVarredura": 0,
+        "tarefasNaVarredura": 0
+      },
+      "cardQueFicaria": {
+        "id": 24629,
+        "etapaNaVarredura": "proposta",
+        "ciclo": 2,
+        "etapaAtual": "proposta",
+        "vendedorAtual": "Wiliam Rodrigues",
+        "arquivadoDuplicataAtual": false
+      },
+      "pedidoBloqueante": {
+        "id": 1105,
+        "numero": "PED-378329",
+        "status": "confirmado",
+        "tipo": "bonificacao",
+        "valor": 0,
+        "dataCriacao": "2026-11-27T11:36:18.329+00:00",
+        "quantidadeItensAtual": 0
+      },
+      "motivoLegivel": "O merge automático tentou transferir os vínculos em transação, mas o pedido bloqueante não tem nenhum item em itens_pedido. A trava de integridade impediu o UPDATE de pedidos; a transação foi revertida e o card duplicado não pôde ser encerrado automaticamente.",
+      "erroOriginal": "Integridade do pedido PED-378329 violada: pedido sem itens"
+    },
+    {
+      "cliente": "SORVETERIA PAINEIRAS LTDA",
+      "doc": "02030577000171",
+      "cnpjFormatado": "02.030.577/0001-71",
+      "cardQueSairia": {
+        "id": 24189,
+        "etapaNaVarredura": "amostra",
+        "ciclo": 1,
+        "etapaAtual": "amostra",
+        "vendedorAtual": "Wiliam Rodrigues",
+        "arquivadoDuplicataAtual": false,
+        "pedidosNaVarredura": 1,
+        "propostasNaVarredura": 0,
+        "tarefasNaVarredura": 0
+      },
+      "cardQueFicaria": {
+        "id": 24640,
+        "etapaNaVarredura": "proposta",
+        "ciclo": 2,
+        "etapaAtual": "proposta",
+        "vendedorAtual": "Wiliam Rodrigues",
+        "arquivadoDuplicataAtual": false
+      },
+      "pedidoBloqueante": {
+        "id": 1118,
+        "numero": "PED-486266",
+        "status": "confirmado",
+        "tipo": "bonificacao",
+        "valor": 0,
+        "dataCriacao": "2026-11-27T12:44:46.266+00:00",
+        "quantidadeItensAtual": 0
+      },
+      "motivoLegivel": "O merge automático tentou transferir os vínculos em transação, mas o pedido bloqueante não tem nenhum item em itens_pedido. A trava de integridade impediu o UPDATE de pedidos; a transação foi revertida e o card duplicado não pôde ser encerrado automaticamente.",
+      "erroOriginal": "Integridade do pedido PED-486266 violada: pedido sem itens"
+    },
+    {
+      "cliente": "SORVETERIA SOL KARIOKA LTDA.",
+      "doc": "20803954000140",
+      "cnpjFormatado": "20.803.954/0001-40",
+      "cardQueSairia": {
+        "id": 24185,
+        "etapaNaVarredura": "amostra",
+        "ciclo": 1,
+        "etapaAtual": "amostra",
+        "vendedorAtual": "Wiliam Rodrigues",
+        "arquivadoDuplicataAtual": false,
+        "pedidosNaVarredura": 1,
+        "propostasNaVarredura": 0,
+        "tarefasNaVarredura": 0
+      },
+      "cardQueFicaria": {
+        "id": 24630,
+        "etapaNaVarredura": "proposta",
+        "ciclo": 2,
+        "etapaAtual": "proposta",
+        "vendedorAtual": "Wiliam Rodrigues",
+        "arquivadoDuplicataAtual": false
+      },
+      "pedidoBloqueante": {
+        "id": 1106,
+        "numero": "PED-503664",
+        "status": "confirmado",
+        "tipo": "bonificacao",
+        "valor": 0,
+        "dataCriacao": "2026-11-27T11:38:23.664+00:00",
+        "quantidadeItensAtual": 0
+      },
+      "motivoLegivel": "O merge automático tentou transferir os vínculos em transação, mas o pedido bloqueante não tem nenhum item em itens_pedido. A trava de integridade impediu o UPDATE de pedidos; a transação foi revertida e o card duplicado não pôde ser encerrado automaticamente.",
+      "erroOriginal": "Integridade do pedido PED-503664 violada: pedido sem itens"
+    },
+    {
+      "cliente": "SORVETECO II SORVETERIA LTDA",
+      "doc": "47628095000156",
+      "cnpjFormatado": "47.628.095/0001-56",
+      "cardQueSairia": {
+        "id": 24186,
+        "etapaNaVarredura": "amostra",
+        "ciclo": 1,
+        "etapaAtual": "amostra",
+        "vendedorAtual": "Wiliam Rodrigues",
+        "arquivadoDuplicataAtual": false,
+        "pedidosNaVarredura": 1,
+        "propostasNaVarredura": 0,
+        "tarefasNaVarredura": 0
+      },
+      "cardQueFicaria": {
+        "id": 24638,
+        "etapaNaVarredura": "proposta",
+        "ciclo": 2,
+        "etapaAtual": "proposta",
+        "vendedorAtual": "Wiliam Rodrigues",
+        "arquivadoDuplicataAtual": false
+      },
+      "pedidoBloqueante": {
+        "id": 1115,
+        "numero": "PED-034401",
+        "status": "confirmado",
+        "tipo": "bonificacao",
+        "valor": 0,
+        "dataCriacao": "2026-11-27T12:03:54.401+00:00",
+        "quantidadeItensAtual": 0
+      },
+      "motivoLegivel": "O merge automático tentou transferir os vínculos em transação, mas o pedido bloqueante não tem nenhum item em itens_pedido. A trava de integridade impediu o UPDATE de pedidos; a transação foi revertida e o card duplicado não pôde ser encerrado automaticamente.",
+      "erroOriginal": "Integridade do pedido PED-034401 violada: pedido sem itens"
+    },
+    {
+      "cliente": "MEXICANDO SORVETERIA LTDA",
+      "doc": "62585647000180",
+      "cnpjFormatado": "62.585.647/0001-80",
+      "cardQueSairia": {
+        "id": 24187,
+        "etapaNaVarredura": "amostra",
+        "ciclo": 1,
+        "etapaAtual": "amostra",
+        "vendedorAtual": "Wiliam Rodrigues",
+        "arquivadoDuplicataAtual": false,
+        "pedidosNaVarredura": 1,
+        "propostasNaVarredura": 0,
+        "tarefasNaVarredura": 0
+      },
+      "cardQueFicaria": {
+        "id": 24639,
+        "etapaNaVarredura": "proposta",
+        "ciclo": 2,
+        "etapaAtual": "proposta",
+        "vendedorAtual": "Wiliam Rodrigues",
+        "arquivadoDuplicataAtual": false
+      },
+      "pedidoBloqueante": {
+        "id": 1116,
+        "numero": "PED-404335",
+        "status": "confirmado",
+        "tipo": "bonificacao",
+        "valor": 0,
+        "dataCriacao": "2026-11-27T12:26:44.335+00:00",
+        "quantidadeItensAtual": 0
+      },
+      "motivoLegivel": "O merge automático tentou transferir os vínculos em transação, mas o pedido bloqueante não tem nenhum item em itens_pedido. A trava de integridade impediu o UPDATE de pedidos; a transação foi revertida e o card duplicado não pôde ser encerrado automaticamente.",
+      "erroOriginal": "Integridade do pedido PED-404335 violada: pedido sem itens"
+    },
+    {
+      "cliente": "SPESSE RODRIGUES SORVETERIA LTDA",
+      "doc": "08508591000467",
+      "cnpjFormatado": "08.508.591/0004-67",
+      "cardQueSairia": {
+        "id": 24582,
+        "etapaNaVarredura": "amostra",
+        "ciclo": 1,
+        "etapaAtual": "amostra",
+        "vendedorAtual": "Wiliam Rodrigues",
+        "arquivadoDuplicataAtual": false,
+        "pedidosNaVarredura": 1,
+        "propostasNaVarredura": 0,
+        "tarefasNaVarredura": 0
+      },
+      "cardQueFicaria": {
+        "id": 24634,
+        "etapaNaVarredura": "proposta",
+        "ciclo": 2,
+        "etapaAtual": "proposta",
+        "vendedorAtual": "Wiliam Rodrigues",
+        "arquivadoDuplicataAtual": false
+      },
+      "pedidoBloqueante": {
+        "id": 1110,
+        "numero": "PED-795565",
+        "status": "confirmado",
+        "tipo": "bonificacao",
+        "valor": 0,
+        "dataCriacao": "2026-11-27T11:43:15.565+00:00",
+        "quantidadeItensAtual": 0
+      },
+      "motivoLegivel": "O merge automático tentou transferir os vínculos em transação, mas o pedido bloqueante não tem nenhum item em itens_pedido. A trava de integridade impediu o UPDATE de pedidos; a transação foi revertida e o card duplicado não pôde ser encerrado automaticamente.",
+      "erroOriginal": "Integridade do pedido PED-795565 violada: pedido sem itens"
+    },
+    {
+      "cliente": "ACAI DA SERRA INDUSTRIA E COMERCIO DE SORVETE LTDA",
+      "doc": "23479390000120",
+      "cnpjFormatado": "23.479.390/0001-20",
+      "cardQueSairia": {
+        "id": 24619,
+        "etapaNaVarredura": "amostra",
+        "ciclo": 1,
+        "etapaAtual": "amostra",
+        "vendedorAtual": "Wiliam Rodrigues",
+        "arquivadoDuplicataAtual": false,
+        "pedidosNaVarredura": 1,
+        "propostasNaVarredura": 0,
+        "tarefasNaVarredura": 0
+      },
+      "cardQueFicaria": {
+        "id": 24637,
+        "etapaNaVarredura": "proposta",
+        "ciclo": 2,
+        "etapaAtual": "proposta",
+        "vendedorAtual": "Wiliam Rodrigues",
+        "arquivadoDuplicataAtual": false
+      },
+      "pedidoBloqueante": {
+        "id": 1114,
+        "numero": "PED-564173",
+        "status": "confirmado",
+        "tipo": "bonificacao",
+        "valor": 0,
+        "dataCriacao": "2026-11-27T11:56:04.173+00:00",
+        "quantidadeItensAtual": 0
+      },
+      "motivoLegivel": "O merge automático tentou transferir os vínculos em transação, mas o pedido bloqueante não tem nenhum item em itens_pedido. A trava de integridade impediu o UPDATE de pedidos; a transação foi revertida e o card duplicado não pôde ser encerrado automaticamente.",
+      "erroOriginal": "Integridade do pedido PED-564173 violada: pedido sem itens"
+    },
+    {
+      "cliente": "PICOLES KISABOR INDUSTRIA E COMERCIO LTDA",
+      "doc": "46723907000180",
+      "cnpjFormatado": "46.723.907/0001-80",
+      "cardQueSairia": {
+        "id": 24618,
+        "etapaNaVarredura": "amostra",
+        "ciclo": 1,
+        "etapaAtual": "amostra",
+        "vendedorAtual": "Wiliam Rodrigues",
+        "arquivadoDuplicataAtual": false,
+        "pedidosNaVarredura": 1,
+        "propostasNaVarredura": 0,
+        "tarefasNaVarredura": 1
+      },
+      "cardQueFicaria": {
+        "id": 24636,
+        "etapaNaVarredura": "proposta",
+        "ciclo": 2,
+        "etapaAtual": "proposta",
+        "vendedorAtual": "Wiliam Rodrigues",
+        "arquivadoDuplicataAtual": false
+      },
+      "pedidoBloqueante": {
+        "id": 1113,
+        "numero": "PED-483521",
+        "status": "confirmado",
+        "tipo": "bonificacao",
+        "valor": 0,
+        "dataCriacao": "2026-11-27T11:54:43.521+00:00",
+        "quantidadeItensAtual": 0
+      },
+      "motivoLegivel": "O merge automático tentou transferir os vínculos em transação, mas o pedido bloqueante não tem nenhum item em itens_pedido. A trava de integridade impediu o UPDATE de pedidos; a transação foi revertida e o card duplicado não pôde ser encerrado automaticamente.",
+      "erroOriginal": "Integridade do pedido PED-483521 violada: pedido sem itens"
+    },
+    {
+      "cliente": "J A O PORTO LTDA",
+      "doc": "28882801000147",
+      "cnpjFormatado": "28.882.801/0001-47",
+      "cardQueSairia": {
+        "id": 24617,
+        "etapaNaVarredura": "amostra",
+        "ciclo": 1,
+        "etapaAtual": "amostra",
+        "vendedorAtual": "Wiliam Rodrigues",
+        "arquivadoDuplicataAtual": false,
+        "pedidosNaVarredura": 1,
+        "propostasNaVarredura": 0,
+        "tarefasNaVarredura": 0
+      },
+      "cardQueFicaria": {
+        "id": 24635,
+        "etapaNaVarredura": "proposta",
+        "ciclo": 2,
+        "etapaAtual": "proposta",
+        "vendedorAtual": "Wiliam Rodrigues",
+        "arquivadoDuplicataAtual": false
+      },
+      "pedidoBloqueante": {
+        "id": 1111,
+        "numero": "PED-169252",
+        "status": "confirmado",
+        "tipo": "bonificacao",
+        "valor": 0,
+        "dataCriacao": "2026-11-27T11:49:29.252+00:00",
+        "quantidadeItensAtual": 0
+      },
+      "motivoLegivel": "O merge automático tentou transferir os vínculos em transação, mas o pedido bloqueante não tem nenhum item em itens_pedido. A trava de integridade impediu o UPDATE de pedidos; a transação foi revertida e o card duplicado não pôde ser encerrado automaticamente.",
+      "erroOriginal": "Integridade do pedido PED-169252 violada: pedido sem itens"
+    },
+    {
+      "cliente": "ACAI DO FORTE LTDA",
+      "doc": "07687341000126",
+      "cnpjFormatado": "07.687.341/0001-26",
+      "cardQueSairia": {
+        "id": 24612,
+        "etapaNaVarredura": "amostra",
+        "ciclo": 1,
+        "etapaAtual": "amostra",
+        "vendedorAtual": "Wiliam Rodrigues",
+        "arquivadoDuplicataAtual": false,
+        "pedidosNaVarredura": 1,
+        "propostasNaVarredura": 0,
+        "tarefasNaVarredura": 0
+      },
+      "cardQueFicaria": {
+        "id": 24631,
+        "etapaNaVarredura": "proposta",
+        "ciclo": 2,
+        "etapaAtual": "proposta",
+        "vendedorAtual": "Wiliam Rodrigues",
+        "arquivadoDuplicataAtual": false
+      },
+      "pedidoBloqueante": {
+        "id": 1107,
+        "numero": "PED-586378",
+        "status": "confirmado",
+        "tipo": "bonificacao",
+        "valor": 0,
+        "dataCriacao": "2026-11-27T11:39:46.378+00:00",
+        "quantidadeItensAtual": 0
+      },
+      "motivoLegivel": "O merge automático tentou transferir os vínculos em transação, mas o pedido bloqueante não tem nenhum item em itens_pedido. A trava de integridade impediu o UPDATE de pedidos; a transação foi revertida e o card duplicado não pôde ser encerrado automaticamente.",
+      "erroOriginal": "Integridade do pedido PED-586378 violada: pedido sem itens"
+    },
+    {
+      "cliente": "G. L. SORVETERIA LTDA",
+      "doc": "17042218000101",
+      "cnpjFormatado": "17.042.218/0001-01",
+      "cardQueSairia": {
+        "id": 24613,
+        "etapaNaVarredura": "amostra",
+        "ciclo": 1,
+        "etapaAtual": "amostra",
+        "vendedorAtual": "Wiliam Rodrigues",
+        "arquivadoDuplicataAtual": false,
+        "pedidosNaVarredura": 1,
+        "propostasNaVarredura": 0,
+        "tarefasNaVarredura": 0
+      },
+      "cardQueFicaria": {
+        "id": 24632,
+        "etapaNaVarredura": "proposta",
+        "ciclo": 2,
+        "etapaAtual": "proposta",
+        "vendedorAtual": "Wiliam Rodrigues",
+        "arquivadoDuplicataAtual": false
+      },
+      "pedidoBloqueante": {
+        "id": 1108,
+        "numero": "PED-640696",
+        "status": "confirmado",
+        "tipo": "bonificacao",
+        "valor": 0,
+        "dataCriacao": "2026-11-27T11:40:40.696+00:00",
+        "quantidadeItensAtual": 0
+      },
+      "motivoLegivel": "O merge automático tentou transferir os vínculos em transação, mas o pedido bloqueante não tem nenhum item em itens_pedido. A trava de integridade impediu o UPDATE de pedidos; a transação foi revertida e o card duplicado não pôde ser encerrado automaticamente.",
+      "erroOriginal": "Integridade do pedido PED-640696 violada: pedido sem itens"
+    },
+    {
+      "cliente": "ICE RIO SORVETES LTDA",
+      "doc": "23464400000153",
+      "cnpjFormatado": "23.464.400/0001-53",
+      "cardQueSairia": {
+        "id": 24614,
+        "etapaNaVarredura": "amostra",
+        "ciclo": 1,
+        "etapaAtual": "amostra",
+        "vendedorAtual": "Wiliam Rodrigues",
+        "arquivadoDuplicataAtual": false,
+        "pedidosNaVarredura": 1,
+        "propostasNaVarredura": 0,
+        "tarefasNaVarredura": 0
+      },
+      "cardQueFicaria": {
+        "id": 24633,
+        "etapaNaVarredura": "proposta",
+        "ciclo": 2,
+        "etapaAtual": "proposta",
+        "vendedorAtual": "Wiliam Rodrigues",
+        "arquivadoDuplicataAtual": false
+      },
+      "pedidoBloqueante": {
+        "id": 1109,
+        "numero": "PED-740916",
+        "status": "confirmado",
+        "tipo": "bonificacao",
+        "valor": 0,
+        "dataCriacao": "2026-11-27T11:42:20.916+00:00",
+        "quantidadeItensAtual": 0
+      },
+      "motivoLegivel": "O merge automático tentou transferir os vínculos em transação, mas o pedido bloqueante não tem nenhum item em itens_pedido. A trava de integridade impediu o UPDATE de pedidos; a transação foi revertida e o card duplicado não pôde ser encerrado automaticamente.",
+      "erroOriginal": "Integridade do pedido PED-740916 violada: pedido sem itens"
+    }
+  ]
+}

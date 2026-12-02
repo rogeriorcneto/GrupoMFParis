@@ -1,0 +1,23 @@
+{
+  "backupFile": "C:\\Users\\Rogério\\gm paris\\backups\\correcao-liga-pre-2026-12-02T14-39-53-620Z.json",
+  "migrated": {
+    "pedidos": 0,
+    "interacoes": 0,
+    "tarefas": 0,
+    "propostas": 0,
+    "propostas_versoes": 0,
+    "historico_etapas": 2,
+    "notificacoes": 0,
+    "documentos": 0,
+    "fretes": 0,
+    "gravacoes_chamada": 0,
+    "lancamentos_financeiros": 0,
+    "log_vendedor_cliente": 0,
+    "missao_clientes": 0,
+    "missao_visitas": 0,
+    "jobs_automacao": 0,
+    "automacao_eventos": 1,
+    "whatsapp_messages": 0
+  },
+  "closed": true
+}

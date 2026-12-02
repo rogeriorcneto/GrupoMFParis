@@ -1,0 +1,156 @@
+{
+  "backupFile": "C:\\Users\\Rogério\\gm paris\\backups\\correcao-g1-pre-2026-12-02T14-36-57-697Z.json",
+  "total": 13,
+  "ok": 13,
+  "skipped": [],
+  "errors": [],
+  "created": [
+    {
+      "cliente": "CARAMUJO DISTRIBUIDORA DE EMBALAGENS LTDA",
+      "amostra": 24271,
+      "proposta": "25049"
+    },
+    {
+      "cliente": "ICELEX SORVETES E PICOLES LTDA",
+      "amostra": 24371,
+      "proposta": "25050"
+    },
+    {
+      "cliente": "J M SORVETERIA LTDA",
+      "amostra": 24281,
+      "proposta": "25051"
+    },
+    {
+      "cliente": "L. A. DE A. SOUZA - COMERCIO DE ACAI",
+      "amostra": 24565,
+      "proposta": "25052"
+    },
+    {
+      "cliente": "LEITETEM SORVETERIA LTDA",
+      "amostra": 24279,
+      "proposta": "25053"
+    },
+    {
+      "cliente": "MAIS SABOR DE ACAI SORVETERIA LTDA",
+      "amostra": 24275,
+      "proposta": "25054"
+    },
+    {
+      "cliente": "MAX COMERCIO E DISTRIBUIDORA DE ACAI LTDA",
+      "amostra": 23963,
+      "proposta": "25055"
+    },
+    {
+      "cliente": "PALETUBA INDUSTRIA E COMERCIO DE SORVETES LTDA",
+      "amostra": 23781,
+      "proposta": "25056"
+    },
+    {
+      "cliente": "REINALDO PEREIRA DA SILVA",
+      "amostra": 24283,
+      "proposta": "25057"
+    },
+    {
+      "cliente": "SORVETERIA ASPUMEL LTDA",
+      "amostra": 24368,
+      "proposta": "25058"
+    },
+    {
+      "cliente": "SORVETERIA MOURA LTDA",
+      "amostra": 24578,
+      "proposta": "25059"
+    },
+    {
+      "cliente": "SORVETERIA Q DELICIA GELADA LTDA",
+      "amostra": 24273,
+      "proposta": "25060"
+    },
+    {
+      "cliente": "WINICIUS COMERCIO DE ALIMENTOS LTDA",
+      "amostra": 24277,
+      "proposta": "25061"
+    }
+  ],
+  "normalized": [
+    {
+      "oldSampleId": 24270,
+      "motivoNormalizado": true
+    },
+    {
+      "oldSampleId": 24370,
+      "motivoNormalizado": true
+    },
+    {
+      "oldSampleId": 24280,
+      "motivoNormalizado": true
+    },
+    {
+      "oldSampleId": 24532,
+      "motivoNormalizado": true
+    },
+    {
+      "oldSampleId": 24278,
+      "motivoNormalizado": true
+    },
+    {
+      "oldSampleId": 24274,
+      "motivoNormalizado": true
+    },
+    {
+      "oldSampleId": 23957,
+      "motivoNormalizado": true
+    },
+    {
+      "oldSampleId": 23779,
+      "motivoNormalizado": true
+    },
+    {
+      "oldSampleId": 24282,
+      "motivoNormalizado": true
+    },
+    {
+      "oldSampleId": 24367,
+      "motivoNormalizado": true
+    },
+    {
+      "oldSampleId": 24577,
+      "motivoNormalizado": true
+    },
+    {
+      "oldSampleId": 24272,
+      "motivoNormalizado": true
+    },
+    {
+      "oldSampleId": 24276,
+      "motivoNormalizado": true
+    },
+    {
+      "oldSampleId": 24239,
+      "motivoNormalizado": true
+    },
+    {
+      "oldSampleId": 24226,
+      "motivoNormalizado": true
+    },
+    {
+      "oldSampleId": 24228,
+      "motivoNormalizado": true
+    },
+    {
+      "oldSampleId": 24232,
+      "motivoNormalizado": true
+    },
+    {
+      "oldSampleId": 24230,
+      "motivoNormalizado": true
+    },
+    {
+      "oldSampleId": 24237,
+      "motivoNormalizado": true
+    },
+    {
+      "oldSampleId": 24241,
+      "motivoNormalizado": true
+    }
+  ]
+}

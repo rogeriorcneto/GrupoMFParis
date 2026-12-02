@@ -1,0 +1,98 @@
+{
+  "geradoEm": "2026-12-01T15:10:44.327Z",
+  "fontes": [
+    "backups/backup-item3-pedidos-falha-omie-2026-12-01T01-45-32.json",
+    "backups/item3-lista-cancelados-2026-12-01T01-45-32.json",
+    "frontend/src/components/views/AprovacaoView.tsx:194-195",
+    "backend/scripts/_item3-backup-e-cancelar.cjs:19",
+    "backend/scripts/_verifica_falhas114.cjs:5-6",
+    "backend/scripts/_fix119.cjs",
+    "backups/backup-fix119-pre-2026-12-01T14-26-28.json"
+  ],
+  "criterioSeloOriginal": "status='confirmado' AND omie_codigo IS NULL AND omie_erro IS NOT NULL",
+  "criterioUsadoNoCancelamento": "omie_erro IS NOT NULL AND status NOT IN ('cancelado','recusado')",
+  "totais": {
+    "canceladosPeloItem3": 119,
+    "dentroDoSeloOriginal": 114,
+    "aMaisPorJaTerOmieCodigo": 5,
+    "outrosForaDoSelo": 0
+  },
+  "conclusao": "Foram exatamente 5 a mais, e são exatamente os 5 pedidos que já possuíam omie_codigo/omie_numero. Não há outra categoria de diferença: 114 sem código Omie + 5 com código Omie = 119.",
+  "cincoAMais": [
+    {
+      "pedidoId": "910",
+      "numero": "PED-079667",
+      "cliente": "SUMMERLAND INDUSTRIA E COMERCIO LTDA",
+      "vendedor": "Eridiane Couto",
+      "tipo": "venda",
+      "valor": 2117.75,
+      "kg": 125,
+      "dataCriacao": "2026-10-27T12:27:59.667Z",
+      "statusAntesDoCancelamento": "confirmado",
+      "omieCodigo": "9731794007",
+      "omieNumero": "000000000013045",
+      "erro": "Pedido 910 já foi enviado ao Omie (código: 9731794007)",
+      "porQueEntrou": "Tinha omie_erro preenchido e status confirmado, então foi capturado pelo WHERE amplo do item 3; mas já tinha omie_codigo/omie_numero, por isso não entrava no selo de falhas."
+    },
+    {
+      "pedidoId": "172",
+      "numero": "PED-508412",
+      "cliente": "PARAISO DOS SORVETES INDUSTRIA E COMERCIO DE ALIMENTOS LTDA",
+      "vendedor": "Wiliam Rodrigues",
+      "tipo": "bonificacao",
+      "valor": 0.4,
+      "kg": 4,
+      "dataCriacao": "2026-07-16T14:35:08.412Z",
+      "statusAntesDoCancelamento": "confirmado",
+      "omieCodigo": "9682863403",
+      "omieNumero": "000000000012005",
+      "erro": "Pedido 172 já foi enviado ao Omie (código: 9682863403)",
+      "porQueEntrou": "Tinha omie_erro preenchido e status confirmado, então foi capturado pelo WHERE amplo do item 3; mas já tinha omie_codigo/omie_numero, por isso não entrava no selo de falhas."
+    },
+    {
+      "pedidoId": "171",
+      "numero": "PED-718132",
+      "cliente": "JOANA ELODIA DE MAGALHAES",
+      "vendedor": "Wiliam Rodrigues",
+      "tipo": "bonificacao",
+      "valor": 0.5,
+      "kg": 5,
+      "dataCriacao": "2026-07-15T19:45:18.132Z",
+      "statusAntesDoCancelamento": "confirmado",
+      "omieCodigo": "9682429697",
+      "omieNumero": "000000000011996",
+      "erro": "Pedido 171 já foi enviado ao Omie (código: 9682429697)",
+      "porQueEntrou": "Tinha omie_erro preenchido e status confirmado, então foi capturado pelo WHERE amplo do item 3; mas já tinha omie_codigo/omie_numero, por isso não entrava no selo de falhas."
+    },
+    {
+      "pedidoId": "990",
+      "numero": "PED-830249",
+      "cliente": "BASTO MESQUITA DISTRIBUICAO E LOGISTICA LTDA",
+      "vendedor": "Bernardo Nery",
+      "tipo": "venda",
+      "valor": 154280,
+      "kg": 7000,
+      "dataCriacao": "2026-11-05T20:17:10.249Z",
+      "statusAntesDoCancelamento": "confirmado",
+      "omieCodigo": "9735181879",
+      "omieNumero": "000000000013170",
+      "erro": "Pedido 990 já foi enviado ao Omie (código: 9735181879)",
+      "porQueEntrou": "Tinha omie_erro preenchido e status confirmado, então foi capturado pelo WHERE amplo do item 3; mas já tinha omie_codigo/omie_numero, por isso não entrava no selo de falhas."
+    },
+    {
+      "pedidoId": "176",
+      "numero": "PED-899463",
+      "cliente": "J D A ROCHA SERENA SORVETES",
+      "vendedor": "Wiliam Rodrigues",
+      "tipo": "venda",
+      "valor": 5012.5,
+      "kg": 250,
+      "dataCriacao": "2026-07-16T18:51:39.463Z",
+      "statusAntesDoCancelamento": "confirmado",
+      "omieCodigo": "9682863379",
+      "omieNumero": "000000000012004",
+      "erro": "Pedido 176 já foi enviado ao Omie (código: 9682863379)",
+      "porQueEntrou": "Tinha omie_erro preenchido e status confirmado, então foi capturado pelo WHERE amplo do item 3; mas já tinha omie_codigo/omie_numero, por isso não entrava no selo de falhas."
+    }
+  ]
+}

@@ -1,0 +1,3265 @@
+{
+  "geradoEm": "2026-12-02T14:09:02.531Z",
+  "banco": {
+    "projeto": "jwdbcjvdqxuhadttdfmt",
+    "fonte": "backend/.env; consultas PostgreSQL somente leitura"
+  },
+  "criterios": {
+    "etapasComerciais": [
+      "lead",
+      "prospecção",
+      "proposta",
+      "negociacao"
+    ],
+    "observacaoAcento": "Não foi encontrado 'prospeccao' sem acento no banco; a varredura aceitou as duas grafias por segurança.",
+    "aberto": "etapa comercial e arquivado_duplicata IS NOT TRUE (false ou null).",
+    "encerradoOuNaoContado": "perdido, arquivado, inativo e amostra_perdida não são abertos comerciais; follow_up e amostra podem coexistir com Proposta/Negociação e foram ignorados na contagem de violação.",
+    "agrupamento": "Componentes unidos por empresa_funil_id e, adicionalmente, pela raiz do CNPJ (8 primeiros dígitos) quando o CNPJ tem 14 dígitos; CPF exato foi avaliado como fallback apenas quando não há CNPJ válido, mas não acrescentou nenhum grupo nesta execução.",
+    "porQueRaizCnpj": "Os casos conhecidos Liga e Casa têm empresa_funil_id diferentes e CNPJs completos de filiais diferentes (/0001, /0002, /0003), mas a mesma raiz legal; por isso a raiz foi usada. Os CNPJs completos e endereços ficam expostos para decisão humana.",
+    "notas": "Contagem de notas = interacoes.tipo='nota'; interações totais já incluem essas notas.",
+    "principalProvavel": "Heurística somente para priorização, não recomendação automática de merge: pedidos não cancelados 50, pedidos cancelados 5, propostas 10, tarefas 5, interações 2, histórico de etapas 1, código Omie presente 3; empates ficam indeterminados salvo desempate fraco por CNPJ matriz."
+  },
+  "valoresEtapaNoBanco": [
+    {
+      "etapa": "prospecção",
+      "total": 754
+    },
+    {
+      "etapa": "proposta",
+      "total": 579
+    },
+    {
+      "etapa": "arquivado",
+      "total": 328
+    },
+    {
+      "etapa": "follow_up",
+      "total": 314
+    },
+    {
+      "etapa": "lead",
+      "total": 311
+    },
+    {
+      "etapa": "perdido",
+      "total": 257
+    },
+    {
+      "etapa": "negociacao",
+      "total": 94
+    },
+    {
+      "etapa": "amostra_perdida",
+      "total": 63
+    },
+    {
+      "etapa": "amostra",
+      "total": 48
+    },
+    {
+      "etapa": "inativo",
+      "total": 4
+    }
+  ],
+  "contagens": {
+    "clientesLidos": 2752,
+    "clientesSemCnpj14": 224,
+    "familiasEmpresaFunil": 2285,
+    "raizesCnpjEncontradas": 1842,
+    "cpfsFallbackEncontrados": 27,
+    "componentesEmpresa": 2055,
+    "gruposComViolacao": 27,
+    "cardsAbertosComerciaisEnvolvidos": 60,
+    "porTipo": {
+      "2×Leads": 2,
+      "2×Leads + Proposta": 1,
+      "2×Proposta": 3,
+      "2×Prospecção": 11,
+      "3×Proposta": 1,
+      "3×Prospecção": 2,
+      "3×Prospecção + Proposta": 1,
+      "Lead + Proposta": 1,
+      "Lead + Prospecção": 1,
+      "Prospecção + Proposta": 4
+    },
+    "sensibilidadeAgrupamento": {
+      "somenteEmpresaFunilId": 1,
+      "somenteCnpjCompleto": 1,
+      "somenteRaizCnpj": 27
+    },
+    "casosConhecidosAindaVisiveis": {
+      "ligaComercio": true,
+      "casaDaPanificacao": true
+    }
+  },
+  "resumoPorTipo": [
+    {
+      "tipo": "2×Leads",
+      "grupos": 2
+    },
+    {
+      "tipo": "2×Leads + Proposta",
+      "grupos": 1
+    },
+    {
+      "tipo": "2×Proposta",
+      "grupos": 3
+    },
+    {
+      "tipo": "2×Prospecção",
+      "grupos": 11
+    },
+    {
+      "tipo": "3×Proposta",
+      "grupos": 1
+    },
+    {
+      "tipo": "3×Prospecção",
+      "grupos": 2
+    },
+    {
+      "tipo": "3×Prospecção + Proposta",
+      "grupos": 1
+    },
+    {
+      "tipo": "Lead + Proposta",
+      "grupos": 1
+    },
+    {
+      "tipo": "Lead + Prospecção",
+      "grupos": 1
+    },
+    {
+      "tipo": "Prospecção + Proposta",
+      "grupos": 4
+    }
+  ],
+  "grupos": [
+    {
+      "cliente": "EVANDO AVELAR DUARTE",
+      "nomeFantasia": "SORVETE KI GOSTOSO",
+      "cnpjRaiz": "42845347",
+      "cnpjsCompletos": [
+        "42.845.347/0001-85",
+        "42.845.347/0002-66"
+      ],
+      "nomesCards": [
+        "EVANDO AVELAR DUARTE"
+      ],
+      "vendedores": [
+        "Sem vendedor/Banco"
+      ],
+      "tipoViolacao": "2×Leads",
+      "statusConhecido": null,
+      "principalProvavel": {
+        "cardId": 18407,
+        "confianca": "média",
+        "motivo": "Maior histórico operacional entre os cards abertos (score 20; próximo 7). Score: pedidos não cancelados 50, pedidos cancelados 5, propostas 10, tarefas 5, interações 2, histórico de etapas 1, Omie 3."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 42845347 (filiais /0001, /0002); não presumir automaticamente mesma unidade física.",
+        "2 famílias/ciclos distintos de empresa_funil_id (18407, 18408).",
+        "2 endereços distintos entre os cards abertos; ver tabela.",
+        "Somente um card tem código Omie (9506046928)."
+      ],
+      "cards": [
+        {
+          "id": 18407,
+          "razaoSocial": "EVANDO AVELAR DUARTE",
+          "nomeFantasia": "SORVETE KI GOSTOSO",
+          "etapa": "lead",
+          "etapaAnterior": "prospecção",
+          "ciclo": 1,
+          "dataCriacao": "2026-06-21T15:24:27.599Z",
+          "dataCriacaoBrt": "21/06/2026, 12:24 BRT",
+          "vendedorId": null,
+          "vendedor": "Sem vendedor/Banco",
+          "cnpj": "42.845.347/0001-85",
+          "cnpjDigitos": "42845347000185",
+          "cnpjRaiz": "42845347",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 18407,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "RUA PROFESSOR HERCULINO FRANCA, 54, CENTRO, Sete Lagoas, MG, 35700023",
+          "enderecoResumo": "Sete Lagoas/MG",
+          "omieCodigo": "9506046928",
+          "telefone": "(31) 37711284",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 3,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 2
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 20
+        },
+        {
+          "id": 18408,
+          "razaoSocial": "EVANDO AVELAR DUARTE",
+          "nomeFantasia": "SORVETES KI - GOSTOSO - RMBH",
+          "etapa": "lead",
+          "etapaAnterior": "prospecção",
+          "ciclo": 1,
+          "dataCriacao": "2026-06-21T15:24:27.599Z",
+          "dataCriacaoBrt": "21/06/2026, 12:24 BRT",
+          "vendedorId": null,
+          "vendedor": "Sem vendedor/Banco",
+          "cnpj": "42.845.347/0002-66",
+          "cnpjDigitos": "42845347000266",
+          "cnpjRaiz": "42845347",
+          "cnpjFilial": "0002",
+          "empresaFunilId": 18408,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "AVENIDA BERNARDO CANDIDO MASCARENHAS, 105, JARDIM EUROPA, Sete Lagoas, MG, 35701047",
+          "enderecoResumo": "Sete Lagoas/MG",
+          "omieCodigo": null,
+          "telefone": "(31) 37742071",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 1,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 2
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 7
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [],
+      "contexto": {
+        "totalCardsNoComponente": 2,
+        "cardsEncerradosOuForaDoFunil": 0
+      }
+    },
+    {
+      "cliente": "SORVETACA SORVETERIA LTDA",
+      "nomeFantasia": "SORVETAÇA",
+      "cnpjRaiz": "54855725",
+      "cnpjsCompletos": [
+        "54.855.725/0001-90",
+        "54.855.725/0003-52"
+      ],
+      "nomesCards": [
+        "SORVETACA SORVETERIA LTDA - ME",
+        "SORVETACA SORVETERIA LTDA"
+      ],
+      "vendedores": [
+        "Sem vendedor/Banco"
+      ],
+      "tipoViolacao": "2×Leads",
+      "statusConhecido": null,
+      "principalProvavel": {
+        "cardId": 18555,
+        "confianca": "alta",
+        "motivo": "Maior histórico operacional entre os cards abertos (score 92; próximo 27). Score: pedidos não cancelados 50, pedidos cancelados 5, propostas 10, tarefas 5, interações 2, histórico de etapas 1, Omie 3."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 54855725 (filiais /0001, /0003); não presumir automaticamente mesma unidade física.",
+        "2 famílias/ciclos distintos de empresa_funil_id (18395, 18555).",
+        "2 endereços distintos entre os cards abertos; ver tabela."
+      ],
+      "cards": [
+        {
+          "id": 18395,
+          "razaoSocial": "SORVETACA SORVETERIA LTDA - ME",
+          "nomeFantasia": "SORVETAÇA",
+          "etapa": "lead",
+          "etapaAnterior": "prospecção",
+          "ciclo": 1,
+          "dataCriacao": "2026-06-21T15:24:27.599Z",
+          "dataCriacaoBrt": "21/06/2026, 12:24 BRT",
+          "vendedorId": null,
+          "vendedor": "Sem vendedor/Banco",
+          "cnpj": "54.855.725/0001-90",
+          "cnpjDigitos": "54855725000190",
+          "cnpjRaiz": "54855725",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 18395,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "AVENIDA CLARA NUNES, 550, RENASCENCA, Belo Horizonte, MG, 31130680",
+          "enderecoResumo": "Belo Horizonte/MG",
+          "omieCodigo": null,
+          "telefone": "(31) 34221566",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 5,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 2
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 27
+        },
+        {
+          "id": 18555,
+          "razaoSocial": "SORVETACA SORVETERIA LTDA",
+          "nomeFantasia": "SORVETACA SORVETERIA LTDA",
+          "etapa": "lead",
+          "etapaAnterior": "prospecção",
+          "ciclo": 1,
+          "dataCriacao": "2026-06-21T15:24:28.199Z",
+          "dataCriacaoBrt": "21/06/2026, 12:24 BRT",
+          "vendedorId": null,
+          "vendedor": "Sem vendedor/Banco",
+          "cnpj": "54.855.725/0003-52",
+          "cnpjDigitos": "54855725000352",
+          "cnpjRaiz": "54855725",
+          "cnpjFilial": "0003",
+          "empresaFunilId": 18555,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "RUA BELMIRO BRAGA, 729, CAICARA ADELAIDE, Belo Horizonte, MG, 30720520",
+          "enderecoResumo": "Belo Horizonte/MG",
+          "omieCodigo": null,
+          "telefone": "(31) 997882270",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 18,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 2
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 92
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [],
+      "contexto": {
+        "totalCardsNoComponente": 2,
+        "cardsEncerradosOuForaDoFunil": 0
+      }
+    },
+    {
+      "cliente": "CASA DA PANIFICACAO COMERCIO DE PRODUTOS PARA PANIFICACAO LTDA",
+      "nomeFantasia": "CASA DO PANIFICADOR",
+      "cnpjRaiz": "03838986",
+      "cnpjsCompletos": [
+        "03.838.986/0001-61",
+        "03.838.986/0003-23",
+        "03.838.986/0002-42"
+      ],
+      "nomesCards": [
+        "CASA DA PANIFICACAO COMERCIO DE PRODUTOS PARA PANIFICACAO LTDA"
+      ],
+      "vendedores": [
+        "Sem vendedor/Banco"
+      ],
+      "tipoViolacao": "2×Leads + Proposta",
+      "statusConhecido": "caso conhecido — Casa da Panificação (22266/22268); NÃO consolidar, usuário indeciso",
+      "principalProvavel": {
+        "cardId": 22266,
+        "confianca": "baixa",
+        "motivo": "Empate operacional entre 22266/22268 com score 4; desempate fraco por ser CNPJ matriz (/0001). Não é consolidação automática."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 03838986 (filiais /0001, /0002, /0003); não presumir automaticamente mesma unidade física.",
+        "3 famílias/ciclos distintos de empresa_funil_id (22266, 22268, 22267).",
+        "3 endereços distintos entre os cards abertos; ver tabela.",
+        "Somente um card tem código Omie (9713435754).",
+        "Relação com correções já mapeadas: Grupo 3 — novo ciclo criado em 01/12."
+      ],
+      "cards": [
+        {
+          "id": 22266,
+          "razaoSocial": "CASA DA PANIFICACAO COMERCIO DE PRODUTOS PARA PANIFICACAO LTDA",
+          "nomeFantasia": "CASA DO PANIFICADOR",
+          "etapa": "lead",
+          "etapaAnterior": "prospecção",
+          "ciclo": 1,
+          "dataCriacao": "2026-07-15T19:49:46.044Z",
+          "dataCriacaoBrt": "15/07/2026, 16:49 BRT",
+          "vendedorId": null,
+          "vendedor": "Sem vendedor/Banco",
+          "cnpj": "03.838.986/0001-61",
+          "cnpjDigitos": "03838986000161",
+          "cnpjRaiz": "03838986",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 22266,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "ANACLETO BUSATO, SN, SERTAO DO MARUIM, SAO JOSE, SC, 88122-022",
+          "enderecoResumo": "SAO JOSE/SC",
+          "omieCodigo": null,
+          "telefone": "(48) 99912-8312",
+          "contagem": {
+            "interacoes": 1,
+            "notas": 1,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 2
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 4
+        },
+        {
+          "id": 22268,
+          "razaoSocial": "CASA DA PANIFICACAO COMERCIO DE PRODUTOS PARA PANIFICACAO LTDA",
+          "nomeFantasia": "CASA DO PANIFICADOR",
+          "etapa": "lead",
+          "etapaAnterior": "prospecção",
+          "ciclo": 1,
+          "dataCriacao": "2026-07-15T20:02:40.056Z",
+          "dataCriacaoBrt": "15/07/2026, 17:02 BRT",
+          "vendedorId": null,
+          "vendedor": "Sem vendedor/Banco",
+          "cnpj": "03.838.986/0003-23",
+          "cnpjDigitos": "03838986000323",
+          "cnpjRaiz": "03838986",
+          "cnpjFilial": "0003",
+          "empresaFunilId": 22268,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "SC 401, 4850, SACO GRANDE, FLORIANOPOLIS, SC, 88032-005",
+          "enderecoResumo": "FLORIANOPOLIS/SC",
+          "omieCodigo": null,
+          "telefone": "(48) 99912-8312",
+          "contagem": {
+            "interacoes": 1,
+            "notas": 1,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 2
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 4
+        },
+        {
+          "id": 25044,
+          "razaoSocial": "CASA DA PANIFICACAO COMERCIO DE PRODUTOS PARA PANIFICACAO LTDA",
+          "nomeFantasia": "CASA DO PANIFICACAO",
+          "etapa": "proposta",
+          "etapaAnterior": "perdido",
+          "ciclo": 3,
+          "dataCriacao": "2026-12-01T21:06:18.610Z",
+          "dataCriacaoBrt": "01/12/2026, 18:06 BRT",
+          "vendedorId": null,
+          "vendedor": "Sem vendedor/Banco",
+          "cnpj": "03.838.986/0002-42",
+          "cnpjDigitos": "03838986000242",
+          "cnpjRaiz": "03838986",
+          "cnpjFilial": "0002",
+          "empresaFunilId": 22267,
+          "origemCicloId": 22267,
+          "arquivadoDuplicata": false,
+          "endereco": "ALEIXO ALVES DE SOUZA, 102, BARREIROS, SAO JOSE, SC, 88110-060",
+          "enderecoResumo": "SAO JOSE/SC",
+          "omieCodigo": "9713435754",
+          "telefone": "(48) 99912-8312",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 0
+          },
+          "tagsCorrecao": [
+            "Grupo 3 — novo ciclo criado em 01/12"
+          ],
+          "scoreHistorico": 3
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [],
+      "contexto": {
+        "totalCardsNoComponente": 5,
+        "cardsEncerradosOuForaDoFunil": 2
+      }
+    },
+    {
+      "cliente": "COMERCIO DE MIX E ACAI DO VALLE LTDA",
+      "nomeFantasia": "COMERCIO DE MIX E ACAI DO VALLE",
+      "cnpjRaiz": "36951535",
+      "cnpjsCompletos": [
+        "36.951.535/0003-57",
+        "36.951.535/0001-95"
+      ],
+      "nomesCards": [
+        "COMERCIO DE MIX E ACAI DO VALLE LTDA"
+      ],
+      "vendedores": [
+        "Sem vendedor/Banco",
+        "Eridiane Couto"
+      ],
+      "tipoViolacao": "2×Proposta",
+      "statusConhecido": null,
+      "principalProvavel": {
+        "cardId": 24513,
+        "confianca": "média",
+        "motivo": "Maior histórico operacional entre os cards abertos (score 12; próximo 8). Score: pedidos não cancelados 50, pedidos cancelados 5, propostas 10, tarefas 5, interações 2, histórico de etapas 1, Omie 3."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 36951535 (filiais /0001, /0003); não presumir automaticamente mesma unidade física.",
+        "2 famílias/ciclos distintos de empresa_funil_id (22271, 22881).",
+        "2 endereços distintos entre os cards abertos; ver tabela.",
+        "Códigos Omie distintos (9635226607, 9535718506), compatível com filiais/unidades diferentes.",
+        "Vendedores/titularidade diferentes: Sem vendedor/Banco, Eridiane Couto.",
+        "Também há card(s) aberto(s) fora das etapas comerciais e NÃO contado(s) como violação: 22881 em follow_up."
+      ],
+      "cards": [
+        {
+          "id": 24287,
+          "razaoSocial": "COMERCIO DE MIX E ACAI DO VALLE LTDA",
+          "nomeFantasia": "COMERCIO DE MIX E ACAI DO VALLE",
+          "etapa": "proposta",
+          "etapaAnterior": "perdido",
+          "ciclo": 2,
+          "dataCriacao": "2026-11-17T20:37:20.105Z",
+          "dataCriacaoBrt": "17/11/2026, 17:37 BRT",
+          "vendedorId": null,
+          "vendedor": "Sem vendedor/Banco",
+          "cnpj": "36.951.535/0003-57",
+          "cnpjDigitos": "36951535000357",
+          "cnpjRaiz": "36951535",
+          "cnpjFilial": "0003",
+          "empresaFunilId": 22271,
+          "origemCicloId": 22271,
+          "arquivadoDuplicata": false,
+          "endereco": "RUA DURVAL BARBOSA DA CUNHA, 0, PIRANGA, Juazeiro, BA, 48900094",
+          "enderecoResumo": "Juazeiro/BA",
+          "omieCodigo": "9635226607",
+          "telefone": "(87) 988089113",
+          "contagem": {
+            "interacoes": 2,
+            "notas": 2,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 8
+        },
+        {
+          "id": 24513,
+          "razaoSocial": "COMERCIO DE MIX E ACAI DO VALLE LTDA",
+          "nomeFantasia": "VALLE ACAITERIA",
+          "etapa": "proposta",
+          "etapaAnterior": "follow_up",
+          "ciclo": 2,
+          "dataCriacao": "2026-11-20T06:35:41.922Z",
+          "dataCriacaoBrt": "20/11/2026, 03:35 BRT",
+          "vendedorId": 2,
+          "vendedor": "Eridiane Couto",
+          "cnpj": "36.951.535/0001-95",
+          "cnpjDigitos": "36951535000195",
+          "cnpjRaiz": "36951535",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 22881,
+          "origemCicloId": 22881,
+          "arquivadoDuplicata": false,
+          "endereco": "GIUSEPPE MUCCINI, 410 A, PIRANGA, JUAZEIRO, BA, 48900-150",
+          "enderecoResumo": "JUAZEIRO/BA",
+          "omieCodigo": "9535718506",
+          "telefone": "(87) 999889000",
+          "contagem": {
+            "interacoes": 2,
+            "notas": 2,
+            "tarefas": 1,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 0
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 12
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [
+        {
+          "id": 22881,
+          "razaoSocial": "COMERCIO DE MIX E ACAI DO VALLE LTDA",
+          "nomeFantasia": "VALLE ACAITERIA",
+          "etapa": "follow_up",
+          "etapaAnterior": "negociacao",
+          "ciclo": 1,
+          "dataCriacao": "2026-08-17T14:23:37.927Z",
+          "dataCriacaoBrt": "17/08/2026, 11:23 BRT",
+          "vendedorId": 2,
+          "vendedor": "Eridiane Couto",
+          "cnpj": "36.951.535/0001-95",
+          "cnpjDigitos": "36951535000195",
+          "cnpjRaiz": "36951535",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 22881,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "GIUSEPPE MUCCINI, 410 A, PIRANGA, JUAZEIRO, BA, 48900-150",
+          "enderecoResumo": "JUAZEIRO/BA",
+          "omieCodigo": "9535718506",
+          "telefone": "(87) 9988-9000",
+          "contagem": {
+            "interacoes": 6,
+            "notas": 6,
+            "tarefas": 4,
+            "pedidos": 2,
+            "pedidosNaoCancelados": 2,
+            "propostas": 2,
+            "historicoEtapas": 8
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 163
+        }
+      ],
+      "contexto": {
+        "totalCardsNoComponente": 4,
+        "cardsEncerradosOuForaDoFunil": 1
+      }
+    },
+    {
+      "cliente": "INDUSTRIA DE SORVETES E PICOLES AMOR NO PALITO LTDA",
+      "nomeFantasia": "AMOR NO PALITO",
+      "cnpjRaiz": "28207146",
+      "cnpjsCompletos": [
+        "28.207.146/0001-21",
+        "28.207.146/0001-21"
+      ],
+      "nomesCards": [
+        "INDUSTRIA DE SORVETES E PICOLES AMOR NO PALITO LTDA"
+      ],
+      "vendedores": [
+        "Izidório dos Santos"
+      ],
+      "tipoViolacao": "2×Proposta",
+      "statusConhecido": null,
+      "principalProvavel": {
+        "cardId": null,
+        "confianca": "indeterminada",
+        "motivo": "Empate de histórico/score (3) entre 25018/25020; não há evidência suficiente para apontar principal."
+      },
+      "observacoes": [
+        "Mesmo CNPJ completo nos cards abertos — duplicidade forte.",
+        "Mesma família empresa_funil_id 23282.",
+        "Endereço operacional igual/normalizado entre os cards abertos.",
+        "Mesmo código Omie 9492677402 em mais de um card — indício forte de mesma unidade.",
+        "Também há card(s) aberto(s) fora das etapas comerciais e NÃO contado(s) como violação: 23282 em follow_up."
+      ],
+      "cards": [
+        {
+          "id": 25018,
+          "razaoSocial": "INDUSTRIA DE SORVETES E PICOLES AMOR NO PALITO LTDA",
+          "nomeFantasia": "AMOR NO PALITO",
+          "etapa": "proposta",
+          "etapaAnterior": "negociacao",
+          "ciclo": 2,
+          "dataCriacao": "2026-12-01T17:37:40.656Z",
+          "dataCriacaoBrt": "01/12/2026, 14:37 BRT",
+          "vendedorId": 25,
+          "vendedor": "Izidório dos Santos",
+          "cnpj": "28.207.146/0001-21",
+          "cnpjDigitos": "28207146000121",
+          "cnpjRaiz": "28207146",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 23282,
+          "origemCicloId": 23282,
+          "arquivadoDuplicata": false,
+          "endereco": "VANESSA CARDOSO DE LIRA, 421, IPANEMA, GUANAMBI, BA, 46430-000",
+          "enderecoResumo": "GUANAMBI/BA",
+          "omieCodigo": "9492677402",
+          "telefone": "(77) 99930-4505",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 0
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 3
+        },
+        {
+          "id": 25020,
+          "razaoSocial": "INDUSTRIA DE SORVETES E PICOLES AMOR NO PALITO LTDA",
+          "nomeFantasia": "AMOR NO PALITO",
+          "etapa": "proposta",
+          "etapaAnterior": "negociacao",
+          "ciclo": 3,
+          "dataCriacao": "2026-12-01T17:38:24.319Z",
+          "dataCriacaoBrt": "01/12/2026, 14:38 BRT",
+          "vendedorId": 25,
+          "vendedor": "Izidório dos Santos",
+          "cnpj": "28.207.146/0001-21",
+          "cnpjDigitos": "28207146000121",
+          "cnpjRaiz": "28207146",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 23282,
+          "origemCicloId": 23282,
+          "arquivadoDuplicata": false,
+          "endereco": "VANESSA CARDOSO DE LIRA, 421, IPANEMA, GUANAMBI, BA, 46430-000",
+          "enderecoResumo": "GUANAMBI/BA",
+          "omieCodigo": "9492677402",
+          "telefone": "(77) 99930-4505",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 0
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 3
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [
+        {
+          "id": 23282,
+          "razaoSocial": "INDUSTRIA DE SORVETES E PICOLES AMOR NO PALITO LTDA",
+          "nomeFantasia": "AMOR NO PALITO",
+          "etapa": "follow_up",
+          "etapaAnterior": "negociacao",
+          "ciclo": 1,
+          "dataCriacao": "2026-09-02T21:10:30.404Z",
+          "dataCriacaoBrt": "02/09/2026, 18:10 BRT",
+          "vendedorId": 25,
+          "vendedor": "Izidório dos Santos",
+          "cnpj": "28.207.146/0001-21",
+          "cnpjDigitos": "28207146000121",
+          "cnpjRaiz": "28207146",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 23282,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "VANESSA CARDOSO DE LIRA, 421, IPANEMA, GUANAMBI, BA, 46430-000",
+          "enderecoResumo": "GUANAMBI/BA",
+          "omieCodigo": "9492677402",
+          "telefone": "(77) 99930-4505",
+          "contagem": {
+            "interacoes": 3,
+            "notas": 3,
+            "tarefas": 2,
+            "pedidos": 5,
+            "pedidosNaoCancelados": 3,
+            "propostas": 7,
+            "historicoEtapas": 26
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 275
+        }
+      ],
+      "contexto": {
+        "totalCardsNoComponente": 3,
+        "cardsEncerradosOuForaDoFunil": 0
+      }
+    },
+    {
+      "cliente": "LIGA COMERCIO DE PRODUTOS PARA SORVETES LTDA",
+      "nomeFantasia": "LIGA PRODUTOS PARA SORVETES E CONFEITARIA",
+      "cnpjRaiz": "28157298",
+      "cnpjsCompletos": [
+        "28.157.298/0002-48",
+        "28.157.298/0001-67"
+      ],
+      "nomesCards": [
+        "LIGA COMERCIO DE PRODUTOS PARA SORVETES LTDA"
+      ],
+      "vendedores": [
+        "Gabriel Vieira"
+      ],
+      "tipoViolacao": "2×Proposta",
+      "statusConhecido": "já em correção — Liga Comércio (24557/24341)",
+      "principalProvavel": {
+        "cardId": 24557,
+        "confianca": "média",
+        "motivo": "Maior histórico operacional entre os cards abertos (score 15; próximo 4). Score: pedidos não cancelados 50, pedidos cancelados 5, propostas 10, tarefas 5, interações 2, histórico de etapas 1, Omie 3."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 28157298 (filiais /0001, /0002); não presumir automaticamente mesma unidade física.",
+        "2 famílias/ciclos distintos de empresa_funil_id (23928, 23771).",
+        "Endereço operacional igual/normalizado entre os cards abertos.",
+        "Mesmo código Omie 9730185405 em mais de um card — indício forte de mesma unidade."
+      ],
+      "cards": [
+        {
+          "id": 24341,
+          "razaoSocial": "LIGA COMERCIO DE PRODUTOS PARA SORVETES LTDA",
+          "nomeFantasia": "LIGA PRODUTOS PARA SORVETES E CONFEITARIA",
+          "etapa": "proposta",
+          "etapaAnterior": "perdido",
+          "ciclo": 3,
+          "dataCriacao": "2026-11-17T20:37:30.963Z",
+          "dataCriacaoBrt": "17/11/2026, 17:37 BRT",
+          "vendedorId": 27,
+          "vendedor": "Gabriel Vieira",
+          "cnpj": "28.157.298/0002-48",
+          "cnpjDigitos": "28157298000248",
+          "cnpjRaiz": "28157298",
+          "cnpjFilial": "0002",
+          "empresaFunilId": 23928,
+          "origemCicloId": 23928,
+          "arquivadoDuplicata": false,
+          "endereco": "Avenida Vila Matias, 26, Jardim Santa Rita, Guarulhos, SP, 07143-190",
+          "enderecoResumo": "Guarulhos/SP",
+          "omieCodigo": "9730185405",
+          "telefone": "(11) 98453-3041",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 4
+        },
+        {
+          "id": 24557,
+          "razaoSocial": "LIGA COMERCIO DE PRODUTOS PARA SORVETES LTDA",
+          "nomeFantasia": "LIGA PRODUTOS PARA SORVETES E CONFEITARIA",
+          "etapa": "proposta",
+          "etapaAnterior": "follow_up",
+          "ciclo": 2,
+          "dataCriacao": "2026-11-20T06:35:47.916Z",
+          "dataCriacaoBrt": "20/11/2026, 03:35 BRT",
+          "vendedorId": 27,
+          "vendedor": "Gabriel Vieira",
+          "cnpj": "28.157.298/0001-67",
+          "cnpjDigitos": "28157298000167",
+          "cnpjRaiz": "28157298",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 23771,
+          "origemCicloId": 23771,
+          "arquivadoDuplicata": false,
+          "endereco": "Avenida Vila Matias, 26, Jardim Santa Rita, Guarulhos, SP, 07143-190",
+          "enderecoResumo": "Guarulhos/SP",
+          "omieCodigo": "9730185405",
+          "telefone": "(11) 98453-3041",
+          "contagem": {
+            "interacoes": 1,
+            "notas": 1,
+            "tarefas": 2,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 0
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 15
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [],
+      "contexto": {
+        "totalCardsNoComponente": 5,
+        "cardsEncerradosOuForaDoFunil": 3
+      }
+    },
+    {
+      "cliente": "ACAI DA JUJU LTDA",
+      "nomeFantasia": "ACAI DA JUJU",
+      "cnpjRaiz": "37620489",
+      "cnpjsCompletos": [
+        "37.620.489/0001-04",
+        "37.620.489/0001-01"
+      ],
+      "nomesCards": [
+        "ACAI DA JUJU LTDA",
+        "ARTHUR FELIPE SANTOS DE ASSIS 06131585636"
+      ],
+      "vendedores": [
+        "Eridiane Couto"
+      ],
+      "tipoViolacao": "2×Prospecção",
+      "statusConhecido": null,
+      "principalProvavel": {
+        "cardId": 22425,
+        "confianca": "média",
+        "motivo": "Maior histórico operacional entre os cards abertos (score 11; próximo 1). Score: pedidos não cancelados 50, pedidos cancelados 5, propostas 10, tarefas 5, interações 2, histórico de etapas 1, Omie 3."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 37620489, mas sem filial diferente clara; verificar erro cadastral de dígito verificador.",
+        "Mesmo sufixo de filial /0001 aparece com dígitos verificadores diferentes; provável inconsistência/typo de CNPJ, não evidência de filiais distintas.",
+        "2 famílias/ciclos distintos de empresa_funil_id (22425, 22582).",
+        "2 endereços distintos entre os cards abertos; ver tabela.",
+        "Somente um card tem código Omie (9217970421)."
+      ],
+      "cards": [
+        {
+          "id": 22425,
+          "razaoSocial": "ACAI DA JUJU LTDA",
+          "nomeFantasia": "ACAI DA JUJU",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-07-17T14:20:03.556Z",
+          "dataCriacaoBrt": "17/07/2026, 11:20 BRT",
+          "vendedorId": 2,
+          "vendedor": "Eridiane Couto",
+          "cnpj": "37.620.489/0001-04",
+          "cnpjDigitos": "37620489000104",
+          "cnpjRaiz": "37620489",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 22425,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "RUA ESTACIO DE SA, 36, VERA CRUZ, Sarzedo, MG, 32450000",
+          "enderecoResumo": "Sarzedo/MG",
+          "omieCodigo": "9217970421",
+          "telefone": "+553198314-4382",
+          "contagem": {
+            "interacoes": 1,
+            "notas": 1,
+            "tarefas": 1,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 11
+        },
+        {
+          "id": 22582,
+          "razaoSocial": "ARTHUR FELIPE SANTOS DE ASSIS 06131585636",
+          "nomeFantasia": "Aja Comercio",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-07-17T14:20:04.228Z",
+          "dataCriacaoBrt": "17/07/2026, 11:20 BRT",
+          "vendedorId": 2,
+          "vendedor": "Eridiane Couto",
+          "cnpj": "37.620.489/0001-01",
+          "cnpjDigitos": "37620489000101",
+          "cnpjRaiz": "37620489",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 22582,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "RUA RUA MARIA LUIZA, 389, BRASILIA, Sarzedo, MG, 32450000",
+          "enderecoResumo": "Sarzedo/MG",
+          "omieCodigo": null,
+          "telefone": "+553198314382",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 1
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [],
+      "contexto": {
+        "totalCardsNoComponente": 2,
+        "cardsEncerradosOuForaDoFunil": 0
+      }
+    },
+    {
+      "cliente": "COMERCIO E INDUSTRIA EMES LTDA",
+      "nomeFantasia": "Comercio e Industria Emes Ltda",
+      "cnpjRaiz": "25710856",
+      "cnpjsCompletos": [
+        "25.710.856/0002-62",
+        "25.710.856/0001-81"
+      ],
+      "nomesCards": [
+        "COMERCIO E INDUSTRIA EMES LTDA"
+      ],
+      "vendedores": [
+        "Wiliam Rodrigues"
+      ],
+      "tipoViolacao": "2×Prospecção",
+      "statusConhecido": null,
+      "principalProvavel": {
+        "cardId": 18714,
+        "confianca": "baixa",
+        "motivo": "Maior histórico operacional entre os cards abertos (score 9; próximo 6). Score: pedidos não cancelados 50, pedidos cancelados 5, propostas 10, tarefas 5, interações 2, histórico de etapas 1, Omie 3."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 25710856 (filiais /0001, /0002); não presumir automaticamente mesma unidade física.",
+        "2 famílias/ciclos distintos de empresa_funil_id (18709, 18714).",
+        "2 endereços distintos entre os cards abertos; ver tabela.",
+        "Somente um card tem código Omie (9499251525)."
+      ],
+      "cards": [
+        {
+          "id": 18709,
+          "razaoSocial": "COMERCIO E INDUSTRIA EMES LTDA",
+          "nomeFantasia": "Comercio e Industria Emes Ltda",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-07-14T13:13:57.631Z",
+          "dataCriacaoBrt": "14/07/2026, 10:13 BRT",
+          "vendedorId": 6,
+          "vendedor": "Wiliam Rodrigues",
+          "cnpj": "25.710.856/0002-62",
+          "cnpjDigitos": "25710856000262",
+          "cnpjRaiz": "25710856",
+          "cnpjFilial": "0002",
+          "empresaFunilId": 18709,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "RUA JOSE XAVIER DE MORAES, 0, LAJINHA, Tabuleiro, MG, 36165000",
+          "enderecoResumo": "Tabuleiro/MG",
+          "omieCodigo": null,
+          "telefone": "(32) 32531336",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 1,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 6
+        },
+        {
+          "id": 18714,
+          "razaoSocial": "COMERCIO E INDUSTRIA EMES LTDA",
+          "nomeFantasia": "SOUVENIR DOCES",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-07-14T13:13:57.631Z",
+          "dataCriacaoBrt": "14/07/2026, 10:13 BRT",
+          "vendedorId": 6,
+          "vendedor": "Wiliam Rodrigues",
+          "cnpj": "25.710.856/0001-81",
+          "cnpjDigitos": "25710856000181",
+          "cnpjRaiz": "25710856",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 18714,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "RUA PREF ORLANDO ALVIM GONCALVES, 44, SAO JOSE, Tabuleiro, MG, 36165000",
+          "enderecoResumo": "Tabuleiro/MG",
+          "omieCodigo": "9499251525",
+          "telefone": "(32) 32531144",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 1,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 9
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [],
+      "contexto": {
+        "totalCardsNoComponente": 2,
+        "cardsEncerradosOuForaDoFunil": 0
+      }
+    },
+    {
+      "cliente": "DISPAN ALIMENTOS LTDA",
+      "nomeFantasia": "DISPAN ALIMENTOS (DISTRIBUIDORA)",
+      "cnpjRaiz": "06266584",
+      "cnpjsCompletos": [
+        "06.266.584/0002-09",
+        "06.266.584/0001-28"
+      ],
+      "nomesCards": [
+        "DISPAN ALIMENTOS LTDA"
+      ],
+      "vendedores": [
+        "Eridiane Couto"
+      ],
+      "tipoViolacao": "2×Prospecção",
+      "statusConhecido": null,
+      "principalProvavel": {
+        "cardId": 22292,
+        "confianca": "média",
+        "motivo": "Maior histórico operacional entre os cards abertos (score 28; próximo 6). Score: pedidos não cancelados 50, pedidos cancelados 5, propostas 10, tarefas 5, interações 2, histórico de etapas 1, Omie 3."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 06266584 (filiais /0001, /0002); não presumir automaticamente mesma unidade física.",
+        "2 famílias/ciclos distintos de empresa_funil_id (22292, 22509).",
+        "2 endereços distintos entre os cards abertos; ver tabela.",
+        "Somente um card tem código Omie (9354430586)."
+      ],
+      "cards": [
+        {
+          "id": 22292,
+          "razaoSocial": "DISPAN ALIMENTOS LTDA",
+          "nomeFantasia": "DISPAN ALIMENTOS (DISTRIBUIDORA)",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-07-17T14:20:03.078Z",
+          "dataCriacaoBrt": "17/07/2026, 11:20 BRT",
+          "vendedorId": 2,
+          "vendedor": "Eridiane Couto",
+          "cnpj": "06.266.584/0002-09",
+          "cnpjDigitos": "06266584000209",
+          "cnpjRaiz": "06266584",
+          "cnpjFilial": "0002",
+          "empresaFunilId": 22292,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "RUA DOS CRAVOS, 117, CHACARA DA AMIZADE, Álvares Machado, SP, 19160000",
+          "enderecoResumo": "Álvares Machado/SP",
+          "omieCodigo": "9354430586",
+          "telefone": "(18) 997847030",
+          "contagem": {
+            "interacoes": 2,
+            "notas": 0,
+            "tarefas": 4,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 28
+        },
+        {
+          "id": 22509,
+          "razaoSocial": "DISPAN ALIMENTOS LTDA",
+          "nomeFantasia": "Dispan Alimentos",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-07-17T14:20:03.917Z",
+          "dataCriacaoBrt": "17/07/2026, 11:20 BRT",
+          "vendedorId": 2,
+          "vendedor": "Eridiane Couto",
+          "cnpj": "06.266.584/0001-28",
+          "cnpjDigitos": "06266584000128",
+          "cnpjRaiz": "06266584",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 22509,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "Avenida Manoel Goulart, 1885, Vila Santa Helena, Presidente Prudente, SP, 19015241",
+          "enderecoResumo": "Presidente Prudente/SP",
+          "omieCodigo": null,
+          "telefone": "(18) 99732-5387",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 1,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 6
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [],
+      "contexto": {
+        "totalCardsNoComponente": 2,
+        "cardsEncerradosOuForaDoFunil": 0
+      }
+    },
+    {
+      "cliente": "E. S. DA SILVA - DISTRIBUIDOR DE EMBALAGENS E FRIOS",
+      "nomeFantasia": "Fripel 2",
+      "cnpjRaiz": "07005316",
+      "cnpjsCompletos": [
+        "07.005.316/0002-04",
+        "07.005.316/0001-15"
+      ],
+      "nomesCards": [
+        "E. S. DA SILVA - DISTRIBUIDOR DE EMBALAGENS E FRIOS"
+      ],
+      "vendedores": [
+        "Wiliam Rodrigues"
+      ],
+      "tipoViolacao": "2×Prospecção",
+      "statusConhecido": null,
+      "principalProvavel": {
+        "cardId": 22536,
+        "confianca": "alta",
+        "motivo": "Maior histórico operacional entre os cards abertos (score 74; próximo 8). Score: pedidos não cancelados 50, pedidos cancelados 5, propostas 10, tarefas 5, interações 2, histórico de etapas 1, Omie 3."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 07005316 (filiais /0001, /0002); não presumir automaticamente mesma unidade física.",
+        "2 famílias/ciclos distintos de empresa_funil_id (22366, 22536).",
+        "2 endereços distintos entre os cards abertos; ver tabela.",
+        "Códigos Omie distintos (9487729360, 9268097853), compatível com filiais/unidades diferentes."
+      ],
+      "cards": [
+        {
+          "id": 22366,
+          "razaoSocial": "E. S. DA SILVA - DISTRIBUIDOR DE EMBALAGENS E FRIOS",
+          "nomeFantasia": "Fripel 2",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-07-17T14:20:03.078Z",
+          "dataCriacaoBrt": "17/07/2026, 11:20 BRT",
+          "vendedorId": 6,
+          "vendedor": "Wiliam Rodrigues",
+          "cnpj": "07.005.316/0002-04",
+          "cnpjDigitos": "07005316000204",
+          "cnpjRaiz": "07005316",
+          "cnpjFilial": "0002",
+          "empresaFunilId": 22366,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "RUA TENENTE CORONEL CARDOSO, 524, CENTRO, Campos dos Goytacazes, RJ, 28010802",
+          "enderecoResumo": "Campos dos Goytacazes/RJ",
+          "omieCodigo": "9487729360",
+          "telefone": "(22) 992327024",
+          "contagem": {
+            "interacoes": 2,
+            "notas": 2,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 8
+        },
+        {
+          "id": 22536,
+          "razaoSocial": "E. S. DA SILVA - DISTRIBUIDOR DE EMBALAGENS E FRIOS",
+          "nomeFantasia": "FRIPEL DISTRIBUIDORA",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-07-17T14:20:03.917Z",
+          "dataCriacaoBrt": "17/07/2026, 11:20 BRT",
+          "vendedorId": 6,
+          "vendedor": "Wiliam Rodrigues",
+          "cnpj": "07.005.316/0001-15",
+          "cnpjDigitos": "07005316000115",
+          "cnpjRaiz": "07005316",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 22536,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "Avenida Carlos Alberto Chebabe, 545, Parque Guarus, Campos dos Goytacazes, RJ, 28070272",
+          "enderecoResumo": "Campos dos Goytacazes/RJ",
+          "omieCodigo": "9268097853",
+          "telefone": "+55 (22) 99232-7024",
+          "contagem": {
+            "interacoes": 8,
+            "notas": 8,
+            "tarefas": 11,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 0
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 74
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [],
+      "contexto": {
+        "totalCardsNoComponente": 2,
+        "cardsEncerradosOuForaDoFunil": 0
+      }
+    },
+    {
+      "cliente": "FABRICA DE LATICINIOS MONTE AZUL LTDA",
+      "nomeFantasia": "DOCES XAMEGO BOM",
+      "cnpjRaiz": "28811123",
+      "cnpjsCompletos": [
+        "28.811.123/0005-55",
+        "28.811.123/0001-21"
+      ],
+      "nomesCards": [
+        "FABRICA DE LATICINIOS MONTE AZUL LTDA"
+      ],
+      "vendedores": [
+        "Wiliam Rodrigues"
+      ],
+      "tipoViolacao": "2×Prospecção",
+      "statusConhecido": null,
+      "principalProvavel": {
+        "cardId": 18728,
+        "confianca": "baixa",
+        "motivo": "Empate operacional entre 18685/18728 com score 6; desempate fraco por ser CNPJ matriz (/0001). Não é consolidação automática."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 28811123 (filiais /0001, /0005); não presumir automaticamente mesma unidade física.",
+        "2 famílias/ciclos distintos de empresa_funil_id (18685, 18728).",
+        "2 endereços distintos entre os cards abertos; ver tabela."
+      ],
+      "cards": [
+        {
+          "id": 18685,
+          "razaoSocial": "FABRICA DE LATICINIOS MONTE AZUL LTDA",
+          "nomeFantasia": "DOCES XAMEGO BOM",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-07-14T13:13:57.312Z",
+          "dataCriacaoBrt": "14/07/2026, 10:13 BRT",
+          "vendedorId": 6,
+          "vendedor": "Wiliam Rodrigues",
+          "cnpj": "28.811.123/0005-55",
+          "cnpjDigitos": "28811123000555",
+          "cnpjRaiz": "28811123",
+          "cnpjFilial": "0005",
+          "empresaFunilId": 18685,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "RUA JOSE CORDEIRO, 97, BAIRRO SAO SEBASTIAO, Bom Jesus do Norte, ES, 29460000",
+          "enderecoResumo": "Bom Jesus do Norte/ES",
+          "omieCodigo": null,
+          "telefone": "(22) 38311182",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 1,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 6
+        },
+        {
+          "id": 18728,
+          "razaoSocial": "FABRICA DE LATICINIOS MONTE AZUL LTDA",
+          "nomeFantasia": "FABRICA DE LATICINIOS MONTE AZUL LTDA",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-07-14T13:13:57.631Z",
+          "dataCriacaoBrt": "14/07/2026, 10:13 BRT",
+          "vendedorId": 6,
+          "vendedor": "Wiliam Rodrigues",
+          "cnpj": "28.811.123/0001-21",
+          "cnpjDigitos": "28811123000121",
+          "cnpjRaiz": "28811123",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 18728,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "Rodovia Rj 230 Km 40, Usina Santa Isabel, Bom Jesus do Itabapoana, RJ, 28360000",
+          "enderecoResumo": "Bom Jesus do Itabapoana/RJ",
+          "omieCodigo": null,
+          "telefone": "(22) 38339750",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 1,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 6
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [],
+      "contexto": {
+        "totalCardsNoComponente": 2,
+        "cardsEncerradosOuForaDoFunil": 0
+      }
+    },
+    {
+      "cliente": "FRUTAL SORVETES EIRELI",
+      "nomeFantasia": "FRUTAL SORVETES EIRELI",
+      "cnpjRaiz": "25405605",
+      "cnpjsCompletos": [
+        "25.405.605/0002-74",
+        "25.405.605/0001-93"
+      ],
+      "nomesCards": [
+        "FRUTAL SORVETES EIRELI",
+        "FRUTAL SORVETES LTDA"
+      ],
+      "vendedores": [
+        "Wiliam Rodrigues",
+        "Eridiane Couto"
+      ],
+      "tipoViolacao": "2×Prospecção",
+      "statusConhecido": null,
+      "principalProvavel": {
+        "cardId": 18726,
+        "confianca": "média",
+        "motivo": "Maior histórico operacional entre os cards abertos (score 12; próximo 1). Score: pedidos não cancelados 50, pedidos cancelados 5, propostas 10, tarefas 5, interações 2, histórico de etapas 1, Omie 3."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 25405605 (filiais /0001, /0002); não presumir automaticamente mesma unidade física.",
+        "2 famílias/ciclos distintos de empresa_funil_id (18726, 22534).",
+        "2 endereços distintos entre os cards abertos; ver tabela.",
+        "Somente um card tem código Omie (9315338269).",
+        "Vendedores/titularidade diferentes: Wiliam Rodrigues, Eridiane Couto."
+      ],
+      "cards": [
+        {
+          "id": 18726,
+          "razaoSocial": "FRUTAL SORVETES EIRELI",
+          "nomeFantasia": "FRUTAL SORVETES EIRELI",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-07-14T13:13:57.631Z",
+          "dataCriacaoBrt": "14/07/2026, 10:13 BRT",
+          "vendedorId": 6,
+          "vendedor": "Wiliam Rodrigues",
+          "cnpj": "25.405.605/0002-74",
+          "cnpjDigitos": "25405605000274",
+          "cnpjRaiz": "25405605",
+          "cnpjFilial": "0002",
+          "empresaFunilId": 18726,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "Avenida América Central, 11, Praia do Siqueira, Cabo Frio, RJ, 28911060",
+          "enderecoResumo": "Cabo Frio/RJ",
+          "omieCodigo": "9315338269",
+          "telefone": "+55 19997420873",
+          "contagem": {
+            "interacoes": 2,
+            "notas": 1,
+            "tarefas": 1,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 0
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 12
+        },
+        {
+          "id": 22534,
+          "razaoSocial": "FRUTAL SORVETES LTDA",
+          "nomeFantasia": "FRUTAL SORVETES CABO FRIO",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-07-17T14:20:03.917Z",
+          "dataCriacaoBrt": "17/07/2026, 11:20 BRT",
+          "vendedorId": 2,
+          "vendedor": "Eridiane Couto",
+          "cnpj": "25.405.605/0001-93",
+          "cnpjDigitos": "25405605000193",
+          "cnpjRaiz": "25405605",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 22534,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "Avenida América Central, 2000, Praia do Siqueira, Cabo Frio, RJ, 28911060",
+          "enderecoResumo": "Cabo Frio/RJ",
+          "omieCodigo": null,
+          "telefone": "+5522981622454",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 1
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [],
+      "contexto": {
+        "totalCardsNoComponente": 2,
+        "cardsEncerradosOuForaDoFunil": 0
+      }
+    },
+    {
+      "cliente": "JOAO BATISTA SANTOS DA SILVA ME CPF 618070106-78",
+      "nomeFantasia": "SORVETERIA DOCE SABOR",
+      "cnpjRaiz": "21638960",
+      "cnpjsCompletos": [
+        "21.638.960/0002-32",
+        "21.638.960/0001-51"
+      ],
+      "nomesCards": [
+        "SORVETERIA DOCE SABOR",
+        "JOAO BATISTA SANTOS DA SILVA ME CPF 618070106-78"
+      ],
+      "vendedores": [
+        "Izidório dos Santos"
+      ],
+      "tipoViolacao": "2×Prospecção",
+      "statusConhecido": null,
+      "principalProvavel": {
+        "cardId": 23073,
+        "confianca": "baixa",
+        "motivo": "Empate operacional entre 23071/23073 com score 1; desempate fraco por ser CNPJ matriz (/0001). Não é consolidação automática."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 21638960 (filiais /0001, /0002); não presumir automaticamente mesma unidade física.",
+        "2 famílias/ciclos distintos de empresa_funil_id (23071, 23073).",
+        "2 endereços distintos entre os cards abertos; ver tabela."
+      ],
+      "cards": [
+        {
+          "id": 23071,
+          "razaoSocial": "SORVETERIA DOCE SABOR",
+          "nomeFantasia": "SORVETERIA DOCE SABOR",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-08-18T12:24:34.927Z",
+          "dataCriacaoBrt": "18/08/2026, 09:24 BRT",
+          "vendedorId": 25,
+          "vendedor": "Izidório dos Santos",
+          "cnpj": "21.638.960/0002-32",
+          "cnpjDigitos": "21638960000232",
+          "cnpjRaiz": "21638960",
+          "cnpjFilial": "0002",
+          "empresaFunilId": 23071,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "AVENIDA GETULIO VARGAS 147, CENTRO, VARZEA DA PALMA, MG, 39260-000",
+          "enderecoResumo": "VARZEA DA PALMA/MG",
+          "omieCodigo": null,
+          "telefone": null,
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 1
+        },
+        {
+          "id": 23073,
+          "razaoSocial": "JOAO BATISTA SANTOS DA SILVA ME CPF 618070106-78",
+          "nomeFantasia": "SORVETERIA DOCE SABOR",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-08-18T12:24:34.927Z",
+          "dataCriacaoBrt": "18/08/2026, 09:24 BRT",
+          "vendedorId": 25,
+          "vendedor": "Izidório dos Santos",
+          "cnpj": "21.638.960/0001-51",
+          "cnpjDigitos": "21638960000151",
+          "cnpjRaiz": "21638960",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 23073,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "RUA DR ANTONIO G P COELHO 1572, CENTRO, VARZEA DA PALMA, MG, 39260-000",
+          "enderecoResumo": "VARZEA DA PALMA/MG",
+          "omieCodigo": null,
+          "telefone": null,
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 1
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [],
+      "contexto": {
+        "totalCardsNoComponente": 2,
+        "cardsEncerradosOuForaDoFunil": 0
+      }
+    },
+    {
+      "cliente": "MGF DISTRIBUIDORA LTDA",
+      "nomeFantasia": "TRILHAS DE GOIAS",
+      "cnpjRaiz": "36356538",
+      "cnpjsCompletos": [
+        "36.356.538/0003-42",
+        "36.356.538/0001-80"
+      ],
+      "nomesCards": [
+        "TRILHAS DE GOIAS",
+        "MGF DISTRIBUIDORA LTDA"
+      ],
+      "vendedores": [
+        "Izidório dos Santos"
+      ],
+      "tipoViolacao": "2×Prospecção",
+      "statusConhecido": null,
+      "principalProvavel": {
+        "cardId": 23216,
+        "confianca": "baixa",
+        "motivo": "Empate operacional entre 23148/23216 com score 1; desempate fraco por ser CNPJ matriz (/0001). Não é consolidação automática."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 36356538 (filiais /0001, /0003); não presumir automaticamente mesma unidade física.",
+        "2 famílias/ciclos distintos de empresa_funil_id (23148, 23216).",
+        "2 endereços distintos entre os cards abertos; ver tabela."
+      ],
+      "cards": [
+        {
+          "id": 23148,
+          "razaoSocial": "TRILHAS DE GOIAS",
+          "nomeFantasia": "TRILHAS DE GOIAS",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-08-18T12:24:34.927Z",
+          "dataCriacaoBrt": "18/08/2026, 09:24 BRT",
+          "vendedorId": 25,
+          "vendedor": "Izidório dos Santos",
+          "cnpj": "36.356.538/0003-42",
+          "cnpjDigitos": "36356538000342",
+          "cnpjRaiz": "36356538",
+          "cnpjFilial": "0003",
+          "empresaFunilId": 23148,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "RUA DO BONFIM 27, CENTRO, PIRENOPOLIS, GO, 72980-000",
+          "enderecoResumo": "PIRENOPOLIS/GO",
+          "omieCodigo": null,
+          "telefone": "(61) 98681161",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 1
+        },
+        {
+          "id": 23216,
+          "razaoSocial": "MGF DISTRIBUIDORA LTDA",
+          "nomeFantasia": "TRILHAS DE GOIAS",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-08-18T12:24:34.927Z",
+          "dataCriacaoBrt": "18/08/2026, 09:24 BRT",
+          "vendedorId": 25,
+          "vendedor": "Izidório dos Santos",
+          "cnpj": "36.356.538/0001-80",
+          "cnpjDigitos": "36356538000180",
+          "cnpjRaiz": "36356538",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 23216,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "QUADRA QUADRA 32 LOTE 18, PARQUE ESPLANADA III, VALPARAISO DE GOIAS, GO, 72876-332",
+          "enderecoResumo": "VALPARAISO DE GOIAS/GO",
+          "omieCodigo": null,
+          "telefone": "(61) 98681161",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 1
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [],
+      "contexto": {
+        "totalCardsNoComponente": 2,
+        "cardsEncerradosOuForaDoFunil": 0
+      }
+    },
+    {
+      "cliente": "NECTAR INDUSTRIA E COMERCIO DE SORVETES LTDA",
+      "nomeFantasia": "SORVETES NECTAR MAUA",
+      "cnpjRaiz": "04654942",
+      "cnpjsCompletos": [
+        "04.654.942/0002-25",
+        "04.654.942/0001-44"
+      ],
+      "nomesCards": [
+        "SORVETES NECTAR MAUA",
+        "NECTAR INDUSTRIA E COMERCIO DE SORVETES LTDA"
+      ],
+      "vendedores": [
+        "Izidório dos Santos"
+      ],
+      "tipoViolacao": "2×Prospecção",
+      "statusConhecido": null,
+      "principalProvavel": {
+        "cardId": 23209,
+        "confianca": "média",
+        "motivo": "Maior histórico operacional entre os cards abertos (score 11; próximo 1). Score: pedidos não cancelados 50, pedidos cancelados 5, propostas 10, tarefas 5, interações 2, histórico de etapas 1, Omie 3."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 04654942 (filiais /0001, /0002); não presumir automaticamente mesma unidade física.",
+        "2 famílias/ciclos distintos de empresa_funil_id (23203, 23209).",
+        "Endereço operacional igual/normalizado entre os cards abertos."
+      ],
+      "cards": [
+        {
+          "id": 23203,
+          "razaoSocial": "SORVETES NECTAR MAUA",
+          "nomeFantasia": "SORVETES NECTAR MAUA",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-08-18T12:24:34.927Z",
+          "dataCriacaoBrt": "18/08/2026, 09:24 BRT",
+          "vendedorId": 25,
+          "vendedor": "Izidório dos Santos",
+          "cnpj": "04.654.942/0002-25",
+          "cnpjDigitos": "04654942000225",
+          "cnpjRaiz": "04654942",
+          "cnpjFilial": "0002",
+          "empresaFunilId": 23203,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "AVENIDA FEDERAL 315 QUADRA03                  LOTE  07, VILA SAO JORGE, ANAPOLIS, GO, 75044-155",
+          "enderecoResumo": "ANAPOLIS/GO",
+          "omieCodigo": null,
+          "telefone": "(62) 81118333",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 1
+        },
+        {
+          "id": 23209,
+          "razaoSocial": "NECTAR INDUSTRIA E COMERCIO DE SORVETES LTDA",
+          "nomeFantasia": "SORVETES NECTAR MAUA",
+          "etapa": "prospecção",
+          "etapaAnterior": "prospecção",
+          "ciclo": 1,
+          "dataCriacao": "2026-08-18T12:24:34.927Z",
+          "dataCriacaoBrt": "18/08/2026, 09:24 BRT",
+          "vendedorId": 25,
+          "vendedor": "Izidório dos Santos",
+          "cnpj": "04.654.942/0001-44",
+          "cnpjDigitos": "04654942000144",
+          "cnpjRaiz": "04654942",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 23209,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "AVENIDA FEDERAL 315 QUADRA03                  LOTE  07, VILA SAO JORGE, ANAPOLIS, GO, 75044-155",
+          "enderecoResumo": "ANAPOLIS/GO",
+          "omieCodigo": null,
+          "telefone": "(62) 81118333",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 0,
+            "pedidos": 1,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 6
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 11
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [],
+      "contexto": {
+        "totalCardsNoComponente": 2,
+        "cardsEncerradosOuForaDoFunil": 0
+      }
+    },
+    {
+      "cliente": "SORVETERIA SABORES DO NORTES LTDA",
+      "nomeFantasia": "SABORES DO NORTE ES",
+      "cnpjRaiz": "44362133",
+      "cnpjsCompletos": [
+        "44.362.133/0001-83",
+        "44.362.133/0002-64"
+      ],
+      "nomesCards": [
+        "SORVETERIA SABORES DO NORTES LTDA"
+      ],
+      "vendedores": [
+        "Wiliam Rodrigues"
+      ],
+      "tipoViolacao": "2×Prospecção",
+      "statusConhecido": null,
+      "principalProvavel": {
+        "cardId": 18661,
+        "confianca": "média",
+        "motivo": "Maior histórico operacional entre os cards abertos (score 28; próximo 6). Score: pedidos não cancelados 50, pedidos cancelados 5, propostas 10, tarefas 5, interações 2, histórico de etapas 1, Omie 3."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 44362133 (filiais /0001, /0002); não presumir automaticamente mesma unidade física.",
+        "2 famílias/ciclos distintos de empresa_funil_id (18659, 18661).",
+        "2 endereços distintos entre os cards abertos; ver tabela."
+      ],
+      "cards": [
+        {
+          "id": 18659,
+          "razaoSocial": "SORVETERIA SABORES DO NORTES LTDA",
+          "nomeFantasia": "SABORES DO NORTE ES",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-07-14T13:13:57.312Z",
+          "dataCriacaoBrt": "14/07/2026, 10:13 BRT",
+          "vendedorId": 6,
+          "vendedor": "Wiliam Rodrigues",
+          "cnpj": "44.362.133/0001-83",
+          "cnpjDigitos": "44362133000183",
+          "cnpjRaiz": "44362133",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 18659,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "AVENIDA BEIRA MAR, 1350, PRAIA DO MORRO, Guarapari, ES, 29216010",
+          "enderecoResumo": "Guarapari/ES",
+          "omieCodigo": null,
+          "telefone": "(28) 99463616",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 1,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 6
+        },
+        {
+          "id": 18661,
+          "razaoSocial": "SORVETERIA SABORES DO NORTES LTDA",
+          "nomeFantasia": "SORVETERIA SABORES DO NORTE",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-07-14T13:13:57.312Z",
+          "dataCriacaoBrt": "14/07/2026, 10:13 BRT",
+          "vendedorId": 6,
+          "vendedor": "Wiliam Rodrigues",
+          "cnpj": "44.362.133/0002-64",
+          "cnpjDigitos": "44362133000264",
+          "cnpjRaiz": "44362133",
+          "cnpjFilial": "0002",
+          "empresaFunilId": 18661,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "AVENIDA BEIRA MAR, 2053, PRAIA DO MORRO, Guarapari, ES, 29216010",
+          "enderecoResumo": "Guarapari/ES",
+          "omieCodigo": null,
+          "telefone": "(28) 99362419",
+          "contagem": {
+            "interacoes": 1,
+            "notas": 1,
+            "tarefas": 5,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 28
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [],
+      "contexto": {
+        "totalCardsNoComponente": 2,
+        "cardsEncerradosOuForaDoFunil": 0
+      }
+    },
+    {
+      "cliente": "SORVETES SABORIZZE",
+      "nomeFantasia": "SORVETES SABORIZZE",
+      "cnpjRaiz": "07081687",
+      "cnpjsCompletos": [
+        "07.081.687/0001-86",
+        "07.081.687/0002-67"
+      ],
+      "nomesCards": [
+        "SORVETES SABORIZZE",
+        "UILMA RIBEIRO DOS SANTOS SORVETES SABORIZZE"
+      ],
+      "vendedores": [
+        "Izidório dos Santos"
+      ],
+      "tipoViolacao": "2×Prospecção",
+      "statusConhecido": null,
+      "principalProvavel": {
+        "cardId": 23156,
+        "confianca": "baixa",
+        "motivo": "Empate operacional entre 23156/23213 com score 1; desempate fraco por ser CNPJ matriz (/0001). Não é consolidação automática."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 07081687 (filiais /0001, /0002); não presumir automaticamente mesma unidade física.",
+        "2 famílias/ciclos distintos de empresa_funil_id (23156, 23213).",
+        "2 endereços distintos entre os cards abertos; ver tabela."
+      ],
+      "cards": [
+        {
+          "id": 23156,
+          "razaoSocial": "SORVETES SABORIZZE",
+          "nomeFantasia": "SORVETES SABORIZZE",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-08-18T12:24:34.927Z",
+          "dataCriacaoBrt": "18/08/2026, 09:24 BRT",
+          "vendedorId": 25,
+          "vendedor": "Izidório dos Santos",
+          "cnpj": "07.081.687/0001-86",
+          "cnpjDigitos": "07081687000186",
+          "cnpjRaiz": "07081687",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 23156,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "DISTRITO INDUSTRIAL DE LUZIANIA SN QUADRA24                        MODULOS 6/7/18 E 19, DISTRITO INDUSTRIAL DE LUZIANIA (DIAL), LUZIANIA, GO, 72832-000",
+          "enderecoResumo": "LUZIANIA/GO",
+          "omieCodigo": null,
+          "telefone": "(61) 36222026",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 1
+        },
+        {
+          "id": 23213,
+          "razaoSocial": "UILMA RIBEIRO DOS SANTOS SORVETES SABORIZZE",
+          "nomeFantasia": "SORVETES SABORIZZE",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-08-18T12:24:34.927Z",
+          "dataCriacaoBrt": "18/08/2026, 09:24 BRT",
+          "vendedorId": 25,
+          "vendedor": "Izidório dos Santos",
+          "cnpj": "07.081.687/0002-67",
+          "cnpjDigitos": "07081687000267",
+          "cnpjRaiz": "07081687",
+          "cnpjFilial": "0002",
+          "empresaFunilId": 23213,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "RUA DR JOAO TEIXEIRA S/N QUADRA50                  LOTE  09A, CENTRO, LUZIANIA, GO, 72800-440",
+          "enderecoResumo": "LUZIANIA/GO",
+          "omieCodigo": null,
+          "telefone": "(61) 36222026",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 1
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [],
+      "contexto": {
+        "totalCardsNoComponente": 2,
+        "cardsEncerradosOuForaDoFunil": 0
+      }
+    },
+    {
+      "cliente": "OESA COMERCIO E REPRESENTACOES S/A",
+      "nomeFantasia": "DELLYS CEASA",
+      "cnpjRaiz": "81611931",
+      "cnpjsCompletos": [
+        "81.611.931/0040-34",
+        "81.611.931/0029-29",
+        "81.611.931/0009-85"
+      ],
+      "nomesCards": [
+        "OESA COMERCIO E REPRESENTACOES S/A",
+        "OESA COMERCIO E REPRESENTACOES S/A - CD"
+      ],
+      "vendedores": [
+        "Flavia Batista",
+        "Sem vendedor/Banco"
+      ],
+      "tipoViolacao": "3×Proposta",
+      "statusConhecido": null,
+      "principalProvavel": {
+        "cardId": 24317,
+        "confianca": "média",
+        "motivo": "Maior histórico operacional entre os cards abertos (score 16; próximo 3). Score: pedidos não cancelados 50, pedidos cancelados 5, propostas 10, tarefas 5, interações 2, histórico de etapas 1, Omie 3."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 81611931 (filiais /0009, /0029, /0040); não presumir automaticamente mesma unidade física.",
+        "3 famílias/ciclos distintos de empresa_funil_id (23625, 23626, 18814).",
+        "3 endereços distintos entre os cards abertos; ver tabela.",
+        "Somente um card tem código Omie (9654827501).",
+        "Vendedores/titularidade diferentes: Flavia Batista, Sem vendedor/Banco.",
+        "Também há card(s) aberto(s) fora das etapas comerciais e NÃO contado(s) como violação: 23625 em follow_up.",
+        "Relação com correções já mapeadas: Grupo 3 — novo ciclo criado em 01/12."
+      ],
+      "cards": [
+        {
+          "id": 24317,
+          "razaoSocial": "OESA COMERCIO E REPRESENTACOES S/A",
+          "nomeFantasia": "DELLYS CEASA",
+          "etapa": "proposta",
+          "etapaAnterior": "perdido",
+          "ciclo": 2,
+          "dataCriacao": "2026-11-17T20:37:26.064Z",
+          "dataCriacaoBrt": "17/11/2026, 17:37 BRT",
+          "vendedorId": 7,
+          "vendedor": "Flavia Batista",
+          "cnpj": "81.611.931/0040-34",
+          "cnpjDigitos": "81611931004034",
+          "cnpjRaiz": "81611931",
+          "cnpjFilial": "0040",
+          "empresaFunilId": 23625,
+          "origemCicloId": 23625,
+          "arquivadoDuplicata": false,
+          "endereco": "ROD BR 040, SN, KENNEDY, CONTAGEM, MG, 32145-900",
+          "enderecoResumo": "CONTAGEM/MG",
+          "omieCodigo": "9654827501",
+          "telefone": "(47) 33769500",
+          "contagem": {
+            "interacoes": 1,
+            "notas": 1,
+            "tarefas": 2,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 16
+        },
+        {
+          "id": 24318,
+          "razaoSocial": "OESA COMERCIO E REPRESENTACOES S/A - CD",
+          "nomeFantasia": "DELLYS CD",
+          "etapa": "proposta",
+          "etapaAnterior": "perdido",
+          "ciclo": 2,
+          "dataCriacao": "2026-11-17T20:37:26.315Z",
+          "dataCriacaoBrt": "17/11/2026, 17:37 BRT",
+          "vendedorId": 7,
+          "vendedor": "Flavia Batista",
+          "cnpj": "81.611.931/0029-29",
+          "cnpjDigitos": "81611931002929",
+          "cnpjRaiz": "81611931",
+          "cnpjFilial": "0029",
+          "empresaFunilId": 23626,
+          "origemCicloId": 23626,
+          "arquivadoDuplicata": false,
+          "endereco": "V MANOEL JACINTO COELHO JUNIOR, 981, FAZENDA DA TAPERA, CONTAGEM, MG, 32150-245",
+          "enderecoResumo": "CONTAGEM/MG",
+          "omieCodigo": null,
+          "telefone": "(47) 33769500",
+          "contagem": {
+            "interacoes": 1,
+            "notas": 1,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 3
+        },
+        {
+          "id": 25017,
+          "razaoSocial": "OESA COMERCIO E REPRESENTACOES S/A",
+          "nomeFantasia": "BAIA NORTE FOOD SERVICE",
+          "etapa": "proposta",
+          "etapaAnterior": "perdido",
+          "ciclo": 2,
+          "dataCriacao": "2026-12-01T16:58:55.019Z",
+          "dataCriacaoBrt": "01/12/2026, 13:58 BRT",
+          "vendedorId": null,
+          "vendedor": "Sem vendedor/Banco",
+          "cnpj": "81.611.931/0009-85",
+          "cnpjDigitos": "81611931000985",
+          "cnpjRaiz": "81611931",
+          "cnpjFilial": "0009",
+          "empresaFunilId": 18814,
+          "origemCicloId": 18814,
+          "arquivadoDuplicata": false,
+          "endereco": "SEBASTIAO LARA, SN, VENDAVAL, BIGUACU, SC, 88164-160",
+          "enderecoResumo": "BIGUACU/SC",
+          "omieCodigo": null,
+          "telefone": null,
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 0
+          },
+          "tagsCorrecao": [
+            "Grupo 3 — novo ciclo criado em 01/12"
+          ],
+          "scoreHistorico": 0
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [
+        {
+          "id": 23625,
+          "razaoSocial": "OESA COMERCIO E REPRESENTACOES S/A",
+          "nomeFantasia": "DELLYS CEASA",
+          "etapa": "follow_up",
+          "etapaAnterior": "negociacao",
+          "ciclo": 1,
+          "dataCriacao": "2026-10-15T12:37:04.018Z",
+          "dataCriacaoBrt": "15/10/2026, 09:37 BRT",
+          "vendedorId": 7,
+          "vendedor": "Flavia Batista",
+          "cnpj": "81.611.931/0040-34",
+          "cnpjDigitos": "81611931004034",
+          "cnpjRaiz": "81611931",
+          "cnpjFilial": "0040",
+          "empresaFunilId": 23625,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "ROD BR 040, SN, KENNEDY, CONTAGEM, MG, 32145-900",
+          "enderecoResumo": "CONTAGEM/MG",
+          "omieCodigo": "9654827501",
+          "telefone": "(31) 3329-1500",
+          "contagem": {
+            "interacoes": 2,
+            "notas": 2,
+            "tarefas": 0,
+            "pedidos": 1,
+            "pedidosNaoCancelados": 1,
+            "propostas": 3,
+            "historicoEtapas": 6
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 93
+        }
+      ],
+      "contexto": {
+        "totalCardsNoComponente": 6,
+        "cardsEncerradosOuForaDoFunil": 2
+      }
+    },
+    {
+      "cliente": "SORVETERIA ROCON - INDUSTRIA E COMERCIO DE SORVETES LTDA",
+      "nomeFantasia": "SORVETERIA ROCON Vila Velha",
+      "cnpjRaiz": "32470064",
+      "cnpjsCompletos": [
+        "32.470.064/0003-04",
+        "32.470.064/0005-76",
+        "32.470.064/0004-95"
+      ],
+      "nomesCards": [
+        "SORVETERIA ROCON - INDUSTRIA E COMERCIO DE SORVETES LTDA"
+      ],
+      "vendedores": [
+        "Wiliam Rodrigues"
+      ],
+      "tipoViolacao": "3×Prospecção",
+      "statusConhecido": null,
+      "principalProvavel": {
+        "cardId": null,
+        "confianca": "indeterminada",
+        "motivo": "Empate de histórico/score (6) entre 18644/18658/18720; não há evidência suficiente para apontar principal."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 32470064 (filiais /0003, /0004, /0005); não presumir automaticamente mesma unidade física.",
+        "3 famílias/ciclos distintos de empresa_funil_id (18644, 18658, 18720).",
+        "3 endereços distintos entre os cards abertos; ver tabela."
+      ],
+      "cards": [
+        {
+          "id": 18644,
+          "razaoSocial": "SORVETERIA ROCON - INDUSTRIA E COMERCIO DE SORVETES LTDA",
+          "nomeFantasia": "SORVETERIA ROCON Vila Velha",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-07-14T13:13:57.312Z",
+          "dataCriacaoBrt": "14/07/2026, 10:13 BRT",
+          "vendedorId": 6,
+          "vendedor": "Wiliam Rodrigues",
+          "cnpj": "32.470.064/0003-04",
+          "cnpjDigitos": "32470064000304",
+          "cnpjRaiz": "32470064",
+          "cnpjFilial": "0003",
+          "empresaFunilId": 18644,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "AVENIDA SANTA LEOPOLDINA, 1701, PRAIA DE ITAPARICA, Vila Velha, ES, 29102040",
+          "enderecoResumo": "Vila Velha/ES",
+          "omieCodigo": null,
+          "telefone": "(27) 33394167",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 1,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 6
+        },
+        {
+          "id": 18658,
+          "razaoSocial": "SORVETERIA ROCON - INDUSTRIA E COMERCIO DE SORVETES LTDA",
+          "nomeFantasia": "ROCON SORVETES",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-07-14T13:13:57.312Z",
+          "dataCriacaoBrt": "14/07/2026, 10:13 BRT",
+          "vendedorId": 6,
+          "vendedor": "Wiliam Rodrigues",
+          "cnpj": "32.470.064/0005-76",
+          "cnpjDigitos": "32470064000576",
+          "cnpjRaiz": "32470064",
+          "cnpjFilial": "0005",
+          "empresaFunilId": 18658,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "AVENIDA SANTA LEOPOLDINA, 280, PRAIA DE ITAPARICA, Vila Velha, ES, 29102040",
+          "enderecoResumo": "Vila Velha/ES",
+          "omieCodigo": null,
+          "telefone": "(27) 33394207",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 1,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 6
+        },
+        {
+          "id": 18720,
+          "razaoSocial": "SORVETERIA ROCON - INDUSTRIA E COMERCIO DE SORVETES LTDA",
+          "nomeFantasia": "SORVETERIA ROCON",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-07-14T13:13:57.631Z",
+          "dataCriacaoBrt": "14/07/2026, 10:13 BRT",
+          "vendedorId": 6,
+          "vendedor": "Wiliam Rodrigues",
+          "cnpj": "32.470.064/0004-95",
+          "cnpjDigitos": "32470064000495",
+          "cnpjRaiz": "32470064",
+          "cnpjFilial": "0004",
+          "empresaFunilId": 18720,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "AVENIDA VITORIA REGIA, 1170, JARDIM COLORADO, Vila Velha, ES, 29104590",
+          "enderecoResumo": "Vila Velha/ES",
+          "omieCodigo": null,
+          "telefone": "(27) 33394207",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 1,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 6
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [],
+      "contexto": {
+        "totalCardsNoComponente": 3,
+        "cardsEncerradosOuForaDoFunil": 0
+      }
+    },
+    {
+      "cliente": "SORVETERIA VILELA",
+      "nomeFantasia": "SORVETERIA VILELA",
+      "cnpjRaiz": "02199795",
+      "cnpjsCompletos": [
+        "02.199.795/0001-34",
+        "02.199.795/0004-87",
+        "02.199.795/0008-00"
+      ],
+      "nomesCards": [
+        "SORVETERIA VILELA",
+        "EDMAR VILELA LTDA"
+      ],
+      "vendedores": [
+        "Izidório dos Santos"
+      ],
+      "tipoViolacao": "3×Prospecção",
+      "statusConhecido": null,
+      "principalProvavel": {
+        "cardId": 23137,
+        "confianca": "baixa",
+        "motivo": "Empate operacional entre 23137/23204/23227 com score 1; desempate fraco por ser CNPJ matriz (/0001). Não é consolidação automática."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 02199795 (filiais /0001, /0004, /0008); não presumir automaticamente mesma unidade física.",
+        "3 famílias/ciclos distintos de empresa_funil_id (23137, 23204, 23227).",
+        "3 endereços distintos entre os cards abertos; ver tabela."
+      ],
+      "cards": [
+        {
+          "id": 23137,
+          "razaoSocial": "SORVETERIA VILELA",
+          "nomeFantasia": "SORVETERIA VILELA",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-08-18T12:24:34.927Z",
+          "dataCriacaoBrt": "18/08/2026, 09:24 BRT",
+          "vendedorId": 25,
+          "vendedor": "Izidório dos Santos",
+          "cnpj": "02.199.795/0001-34",
+          "cnpjDigitos": "02199795000134",
+          "cnpjRaiz": "02199795",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 23137,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "AVENIDA INDUSTRIAL 221, CENTRO, CERES, GO, 76300-164",
+          "enderecoResumo": "CERES/GO",
+          "omieCodigo": null,
+          "telefone": "(62) 33232697",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 1
+        },
+        {
+          "id": 23204,
+          "razaoSocial": "SORVETERIA VILELA",
+          "nomeFantasia": "SORVETERIA VILELA",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-08-18T12:24:34.927Z",
+          "dataCriacaoBrt": "18/08/2026, 09:24 BRT",
+          "vendedorId": 25,
+          "vendedor": "Izidório dos Santos",
+          "cnpj": "02.199.795/0004-87",
+          "cnpjDigitos": "02199795000487",
+          "cnpjRaiz": "02199795",
+          "cnpjFilial": "0004",
+          "empresaFunilId": 23204,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "AVENIDA 07 SN QUADRA19                  LOTE  05                  GALPAO01, SETOR ALDEIA DO VALE, CERES, GO, 76300-000",
+          "enderecoResumo": "CERES/GO",
+          "omieCodigo": null,
+          "telefone": "(62) 33232697",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 1
+        },
+        {
+          "id": 23227,
+          "razaoSocial": "EDMAR VILELA LTDA",
+          "nomeFantasia": "SORVETES VILELA",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-08-18T12:24:34.927Z",
+          "dataCriacaoBrt": "18/08/2026, 09:24 BRT",
+          "vendedorId": 25,
+          "vendedor": "Izidório dos Santos",
+          "cnpj": "02.199.795/0008-00",
+          "cnpjDigitos": "02199795000800",
+          "cnpjRaiz": "02199795",
+          "cnpjFilial": "0008",
+          "empresaFunilId": 23227,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "AVENIDA INDUSTRIAL 227, CENTRO, CERES, GO, 76300-000",
+          "enderecoResumo": "CERES/GO",
+          "omieCodigo": null,
+          "telefone": "(62) 33232697",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 1
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [],
+      "contexto": {
+        "totalCardsNoComponente": 3,
+        "cardsEncerradosOuForaDoFunil": 0
+      }
+    },
+    {
+      "cliente": "COMERCIO E INDUSTRIA DE SORVETES ESKIMO LTDA",
+      "nomeFantasia": "COMERCIO E INDUSTRIA DE SORVETES ESKIMO LTDA",
+      "cnpjRaiz": "75503821",
+      "cnpjsCompletos": [
+        "75.503.821/0001-40",
+        "75.503.821/0004-92",
+        "75.503.821/0055-32",
+        "75.503.821/0102-93"
+      ],
+      "nomesCards": [
+        "COMERCIO E INDUSTRIA DE SORVETES ESKIMO LTDA",
+        "ESKIMO - LOJA DE FABRICA PIRAPORA/MG",
+        "ESKIMO - ATACADAO LUZIANIA/GO",
+        "ESKIMO - ATACADAO MONTES CLAROS/M"
+      ],
+      "vendedores": [
+        "Eridiane Couto",
+        "Izidório dos Santos"
+      ],
+      "tipoViolacao": "3×Prospecção + Proposta",
+      "statusConhecido": null,
+      "principalProvavel": {
+        "cardId": 22779,
+        "confianca": "baixa",
+        "motivo": "Empate operacional entre 22779/23093/23228 com score 1; desempate fraco por ser CNPJ matriz (/0001). Não é consolidação automática."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 75503821 (filiais /0001, /0004, /0055, /0102); não presumir automaticamente mesma unidade física.",
+        "4 famílias/ciclos distintos de empresa_funil_id (22779, 23093, 23228, 23080).",
+        "4 endereços distintos entre os cards abertos; ver tabela.",
+        "Vendedores/titularidade diferentes: Eridiane Couto, Izidório dos Santos."
+      ],
+      "cards": [
+        {
+          "id": 22779,
+          "razaoSocial": "COMERCIO E INDUSTRIA DE SORVETES ESKIMO LTDA",
+          "nomeFantasia": "COMERCIO E INDUSTRIA DE SORVETES ESKIMO LTDA",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-07-30T14:29:27.329Z",
+          "dataCriacaoBrt": "30/07/2026, 11:29 BRT",
+          "vendedorId": 2,
+          "vendedor": "Eridiane Couto",
+          "cnpj": "75.503.821/0001-40",
+          "cnpjDigitos": "75503821000140",
+          "cnpjRaiz": "75503821",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 22779,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "BR 101, 0, Poco Tres, Içara, SC, 88820000",
+          "enderecoResumo": "Içara/SC",
+          "omieCodigo": null,
+          "telefone": "+5548988351333",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 1
+        },
+        {
+          "id": 23093,
+          "razaoSocial": "ESKIMO - LOJA DE FABRICA PIRAPORA/MG",
+          "nomeFantasia": "ESKIMO - LOJA DE FABRICA PIRAPORA/MG",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-08-18T12:24:34.927Z",
+          "dataCriacaoBrt": "18/08/2026, 09:24 BRT",
+          "vendedorId": 25,
+          "vendedor": "Izidório dos Santos",
+          "cnpj": "75.503.821/0004-92",
+          "cnpjDigitos": "75503821000492",
+          "cnpjRaiz": "75503821",
+          "cnpjFilial": "0004",
+          "empresaFunilId": 23093,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "AVENIDA PIO XII 1141, SANTOS DUMONT, PIRAPORA, MG, 39274-156",
+          "enderecoResumo": "PIRAPORA/MG",
+          "omieCodigo": null,
+          "telefone": "(48) 34322100",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 1
+        },
+        {
+          "id": 23228,
+          "razaoSocial": "ESKIMO - ATACADAO LUZIANIA/GO",
+          "nomeFantasia": "ESKIMO - ATACADAO LUZIANIA/GO",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-08-18T12:24:34.927Z",
+          "dataCriacaoBrt": "18/08/2026, 09:24 BRT",
+          "vendedorId": 25,
+          "vendedor": "Izidório dos Santos",
+          "cnpj": "75.503.821/0055-32",
+          "cnpjDigitos": "75503821005532",
+          "cnpjRaiz": "75503821",
+          "cnpjFilial": "0055",
+          "empresaFunilId": 23228,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "AVENIDA ALFREDO NASSER SN QUADRA62                  LOTE  01 02 03 E 04, SETOR MANDU II, LUZIANIA, GO, 72814-510",
+          "enderecoResumo": "LUZIANIA/GO",
+          "omieCodigo": null,
+          "telefone": "(48) 35121000",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 1
+        },
+        {
+          "id": 24419,
+          "razaoSocial": "ESKIMO - ATACADAO MONTES CLAROS/M",
+          "nomeFantasia": "ESKIMO - ATACADAO MONTES CLAROS/M",
+          "etapa": "proposta",
+          "etapaAnterior": "perdido",
+          "ciclo": 2,
+          "dataCriacao": "2026-11-19T05:40:11.577Z",
+          "dataCriacaoBrt": "19/11/2026, 02:40 BRT",
+          "vendedorId": 25,
+          "vendedor": "Izidório dos Santos",
+          "cnpj": "75.503.821/0102-93",
+          "cnpjDigitos": "75503821010293",
+          "cnpjRaiz": "75503821",
+          "cnpjFilial": "0102",
+          "empresaFunilId": 23080,
+          "origemCicloId": 23080,
+          "arquivadoDuplicata": false,
+          "endereco": "AVENIDA DEPUTADO ESTEVES RODRIGUES 707, MELO, MONTES CLAROS, MG, 39401-851",
+          "enderecoResumo": "MONTES CLAROS/MG",
+          "omieCodigo": null,
+          "telefone": "(48) 35121000",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 0
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 0
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [],
+      "contexto": {
+        "totalCardsNoComponente": 5,
+        "cardsEncerradosOuForaDoFunil": 1
+      }
+    },
+    {
+      "cliente": "NIBERNA SORVETES LTDA",
+      "nomeFantasia": "NIBERNA SORVETES",
+      "cnpjRaiz": "27546592",
+      "cnpjsCompletos": [
+        "27.546.592/0001-06",
+        "27.546.592/0004-40"
+      ],
+      "nomesCards": [
+        "NIBERNA SORVETES LTDA"
+      ],
+      "vendedores": [
+        "Sem vendedor/Banco"
+      ],
+      "tipoViolacao": "Lead + Proposta",
+      "statusConhecido": null,
+      "principalProvavel": {
+        "cardId": 18491,
+        "confianca": "alta",
+        "motivo": "Maior histórico operacional entre os cards abertos (score 100; próximo 0). Score: pedidos não cancelados 50, pedidos cancelados 5, propostas 10, tarefas 5, interações 2, histórico de etapas 1, Omie 3."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 27546592 (filiais /0001, /0004); não presumir automaticamente mesma unidade física.",
+        "2 famílias/ciclos distintos de empresa_funil_id (18491, 18412).",
+        "Endereço operacional igual/normalizado entre os cards abertos.",
+        "Somente um card tem código Omie (2071047720)."
+      ],
+      "cards": [
+        {
+          "id": 18491,
+          "razaoSocial": "NIBERNA SORVETES LTDA",
+          "nomeFantasia": "NIBERNA SORVETES",
+          "etapa": "lead",
+          "etapaAnterior": "prospecção",
+          "ciclo": 1,
+          "dataCriacao": "2026-06-21T15:24:27.964Z",
+          "dataCriacaoBrt": "21/06/2026, 12:24 BRT",
+          "vendedorId": null,
+          "vendedor": "Sem vendedor/Banco",
+          "cnpj": "27.546.592/0001-06",
+          "cnpjDigitos": "27546592000106",
+          "cnpjRaiz": "27546592",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 18491,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "Rua Cássia, 26, Prado, Belo Horizonte, MG, 30411140",
+          "enderecoResumo": "Belo Horizonte/MG",
+          "omieCodigo": "2071047720",
+          "telefone": "(31) 36587388",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 19,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 2
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 100
+        },
+        {
+          "id": 24568,
+          "razaoSocial": "NIBERNA SORVETES LTDA",
+          "nomeFantasia": "Niberna 2",
+          "etapa": "proposta",
+          "etapaAnterior": "amostra",
+          "ciclo": 2,
+          "dataCriacao": "2026-11-23T14:12:29.968Z",
+          "dataCriacaoBrt": "23/11/2026, 11:12 BRT",
+          "vendedorId": null,
+          "vendedor": "Sem vendedor/Banco",
+          "cnpj": "27.546.592/0004-40",
+          "cnpjDigitos": "27546592000440",
+          "cnpjRaiz": "27546592",
+          "cnpjFilial": "0004",
+          "empresaFunilId": 18412,
+          "origemCicloId": 18412,
+          "arquivadoDuplicata": false,
+          "endereco": "Rua Cássia, 26, Prado, Belo Horizonte, MG, 30411140",
+          "enderecoResumo": "Belo Horizonte/MG",
+          "omieCodigo": null,
+          "telefone": "+553136587388",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 0
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 0
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [],
+      "contexto": {
+        "totalCardsNoComponente": 3,
+        "cardsEncerradosOuForaDoFunil": 1
+      }
+    },
+    {
+      "cliente": "CJT INDUSTRIA E COMERCIO DE GELADOS COMESTIVEIS LTDA.",
+      "nomeFantasia": "ACAI FRUTO DO PARA",
+      "cnpjRaiz": "01783782",
+      "cnpjsCompletos": [
+        "01.783.782/0001-45",
+        "01.783.782/0001-44"
+      ],
+      "nomesCards": [
+        "CJT INDUSTRIA E COMERCIO DE GELADOS COMESTIVEIS LTDA.",
+        "FRUPARÁ FOOD SERVICE"
+      ],
+      "vendedores": [
+        "Sem vendedor/Banco",
+        "Eridiane Couto"
+      ],
+      "tipoViolacao": "Lead + Prospecção",
+      "statusConhecido": null,
+      "principalProvavel": {
+        "cardId": 18493,
+        "confianca": "média",
+        "motivo": "Maior histórico operacional entre os cards abertos (score 15; próximo 1). Score: pedidos não cancelados 50, pedidos cancelados 5, propostas 10, tarefas 5, interações 2, histórico de etapas 1, Omie 3."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 01783782, mas sem filial diferente clara; verificar erro cadastral de dígito verificador.",
+        "Mesmo sufixo de filial /0001 aparece com dígitos verificadores diferentes; provável inconsistência/typo de CNPJ, não evidência de filiais distintas.",
+        "2 famílias/ciclos distintos de empresa_funil_id (18493, 22491).",
+        "Endereço operacional igual/normalizado entre os cards abertos.",
+        "Somente um card tem código Omie (9435184901).",
+        "Vendedores/titularidade diferentes: Sem vendedor/Banco, Eridiane Couto."
+      ],
+      "cards": [
+        {
+          "id": 18493,
+          "razaoSocial": "CJT INDUSTRIA E COMERCIO DE GELADOS COMESTIVEIS LTDA.",
+          "nomeFantasia": "ACAI FRUTO DO PARA",
+          "etapa": "lead",
+          "etapaAnterior": "prospecção",
+          "ciclo": 1,
+          "dataCriacao": "2026-06-21T15:24:27.964Z",
+          "dataCriacaoBrt": "21/06/2026, 12:24 BRT",
+          "vendedorId": null,
+          "vendedor": "Sem vendedor/Banco",
+          "cnpj": "01.783.782/0001-45",
+          "cnpjDigitos": "01783782000145",
+          "cnpjRaiz": "01783782",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 18493,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "AVENIDA ELIAS ANTONIO ISSA, 415, LETICIA, Belo Horizonte, MG, 31570010",
+          "enderecoResumo": "Belo Horizonte/MG",
+          "omieCodigo": "9435184901",
+          "telefone": "+5531999839844",
+          "contagem": {
+            "interacoes": 3,
+            "notas": 3,
+            "tarefas": 1,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 15
+        },
+        {
+          "id": 22491,
+          "razaoSocial": "FRUPARÁ FOOD SERVICE",
+          "nomeFantasia": "FRUPARÁ FOOD SERVICE",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-07-17T14:20:03.917Z",
+          "dataCriacaoBrt": "17/07/2026, 11:20 BRT",
+          "vendedorId": 2,
+          "vendedor": "Eridiane Couto",
+          "cnpj": "01.783.782/0001-44",
+          "cnpjDigitos": "01783782000144",
+          "cnpjRaiz": "01783782",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 22491,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "Avenida Elias Antônio Issa, 415, Letícia, Belo Horizonte, MG, 31570010",
+          "enderecoResumo": "Belo Horizonte/MG",
+          "omieCodigo": null,
+          "telefone": "+55  (31) 996046729",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 1
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [],
+      "contexto": {
+        "totalCardsNoComponente": 2,
+        "cardsEncerradosOuForaDoFunil": 0
+      }
+    },
+    {
+      "cliente": "ALLPAN - COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
+      "nomeFantasia": null,
+      "cnpjRaiz": "13786111",
+      "cnpjsCompletos": [
+        "13.786.111/0003-89",
+        "13.786.111/0001-17"
+      ],
+      "nomesCards": [
+        "ALLPAN - COMERCIO DE PRODUTOS ALIMENTICIOS LTDA"
+      ],
+      "vendedores": [
+        "Sem vendedor/Banco",
+        "Eridiane Couto"
+      ],
+      "tipoViolacao": "Prospecção + Proposta",
+      "statusConhecido": null,
+      "principalProvavel": {
+        "cardId": 18779,
+        "confianca": "alta",
+        "motivo": "Maior histórico operacional entre os cards abertos (score 58; próximo 11). Score: pedidos não cancelados 50, pedidos cancelados 5, propostas 10, tarefas 5, interações 2, histórico de etapas 1, Omie 3."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 13786111 (filiais /0001, /0003); não presumir automaticamente mesma unidade física.",
+        "2 famílias/ciclos distintos de empresa_funil_id (18779, 22634).",
+        "2 endereços distintos entre os cards abertos; ver tabela.",
+        "Códigos Omie distintos (9698368150, 9290005821), compatível com filiais/unidades diferentes.",
+        "Vendedores/titularidade diferentes: Sem vendedor/Banco, Eridiane Couto."
+      ],
+      "cards": [
+        {
+          "id": 18779,
+          "razaoSocial": "ALLPAN - COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
+          "nomeFantasia": null,
+          "etapa": "proposta",
+          "etapaAnterior": "amostra",
+          "ciclo": 1,
+          "dataCriacao": "2026-07-15T12:45:42.001Z",
+          "dataCriacaoBrt": "15/07/2026, 09:45 BRT",
+          "vendedorId": null,
+          "vendedor": "Sem vendedor/Banco",
+          "cnpj": "13.786.111/0003-89",
+          "cnpjDigitos": "13786111000389",
+          "cnpjRaiz": "13786111",
+          "cnpjFilial": "0003",
+          "empresaFunilId": 18779,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "RACTICLIFF, 723, PRATINHA, SAO JOAO DA BOA VISTA, SP, 13873-010",
+          "enderecoResumo": "SAO JOAO DA BOA VISTA/SP",
+          "omieCodigo": "9698368150",
+          "telefone": "(19) 99898-5841",
+          "contagem": {
+            "interacoes": 1,
+            "notas": 1,
+            "tarefas": 0,
+            "pedidos": 1,
+            "pedidosNaoCancelados": 1,
+            "propostas": 0,
+            "historicoEtapas": 3
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 58
+        },
+        {
+          "id": 22634,
+          "razaoSocial": "ALLPAN - COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
+          "nomeFantasia": "ALLPAN",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-07-17T14:20:04.228Z",
+          "dataCriacaoBrt": "17/07/2026, 11:20 BRT",
+          "vendedorId": 2,
+          "vendedor": "Eridiane Couto",
+          "cnpj": "13.786.111/0001-17",
+          "cnpjDigitos": "13786111000117",
+          "cnpjRaiz": "13786111",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 22634,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "Avenida Dolores Martins Rubinho, 660, Distrito Industrial, São João da Boa Vista, SP, 13877757",
+          "enderecoResumo": "São João da Boa Vista/SP",
+          "omieCodigo": "9290005821",
+          "telefone": "+5519998985841",
+          "contagem": {
+            "interacoes": 1,
+            "notas": 1,
+            "tarefas": 1,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 11
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [],
+      "contexto": {
+        "totalCardsNoComponente": 3,
+        "cardsEncerradosOuForaDoFunil": 1
+      }
+    },
+    {
+      "cliente": "MINAS FRUIT FOOD SERVICE LTDA",
+      "nomeFantasia": "Ponto do Açaí  TARUMIRIM",
+      "cnpjRaiz": "39448671",
+      "cnpjsCompletos": [
+        "39.448.671/0001-55",
+        "39.448.671/0002-36"
+      ],
+      "nomesCards": [
+        "MINAS FRUIT FOOD SERVICE LTDA"
+      ],
+      "vendedores": [
+        "Eridiane Couto",
+        "Wiliam Rodrigues"
+      ],
+      "tipoViolacao": "Prospecção + Proposta",
+      "statusConhecido": null,
+      "principalProvavel": {
+        "cardId": 23425,
+        "confianca": "média",
+        "motivo": "Maior histórico operacional entre os cards abertos (score 21; próximo 9). Score: pedidos não cancelados 50, pedidos cancelados 5, propostas 10, tarefas 5, interações 2, histórico de etapas 1, Omie 3."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 39448671 (filiais /0001, /0002); não presumir automaticamente mesma unidade física.",
+        "2 famílias/ciclos distintos de empresa_funil_id (22321, 23425).",
+        "2 endereços distintos entre os cards abertos; ver tabela.",
+        "Somente um card tem código Omie (9590422403).",
+        "Vendedores/titularidade diferentes: Eridiane Couto, Wiliam Rodrigues."
+      ],
+      "cards": [
+        {
+          "id": 22321,
+          "razaoSocial": "MINAS FRUIT FOOD SERVICE LTDA",
+          "nomeFantasia": "Ponto do Açaí  TARUMIRIM",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-07-17T14:20:03.078Z",
+          "dataCriacaoBrt": "17/07/2026, 11:20 BRT",
+          "vendedorId": 2,
+          "vendedor": "Eridiane Couto",
+          "cnpj": "39.448.671/0001-55",
+          "cnpjDigitos": "39448671000155",
+          "cnpjRaiz": "39448671",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 22321,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "RUA VICENTE BATISTA DE BARROS, 99, CENTRO, Tarumirim, MG, 35140000",
+          "enderecoResumo": "Tarumirim/MG",
+          "omieCodigo": "9590422403",
+          "telefone": "(33) 99823127",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 1,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 9
+        },
+        {
+          "id": 23425,
+          "razaoSocial": "MINAS FRUIT FOOD SERVICE LTDA",
+          "nomeFantasia": null,
+          "etapa": "proposta",
+          "etapaAnterior": "amostra",
+          "ciclo": 1,
+          "dataCriacao": "2026-09-23T13:16:26.683Z",
+          "dataCriacaoBrt": "23/09/2026, 10:16 BRT",
+          "vendedorId": 6,
+          "vendedor": "Wiliam Rodrigues",
+          "cnpj": "39.448.671/0002-36",
+          "cnpjDigitos": "39448671000236",
+          "cnpjRaiz": "39448671",
+          "cnpjFilial": "0002",
+          "empresaFunilId": 23425,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "PADRE JOAO PINA DO AMARAL, 191, CENTRO, ENGENHEIRO CALDAS, MG, 35130-000",
+          "enderecoResumo": "ENGENHEIRO CALDAS/MG",
+          "omieCodigo": null,
+          "telefone": "(33) 99946-4379",
+          "contagem": {
+            "interacoes": 2,
+            "notas": 2,
+            "tarefas": 2,
+            "pedidos": 1,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 2
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 21
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [],
+      "contexto": {
+        "totalCardsNoComponente": 2,
+        "cardsEncerradosOuForaDoFunil": 0
+      }
+    },
+    {
+      "cliente": "MIRA DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
+      "nomeFantasia": "MIRA DISTRIBUIDORA",
+      "cnpjRaiz": "49709520",
+      "cnpjsCompletos": [
+        "49.709.520/0001-67",
+        "49.709.520/0004-00"
+      ],
+      "nomesCards": [
+        "MIRA DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA"
+      ],
+      "vendedores": [
+        "Eridiane Couto",
+        "Sem vendedor/Banco"
+      ],
+      "tipoViolacao": "Prospecção + Proposta",
+      "statusConhecido": null,
+      "principalProvavel": {
+        "cardId": 22659,
+        "confianca": "média",
+        "motivo": "Maior histórico operacional entre os cards abertos (score 15; próximo 6). Score: pedidos não cancelados 50, pedidos cancelados 5, propostas 10, tarefas 5, interações 2, histórico de etapas 1, Omie 3."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 49709520 (filiais /0001, /0004); não presumir automaticamente mesma unidade física.",
+        "2 famílias/ciclos distintos de empresa_funil_id (22350, 22659).",
+        "2 endereços distintos entre os cards abertos; ver tabela.",
+        "Somente um card tem código Omie (9698368557).",
+        "Vendedores/titularidade diferentes: Eridiane Couto, Sem vendedor/Banco."
+      ],
+      "cards": [
+        {
+          "id": 22350,
+          "razaoSocial": "MIRA DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
+          "nomeFantasia": "MIRA DISTRIBUIDORA",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-07-17T14:20:03.078Z",
+          "dataCriacaoBrt": "17/07/2026, 11:20 BRT",
+          "vendedorId": 2,
+          "vendedor": "Eridiane Couto",
+          "cnpj": "49.709.520/0001-67",
+          "cnpjDigitos": "49709520000167",
+          "cnpjRaiz": "49709520",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 22350,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "Avenida Brasília, 910, Vila Zanetti, São João da Boa Vista, SP, 13870590",
+          "enderecoResumo": "São João da Boa Vista/SP",
+          "omieCodigo": null,
+          "telefone": "(19) 36382200",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 1,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 1
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 6
+        },
+        {
+          "id": 22659,
+          "razaoSocial": "MIRA DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
+          "nomeFantasia": null,
+          "etapa": "proposta",
+          "etapaAnterior": "amostra",
+          "ciclo": 1,
+          "dataCriacao": "2026-07-20T18:33:24.977Z",
+          "dataCriacaoBrt": "20/07/2026, 15:33 BRT",
+          "vendedorId": null,
+          "vendedor": "Sem vendedor/Banco",
+          "cnpj": "49.709.520/0004-00",
+          "cnpjDigitos": "49709520000400",
+          "cnpjRaiz": "49709520",
+          "cnpjFilial": "0004",
+          "empresaFunilId": 22659,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "DOUTOR HUGO FORTES, 940, PARQUE INDUSTRIAL LAGOINHA, RIBEIRAO PRETO, SP, 14095-260",
+          "enderecoResumo": "RIBEIRAO PRETO/SP",
+          "omieCodigo": "9698368557",
+          "telefone": null,
+          "contagem": {
+            "interacoes": 2,
+            "notas": 2,
+            "tarefas": 0,
+            "pedidos": 1,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 3
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 15
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [],
+      "contexto": {
+        "totalCardsNoComponente": 2,
+        "cardsEncerradosOuForaDoFunil": 0
+      }
+    },
+    {
+      "cliente": "VEP ALIMENTOS LTDA",
+      "nomeFantasia": "VEP FROZEN FOODS IMPORTACAO E EXPORTACAO",
+      "cnpjRaiz": "18606234",
+      "cnpjsCompletos": [
+        "18.606.234/0001-42",
+        "18.606.234/0004-95"
+      ],
+      "nomesCards": [
+        "VEP ALIMENTOS LTDA"
+      ],
+      "vendedores": [
+        "Eridiane Couto"
+      ],
+      "tipoViolacao": "Prospecção + Proposta",
+      "statusConhecido": null,
+      "principalProvavel": {
+        "cardId": 22879,
+        "confianca": "alta",
+        "motivo": "Maior histórico operacional entre os cards abertos (score 113; próximo 3). Score: pedidos não cancelados 50, pedidos cancelados 5, propostas 10, tarefas 5, interações 2, histórico de etapas 1, Omie 3."
+      },
+      "observacoes": [
+        "CNPJs completos distintos sob a mesma raiz 18606234 (filiais /0001, /0004); não presumir automaticamente mesma unidade física.",
+        "2 famílias/ciclos distintos de empresa_funil_id (22879, 22878).",
+        "2 endereços distintos entre os cards abertos; ver tabela.",
+        "Somente um card tem código Omie (9696776143)."
+      ],
+      "cards": [
+        {
+          "id": 22879,
+          "razaoSocial": "VEP ALIMENTOS LTDA",
+          "nomeFantasia": "VEP FROZEN FOODS IMPORTACAO E EXPORTACAO",
+          "etapa": "prospecção",
+          "etapaAnterior": null,
+          "ciclo": 1,
+          "dataCriacao": "2026-08-14T18:58:30.596Z",
+          "dataCriacaoBrt": "14/08/2026, 15:58 BRT",
+          "vendedorId": 2,
+          "vendedor": "Eridiane Couto",
+          "cnpj": "18.606.234/0001-42",
+          "cnpjDigitos": "18606234000142",
+          "cnpjRaiz": "18606234",
+          "cnpjFilial": "0001",
+          "empresaFunilId": 22879,
+          "origemCicloId": null,
+          "arquivadoDuplicata": false,
+          "endereco": "ELIAS FERES GERAISSATI, 60, ALVINOPOLIS, SAO BERNARDO DO CAMPO, SP, 09891-190",
+          "enderecoResumo": "SAO BERNARDO DO CAMPO/SP",
+          "omieCodigo": null,
+          "telefone": "(11) 43431550",
+          "contagem": {
+            "interacoes": 9,
+            "notas": 9,
+            "tarefas": 19,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 0
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 113
+        },
+        {
+          "id": 24512,
+          "razaoSocial": "VEP ALIMENTOS LTDA",
+          "nomeFantasia": "FROTELLE",
+          "etapa": "proposta",
+          "etapaAnterior": "follow_up",
+          "ciclo": 2,
+          "dataCriacao": "2026-11-20T06:35:41.810Z",
+          "dataCriacaoBrt": "20/11/2026, 03:35 BRT",
+          "vendedorId": 2,
+          "vendedor": "Eridiane Couto",
+          "cnpj": "18.606.234/0004-95",
+          "cnpjDigitos": "18606234000495",
+          "cnpjRaiz": "18606234",
+          "cnpjFilial": "0004",
+          "empresaFunilId": 22878,
+          "origemCicloId": 22878,
+          "arquivadoDuplicata": false,
+          "endereco": "MAX MANGELS SENIOR, 1024, PLANALTO, SAO BERNARDO DO CAMPO, SP, 09895-510",
+          "enderecoResumo": "SAO BERNARDO DO CAMPO/SP",
+          "omieCodigo": "9696776143",
+          "telefone": "(11) 99349-0512",
+          "contagem": {
+            "interacoes": 0,
+            "notas": 0,
+            "tarefas": 0,
+            "pedidos": 0,
+            "pedidosNaoCancelados": 0,
+            "propostas": 0,
+            "historicoEtapas": 0
+          },
+          "tagsCorrecao": [],
+          "scoreHistorico": 3
+        }
+      ],
+      "cardsAbertosNaoComerciaisIgnorados": [],
+      "contexto": {
+        "totalCardsNoComponente": 4,
+        "cardsEncerradosOuForaDoFunil": 2
+      }
+    }
+  ]
+}

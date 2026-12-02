@@ -1,0 +1,1452 @@
+{
+  "geradoEm": "2026-12-01T15:10:44.327Z",
+  "fontes": [
+    "C:/Users/Rogério/Downloads/CARTEIRA_VENDA_COMPILADA_22-11-2026 (version 1) DISTRIBUIDA.xlsx",
+    "backend/scripts/_importar-carteira-completo.cjs:105-119",
+    "backend/scripts/_importar-carteira-completo.cjs:199-207",
+    "consulta atual às tabelas produtos/clientes"
+  ],
+  "logicaDeMatching": "Somente linhas compradas com CÓD. PRODUTO vazio. O script monta skuPorNome com os produtos do CRM e busca o nome da planilha normalizado (sem acentos, maiúsculas, trim). Não é fuzzy matching nem similaridade aproximada: é igualdade exata após normalização.",
+  "totais": {
+    "linhasCompradasSemCodigoNaPlanilha": 167,
+    "correspondenciasClienteProdutoLigadas": 73,
+    "clientesDistintos": 46,
+    "produtosDistintosLigados": 20,
+    "nomesSemCodigoQueNaoCasaramENaoForamLigados": 43,
+    "correspondenciasConfirmadasNoCadastroAtual": 73
+  },
+  "correspondencias": [
+    {
+      "clientePlanilha": "ALFA - DISTRIBUIDORA DE CESTAS BASICAS E NATALINAS LTDA",
+      "doc": "15523465000102",
+      "cnpjFormatado": "15.523.465/0001-02",
+      "produtoPlanilha": "CAFE ALMOFADA MOINHOS 250G",
+      "produtoCrmId": 158,
+      "produtoCrm": "CAFE ALMOFADA MOINHOS 250G",
+      "skuLigado": "1110026",
+      "linhasPlanilha": 1,
+      "clienteId": 24856,
+      "clienteCrm": "ALFA - DISTRIBUIDORA DE CESTAS BASICAS E NATALINAS LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110026",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOINHOS 250G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "BAHIA CESTAS",
+      "doc": "05788360000113",
+      "cnpjFormatado": "05.788.360/0001-13",
+      "produtoPlanilha": "CAFE ALMOFADA MOLITO 250G L1325",
+      "produtoCrmId": 160,
+      "produtoCrm": "CAFE ALMOFADA MOLITO 250G L1325",
+      "skuLigado": "123073",
+      "linhasPlanilha": 1,
+      "clienteId": 24842,
+      "clienteCrm": "BAHIA CESTAS LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "123073",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOLITO 250G L1325"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "BAHIA CESTAS",
+      "doc": "05788360000113",
+      "cnpjFormatado": "05.788.360/0001-13",
+      "produtoPlanilha": "CAFE VACUO MOLITO 500G L 1325",
+      "produtoCrmId": 181,
+      "produtoCrm": "CAFE VACUO MOLITO 500G L 1325",
+      "skuLigado": "123068",
+      "linhasPlanilha": 1,
+      "clienteId": 24842,
+      "clienteCrm": "BAHIA CESTAS LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "123068",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE VACUO MOLITO 500G L 1325"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "BASE ALIMENTOS",
+      "doc": "40125454000103",
+      "cnpjFormatado": "40.125.454/0001-03",
+      "produtoPlanilha": "CAFE VACUO MOLITO 500G L 2325",
+      "produtoCrmId": 182,
+      "produtoCrm": "CAFE VACUO MOLITO 500G L 2325",
+      "skuLigado": "123070",
+      "linhasPlanilha": 1,
+      "clienteId": 22376,
+      "clienteCrm": "BASE COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "123070",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE VACUO MOLITO 500G L 2325"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "BENTO CESTAS",
+      "doc": "28649665000140",
+      "cnpjFormatado": "28.649.665/0001-40",
+      "produtoPlanilha": "CAFE ALMOFADA GM EXTRAFORTE 500G",
+      "produtoCrmId": 155,
+      "produtoCrm": "CAFE ALMOFADA GM EXTRAFORTE 500G",
+      "skuLigado": "1110032",
+      "linhasPlanilha": 1,
+      "clienteId": 24794,
+      "clienteCrm": "BENTO CESTAS",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110032",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA GM EXTRAFORTE 500G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "BENTO CESTAS",
+      "doc": "28649665000140",
+      "cnpjFormatado": "28.649.665/0001-40",
+      "produtoPlanilha": "CAFE ALMOFADA GM TRADICIONAL 500G",
+      "produtoCrmId": 157,
+      "produtoCrm": "CAFE ALMOFADA GM TRADICIONAL 500G",
+      "skuLigado": "1110030",
+      "linhasPlanilha": 1,
+      "clienteId": 24794,
+      "clienteCrm": "BENTO CESTAS",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110030",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA GM TRADICIONAL 500G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "BENTO CESTAS",
+      "doc": "28649665000140",
+      "cnpjFormatado": "28.649.665/0001-40",
+      "produtoPlanilha": "CAFE ALMOFADA MOINHOS 250G",
+      "produtoCrmId": 158,
+      "produtoCrm": "CAFE ALMOFADA MOINHOS 250G",
+      "skuLigado": "1110026",
+      "linhasPlanilha": 1,
+      "clienteId": 24794,
+      "clienteCrm": "BENTO CESTAS",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110026",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOINHOS 250G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "BENTO CESTAS",
+      "doc": "28649665000140",
+      "cnpjFormatado": "28.649.665/0001-40",
+      "produtoPlanilha": "CAFE ALMOFADA MOINHOS 500G",
+      "produtoCrmId": 159,
+      "produtoCrm": "CAFE ALMOFADA MOINHOS 500G",
+      "skuLigado": "1110028",
+      "linhasPlanilha": 1,
+      "clienteId": 24794,
+      "clienteCrm": "BENTO CESTAS",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110028",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOINHOS 500G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "BENTO CESTAS",
+      "doc": "28649665000140",
+      "cnpjFormatado": "28.649.665/0001-40",
+      "produtoPlanilha": "CAFE VACUO MOLITO 500G L 1325",
+      "produtoCrmId": 181,
+      "produtoCrm": "CAFE VACUO MOLITO 500G L 1325",
+      "skuLigado": "123068",
+      "linhasPlanilha": 1,
+      "clienteId": 24794,
+      "clienteCrm": "BENTO CESTAS",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "123068",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE VACUO MOLITO 500G L 1325"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "BHMINAS CESTAS",
+      "doc": "24271187000126",
+      "cnpjFormatado": "24.271.187/0001-26",
+      "produtoPlanilha": "CAFE ALMOFADA MOINHOS 500G",
+      "produtoCrmId": 159,
+      "produtoCrm": "CAFE ALMOFADA MOINHOS 500G",
+      "skuLigado": "1110028",
+      "linhasPlanilha": 1,
+      "clienteId": 24818,
+      "clienteCrm": "BHMINAS CESTAS",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110028",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOINHOS 500G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "BHMINAS CESTAS",
+      "doc": "24271187000126",
+      "cnpjFormatado": "24.271.187/0001-26",
+      "produtoPlanilha": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200G",
+      "produtoCrmId": 231,
+      "produtoCrm": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200g",
+      "skuLigado": "1210013",
+      "linhasPlanilha": 1,
+      "clienteId": 24818,
+      "clienteCrm": "BHMINAS CESTAS",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1210013",
+        "lote": "CARTEIRA1911",
+        "nome": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "BHMINAS CESTAS",
+      "doc": "24271187000126",
+      "cnpjFormatado": "24.271.187/0001-26",
+      "produtoPlanilha": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 400G",
+      "produtoCrmId": 232,
+      "produtoCrm": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 400G",
+      "skuLigado": "1210008",
+      "linhasPlanilha": 1,
+      "clienteId": 24818,
+      "clienteCrm": "BHMINAS CESTAS",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1210008",
+        "lote": "CARTEIRA1911",
+        "nome": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 400G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "BIG CESTA - MANAUS",
+      "doc": "08627332000102",
+      "cnpjFormatado": "08.627.332/0001-02",
+      "produtoPlanilha": "CAFE ALMOFADA MOINHOS 250G",
+      "produtoCrmId": 158,
+      "produtoCrm": "CAFE ALMOFADA MOINHOS 250G",
+      "skuLigado": "1110026",
+      "linhasPlanilha": 1,
+      "clienteId": 24952,
+      "clienteCrm": "BIG CESTA - MANAUS",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110026",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOINHOS 250G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "BMP COMERCIAL",
+      "doc": "29725927000170",
+      "cnpjFormatado": "29.725.927/0001-70",
+      "produtoPlanilha": "CAFE ALMOFADA MOINHOS 250G",
+      "produtoCrmId": 158,
+      "produtoCrm": "CAFE ALMOFADA MOINHOS 250G",
+      "skuLigado": "1110026",
+      "linhasPlanilha": 1,
+      "clienteId": 22384,
+      "clienteCrm": "BMP DE SOUSA COMERCIAL LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110026",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOINHOS 250G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "CAPITAL DAS CESTAS LTDA",
+      "doc": "33873004000133",
+      "cnpjFormatado": "33.873.004/0001-33",
+      "produtoPlanilha": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200G",
+      "produtoCrmId": 231,
+      "produtoCrm": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200g",
+      "skuLigado": "1210013",
+      "linhasPlanilha": 1,
+      "clienteId": 24797,
+      "clienteCrm": "CAPITAL DAS CESTAS LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1210013",
+        "lote": "CARTEIRA1911",
+        "nome": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "CASTRO E FILHOS LTDA",
+      "doc": "21549670000131",
+      "cnpjFormatado": "21.549.670/0001-31",
+      "produtoPlanilha": "ACHOCOLATADO CHOCOMINAS SUPER 400G",
+      "produtoCrmId": 142,
+      "produtoCrm": "ACHOCOLATADO CHOCOMINAS SUPER 400G",
+      "skuLigado": "1230049",
+      "linhasPlanilha": 1,
+      "clienteId": 24986,
+      "clienteCrm": "CASTRO E FILHOS LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1230049",
+        "lote": "CARTEIRA1911",
+        "nome": "ACHOCOLATADO CHOCOMINAS SUPER 400G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "CASTRO E FILHOS LTDA",
+      "doc": "21549670000131",
+      "cnpjFormatado": "21.549.670/0001-31",
+      "produtoPlanilha": "CAFE ALMOFADA GM TRADICIONAL 500G",
+      "produtoCrmId": 157,
+      "produtoCrm": "CAFE ALMOFADA GM TRADICIONAL 500G",
+      "skuLigado": "1110030",
+      "linhasPlanilha": 1,
+      "clienteId": 24986,
+      "clienteCrm": "CASTRO E FILHOS LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110030",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA GM TRADICIONAL 500G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "CASTRO E FILHOS LTDA",
+      "doc": "21549670000131",
+      "cnpjFormatado": "21.549.670/0001-31",
+      "produtoPlanilha": "CAFE ALMOFADA MOINHOS 250G",
+      "produtoCrmId": 158,
+      "produtoCrm": "CAFE ALMOFADA MOINHOS 250G",
+      "skuLigado": "1110026",
+      "linhasPlanilha": 1,
+      "clienteId": 24986,
+      "clienteCrm": "CASTRO E FILHOS LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110026",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOINHOS 250G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "CASTRO E FILHOS LTDA",
+      "doc": "21549670000131",
+      "cnpjFormatado": "21.549.670/0001-31",
+      "produtoPlanilha": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200G",
+      "produtoCrmId": 231,
+      "produtoCrm": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200g",
+      "skuLigado": "1210013",
+      "linhasPlanilha": 1,
+      "clienteId": 24986,
+      "clienteCrm": "CASTRO E FILHOS LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1210013",
+        "lote": "CARTEIRA1911",
+        "nome": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "CERRADO ALIMENTOS",
+      "doc": "02951662000172",
+      "cnpjFormatado": "02.951.662/0001-72",
+      "produtoPlanilha": "ACHOCOLATADO CHOCOMINAS CESTA 400G",
+      "produtoCrmId": 136,
+      "produtoCrm": "ACHOCOLATADO CHOCOMINAS CESTA 400G",
+      "skuLigado": "1230010",
+      "linhasPlanilha": 1,
+      "clienteId": 24778,
+      "clienteCrm": "CERRADO ALIMENTOS",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1230010",
+        "lote": "CARTEIRA1911",
+        "nome": "ACHOCOLATADO CHOCOMINAS CESTA 400G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "CERRADO ALIMENTOS",
+      "doc": "02951662000172",
+      "cnpjFormatado": "02.951.662/0001-72",
+      "produtoPlanilha": "CAFE ALMOFADA MOINHOS 250G",
+      "produtoCrmId": 158,
+      "produtoCrm": "CAFE ALMOFADA MOINHOS 250G",
+      "skuLigado": "1110026",
+      "linhasPlanilha": 1,
+      "clienteId": 24778,
+      "clienteCrm": "CERRADO ALIMENTOS",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110026",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOINHOS 250G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "CERRADO ALIMENTOS",
+      "doc": "02951662000172",
+      "cnpjFormatado": "02.951.662/0001-72",
+      "produtoPlanilha": "CAFE ALMOFADA MOINHOS 500G",
+      "produtoCrmId": 159,
+      "produtoCrm": "CAFE ALMOFADA MOINHOS 500G",
+      "skuLigado": "1110028",
+      "linhasPlanilha": 1,
+      "clienteId": 24778,
+      "clienteCrm": "CERRADO ALIMENTOS",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110028",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOINHOS 500G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "CERRADO ALIMENTOS",
+      "doc": "02951662000172",
+      "cnpjFormatado": "02.951.662/0001-72",
+      "produtoPlanilha": "CAFE ALMOFADA MOLITO 500G L0924-24",
+      "produtoCrmId": 162,
+      "produtoCrm": "CAFE ALMOFADA MOLITO 500G L0924-24",
+      "skuLigado": "1110034",
+      "linhasPlanilha": 1,
+      "clienteId": 24778,
+      "clienteCrm": "CERRADO ALIMENTOS",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110034",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOLITO 500G L0924-24"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "CERRADO ALIMENTOS",
+      "doc": "02951662000172",
+      "cnpjFormatado": "02.951.662/0001-72",
+      "produtoPlanilha": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200G",
+      "produtoCrmId": 231,
+      "produtoCrm": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200g",
+      "skuLigado": "1210013",
+      "linhasPlanilha": 1,
+      "clienteId": 24778,
+      "clienteCrm": "CERRADO ALIMENTOS",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1210013",
+        "lote": "CARTEIRA1911",
+        "nome": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "CERRADO ALIMENTOS",
+      "doc": "02951662000172",
+      "cnpjFormatado": "02.951.662/0001-72",
+      "produtoPlanilha": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 400G",
+      "produtoCrmId": 232,
+      "produtoCrm": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 400G",
+      "skuLigado": "1210008",
+      "linhasPlanilha": 1,
+      "clienteId": 24778,
+      "clienteCrm": "CERRADO ALIMENTOS",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1210008",
+        "lote": "CARTEIRA1911",
+        "nome": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 400G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "CESTA BASICA BRASIL",
+      "doc": "04108518000102",
+      "cnpjFormatado": "04.108.518/0001-02",
+      "produtoPlanilha": "CAFE ALMOFADA MOINHOS 250G",
+      "produtoCrmId": 158,
+      "produtoCrm": "CAFE ALMOFADA MOINHOS 250G",
+      "skuLigado": "1110026",
+      "linhasPlanilha": 1,
+      "clienteId": 24781,
+      "clienteCrm": "CESTA BASICA BRASIL",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110026",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOINHOS 250G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "CESTA DO BEM COMERCIO LTDA",
+      "doc": "45132324000111",
+      "cnpjFormatado": "45.132.324/0001-11",
+      "produtoPlanilha": "ACHOCOLATADO CHOCOMINAS CESTA 400G",
+      "produtoCrmId": 136,
+      "produtoCrm": "ACHOCOLATADO CHOCOMINAS CESTA 400G",
+      "skuLigado": "1230010",
+      "linhasPlanilha": 1,
+      "clienteId": 24801,
+      "clienteCrm": "CESTA DO BEM COMERCIO LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1230010",
+        "lote": "CARTEIRA1911",
+        "nome": "ACHOCOLATADO CHOCOMINAS CESTA 400G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "CESTAS PERSONA",
+      "doc": "59073927000285",
+      "cnpjFormatado": "59.073.927/0002-85",
+      "produtoPlanilha": "CAFE ALMOFADA MOINHOS 250G",
+      "produtoCrmId": 158,
+      "produtoCrm": "CAFE ALMOFADA MOINHOS 250G",
+      "skuLigado": "1110026",
+      "linhasPlanilha": 1,
+      "clienteId": 24806,
+      "clienteCrm": "CESTAS PERSONA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110026",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOINHOS 250G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "CRISTALIA SORVETES LTDA",
+      "doc": "13556747000172",
+      "cnpjFormatado": "13.556.747/0001-72",
+      "produtoPlanilha": "COMPOSTO LACTEO HORIZONTE OKEY LAC 100 - 25KG",
+      "produtoCrmId": 204,
+      "produtoCrm": "COMPOSTO LACTEO HORIZONTE OKEY LAC 100 - 25KG",
+      "skuLigado": "1230029",
+      "linhasPlanilha": 1,
+      "clienteId": 22690,
+      "clienteCrm": "CRISTALIA SORVETES LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1230029",
+        "lote": "CARTEIRA1911",
+        "nome": "COMPOSTO LACTEO HORIZONTE OKEY LAC 100 - 25KG"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "D JES SORVETERIA",
+      "doc": "21535391000119",
+      "cnpjFormatado": "21.535.391/0001-19",
+      "produtoPlanilha": "COMPOSTO LACTEO HORIZONTE OKEY LAC 100 - 25KG",
+      "produtoCrmId": 204,
+      "produtoCrm": "COMPOSTO LACTEO HORIZONTE OKEY LAC 100 - 25KG",
+      "skuLigado": "1230029",
+      "linhasPlanilha": 1,
+      "clienteId": 24533,
+      "clienteCrm": "R.C.P. RABELLO D JES SORVETERIA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1230029",
+        "lote": "CARTEIRA1911",
+        "nome": "COMPOSTO LACTEO HORIZONTE OKEY LAC 100 - 25KG"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "DISTRIBUIDORA ALIMENTAR",
+      "doc": "44097336000190",
+      "cnpjFormatado": "44.097.336/0001-90",
+      "produtoPlanilha": "COMPOSTO LACTEO HORIZONTE OKEY LAC 100 - 25KG",
+      "produtoCrmId": 204,
+      "produtoCrm": "COMPOSTO LACTEO HORIZONTE OKEY LAC 100 - 25KG",
+      "skuLigado": "1230029",
+      "linhasPlanilha": 1,
+      "clienteId": 24687,
+      "clienteCrm": "DISTRIBUIDORA ALIMENTAR",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1230029",
+        "lote": "CARTEIRA1911",
+        "nome": "COMPOSTO LACTEO HORIZONTE OKEY LAC 100 - 25KG"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "DISTRIBUIDORA JVX",
+      "doc": "32546567000154",
+      "cnpjFormatado": "32.546.567/0001-54",
+      "produtoPlanilha": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 400G",
+      "produtoCrmId": 232,
+      "produtoCrm": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 400G",
+      "skuLigado": "1210008",
+      "linhasPlanilha": 1,
+      "clienteId": 24442,
+      "clienteCrm": "VALDIR PRANDO",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1210008",
+        "lote": "CARTEIRA1911",
+        "nome": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 400G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "DISTRIBUIDORA REDE MIX",
+      "doc": "26172250000100",
+      "cnpjFormatado": "26.172.250/0001-00",
+      "produtoPlanilha": "CAFE ALMOFADA MOLITO 500G L0924-24",
+      "produtoCrmId": 162,
+      "produtoCrm": "CAFE ALMOFADA MOLITO 500G L0924-24",
+      "skuLigado": "1110034",
+      "linhasPlanilha": 1,
+      "clienteId": 24792,
+      "clienteCrm": "DISTRIBUIDORA REDE MIX",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110034",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOLITO 500G L0924-24"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "DISTRIBUIDORA REDE MIX",
+      "doc": "26172250000100",
+      "cnpjFormatado": "26.172.250/0001-00",
+      "produtoPlanilha": "CAFE VACUO MOLITO 500G L 1325",
+      "produtoCrmId": 181,
+      "produtoCrm": "CAFE VACUO MOLITO 500G L 1325",
+      "skuLigado": "123068",
+      "linhasPlanilha": 1,
+      "clienteId": 24792,
+      "clienteCrm": "DISTRIBUIDORA REDE MIX",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "123068",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE VACUO MOLITO 500G L 1325"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "DISTRIBUIDORA SEGUNDO EIRELI",
+      "doc": "86519915000123",
+      "cnpjFormatado": "86.519.915/0001-23",
+      "produtoPlanilha": "ACHOCOLATADO CHOCOMINAS CESTA 400G",
+      "produtoCrmId": 136,
+      "produtoCrm": "ACHOCOLATADO CHOCOMINAS CESTA 400G",
+      "skuLigado": "1230010",
+      "linhasPlanilha": 1,
+      "clienteId": 24807,
+      "clienteCrm": "DISTRIBUIDORA SEGUNDO LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1230010",
+        "lote": "CARTEIRA1911",
+        "nome": "ACHOCOLATADO CHOCOMINAS CESTA 400G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "DISTRIBUIDORA SEGUNDO EIRELI",
+      "doc": "86519915000123",
+      "cnpjFormatado": "86.519.915/0001-23",
+      "produtoPlanilha": "CAFE ALMOFADA MOINHOS 250G",
+      "produtoCrmId": 158,
+      "produtoCrm": "CAFE ALMOFADA MOINHOS 250G",
+      "skuLigado": "1110026",
+      "linhasPlanilha": 1,
+      "clienteId": 24807,
+      "clienteCrm": "DISTRIBUIDORA SEGUNDO LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110026",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOINHOS 250G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "DISTRIBUIDORA SEGUNDO EIRELI",
+      "doc": "86519915000123",
+      "cnpjFormatado": "86.519.915/0001-23",
+      "produtoPlanilha": "CAFE ALMOFADA MOINHOS 500G",
+      "produtoCrmId": 159,
+      "produtoCrm": "CAFE ALMOFADA MOINHOS 500G",
+      "skuLigado": "1110028",
+      "linhasPlanilha": 1,
+      "clienteId": 24807,
+      "clienteCrm": "DISTRIBUIDORA SEGUNDO LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110028",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOINHOS 500G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "DISTRIBUIDORA SEGUNDO EIRELI",
+      "doc": "86519915000123",
+      "cnpjFormatado": "86.519.915/0001-23",
+      "produtoPlanilha": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200G",
+      "produtoCrmId": 231,
+      "produtoCrm": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200g",
+      "skuLigado": "1210013",
+      "linhasPlanilha": 1,
+      "clienteId": 24807,
+      "clienteCrm": "DISTRIBUIDORA SEGUNDO LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1210013",
+        "lote": "CARTEIRA1911",
+        "nome": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "DOCES NOPONTO",
+      "doc": "03081497000108",
+      "cnpjFormatado": "03.081.497/0001-08",
+      "produtoPlanilha": "OKEY LAC HAGE COMPOSTO LACTEO COM SORO DE LEITE 25KG",
+      "produtoCrmId": 223,
+      "produtoCrm": "OKEY LAC HAGE COMPOSTO LACTEO COM SORO DE LEITE 25KG",
+      "skuLigado": "1210003",
+      "linhasPlanilha": 1,
+      "clienteId": 24962,
+      "clienteCrm": "DOCES NOPONTO",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1210003",
+        "lote": "CARTEIRA1911",
+        "nome": "OKEY LAC HAGE COMPOSTO LACTEO COM SORO DE LEITE 25KG"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "EMBALAGENS E DOCES NOVO HORIZONTE",
+      "doc": "10934226000113",
+      "cnpjFormatado": "10.934.226/0001-13",
+      "produtoPlanilha": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 400G",
+      "produtoCrmId": 232,
+      "produtoCrm": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 400G",
+      "skuLigado": "1210008",
+      "linhasPlanilha": 1,
+      "clienteId": 23978,
+      "clienteCrm": "COMERCIAL NERES & ARAUJO LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1210008",
+        "lote": "CARTEIRA1911",
+        "nome": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 400G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "GRUPO MONTENEGRO BRASIL",
+      "doc": "05867545000113",
+      "cnpjFormatado": "05.867.545/0001-13",
+      "produtoPlanilha": "CAFE VACUO BELVEDER 250G L0426",
+      "produtoCrmId": 167,
+      "produtoCrm": "CAFE VACUO BELVEDER 250G L0426",
+      "skuLigado": "1120426",
+      "linhasPlanilha": 1,
+      "clienteId": 24951,
+      "clienteCrm": "GRUPO MONTENEGRO BRASIL",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1120426",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE VACUO BELVEDER 250G L0426"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "ITAVALE DISTRIBUIDORA",
+      "doc": "05452972000130",
+      "cnpjFormatado": "05.452.972/0001-30",
+      "produtoPlanilha": "CACAU NATURAL EM PO 25 KG ALCALINO - MARCA HORIZONTE",
+      "produtoCrmId": 153,
+      "produtoCrm": "CACAU NATURAL EM PÓ 25 KG ALCALINO - MARCA HORIZONTE",
+      "skuLigado": "1230061",
+      "linhasPlanilha": 1,
+      "clienteId": 24398,
+      "clienteCrm": "ITAVALE DISTRIBUIDORA LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1230061",
+        "lote": "CARTEIRA1911",
+        "nome": "CACAU NATURAL EM PO 25 KG ALCALINO - MARCA HORIZONTE"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "JRM COMERCIO VAREJISTA E ATACADISTA",
+      "doc": "50937032000196",
+      "cnpjFormatado": "50.937.032/0001-96",
+      "produtoPlanilha": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 400G",
+      "produtoCrmId": 232,
+      "produtoCrm": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 400G",
+      "skuLigado": "1210008",
+      "linhasPlanilha": 1,
+      "clienteId": 24803,
+      "clienteCrm": "JRM COMERCIO VAREJISTA E ATACADISTA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1210008",
+        "lote": "CARTEIRA1911",
+        "nome": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 400G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "L S ALIMENTOS - MANAUS-AM",
+      "doc": "39648061000103",
+      "cnpjFormatado": "39.648.061/0001-03",
+      "produtoPlanilha": "OKEY LAC HAGE COMPOSTO LACTEO COM SORO DE LEITE 25KG",
+      "produtoCrmId": 223,
+      "produtoCrm": "OKEY LAC HAGE COMPOSTO LACTEO COM SORO DE LEITE 25KG",
+      "skuLigado": "1210003",
+      "linhasPlanilha": 1,
+      "clienteId": 24800,
+      "clienteCrm": "L S ALIMENTOS - MANAUS-AM",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1210003",
+        "lote": "CARTEIRA1911",
+        "nome": "OKEY LAC HAGE COMPOSTO LACTEO COM SORO DE LEITE 25KG"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "MAIS SABOR - ARCOS-MG",
+      "doc": "01564322000550",
+      "cnpjFormatado": "01.564.322/0005-50",
+      "produtoPlanilha": "CAFE ALMOFADA GM EXTRAFORTE 500G",
+      "produtoCrmId": 155,
+      "produtoCrm": "CAFE ALMOFADA GM EXTRAFORTE 500G",
+      "skuLigado": "1110032",
+      "linhasPlanilha": 1,
+      "clienteId": 24834,
+      "clienteCrm": "MAIS SABOR - ARCOS-MG",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110032",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA GM EXTRAFORTE 500G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "MERCADINHO SOARES",
+      "doc": "45318107000110",
+      "cnpjFormatado": "45.318.107/0001-10",
+      "produtoPlanilha": "CAFE ALMOFADA MOINHOS 250G",
+      "produtoCrmId": 158,
+      "produtoCrm": "CAFE ALMOFADA MOINHOS 250G",
+      "skuLigado": "1110026",
+      "linhasPlanilha": 1,
+      "clienteId": 22360,
+      "clienteCrm": "MERCADINHO SOARES LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110026",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOINHOS 250G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "MIX CESTAS",
+      "doc": "35660230000161",
+      "cnpjFormatado": "35.660.230/0001-61",
+      "produtoPlanilha": "ACHOCOLATADO CHOCOMINAS CESTA 400G",
+      "produtoCrmId": 136,
+      "produtoCrm": "ACHOCOLATADO CHOCOMINAS CESTA 400G",
+      "skuLigado": "1230010",
+      "linhasPlanilha": 1,
+      "clienteId": 24799,
+      "clienteCrm": "MIX CESTAS",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1230010",
+        "lote": "CARTEIRA1911",
+        "nome": "ACHOCOLATADO CHOCOMINAS CESTA 400G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "MIX CESTAS",
+      "doc": "35660230000161",
+      "cnpjFormatado": "35.660.230/0001-61",
+      "produtoPlanilha": "ACHOCOLATADO CHOCOMINAS SUPER 400G",
+      "produtoCrmId": 142,
+      "produtoCrm": "ACHOCOLATADO CHOCOMINAS SUPER 400G",
+      "skuLigado": "1230049",
+      "linhasPlanilha": 1,
+      "clienteId": 24799,
+      "clienteCrm": "MIX CESTAS",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1230049",
+        "lote": "CARTEIRA1911",
+        "nome": "ACHOCOLATADO CHOCOMINAS SUPER 400G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "MIX CESTAS",
+      "doc": "35660230000161",
+      "cnpjFormatado": "35.660.230/0001-61",
+      "produtoPlanilha": "CAFE ALMOFADA GM EXTRAFORTE 500G",
+      "produtoCrmId": 155,
+      "produtoCrm": "CAFE ALMOFADA GM EXTRAFORTE 500G",
+      "skuLigado": "1110032",
+      "linhasPlanilha": 1,
+      "clienteId": 24799,
+      "clienteCrm": "MIX CESTAS",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110032",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA GM EXTRAFORTE 500G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "MIX CESTAS",
+      "doc": "35660230000161",
+      "cnpjFormatado": "35.660.230/0001-61",
+      "produtoPlanilha": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 400G",
+      "produtoCrmId": 232,
+      "produtoCrm": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 400G",
+      "skuLigado": "1210008",
+      "linhasPlanilha": 1,
+      "clienteId": 24799,
+      "clienteCrm": "MIX CESTAS",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1210008",
+        "lote": "CARTEIRA1911",
+        "nome": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 400G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "MOCOCA S/A PRODUTOS ALIMENTICIOS -",
+      "doc": "52502507000147",
+      "cnpjFormatado": "52.502.507/0001-47",
+      "produtoPlanilha": "PO PARA BEBIDA LACTEA HORIZONTE 1 KG",
+      "produtoCrmId": 229,
+      "produtoCrm": "PO PARA BEBIDA LACTEA HORIZONTE 1 KG",
+      "skuLigado": "1210015",
+      "linhasPlanilha": 1,
+      "clienteId": 24904,
+      "clienteCrm": "MOCOCA S/A PRODUTOS ALIMENTICIOS",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1210015",
+        "lote": "CARTEIRA1911",
+        "nome": "PO PARA BEBIDA LACTEA HORIZONTE 1 KG"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "NUTRIDORES",
+      "doc": "17813148000148",
+      "cnpjFormatado": "17.813.148/0001-48",
+      "produtoPlanilha": "CAFE ALMOFADA GM EXTRAFORTE 500G",
+      "produtoCrmId": 155,
+      "produtoCrm": "CAFE ALMOFADA GM EXTRAFORTE 500G",
+      "skuLigado": "1110032",
+      "linhasPlanilha": 1,
+      "clienteId": 24789,
+      "clienteCrm": "NUTRIDORES",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110032",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA GM EXTRAFORTE 500G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "NUTRIDORES",
+      "doc": "17813148000148",
+      "cnpjFormatado": "17.813.148/0001-48",
+      "produtoPlanilha": "CAFE ALMOFADA MOINHOS 500G",
+      "produtoCrmId": 159,
+      "produtoCrm": "CAFE ALMOFADA MOINHOS 500G",
+      "skuLigado": "1110028",
+      "linhasPlanilha": 1,
+      "clienteId": 24789,
+      "clienteCrm": "NUTRIDORES",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110028",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOINHOS 500G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "NUTRIFAZ CESTA LTDA",
+      "doc": "01442280000150",
+      "cnpjFormatado": "01.442.280/0001-50",
+      "produtoPlanilha": "ACHOCOLATADO CHOCOMINAS CESTA 400G",
+      "produtoCrmId": 136,
+      "produtoCrm": "ACHOCOLATADO CHOCOMINAS CESTA 400G",
+      "skuLigado": "1230010",
+      "linhasPlanilha": 1,
+      "clienteId": 24714,
+      "clienteCrm": "NUTRIFAZ CESTA LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1230010",
+        "lote": "CARTEIRA1911",
+        "nome": "ACHOCOLATADO CHOCOMINAS CESTA 400G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "NUTRIFAZ CESTA LTDA",
+      "doc": "01442280000150",
+      "cnpjFormatado": "01.442.280/0001-50",
+      "produtoPlanilha": "CAFE ALMOFADA MOINHOS 250G",
+      "produtoCrmId": 158,
+      "produtoCrm": "CAFE ALMOFADA MOINHOS 250G",
+      "skuLigado": "1110026",
+      "linhasPlanilha": 1,
+      "clienteId": 24714,
+      "clienteCrm": "NUTRIFAZ CESTA LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110026",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOINHOS 250G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "NUTRIFAZ CESTA LTDA",
+      "doc": "01442280000150",
+      "cnpjFormatado": "01.442.280/0001-50",
+      "produtoPlanilha": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200G",
+      "produtoCrmId": 231,
+      "produtoCrm": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200g",
+      "skuLigado": "1210013",
+      "linhasPlanilha": 1,
+      "clienteId": 24714,
+      "clienteCrm": "NUTRIFAZ CESTA LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1210013",
+        "lote": "CARTEIRA1911",
+        "nome": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "NUTRIFAZ CESTA LTDA",
+      "doc": "01442280000150",
+      "cnpjFormatado": "01.442.280/0001-50",
+      "produtoPlanilha": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 400G",
+      "produtoCrmId": 232,
+      "produtoCrm": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 400G",
+      "skuLigado": "1210008",
+      "linhasPlanilha": 1,
+      "clienteId": 24714,
+      "clienteCrm": "NUTRIFAZ CESTA LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1210008",
+        "lote": "CARTEIRA1911",
+        "nome": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 400G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "NUTRILAR",
+      "doc": "46653513000100",
+      "cnpjFormatado": "46.653.513/0001-00",
+      "produtoPlanilha": "ACHOCOLATADO MILKSHOW CESTA 400G",
+      "produtoCrmId": 143,
+      "produtoCrm": "ACHOCOLATADO MILKSHOW CESTA 400G",
+      "skuLigado": "1230032",
+      "linhasPlanilha": 1,
+      "clienteId": 24802,
+      "clienteCrm": "NUTRILAR",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1230032",
+        "lote": "CARTEIRA1911",
+        "nome": "ACHOCOLATADO MILKSHOW CESTA 400G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "O MERCADAO",
+      "doc": "03823107000128",
+      "cnpjFormatado": "03.823.107/0001-28",
+      "produtoPlanilha": "CAFE ALMOFADA MOINHOS 250G",
+      "produtoCrmId": 158,
+      "produtoCrm": "CAFE ALMOFADA MOINHOS 250G",
+      "skuLigado": "1110026",
+      "linhasPlanilha": 1,
+      "clienteId": 24838,
+      "clienteCrm": "O MERCADAO COMERCIO E PRESTACAO DE SERVICOS LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110026",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOINHOS 250G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "OTTIMA ALIMENTOS BASICOS LTDA",
+      "doc": "00270411000105",
+      "cnpjFormatado": "00.270.411/0001-05",
+      "produtoPlanilha": "CAFE ALMOFADA MOINHOS 250G",
+      "produtoCrmId": 158,
+      "produtoCrm": "CAFE ALMOFADA MOINHOS 250G",
+      "skuLigado": "1110026",
+      "linhasPlanilha": 1,
+      "clienteId": 24917,
+      "clienteCrm": "OTTIMA ALIMENTOS BASICOS LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110026",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOINHOS 250G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "PLIMAX IMP. E EXP. - CONTAGEM-MG",
+      "doc": "24654133000220",
+      "cnpjFormatado": "24.654.133/0002-20",
+      "produtoPlanilha": "CAFE ALMOFADA MOINHOS 250G",
+      "produtoCrmId": 158,
+      "produtoCrm": "CAFE ALMOFADA MOINHOS 250G",
+      "skuLigado": "1110026",
+      "linhasPlanilha": 1,
+      "clienteId": 24819,
+      "clienteCrm": "PLIMAX IMPORTACAO E EXPORTACAO LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110026",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOINHOS 250G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "PLIMAX IMP. E EXP. - CONTAGEM-MG",
+      "doc": "24654133000220",
+      "cnpjFormatado": "24.654.133/0002-20",
+      "produtoPlanilha": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200G",
+      "produtoCrmId": 231,
+      "produtoCrm": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200g",
+      "skuLigado": "1210013",
+      "linhasPlanilha": 1,
+      "clienteId": 24819,
+      "clienteCrm": "PLIMAX IMPORTACAO E EXPORTACAO LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1210013",
+        "lote": "CARTEIRA1911",
+        "nome": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "PRONTU",
+      "doc": "10498270000128",
+      "cnpjFormatado": "10.498.270/0001-28",
+      "produtoPlanilha": "COMPOSTO LACTEO HORIZONTE OKEY LAC 100 - 25KG",
+      "produtoCrmId": 204,
+      "produtoCrm": "COMPOSTO LACTEO HORIZONTE OKEY LAC 100 - 25KG",
+      "skuLigado": "1230029",
+      "linhasPlanilha": 1,
+      "clienteId": 24953,
+      "clienteCrm": "PRONTU INDUSTRIA E COMERCIO DE ALIMENTOS SA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1230029",
+        "lote": "CARTEIRA1911",
+        "nome": "COMPOSTO LACTEO HORIZONTE OKEY LAC 100 - 25KG"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "RAINHA CESTAS LTDA",
+      "doc": "28514713000192",
+      "cnpjFormatado": "28.514.713/0001-92",
+      "produtoPlanilha": "CAFE ALMOFADA MOINHOS 250G",
+      "produtoCrmId": 158,
+      "produtoCrm": "CAFE ALMOFADA MOINHOS 250G",
+      "skuLigado": "1110026",
+      "linhasPlanilha": 1,
+      "clienteId": 22395,
+      "clienteCrm": "RAINHA CESTAS LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110026",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOINHOS 250G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "REI DOS GELATOS REGIAO DOS LAGOS",
+      "doc": "52783732000107",
+      "cnpjFormatado": "52.783.732/0001-07",
+      "produtoPlanilha": "CACAU NATURAL EM PO 25 KG - MARCA HORIZONTE",
+      "produtoCrmId": 152,
+      "produtoCrm": "CACAU NATURAL EM PÓ 25 KG - MARCA HORIZONTE",
+      "skuLigado": "1230060",
+      "linhasPlanilha": 1,
+      "clienteId": 24708,
+      "clienteCrm": "GREKO ACAI E SORVETE LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1230060",
+        "lote": "CARTEIRA1911",
+        "nome": "CACAU NATURAL EM PO 25 KG - MARCA HORIZONTE"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "RMR AGROINDUSTRIA - FEIJAO TIO NECO",
+      "doc": "03612196000163",
+      "cnpjFormatado": "03.612.196/0001-63",
+      "produtoPlanilha": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200G",
+      "produtoCrmId": 231,
+      "produtoCrm": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200g",
+      "skuLigado": "1210013",
+      "linhasPlanilha": 1,
+      "clienteId": 24250,
+      "clienteCrm": "RMR AGROINDUSTRIA, COMERCIO ATACADISTA, BENEFICIAMENTO E EMPACOTAMENTO DE CEREAIS LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1210013",
+        "lote": "CARTEIRA1911",
+        "nome": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "SABOR & ART - CARMO DO PARANAIBA (MG)",
+      "doc": "01564322000711",
+      "cnpjFormatado": "01.564.322/0007-11",
+      "produtoPlanilha": "CAFE ALMOFADA MOINHOS 500G",
+      "produtoCrmId": 159,
+      "produtoCrm": "CAFE ALMOFADA MOINHOS 500G",
+      "skuLigado": "1110028",
+      "linhasPlanilha": 1,
+      "clienteId": 24776,
+      "clienteCrm": "SABOR & ART - CARMO DO PARANAIBA (MG)",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110028",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOINHOS 500G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "SABOR E ART - SÃO JOAQUIM DE BICAS-MG",
+      "doc": "01564322000479",
+      "cnpjFormatado": "01.564.322/0004-79",
+      "produtoPlanilha": "CAFE ALMOFADA GM EXTRAFORTE 500G",
+      "produtoCrmId": 155,
+      "produtoCrm": "CAFE ALMOFADA GM EXTRAFORTE 500G",
+      "skuLigado": "1110032",
+      "linhasPlanilha": 1,
+      "clienteId": 24775,
+      "clienteCrm": "SABOR E ART - SÃO JOAQUIM DE BICAS-MG",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110032",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA GM EXTRAFORTE 500G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "SATELITE COMERCIO DE ALIMENTOS",
+      "doc": "32069228000124",
+      "cnpjFormatado": "32.069.228/0001-24",
+      "produtoPlanilha": "CAFE ALMOFADA MOINHOS 250G",
+      "produtoCrmId": 158,
+      "produtoCrm": "CAFE ALMOFADA MOINHOS 250G",
+      "skuLigado": "1110026",
+      "linhasPlanilha": 1,
+      "clienteId": 24796,
+      "clienteCrm": "SATELITE COMERCIO DE ALIMENTOS LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110026",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOINHOS 250G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "SORVEMIX COMERCIO DE ALIMENTOS LTDA",
+      "doc": "06281100000209",
+      "cnpjFormatado": "06.281.100/0002-09",
+      "produtoPlanilha": "GLUCOSE EM PO NINOLAC - 25KG",
+      "produtoCrmId": 209,
+      "produtoCrm": "GLUCOSE EM PÓ NINOLAC - 25KG",
+      "skuLigado": "123049",
+      "linhasPlanilha": 1,
+      "clienteId": 24963,
+      "clienteCrm": "SORVEMIX COMERCIO DE ALIMENTOS LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "123049",
+        "lote": "CARTEIRA1911",
+        "nome": "GLUCOSE EM PO NINOLAC - 25KG"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "SUPERMERCADOS PARANAIBA",
+      "doc": "24005928000127",
+      "cnpjFormatado": "24.005.928/0001-27",
+      "produtoPlanilha": "CAFE ALMOFADA MOINHOS 500G",
+      "produtoCrmId": 159,
+      "produtoCrm": "CAFE ALMOFADA MOINHOS 500G",
+      "skuLigado": "1110028",
+      "linhasPlanilha": 1,
+      "clienteId": 24816,
+      "clienteCrm": "SUPERMERCADOS PARANAIBA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110028",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOINHOS 500G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "TMMM ALIMENTOS",
+      "doc": "46436539000199",
+      "cnpjFormatado": "46.436.539/0001-99",
+      "produtoPlanilha": "CAFE ALMOFADA MOINHOS 250G",
+      "produtoCrmId": 158,
+      "produtoCrm": "CAFE ALMOFADA MOINHOS 250G",
+      "skuLigado": "1110026",
+      "linhasPlanilha": 1,
+      "clienteId": 24874,
+      "clienteCrm": "T M M MURITIBA ALIMENTOS LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1110026",
+        "lote": "CARTEIRA1911",
+        "nome": "CAFE ALMOFADA MOINHOS 250G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    },
+    {
+      "clientePlanilha": "VILA VITORIA MERCANTIL DO BRASIL LTDA",
+      "doc": "14024944000103",
+      "cnpjFormatado": "14.024.944/0001-03",
+      "produtoPlanilha": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200G",
+      "produtoCrmId": 231,
+      "produtoCrm": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200g",
+      "skuLigado": "1210013",
+      "linhasPlanilha": 1,
+      "clienteId": 24562,
+      "clienteCrm": "VILA VITORIA MERCANTIL DO BRASIL LTDA",
+      "presenteEmProdutosHomologados": true,
+      "entradaHomologado": {
+        "sku": "1210013",
+        "lote": "CARTEIRA1911",
+        "nome": "PO PARA BEBIDA LACTEA HORIZONTE CESTA 200G"
+      },
+      "criterio": "linha sem CÓD. PRODUTO; SKU obtido por igualdade exata do nome após normalização de acentos/caixa"
+    }
+  ],
+  "nomesSemCodigoSemMatch": [
+    "ACHOCOLATADO CHOCOMINAS CESTA 1KG",
+    "CACAU NATURAL 8% EM PO 25KG",
+    "CAFE ALMOFADA AROMA DA ROCA 250G",
+    "CAFE ALMOFADA AROMA DIVINO 250G",
+    "CAFE ALMOFADA MOLITO 250G L2001-10",
+    "CAFE VACUO BELVEDER 500G L1024-24",
+    "CAFE VACUO BELVEDER 500G L1024-30",
+    "CAFE VACUO BELVEDER 500G L2922-10",
+    "CAFE VACUO BELVEDER 500G LS1021-24",
+    "CAFE VACUO MOLITO 250G L0424-10",
+    "CAFE VACUO MOLITO 250G L2001-10",
+    "CAFE VACUO MOLITO 250G L2422-18",
+    "CAFE VACUO MOLITO 500G L0424-24",
+    "CAFE VACUO MOLITO 500G L0426",
+    "CAFE VACUO MOLITO 500G L2002-18",
+    "CAFE VACUO MOLITO 500G L2422-10",
+    "CAFE VACUO MOLITO 500G L2422-18",
+    "COMPOSTO LACTEO COM GORDURA VEGETAL - FARDO 25 KG - 9-10% PROTEINA",
+    "COMPOSTO LACTEO COM SORO DE LEITE OKEY LAC PRONTU SACARIA  25KG",
+    "CONCENTRADO PROTEICO DE SORO DE LEITE EM PÓ 34% - 25KG",
+    "DINUTRI COMPOSTO LACTEO SABOR BAUNILHA - 20KG",
+    "LEITE EM PO INTEGRAL DESTANATADO HORIZONTE SACARIA 25KG",
+    "LEITE EM PO INTEGRAL INSTANTANEO 25KG",
+    "LEITE EM PO INTEGRAL INSTANTANEO HORIZONTE 1KG VITAMINAS A,C,D E MINERAIS",
+    "LEITE EM PO INTEGRAL INSTANTANEO HORIZONTE 400G",
+    "LEITE EM PO INTEGRAL INSTANTANEO HORIZONTE 400G VITAMINAS A,C,D E MINERAIS",
+    "LEITE EM PO INTEGRAL INSTANTANEO HORIZONTE 800G VITAMINAS A,C,D E MINERAIS",
+    "MISTURA LACTEA COM MALTO E GORD- 25KG",
+    "MISTURA LÁCTEA DE SORO DE LEITE E GORDURA VEGERAL HORIZONTE OKEY LAC 200 - 25KG",
+    "OKEY LAC ACAI 10KG",
+    "OKEY LAC GOURMET 20 25KG",
+    "PO PARA BEBIDA LACTEA HORIZONTE SUPER 400G",
+    "PO PARA PREPARO SABOR LEITE DUMONT 200G - SORO",
+    "PO PARA PREPARO SABOR LEITE DUMONT 800G - PERMEADO",
+    "PO PARA PREPARO SABOR LEITE DUMONT SACARIA 25KG - PERMEADO",
+    "PO PARA PREPARO SABOR LEITE DUMONT VITAMINADO 200G - SORO",
+    "PO PARA PREPARO SABOR LEITE DUMONTE 200G - PERMEADO",
+    "PO PARA PREPARO SABOR LEITE DUMONTE 200G - SORO",
+    "PO PARA PREPARO SABOR LEITE DUMONTE SACARIA 25KG - SORO",
+    "PO PARA PREPARO SABOR LEITE DUMONTE VITAMINADO 200G - PERMEADO",
+    "PO PARA PREPARO SABOR LEITE SACARIA  25KG",
+    "QUALIMILK PO 200G",
+    "QUALIMILK PO 400G"
+  ]
+}

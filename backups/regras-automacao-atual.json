@@ -1,0 +1,443 @@
+[
+  {
+    "id": 1,
+    "nome": "Follow-up após amostra",
+    "ativa": false,
+    "gatilho": "mudanca_etapa",
+    "condicoes": {
+      "etapaDestino": "amostra"
+    },
+    "acao": {
+      "tipo": "ligacao",
+      "titulo": "Follow-up amostra — {cliente}",
+      "descricao": "Verificar se o cliente recebeu e analisou a amostra",
+      "diasPrazo": 20,
+      "horaPadrao": "10:00",
+      "prioridade": "media"
+    },
+    "created_at": "2026-05-12T16:04:13.849619+00:00",
+    "updated_at": "2026-06-20T23:05:44.950951+00:00"
+  },
+  {
+    "id": 2,
+    "nome": "Cobrança resultado amostra (45 dias)",
+    "ativa": false,
+    "gatilho": "mudanca_etapa",
+    "condicoes": {
+      "etapaDestino": "amostra"
+    },
+    "acao": {
+      "tipo": "ligacao",
+      "titulo": "Cobrar resultado amostra — {cliente}",
+      "descricao": "Prazo de 45 dias se aproximando. Cobrar retorno urgente.",
+      "diasPrazo": 40,
+      "horaPadrao": "09:00",
+      "prioridade": "alta"
+    },
+    "created_at": "2026-05-12T16:04:13.849619+00:00",
+    "updated_at": "2026-09-09T19:07:20.051886+00:00"
+  },
+  {
+    "id": 3,
+    "nome": "Preparar proposta",
+    "ativa": false,
+    "gatilho": "mudanca_etapa",
+    "condicoes": {
+      "etapaDestino": "proposta"
+    },
+    "acao": {
+      "tipo": "reuniao",
+      "titulo": "Preparar proposta — {cliente}",
+      "descricao": "Amostra aprovada. Preparar e enviar proposta comercial.",
+      "diasPrazo": 5,
+      "horaPadrao": "10:00",
+      "prioridade": "alta"
+    },
+    "created_at": "2026-05-12T16:04:13.849619+00:00",
+    "updated_at": "2026-06-20T23:05:47.591396+00:00"
+  },
+  {
+    "id": 4,
+    "nome": "Follow-up proposta",
+    "ativa": false,
+    "gatilho": "mudanca_etapa",
+    "condicoes": {
+      "etapaDestino": "proposta"
+    },
+    "acao": {
+      "tipo": "ligacao",
+      "titulo": "Follow-up proposta — {cliente}",
+      "descricao": "Verificar se o cliente analisou a proposta.",
+      "diasPrazo": 15,
+      "horaPadrao": "10:00",
+      "prioridade": "media"
+    },
+    "created_at": "2026-05-12T16:04:13.849619+00:00",
+    "updated_at": "2026-06-20T23:05:50.35307+00:00"
+  },
+  {
+    "id": 5,
+    "nome": "Cobrar resposta proposta",
+    "ativa": false,
+    "gatilho": "mudanca_etapa",
+    "condicoes": {
+      "etapaDestino": "negociacao"
+    },
+    "acao": {
+      "tipo": "ligacao",
+      "titulo": "Cobrar resposta proposta — {cliente}",
+      "descricao": "Verificar retorno da proposta comercial enviada.",
+      "diasPrazo": 7,
+      "horaPadrao": "10:00",
+      "prioridade": "alta"
+    },
+    "created_at": "2026-05-12T16:04:13.849619+00:00",
+    "updated_at": "2026-06-20T23:05:43.6075+00:00"
+  },
+  {
+    "id": 6,
+    "nome": "Acompanhar logística",
+    "ativa": false,
+    "gatilho": "mudanca_etapa",
+    "condicoes": {
+      "etapaDestino": "follow_up"
+    },
+    "acao": {
+      "tipo": "ligacao",
+      "titulo": "Acompanhar logística — {cliente}",
+      "descricao": "Pedido aprovado. Acompanhar produção e entrega.",
+      "diasPrazo": 7,
+      "horaPadrao": "11:00",
+      "prioridade": "media"
+    },
+    "created_at": "2026-05-12T16:04:13.849619+00:00",
+    "updated_at": "2026-06-20T23:05:40.924061+00:00"
+  },
+  {
+    "id": 7,
+    "nome": "Coletar satisfação",
+    "ativa": false,
+    "gatilho": "mudanca_etapa",
+    "condicoes": {
+      "etapaDestino": "follow_up"
+    },
+    "acao": {
+      "tipo": "email",
+      "titulo": "Coletar satisfação — {cliente}",
+      "descricao": "Após entrega, avaliar satisfação do cliente.",
+      "diasPrazo": 30,
+      "horaPadrao": "14:00",
+      "prioridade": "media"
+    },
+    "created_at": "2026-05-12T16:04:13.849619+00:00",
+    "updated_at": "2026-09-09T17:24:24.092888+00:00"
+  },
+  {
+    "id": 8,
+    "nome": "Preparar próximo ciclo",
+    "ativa": false,
+    "gatilho": "mudanca_etapa",
+    "condicoes": {
+      "etapaDestino": "follow_up"
+    },
+    "acao": {
+      "tipo": "reuniao",
+      "titulo": "Preparar proposta comercial — {cliente}",
+      "descricao": "Cliente em Follow-up. Preparar nova proposta para próximo ciclo de compra.",
+      "diasPrazo": 15,
+      "horaPadrao": "09:00",
+      "prioridade": "alta"
+    },
+    "created_at": "2026-05-12T16:04:13.849619+00:00",
+    "updated_at": "2026-06-20T23:05:38.018049+00:00"
+  },
+  {
+    "id": 9,
+    "nome": "Avaliar 2ª tentativa amostra",
+    "ativa": false,
+    "gatilho": "mudanca_etapa",
+    "condicoes": {
+      "etapaDestino": "amostra_perdida"
+    },
+    "acao": {
+      "tipo": "reuniao",
+      "titulo": "Avaliar 2ª tentativa amostra — {cliente}",
+      "descricao": "Amostra reprovada. Avaliar se vale tentar novamente.",
+      "diasPrazo": 3,
+      "horaPadrao": "10:00",
+      "prioridade": "alta"
+    },
+    "created_at": "2026-05-12T16:04:13.849619+00:00",
+    "updated_at": "2026-06-20T23:05:39.143441+00:00"
+  },
+  {
+    "id": 10,
+    "nome": "Criação de Tarefa para Prospecção ",
+    "ativa": false,
+    "gatilho": "mudanca_etapa",
+    "condicoes": {
+      "etapaDestino": "prospecção"
+    },
+    "acao": {
+      "tipo": "ligacao",
+      "titulo": "Entrar em Contato",
+      "descricao": "ENTRAR EM CONTATO COM O LEAD",
+      "diasPrazo": 7,
+      "horaPadrao": "09:30",
+      "prioridade": "media"
+    },
+    "created_at": "2026-05-12T18:13:06.078369+00:00",
+    "updated_at": "2026-06-20T23:05:32.377563+00:00"
+  },
+  {
+    "id": 11,
+    "nome": "Follow-up após amostra",
+    "ativa": false,
+    "gatilho": "mudanca_etapa",
+    "condicoes": {
+      "etapaDestino": "amostra"
+    },
+    "acao": {
+      "tipo": "ligacao",
+      "titulo": "Follow-up amostra — {cliente}",
+      "descricao": "Verificar se o cliente recebeu e analisou a amostra",
+      "diasPrazo": 20,
+      "horaPadrao": "10:00",
+      "prioridade": "media"
+    },
+    "created_at": "2026-05-12T18:50:09.148863+00:00",
+    "updated_at": "2026-06-20T23:05:15.943985+00:00"
+  },
+  {
+    "id": 12,
+    "nome": "Cobrança resultado amostra (45 dias)",
+    "ativa": false,
+    "gatilho": "mudanca_etapa",
+    "condicoes": {
+      "etapaDestino": "amostra"
+    },
+    "acao": {
+      "tipo": "ligacao",
+      "titulo": "Cobrar resultado amostra — {cliente}",
+      "descricao": "Prazo de 45 dias se aproximando. Cobrar retorno urgente.",
+      "diasPrazo": 40,
+      "horaPadrao": "09:00",
+      "prioridade": "alta"
+    },
+    "created_at": "2026-05-12T18:50:09.148863+00:00",
+    "updated_at": "2026-06-20T23:05:14.27819+00:00"
+  },
+  {
+    "id": 13,
+    "nome": "Preparar proposta",
+    "ativa": false,
+    "gatilho": "mudanca_etapa",
+    "condicoes": {
+      "etapaDestino": "proposta"
+    },
+    "acao": {
+      "tipo": "reuniao",
+      "titulo": "Preparar proposta — {cliente}",
+      "descricao": "Amostra aprovada. Preparar e enviar proposta comercial.",
+      "diasPrazo": 5,
+      "horaPadrao": "10:00",
+      "prioridade": "alta"
+    },
+    "created_at": "2026-05-12T18:50:09.148863+00:00",
+    "updated_at": "2026-06-20T23:05:17.141711+00:00"
+  },
+  {
+    "id": 14,
+    "nome": "Follow-up proposta",
+    "ativa": false,
+    "gatilho": "mudanca_etapa",
+    "condicoes": {
+      "etapaDestino": "proposta"
+    },
+    "acao": {
+      "tipo": "ligacao",
+      "titulo": "Follow-up proposta — {cliente}",
+      "descricao": "Verificar se o cliente analisou a proposta.",
+      "diasPrazo": 15,
+      "horaPadrao": "10:00",
+      "prioridade": "media"
+    },
+    "created_at": "2026-05-12T18:50:09.148863+00:00",
+    "updated_at": "2026-06-20T23:05:19.7033+00:00"
+  },
+  {
+    "id": 15,
+    "nome": "Cobrar resposta proposta",
+    "ativa": true,
+    "gatilho": "mudanca_etapa",
+    "condicoes": {
+      "etapaDestino": "negociacao"
+    },
+    "acao": {
+      "tipo": "ligacao",
+      "titulo": "Cobrar resposta proposta — {cliente}",
+      "descricao": "Verificar retorno da proposta comercial enviada.",
+      "diasPrazo": 7,
+      "horaPadrao": "10:00",
+      "prioridade": "alta"
+    },
+    "created_at": "2026-05-12T18:50:09.148863+00:00",
+    "updated_at": "2026-06-20T23:05:21.067359+00:00"
+  },
+  {
+    "id": 16,
+    "nome": "Acompanhar logística",
+    "ativa": false,
+    "gatilho": "mudanca_etapa",
+    "condicoes": {
+      "etapaDestino": "follow_up"
+    },
+    "acao": {
+      "tipo": "ligacao",
+      "titulo": "Acompanhar logística — {cliente}",
+      "descricao": "Pedido aprovado. Acompanhar produção e entrega.",
+      "diasPrazo": 7,
+      "horaPadrao": "11:00",
+      "prioridade": "media"
+    },
+    "created_at": "2026-05-12T18:50:09.148863+00:00",
+    "updated_at": "2026-06-20T23:05:24.047495+00:00"
+  },
+  {
+    "id": 17,
+    "nome": "Coletar satisfação",
+    "ativa": false,
+    "gatilho": "mudanca_etapa",
+    "condicoes": {
+      "etapaDestino": "follow_up"
+    },
+    "acao": {
+      "tipo": "email",
+      "titulo": "Coletar satisfação — {cliente}",
+      "descricao": "Após entrega, avaliar satisfação do cliente.",
+      "diasPrazo": 30,
+      "horaPadrao": "14:00",
+      "prioridade": "media"
+    },
+    "created_at": "2026-05-12T18:50:09.148863+00:00",
+    "updated_at": "2026-06-20T23:05:25.809642+00:00"
+  },
+  {
+    "id": 18,
+    "nome": "Preparar próximo ciclo",
+    "ativa": false,
+    "gatilho": "mudanca_etapa",
+    "condicoes": {
+      "etapaDestino": "follow_up"
+    },
+    "acao": {
+      "tipo": "reuniao",
+      "titulo": "Preparar proposta comercial — {cliente}",
+      "descricao": "Cliente em Follow-up. Preparar nova proposta para próximo ciclo de compra.",
+      "diasPrazo": 15,
+      "horaPadrao": "09:00",
+      "prioridade": "alta"
+    },
+    "created_at": "2026-05-12T18:50:09.148863+00:00",
+    "updated_at": "2026-06-20T23:05:28.743704+00:00"
+  },
+  {
+    "id": 19,
+    "nome": "Avaliar 2ª tentativa amostra",
+    "ativa": false,
+    "gatilho": "mudanca_etapa",
+    "condicoes": {
+      "etapaDestino": "amostra_perdida"
+    },
+    "acao": {
+      "tipo": "reuniao",
+      "titulo": "Avaliar 2ª tentativa amostra — {cliente}",
+      "descricao": "Amostra reprovada. Avaliar se vale tentar novamente.",
+      "diasPrazo": 3,
+      "horaPadrao": "10:00",
+      "prioridade": "alta"
+    },
+    "created_at": "2026-05-12T18:50:09.148863+00:00",
+    "updated_at": "2026-06-20T23:05:31.271001+00:00"
+  },
+  {
+    "id": 20,
+    "nome": "Após ligação em Prospecção → Enviar amostra",
+    "ativa": false,
+    "gatilho": "tarefa_concluida",
+    "condicoes": {
+      "etapaCliente": "prospecção",
+      "tipoTarefaConcluida": "ligacao"
+    },
+    "acao": {
+      "tipo": "outro",
+      "titulo": "Enviar amostra — {cliente}",
+      "descricao": "Cliente teve ligação positiva. Preparar e enviar amostra.",
+      "diasPrazo": 3,
+      "horaPadrao": "10:00",
+      "prioridade": "alta"
+    },
+    "created_at": "2026-05-12T19:04:46.786813+00:00",
+    "updated_at": "2026-06-20T23:05:06.780976+00:00"
+  },
+  {
+    "id": 21,
+    "nome": "Após ligação em Amostra → Follow-up em 7 dias",
+    "ativa": false,
+    "gatilho": "tarefa_concluida",
+    "condicoes": {
+      "etapaCliente": "amostra",
+      "tipoTarefaConcluida": "ligacao"
+    },
+    "acao": {
+      "tipo": "ligacao",
+      "titulo": "Follow-up pós-ligação amostra — {cliente}",
+      "descricao": "Verificar status da amostra após contato.",
+      "diasPrazo": 7,
+      "horaPadrao": "10:00",
+      "prioridade": "media"
+    },
+    "created_at": "2026-05-12T19:04:46.786813+00:00",
+    "updated_at": "2026-09-09T17:25:04.746781+00:00"
+  },
+  {
+    "id": 22,
+    "nome": "Após reunião em Proposta → Cobrar resposta",
+    "ativa": false,
+    "gatilho": "tarefa_concluida",
+    "condicoes": {
+      "etapaCliente": "proposta",
+      "tipoTarefaConcluida": "reuniao"
+    },
+    "acao": {
+      "tipo": "ligacao",
+      "titulo": "Cobrar resposta proposta — {cliente}",
+      "descricao": "Reunião realizada. Cobrar retorno sobre a proposta.",
+      "diasPrazo": 5,
+      "horaPadrao": "10:00",
+      "prioridade": "alta"
+    },
+    "created_at": "2026-05-12T19:04:46.786813+00:00",
+    "updated_at": "2026-09-09T17:25:23.816981+00:00"
+  },
+  {
+    "id": 23,
+    "nome": "Após WhatsApp em Negociação → Ligar",
+    "ativa": false,
+    "gatilho": "tarefa_concluida",
+    "condicoes": {
+      "etapaCliente": "negociacao",
+      "tipoTarefaConcluida": "whatsapp"
+    },
+    "acao": {
+      "tipo": "ligacao",
+      "titulo": "Ligar para fechar — {cliente}",
+      "descricao": "WhatsApp enviado. Reforçar com ligação para fechamento.",
+      "diasPrazo": 2,
+      "horaPadrao": "14:00",
+      "prioridade": "alta"
+    },
+    "created_at": "2026-05-12T19:04:46.786813+00:00",
+    "updated_at": "2026-09-09T17:25:28.922772+00:00"
+  }
+]

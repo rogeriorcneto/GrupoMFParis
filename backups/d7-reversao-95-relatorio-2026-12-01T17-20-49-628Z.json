@@ -1,0 +1,12 @@
+{
+  "quando": "2026-12-01T17:21:06.527Z",
+  "backup_pre_reversao": "C:\\Users\\Rogério\\gm paris\\backups\\d7-pre-reversao-95-2026-12-01T17-20-49-628Z.json",
+  "atualizados": 95,
+  "erros": [],
+  "verificacao_95": {
+    "cancelado": 95
+  },
+  "nao_cancelados_entre_os_95": [],
+  "recusados_restantes_banco_inteiro": 0,
+  "editados_apos_corte_apenas_status": []
+}

@@ -1,0 +1,6076 @@
+{
+  "geradoEm": "2026-12-01T17:35:17.926Z",
+  "motivo": "item6 D1 backfill NF + etapa_nome",
+  "linhas": [
+    {
+      "id": 156,
+      "numero": "PED-029296",
+      "omie_codigo": "9666575183",
+      "omie_numero": "000000000011757",
+      "omie_etapa": null,
+      "omie_status": "nao_encontrado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 157,
+      "numero": "PED-180239",
+      "omie_codigo": "9666578628",
+      "omie_numero": "000000000011758",
+      "omie_etapa": null,
+      "omie_status": "nao_encontrado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 160,
+      "numero": "PED-973510",
+      "omie_codigo": "9670993318",
+      "omie_numero": "000000000011829",
+      "omie_etapa": null,
+      "omie_status": "nao_encontrado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 161,
+      "numero": "PED-512922",
+      "omie_codigo": "9670995808",
+      "omie_numero": "000000000011830",
+      "omie_etapa": null,
+      "omie_status": "nao_encontrado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 163,
+      "numero": "PED-623875",
+      "omie_codigo": "9677455675",
+      "omie_numero": "000000000011942",
+      "omie_etapa": null,
+      "omie_status": "nao_encontrado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 165,
+      "numero": "PED-186293",
+      "omie_codigo": "9681229583",
+      "omie_numero": "000000000011967",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 167,
+      "numero": "PED-000369",
+      "omie_codigo": "9681233136",
+      "omie_numero": "000000000011969",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 168,
+      "numero": "PED-027610",
+      "omie_codigo": "9681444025",
+      "omie_numero": "000000000011972",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 169,
+      "numero": "PED-973571",
+      "omie_codigo": "9681822990",
+      "omie_numero": "000000000011979",
+      "omie_etapa": null,
+      "omie_status": "nao_encontrado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 170,
+      "numero": "PED-219140",
+      "omie_codigo": "9681852946",
+      "omie_numero": "000000000011981",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 171,
+      "numero": "PED-718132",
+      "omie_codigo": "9682429697",
+      "omie_numero": "000000000011996",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 172,
+      "numero": "PED-508412",
+      "omie_codigo": "9682863403",
+      "omie_numero": "000000000012005",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 173,
+      "numero": "TESTE-VND-284206",
+      "omie_codigo": "9682528464",
+      "omie_numero": "000000000011997",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 174,
+      "numero": "TESTE-VND-536745",
+      "omie_codigo": "9682536034",
+      "omie_numero": "000000000011999",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 175,
+      "numero": "TESTE-BON-553219",
+      "omie_codigo": "9682536089",
+      "omie_numero": "000000000012000",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 176,
+      "numero": "PED-899463",
+      "omie_codigo": "9682863379",
+      "omie_numero": "000000000012004",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 177,
+      "numero": "PED-517370",
+      "omie_codigo": "9682941497",
+      "omie_numero": "000000000012006",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 178,
+      "numero": "PED-379151",
+      "omie_codigo": "9683144216",
+      "omie_numero": "000000000012012",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 179,
+      "numero": "PED-265694",
+      "omie_codigo": "9683240914",
+      "omie_numero": "000000000012013",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 180,
+      "numero": "PED-575704",
+      "omie_codigo": "9683240918",
+      "omie_numero": "000000000012014",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 183,
+      "numero": "PED-913994",
+      "omie_codigo": "9683286062",
+      "omie_numero": "000000000012015",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 184,
+      "numero": "PED-963927",
+      "omie_codigo": "9684192090",
+      "omie_numero": "000000000012022",
+      "omie_etapa": null,
+      "omie_status": "nao_encontrado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 185,
+      "numero": "PED-957227",
+      "omie_codigo": "9684662217",
+      "omie_numero": "000000000012024",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 186,
+      "numero": "PED-288585",
+      "omie_codigo": "9684666548",
+      "omie_numero": "000000000012027",
+      "omie_etapa": null,
+      "omie_status": "nao_encontrado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 187,
+      "numero": "PED-263998",
+      "omie_codigo": "9684666505",
+      "omie_numero": "000000000012026",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 188,
+      "numero": "PED-273492",
+      "omie_codigo": "9684666499",
+      "omie_numero": "000000000012025",
+      "omie_etapa": null,
+      "omie_status": "nao_encontrado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 190,
+      "numero": "PED-524968",
+      "omie_codigo": "9685276528",
+      "omie_numero": "000000000012036",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 191,
+      "numero": "PED-621376",
+      "omie_codigo": "9685276160",
+      "omie_numero": "000000000012035",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 195,
+      "numero": "PED-737201",
+      "omie_codigo": "9685344679",
+      "omie_numero": "000000000012037",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 196,
+      "numero": "PED-905442",
+      "omie_codigo": "9685344706",
+      "omie_numero": "000000000012038",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 197,
+      "numero": "PED-539413",
+      "omie_codigo": "9685484911",
+      "omie_numero": "000000000012046",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 198,
+      "numero": "PED-032521",
+      "omie_codigo": "9685484772",
+      "omie_numero": "000000000012045",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 199,
+      "numero": "PED-018531",
+      "omie_codigo": "9685485083",
+      "omie_numero": "000000000012047",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 216,
+      "numero": "PED-772473",
+      "omie_codigo": "9685591390",
+      "omie_numero": "000000000012054",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 218,
+      "numero": "PED-264124",
+      "omie_codigo": "9685693776",
+      "omie_numero": "000000000012058",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 220,
+      "numero": "PED-940620",
+      "omie_codigo": "9685956015",
+      "omie_numero": "000000000012060",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 221,
+      "numero": "PED-289920",
+      "omie_codigo": "9685956044",
+      "omie_numero": "000000000012061",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 222,
+      "numero": "PED-990176",
+      "omie_codigo": "9685956055",
+      "omie_numero": "000000000012062",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 224,
+      "numero": "PED-584419",
+      "omie_codigo": "9686139369",
+      "omie_numero": "000000000012067",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 225,
+      "numero": "PED-735324",
+      "omie_codigo": "9689069206",
+      "omie_numero": "000000000012097",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 226,
+      "numero": "PED-056604",
+      "omie_codigo": "9689069517",
+      "omie_numero": "000000000012098",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 227,
+      "numero": "PED-323322",
+      "omie_codigo": "9686139621",
+      "omie_numero": "000000000012068",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 228,
+      "numero": "PED-710969",
+      "omie_codigo": "9686139714",
+      "omie_numero": "000000000012069",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 229,
+      "numero": "PED-503472",
+      "omie_codigo": "9686465001",
+      "omie_numero": "000000000012070",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 230,
+      "numero": "PED-688158",
+      "omie_codigo": "9686465417",
+      "omie_numero": "000000000012071",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 231,
+      "numero": "PED-192970",
+      "omie_codigo": "9686527457",
+      "omie_numero": "000000000012074",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 232,
+      "numero": "PED-769388",
+      "omie_codigo": "9686527500",
+      "omie_numero": "000000000012075",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 237,
+      "numero": "PED-190511",
+      "omie_codigo": "9687774380",
+      "omie_numero": "000000000012081",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 238,
+      "numero": "PED-932652",
+      "omie_codigo": "9688019331",
+      "omie_numero": "000000000012084",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 240,
+      "numero": "PED-603681",
+      "omie_codigo": "9688099490",
+      "omie_numero": "000000000012085",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 245,
+      "numero": "PED-389612",
+      "omie_codigo": "9688466462",
+      "omie_numero": "000000000012086",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 248,
+      "numero": "PED-162199",
+      "omie_codigo": "9688721890",
+      "omie_numero": "000000000012090",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 249,
+      "numero": "PED-493217",
+      "omie_codigo": "9688882981",
+      "omie_numero": "000000000012091",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 252,
+      "numero": "PED-049877",
+      "omie_codigo": "9689039534",
+      "omie_numero": "000000000012094",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 256,
+      "numero": "PED-963376",
+      "omie_codigo": "9689061873",
+      "omie_numero": "000000000012095",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 263,
+      "numero": "PED-604651",
+      "omie_codigo": "9689116007",
+      "omie_numero": "000000000012100",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 269,
+      "numero": "PED-512172",
+      "omie_codigo": "9689156174",
+      "omie_numero": "000000000012105",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 270,
+      "numero": "PED-314190",
+      "omie_codigo": "9689330999",
+      "omie_numero": "000000000012109",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 272,
+      "numero": "PED-222660",
+      "omie_codigo": "9689333295",
+      "omie_numero": "000000000012111",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 273,
+      "numero": "PED-336925",
+      "omie_codigo": "9689332600",
+      "omie_numero": "000000000012110",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 274,
+      "numero": "PED-390884",
+      "omie_codigo": "9689559393",
+      "omie_numero": "000000000012118",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 275,
+      "numero": "PED-899847",
+      "omie_codigo": "9689552411",
+      "omie_numero": "000000000012116",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 276,
+      "numero": "PED-168220",
+      "omie_codigo": "9689558787",
+      "omie_numero": "000000000012117",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 277,
+      "numero": "PED-515546",
+      "omie_codigo": "9689603144",
+      "omie_numero": "000000000012120",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 278,
+      "numero": "PED-578007",
+      "omie_codigo": "9690428484",
+      "omie_numero": "000000000012124",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 279,
+      "numero": "PED-351666",
+      "omie_codigo": "9689603138",
+      "omie_numero": "000000000012119",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 280,
+      "numero": "PED-208026",
+      "omie_codigo": "9690428412",
+      "omie_numero": "000000000012123",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 281,
+      "numero": "PED-990285",
+      "omie_codigo": "9690549986",
+      "omie_numero": "000000000012141",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 282,
+      "numero": "PED-546856",
+      "omie_codigo": "9690577815",
+      "omie_numero": "000000000012143",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 283,
+      "numero": "PED-687435",
+      "omie_codigo": "9690577772",
+      "omie_numero": "000000000012142",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 285,
+      "numero": "PED-230151",
+      "omie_codigo": "9690965535",
+      "omie_numero": "000000000012152",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 287,
+      "numero": "PED-126462",
+      "omie_codigo": "9690983690",
+      "omie_numero": "000000000012156",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 288,
+      "numero": "PED-173526",
+      "omie_codigo": "9690983700",
+      "omie_numero": "000000000012157",
+      "omie_etapa": null,
+      "omie_status": "nao_encontrado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 289,
+      "numero": "PED-208733",
+      "omie_codigo": "9690983195",
+      "omie_numero": "000000000012155",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 290,
+      "numero": "PED-235620",
+      "omie_codigo": "9690982764",
+      "omie_numero": "000000000012154",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 291,
+      "numero": "PED-293956",
+      "omie_codigo": "9690982761",
+      "omie_numero": "000000000012153",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 292,
+      "numero": "PED-198819",
+      "omie_codigo": "9691366209",
+      "omie_numero": "000000000012165",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 293,
+      "numero": "PED-259570",
+      "omie_codigo": "9691431861",
+      "omie_numero": "000000000012171",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 294,
+      "numero": "PED-827427",
+      "omie_codigo": "9691391481",
+      "omie_numero": "000000000012166",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 295,
+      "numero": "PED-993427",
+      "omie_codigo": "9691433422",
+      "omie_numero": "000000000012172",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 296,
+      "numero": "PED-895373",
+      "omie_codigo": "9691434008",
+      "omie_numero": "000000000012173",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 297,
+      "numero": "PED-470470",
+      "omie_codigo": "9691430829",
+      "omie_numero": "000000000012170",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 298,
+      "numero": "PED-866472",
+      "omie_codigo": "9691439117",
+      "omie_numero": "000000000012174",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 299,
+      "numero": "PED-487636",
+      "omie_codigo": "9691594208",
+      "omie_numero": "000000000012176",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 303,
+      "numero": "PED-542648",
+      "omie_codigo": "9691594187",
+      "omie_numero": "000000000012175",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 304,
+      "numero": "PED-831674",
+      "omie_codigo": "9691967239",
+      "omie_numero": "000000000012189",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 305,
+      "numero": "PED-076101",
+      "omie_codigo": "9698381375",
+      "omie_numero": "000000000012275",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 306,
+      "numero": "PED-413289",
+      "omie_codigo": "9691933604",
+      "omie_numero": "000000000012188",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 308,
+      "numero": "PED-441868",
+      "omie_codigo": "9698381159",
+      "omie_numero": "000000000012274",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 309,
+      "numero": "PED-281277",
+      "omie_codigo": "9698368986",
+      "omie_numero": "000000000012273",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 311,
+      "numero": "PED-398544",
+      "omie_codigo": "9692570258",
+      "omie_numero": "000000000012192",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 312,
+      "numero": "PED-798974",
+      "omie_codigo": "9698368805",
+      "omie_numero": "000000000012272",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 313,
+      "numero": "PED-643480",
+      "omie_codigo": "9692616113",
+      "omie_numero": "000000000012199",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 315,
+      "numero": "PED-710015",
+      "omie_codigo": "9695280031",
+      "omie_numero": "000000000012208",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 318,
+      "numero": "PED-854123",
+      "omie_codigo": "9698368631",
+      "omie_numero": "000000000012271",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 319,
+      "numero": "PED-909435",
+      "omie_codigo": "9698368356",
+      "omie_numero": "000000000012270",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 320,
+      "numero": "PED-946081",
+      "omie_codigo": "9695547667",
+      "omie_numero": "000000000012212",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 323,
+      "numero": "PED-062822",
+      "omie_codigo": "9695600458",
+      "omie_numero": "000000000012215",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 324,
+      "numero": "PED-798325",
+      "omie_codigo": "9695603003",
+      "omie_numero": "000000000012216",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 325,
+      "numero": "PED-809566",
+      "omie_codigo": "9698367483",
+      "omie_numero": "000000000012269",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 326,
+      "numero": "PED-845770",
+      "omie_codigo": "9698367045",
+      "omie_numero": "000000000012268",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 327,
+      "numero": "PED-883984",
+      "omie_codigo": "9695851775",
+      "omie_numero": "000000000012231",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 329,
+      "numero": "PED-645410",
+      "omie_codigo": "9695859278",
+      "omie_numero": "000000000012233",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 330,
+      "numero": "PED-077919",
+      "omie_codigo": "9695967105",
+      "omie_numero": "000000000012234",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 331,
+      "numero": "PED-005296",
+      "omie_codigo": "9695997588",
+      "omie_numero": "000000000012235",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 333,
+      "numero": "PED-290128",
+      "omie_codigo": "9698365403",
+      "omie_numero": "000000000012262",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 334,
+      "numero": "PED-667569",
+      "omie_codigo": "9698365412",
+      "omie_numero": "000000000012263",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 335,
+      "numero": "PED-050278",
+      "omie_codigo": "9696184069",
+      "omie_numero": "000000000012238",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 336,
+      "numero": "PED-836974",
+      "omie_codigo": "9698366610",
+      "omie_numero": "000000000012267",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 337,
+      "numero": "PED-948621",
+      "omie_codigo": "9696251670",
+      "omie_numero": "000000000012241",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 338,
+      "numero": "PED-652591",
+      "omie_codigo": "9698366300",
+      "omie_numero": "000000000012266",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 339,
+      "numero": "PED-403515",
+      "omie_codigo": "9696385245",
+      "omie_numero": "000000000012244",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 341,
+      "numero": "PED-275840",
+      "omie_codigo": "9696776479",
+      "omie_numero": "000000000012253",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 342,
+      "numero": "PED-128062",
+      "omie_codigo": "9698366110",
+      "omie_numero": "000000000012265",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 343,
+      "numero": "PED-170611",
+      "omie_codigo": "9698365890",
+      "omie_numero": "000000000012264",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 344,
+      "numero": "PED-946596",
+      "omie_codigo": "9698478060",
+      "omie_numero": "000000000012277",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 345,
+      "numero": "PED-171123",
+      "omie_codigo": "9699253492",
+      "omie_numero": "000000000012287",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 346,
+      "numero": "PED-946767",
+      "omie_codigo": "9699181648",
+      "omie_numero": "000000000012283",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 347,
+      "numero": "PED-200786",
+      "omie_codigo": "9699253639",
+      "omie_numero": "000000000012288",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 348,
+      "numero": "PED-812181",
+      "omie_codigo": "9699338992",
+      "omie_numero": "000000000012294",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 349,
+      "numero": "PED-411612",
+      "omie_codigo": "9699337907",
+      "omie_numero": "000000000012291",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 350,
+      "numero": "PED-322630",
+      "omie_codigo": "9699338985",
+      "omie_numero": "000000000012293",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 352,
+      "numero": "PED-994012",
+      "omie_codigo": "9699338972",
+      "omie_numero": "000000000012292",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 353,
+      "numero": "PED-232157",
+      "omie_codigo": "9699537998",
+      "omie_numero": "000000000012302",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 357,
+      "numero": "PED-735459",
+      "omie_codigo": "9706963550",
+      "omie_numero": "000000000012422",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 358,
+      "numero": "PED-099156",
+      "omie_codigo": "9699488169",
+      "omie_numero": "000000000012298",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 374,
+      "numero": "PED-824234",
+      "omie_codigo": "9699706623",
+      "omie_numero": "000000000012303",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 375,
+      "numero": "PED-388699",
+      "omie_codigo": "9713434994",
+      "omie_numero": "000000000012495",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 379,
+      "numero": "PED-289806",
+      "omie_codigo": "9709998856",
+      "omie_numero": "000000000012466",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 384,
+      "numero": "PED-501277",
+      "omie_codigo": "9709850595",
+      "omie_numero": "000000000012464",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 387,
+      "numero": "PED-915385",
+      "omie_codigo": "9713435539",
+      "omie_numero": "000000000012496",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 388,
+      "numero": "PED-031104",
+      "omie_codigo": "9713435697",
+      "omie_numero": "000000000012498",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 389,
+      "numero": "PED-113619",
+      "omie_codigo": "9713435680",
+      "omie_numero": "000000000012497",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 390,
+      "numero": "PED-394793",
+      "omie_codigo": "9713435776",
+      "omie_numero": "000000000012499",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 393,
+      "numero": "PED-558583",
+      "omie_codigo": "9709850370",
+      "omie_numero": "000000000012463",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 397,
+      "numero": "PED-801364",
+      "omie_codigo": "9713435869",
+      "omie_numero": "000000000012500",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 399,
+      "numero": "PED-869934",
+      "omie_codigo": "9709881716",
+      "omie_numero": "000000000012465",
+      "omie_etapa": null,
+      "omie_status": "nao_encontrado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 400,
+      "numero": "PED-657506",
+      "omie_codigo": "9713435933",
+      "omie_numero": "000000000012501",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 401,
+      "numero": "PED-241652",
+      "omie_codigo": "9709850281",
+      "omie_numero": "000000000012462",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 402,
+      "numero": "PED-620170",
+      "omie_codigo": "9709850269",
+      "omie_numero": "000000000012461",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 404,
+      "numero": "PED-181095",
+      "omie_codigo": "9709850227",
+      "omie_numero": "000000000012460",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 406,
+      "numero": "PED-788613",
+      "omie_codigo": "9709850219",
+      "omie_numero": "000000000012459",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 407,
+      "numero": "PED-808557",
+      "omie_codigo": "9713436067",
+      "omie_numero": "000000000012503",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 408,
+      "numero": "PED-110309",
+      "omie_codigo": "9713436012",
+      "omie_numero": "000000000012502",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 409,
+      "numero": "PED-416104",
+      "omie_codigo": "9713436161",
+      "omie_numero": "000000000012504",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 410,
+      "numero": "PED-498488",
+      "omie_codigo": "9713436217",
+      "omie_numero": "000000000012505",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 414,
+      "numero": "PED-743447",
+      "omie_codigo": "9713436225",
+      "omie_numero": "000000000012506",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 424,
+      "numero": "PED-347828",
+      "omie_codigo": "9713436241",
+      "omie_numero": "000000000012507",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 426,
+      "numero": "PED-148227",
+      "omie_codigo": "9707780416",
+      "omie_numero": "000000000012424",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 429,
+      "numero": "PED-553117",
+      "omie_codigo": "9709850022",
+      "omie_numero": "000000000012458",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 430,
+      "numero": "PED-766392",
+      "omie_codigo": "9709849996",
+      "omie_numero": "000000000012457",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 431,
+      "numero": "PED-866288",
+      "omie_codigo": "9709849974",
+      "omie_numero": "000000000012456",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 440,
+      "numero": "PED-134347",
+      "omie_codigo": "9707744526",
+      "omie_numero": "000000000012423",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 454,
+      "numero": "PED-143150",
+      "omie_codigo": "9707940742",
+      "omie_numero": "000000000012426",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 457,
+      "numero": "PED-222754",
+      "omie_codigo": "9708090701",
+      "omie_numero": "000000000012427",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 458,
+      "numero": "PED-379734",
+      "omie_codigo": "9708446537",
+      "omie_numero": "000000000012434",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 460,
+      "numero": "PED-036891",
+      "omie_codigo": "9713436269",
+      "omie_numero": "000000000012508",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 462,
+      "numero": "PED-134278",
+      "omie_codigo": "9708424709",
+      "omie_numero": "000000000012432",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 464,
+      "numero": "PED-796877",
+      "omie_codigo": "9709849962",
+      "omie_numero": "000000000012455",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 466,
+      "numero": "PED-050196",
+      "omie_codigo": "9713436275",
+      "omie_numero": "000000000012509",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 467,
+      "numero": "PED-129308",
+      "omie_codigo": "9709849834",
+      "omie_numero": "000000000012454",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 468,
+      "numero": "PED-257331",
+      "omie_codigo": "9713436294",
+      "omie_numero": "000000000012510",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 469,
+      "numero": "PED-316075",
+      "omie_codigo": "9713436303",
+      "omie_numero": "000000000012511",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 470,
+      "numero": "PED-393819",
+      "omie_codigo": "9713436330",
+      "omie_numero": "000000000012512",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 471,
+      "numero": "PED-444845",
+      "omie_codigo": "9713436381",
+      "omie_numero": "000000000012513",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 472,
+      "numero": "PED-746755",
+      "omie_codigo": "9713436407",
+      "omie_numero": "000000000012514",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 473,
+      "numero": "PED-412499",
+      "omie_codigo": "9713436414",
+      "omie_numero": "000000000012515",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 483,
+      "numero": "PED-661797",
+      "omie_codigo": "9709098914",
+      "omie_numero": "000000000012441",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 484,
+      "numero": "PED-596625",
+      "omie_codigo": "9709055798",
+      "omie_numero": "000000000012439",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 487,
+      "numero": "PED-006431",
+      "omie_codigo": "9709811777",
+      "omie_numero": "000000000012453",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 488,
+      "numero": "PED-878764",
+      "omie_codigo": "9709200063",
+      "omie_numero": "000000000012443",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 489,
+      "numero": "PED-019621",
+      "omie_codigo": "9709810320",
+      "omie_numero": "000000000012452",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 493,
+      "numero": "PED-640786",
+      "omie_codigo": "9709248378",
+      "omie_numero": "000000000012444",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 496,
+      "numero": "PED-156186",
+      "omie_codigo": "9709755649",
+      "omie_numero": "000000000012446",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 497,
+      "numero": "PED-789592",
+      "omie_codigo": "9709773724",
+      "omie_numero": "000000000012447",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 498,
+      "numero": "PED-442002",
+      "omie_codigo": "9709798341",
+      "omie_numero": "000000000012450",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 499,
+      "numero": "PED-898924",
+      "omie_codigo": "9710424849",
+      "omie_numero": "000000000012468",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 500,
+      "numero": "PED-532451",
+      "omie_codigo": "9710657265",
+      "omie_numero": "000000000012472",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 505,
+      "numero": "PED-359022",
+      "omie_codigo": "9711667302",
+      "omie_numero": "000000000012483",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 506,
+      "numero": "PED-969677",
+      "omie_codigo": "9711721971",
+      "omie_numero": "000000000012485",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 507,
+      "numero": "PED-834187",
+      "omie_codigo": "9713434979",
+      "omie_numero": "000000000012494",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 508,
+      "numero": "PED-157454",
+      "omie_codigo": "9713433712",
+      "omie_numero": "000000000012492",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 509,
+      "numero": "PED-904208",
+      "omie_codigo": "9713433721",
+      "omie_numero": "000000000012493",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 512,
+      "numero": "PED-847248",
+      "omie_codigo": "9713524263",
+      "omie_numero": "000000000012516",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 513,
+      "numero": "PED-722402",
+      "omie_codigo": "9713999383",
+      "omie_numero": "000000000012531",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 515,
+      "numero": "PED-466095",
+      "omie_codigo": "9715116334",
+      "omie_numero": "000000000012542",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 518,
+      "numero": "PED-506037",
+      "omie_codigo": "9714866118",
+      "omie_numero": "000000000012538",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 519,
+      "numero": "PED-965053",
+      "omie_codigo": "9714868655",
+      "omie_numero": "000000000012539",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 520,
+      "numero": "PED-264795",
+      "omie_codigo": "9715117222",
+      "omie_numero": "000000000012543",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 521,
+      "numero": "PED-002919",
+      "omie_codigo": "9715118202",
+      "omie_numero": "000000000012544",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 522,
+      "numero": "PED-146120",
+      "omie_codigo": "9715118225",
+      "omie_numero": "000000000012545",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 523,
+      "numero": "PED-899755",
+      "omie_codigo": "9716430752",
+      "omie_numero": "000000000012549",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 524,
+      "numero": "PED-950909",
+      "omie_codigo": "9716433093",
+      "omie_numero": "000000000012551",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 525,
+      "numero": "PED-291756",
+      "omie_codigo": "9716431945",
+      "omie_numero": "000000000012550",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 527,
+      "numero": "PED-330073",
+      "omie_codigo": "9716430569",
+      "omie_numero": "000000000012548",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 530,
+      "numero": "PED-239287",
+      "omie_codigo": "9716569334",
+      "omie_numero": "000000000012558",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 533,
+      "numero": "PED-314558",
+      "omie_codigo": "9716723548",
+      "omie_numero": "000000000012559",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 534,
+      "numero": "PED-754907",
+      "omie_codigo": "9716727267",
+      "omie_numero": "000000000012561",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 535,
+      "numero": "PED-766258",
+      "omie_codigo": "9716833478",
+      "omie_numero": "000000000012571",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 536,
+      "numero": "PED-645693",
+      "omie_codigo": "9716832653",
+      "omie_numero": "000000000012570",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 538,
+      "numero": "PED-693933",
+      "omie_codigo": "9716832380",
+      "omie_numero": "000000000012569",
+      "omie_etapa": null,
+      "omie_status": "nao_encontrado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 540,
+      "numero": "PED-294674",
+      "omie_codigo": "9716833996",
+      "omie_numero": "000000000012572",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 546,
+      "numero": "PED-135753",
+      "omie_codigo": "9717089348",
+      "omie_numero": "000000000012573",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 553,
+      "numero": "PED-851806",
+      "omie_codigo": "9717122346",
+      "omie_numero": "000000000012574",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 555,
+      "numero": "PED-694097",
+      "omie_codigo": "9717209579",
+      "omie_numero": "000000000012578",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 559,
+      "numero": "PED-450822",
+      "omie_codigo": "9718151962",
+      "omie_numero": "000000000012602",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 589,
+      "numero": "PED-220163",
+      "omie_codigo": "9718124245",
+      "omie_numero": "000000000012601",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 590,
+      "numero": "PED-836729",
+      "omie_codigo": "9718204523",
+      "omie_numero": "000000000012607",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 591,
+      "numero": "PED-511038",
+      "omie_codigo": "9718188827",
+      "omie_numero": "000000000012605",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 592,
+      "numero": "PED-024367",
+      "omie_codigo": "9718188954",
+      "omie_numero": "000000000012606",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 593,
+      "numero": "PED-677880",
+      "omie_codigo": "9718188487",
+      "omie_numero": "000000000012604",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 594,
+      "numero": "PED-414832",
+      "omie_codigo": "9718307277",
+      "omie_numero": "000000000012612",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 595,
+      "numero": "PED-331305",
+      "omie_codigo": "9718306580",
+      "omie_numero": "000000000012611",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 596,
+      "numero": "PED-182171",
+      "omie_codigo": "9718304701",
+      "omie_numero": "000000000012610",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 597,
+      "numero": "PED-213129",
+      "omie_codigo": "9718308178",
+      "omie_numero": "000000000012614",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 598,
+      "numero": "PED-624418",
+      "omie_codigo": "9718307395",
+      "omie_numero": "000000000012613",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 602,
+      "numero": "PED-753572",
+      "omie_codigo": "9719150964",
+      "omie_numero": "000000000012622",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 605,
+      "numero": "PED-814007",
+      "omie_codigo": "9720131718",
+      "omie_numero": "000000000012640",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 611,
+      "numero": "PED-596975",
+      "omie_codigo": "9719853038",
+      "omie_numero": "000000000012632",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 612,
+      "numero": "PED-138772",
+      "omie_codigo": "9719855276",
+      "omie_numero": "000000000012633",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 613,
+      "numero": "PED-290457",
+      "omie_codigo": "9719855279",
+      "omie_numero": "000000000012634",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 614,
+      "numero": "PED-537430",
+      "omie_codigo": "9720132030",
+      "omie_numero": "000000000012641",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 615,
+      "numero": "PED-378988",
+      "omie_codigo": "9720131417",
+      "omie_numero": "000000000012639",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 617,
+      "numero": "PED-349040",
+      "omie_codigo": "9720197060",
+      "omie_numero": "000000000012643",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 618,
+      "numero": "PED-561869",
+      "omie_codigo": "9720230869",
+      "omie_numero": "000000000012644",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 620,
+      "numero": "PED-767333",
+      "omie_codigo": "9720231138",
+      "omie_numero": "000000000012645",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 621,
+      "numero": "PED-433143",
+      "omie_codigo": "9720766860",
+      "omie_numero": "000000000012659",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 623,
+      "numero": "PED-030814",
+      "omie_codigo": "9720692200",
+      "omie_numero": "000000000012655",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 624,
+      "numero": "PED-223460",
+      "omie_codigo": "9720716258",
+      "omie_numero": "000000000012657",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 625,
+      "numero": "PED-438469",
+      "omie_codigo": "9720707219",
+      "omie_numero": "000000000012656",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 626,
+      "numero": "PED-951773",
+      "omie_codigo": "9720716971",
+      "omie_numero": "000000000012658",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 627,
+      "numero": "PED-412773",
+      "omie_codigo": "9720806841",
+      "omie_numero": "000000000012661",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 628,
+      "numero": "PED-513533",
+      "omie_codigo": "9720815517",
+      "omie_numero": "000000000012664",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 629,
+      "numero": "PED-355168",
+      "omie_codigo": "9720822303",
+      "omie_numero": "000000000012665",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 630,
+      "numero": "PED-946819",
+      "omie_codigo": "9721380679",
+      "omie_numero": "000000000012678",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 631,
+      "numero": "PED-604763",
+      "omie_codigo": "9721380760",
+      "omie_numero": "000000000012679",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 632,
+      "numero": "PED-761760",
+      "omie_codigo": "9721380504",
+      "omie_numero": "000000000012677",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 633,
+      "numero": "PED-840983",
+      "omie_codigo": "9721470899",
+      "omie_numero": "000000000012680",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 634,
+      "numero": "PED-883310",
+      "omie_codigo": "9721519520",
+      "omie_numero": "000000000012682",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 635,
+      "numero": "PED-447154",
+      "omie_codigo": "9721519516",
+      "omie_numero": "000000000012681",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 637,
+      "numero": "PED-449340",
+      "omie_codigo": "9721861720",
+      "omie_numero": "000000000012690",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 638,
+      "numero": "PED-570739",
+      "omie_codigo": "9721641762",
+      "omie_numero": "000000000012686",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 640,
+      "numero": "PED-367611",
+      "omie_codigo": "9721861935",
+      "omie_numero": "000000000012691",
+      "omie_etapa": null,
+      "omie_status": "nao_encontrado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 641,
+      "numero": "PED-905932",
+      "omie_codigo": "9721630004",
+      "omie_numero": "000000000012685",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 642,
+      "numero": "PED-031501",
+      "omie_codigo": "9722042747",
+      "omie_numero": "000000000012698",
+      "omie_etapa": null,
+      "omie_status": "nao_encontrado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 643,
+      "numero": "PED-308646",
+      "omie_codigo": "9721861483",
+      "omie_numero": "000000000012689",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 644,
+      "numero": "PED-328360",
+      "omie_codigo": "9721861390",
+      "omie_numero": "000000000012688",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 645,
+      "numero": "PED-187024",
+      "omie_codigo": "9722040552",
+      "omie_numero": "000000000012697",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 646,
+      "numero": "PED-956509",
+      "omie_codigo": "9722036485",
+      "omie_numero": "000000000012696",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 648,
+      "numero": "PED-397099",
+      "omie_codigo": "9722056145",
+      "omie_numero": "000000000012699",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 649,
+      "numero": "PED-222986",
+      "omie_codigo": "9722025146",
+      "omie_numero": "000000000012694",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 651,
+      "numero": "PED-349059",
+      "omie_codigo": "9722031754",
+      "omie_numero": "000000000012695",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 652,
+      "numero": "PED-728422",
+      "omie_codigo": "9722166001",
+      "omie_numero": "000000000012702",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 654,
+      "numero": "PED-756498",
+      "omie_codigo": "9722168014",
+      "omie_numero": "000000000012703",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 655,
+      "numero": "PED-408026",
+      "omie_codigo": "9722169302",
+      "omie_numero": "000000000012704",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 657,
+      "numero": "PED-483048",
+      "omie_codigo": "9722179295",
+      "omie_numero": "000000000012707",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 658,
+      "numero": "PED-968638",
+      "omie_codigo": "9722179176",
+      "omie_numero": "000000000012706",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 659,
+      "numero": "PED-206457",
+      "omie_codigo": "9722179136",
+      "omie_numero": "000000000012705",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 660,
+      "numero": "PED-176342",
+      "omie_codigo": "9722226505",
+      "omie_numero": "000000000012714",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 661,
+      "numero": "PED-430781",
+      "omie_codigo": "9722230068",
+      "omie_numero": "000000000012716",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 662,
+      "numero": "PED-435507",
+      "omie_codigo": "9722230040",
+      "omie_numero": "000000000012715",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 663,
+      "numero": "PED-585022",
+      "omie_codigo": "9722269865",
+      "omie_numero": "000000000012717",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 664,
+      "numero": "PED-195347",
+      "omie_codigo": "9722279854",
+      "omie_numero": "000000000012718",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 665,
+      "numero": "PED-270721",
+      "omie_codigo": "9722366812",
+      "omie_numero": "000000000012720",
+      "omie_etapa": null,
+      "omie_status": "nao_encontrado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 667,
+      "numero": "PED-834964",
+      "omie_codigo": "9722471594",
+      "omie_numero": "000000000012723",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 668,
+      "numero": "PED-931446",
+      "omie_codigo": "9722473551",
+      "omie_numero": "000000000012724",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 672,
+      "numero": "PED-262804",
+      "omie_codigo": "9722560232",
+      "omie_numero": "000000000012731",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 674,
+      "numero": "PED-602636",
+      "omie_codigo": "9722473995",
+      "omie_numero": "000000000012725",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 675,
+      "numero": "PED-679070",
+      "omie_codigo": "9722547700",
+      "omie_numero": "000000000012729",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 676,
+      "numero": "PED-851420",
+      "omie_codigo": "9722547690",
+      "omie_numero": "000000000012728",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 677,
+      "numero": "PED-255863",
+      "omie_codigo": "9722560462",
+      "omie_numero": "000000000012732",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 678,
+      "numero": "PED-956340",
+      "omie_codigo": "9722547722",
+      "omie_numero": "000000000012730",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 682,
+      "numero": "PED-823383",
+      "omie_codigo": "9722931316",
+      "omie_numero": "000000000012754",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 684,
+      "numero": "PED-103718",
+      "omie_codigo": "9722729374",
+      "omie_numero": "000000000012753",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 685,
+      "numero": "PED-281326",
+      "omie_codigo": "9723034774",
+      "omie_numero": "000000000012763",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 686,
+      "numero": "PED-383950",
+      "omie_codigo": "9723034508",
+      "omie_numero": "000000000012762",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 688,
+      "numero": "PED-139106",
+      "omie_codigo": "9723034264",
+      "omie_numero": "000000000012761",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 689,
+      "numero": "PED-306257",
+      "omie_codigo": "9723034205",
+      "omie_numero": "000000000012760",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 690,
+      "numero": "PED-071719",
+      "omie_codigo": "9723034033",
+      "omie_numero": "000000000012759",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 691,
+      "numero": "PED-770403",
+      "omie_codigo": "9723033787",
+      "omie_numero": "000000000012757",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 692,
+      "numero": "PED-030092",
+      "omie_codigo": "9723033789",
+      "omie_numero": "000000000012758",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 694,
+      "numero": "PED-407171",
+      "omie_codigo": "9723055381",
+      "omie_numero": "000000000012765",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 695,
+      "numero": "PED-239092",
+      "omie_codigo": "9723055369",
+      "omie_numero": "000000000012764",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 697,
+      "numero": "PED-653263",
+      "omie_codigo": "9723489188",
+      "omie_numero": "000000000012779",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 698,
+      "numero": "PED-938692",
+      "omie_codigo": "9723440141",
+      "omie_numero": "000000000012778",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 700,
+      "numero": "PED-872631",
+      "omie_codigo": "9723981506",
+      "omie_numero": "000000000012781",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 701,
+      "numero": "PED-228231",
+      "omie_codigo": "9724126962",
+      "omie_numero": "000000000012784",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 702,
+      "numero": "PED-837399",
+      "omie_codigo": "9723997767",
+      "omie_numero": "000000000012783",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 703,
+      "numero": "PED-986000",
+      "omie_codigo": "9723997760",
+      "omie_numero": "000000000012782",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 704,
+      "numero": "PED-889898",
+      "omie_codigo": "9724140641",
+      "omie_numero": "000000000012786",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 705,
+      "numero": "PED-744375",
+      "omie_codigo": "9724132248",
+      "omie_numero": "000000000012785",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 706,
+      "numero": "PED-307222",
+      "omie_codigo": "9724145891",
+      "omie_numero": "000000000012787",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 707,
+      "numero": "PED-722187",
+      "omie_codigo": "9724236434",
+      "omie_numero": "000000000012788",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 709,
+      "numero": "PED-906206",
+      "omie_codigo": "9724253057",
+      "omie_numero": "000000000012794",
+      "omie_etapa": null,
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 710,
+      "numero": "PED-091800",
+      "omie_codigo": "9724236710",
+      "omie_numero": "000000000012789",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 712,
+      "numero": "PED-281105",
+      "omie_codigo": "9724255449",
+      "omie_numero": "000000000012795",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 714,
+      "numero": "PED-583405",
+      "omie_codigo": "9725076821",
+      "omie_numero": "000000000012800",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 715,
+      "numero": "PED-942662",
+      "omie_codigo": "9724557646",
+      "omie_numero": "000000000012798",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 716,
+      "numero": "PED-488534",
+      "omie_codigo": "9725101754",
+      "omie_numero": "000000000012801",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 717,
+      "numero": "PED-818869",
+      "omie_codigo": "9725361740",
+      "omie_numero": "000000000012807",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 718,
+      "numero": "PED-872235",
+      "omie_codigo": "9725361619",
+      "omie_numero": "000000000012803",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 719,
+      "numero": "PED-146780",
+      "omie_codigo": "9725361626",
+      "omie_numero": "000000000012804",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 720,
+      "numero": "PED-653928",
+      "omie_codigo": "9725361632",
+      "omie_numero": "000000000012805",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 721,
+      "numero": "PED-284078",
+      "omie_codigo": "9725361651",
+      "omie_numero": "000000000012806",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 722,
+      "numero": "PED-133168",
+      "omie_codigo": "9725522662",
+      "omie_numero": "000000000012811",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 723,
+      "numero": "PED-616883",
+      "omie_codigo": "9725522649",
+      "omie_numero": "000000000012810",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 724,
+      "numero": "PED-350464",
+      "omie_codigo": "9725897352",
+      "omie_numero": "000000000012818",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 725,
+      "numero": "PED-151299",
+      "omie_codigo": "9725522590",
+      "omie_numero": "000000000012809",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 726,
+      "numero": "PED-598425",
+      "omie_codigo": "9727018042",
+      "omie_numero": "000000000012826",
+      "omie_etapa": null,
+      "omie_status": "nao_encontrado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 727,
+      "numero": "PED-480875",
+      "omie_codigo": "9726836518",
+      "omie_numero": "000000000012824",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 728,
+      "numero": "PED-907297",
+      "omie_codigo": "9726054768",
+      "omie_numero": "000000000012820",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 729,
+      "numero": "PED-115375",
+      "omie_codigo": "9727018056",
+      "omie_numero": "000000000012827",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 730,
+      "numero": "PED-348334",
+      "omie_codigo": "9727018135",
+      "omie_numero": "000000000012828",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 731,
+      "numero": "PED-325181",
+      "omie_codigo": "9727018168",
+      "omie_numero": "000000000012829",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 732,
+      "numero": "PED-627797",
+      "omie_codigo": "9727018253",
+      "omie_numero": "000000000012830",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 733,
+      "numero": "PED-980452",
+      "omie_codigo": "9727017987",
+      "omie_numero": "000000000012825",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 735,
+      "numero": "PED-999931",
+      "omie_codigo": "9727018913",
+      "omie_numero": "000000000012831",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 736,
+      "numero": "PED-021607",
+      "omie_codigo": "9727066078",
+      "omie_numero": "000000000012833",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 737,
+      "numero": "PED-590677",
+      "omie_codigo": "9727066146",
+      "omie_numero": "000000000012834",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 738,
+      "numero": "PED-776039",
+      "omie_codigo": "9727072222",
+      "omie_numero": "000000000012837",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 739,
+      "numero": "PED-787569",
+      "omie_codigo": "9727940094",
+      "omie_numero": "000000000012869",
+      "omie_etapa": null,
+      "omie_status": "nao_encontrado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 740,
+      "numero": "PED-133645",
+      "omie_codigo": "9727069205",
+      "omie_numero": "000000000012835",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 741,
+      "numero": "PED-181509",
+      "omie_codigo": "9727064744",
+      "omie_numero": "000000000012832",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 742,
+      "numero": "PED-669670",
+      "omie_codigo": "9727069372",
+      "omie_numero": "000000000012836",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 743,
+      "numero": "PED-825498",
+      "omie_codigo": "9727423004",
+      "omie_numero": "000000000012844",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 744,
+      "numero": "PED-142309",
+      "omie_codigo": "9727143799",
+      "omie_numero": "000000000012840",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 745,
+      "numero": "PED-721734",
+      "omie_codigo": "9727141230",
+      "omie_numero": "000000000012839",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 746,
+      "numero": "PED-923236",
+      "omie_codigo": "9727144780",
+      "omie_numero": "000000000012841",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 747,
+      "numero": "PED-186355",
+      "omie_codigo": "9727423118",
+      "omie_numero": "000000000012845",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 748,
+      "numero": "PED-800091",
+      "omie_codigo": "9727939994",
+      "omie_numero": "000000000012868",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 749,
+      "numero": "PED-144685",
+      "omie_codigo": "9727697591",
+      "omie_numero": "000000000012850",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 750,
+      "numero": "PED-259771",
+      "omie_codigo": "9727559057",
+      "omie_numero": "000000000012848",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 751,
+      "numero": "PED-736466",
+      "omie_codigo": "9727687152",
+      "omie_numero": "000000000012849",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 752,
+      "numero": "PED-001467",
+      "omie_codigo": "9727921818",
+      "omie_numero": "000000000012854",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 753,
+      "numero": "PED-958571",
+      "omie_codigo": "9727939865",
+      "omie_numero": "000000000012867",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 754,
+      "numero": "PED-714736",
+      "omie_codigo": "9727939711",
+      "omie_numero": "000000000012866",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 755,
+      "numero": "PED-006885",
+      "omie_codigo": "9727939662",
+      "omie_numero": "000000000012865",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 756,
+      "numero": "PED-693719",
+      "omie_codigo": "9727942518",
+      "omie_numero": "000000000012873",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 757,
+      "numero": "PED-876015",
+      "omie_codigo": "9727941379",
+      "omie_numero": "000000000012872",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 758,
+      "numero": "PED-064718",
+      "omie_codigo": "9727940169",
+      "omie_numero": "000000000012870",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 759,
+      "numero": "PED-170919",
+      "omie_codigo": "9727939222",
+      "omie_numero": "000000000012864",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 760,
+      "numero": "PED-565837",
+      "omie_codigo": "9727938195",
+      "omie_numero": "000000000012863",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 761,
+      "numero": "PED-363258",
+      "omie_codigo": "9727936321",
+      "omie_numero": "000000000012862",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 762,
+      "numero": "PED-346805",
+      "omie_codigo": "9727934976",
+      "omie_numero": "000000000012861",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 764,
+      "numero": "PED-658508",
+      "omie_codigo": "9727932111",
+      "omie_numero": "000000000012860",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 765,
+      "numero": "PED-721236",
+      "omie_codigo": "9727930529",
+      "omie_numero": "000000000012859",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 766,
+      "numero": "PED-948306",
+      "omie_codigo": "9727928190",
+      "omie_numero": "000000000012858",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 767,
+      "numero": "PED-774231",
+      "omie_codigo": "9727926616",
+      "omie_numero": "000000000012857",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 768,
+      "numero": "PED-952511",
+      "omie_codigo": "9727925203",
+      "omie_numero": "000000000012856",
+      "omie_etapa": null,
+      "omie_status": "nao_encontrado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 769,
+      "numero": "PED-273197",
+      "omie_codigo": "9727924116",
+      "omie_numero": "000000000012855",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 770,
+      "numero": "PED-724612",
+      "omie_codigo": "9727941242",
+      "omie_numero": "000000000012871",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 773,
+      "numero": "PED-150673",
+      "omie_codigo": "9727957426",
+      "omie_numero": "000000000012874",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 775,
+      "numero": "PED-327839",
+      "omie_codigo": "9727963934",
+      "omie_numero": "000000000012875",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 776,
+      "numero": "PED-690564",
+      "omie_codigo": "9728041209",
+      "omie_numero": "000000000012882",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 777,
+      "numero": "PED-661722",
+      "omie_codigo": "9728041071",
+      "omie_numero": "000000000012880",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 778,
+      "numero": "PED-714608",
+      "omie_codigo": "9728041145",
+      "omie_numero": "000000000012881",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 779,
+      "numero": "PED-817550",
+      "omie_codigo": "9728040995",
+      "omie_numero": "000000000012879",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 782,
+      "numero": "PED-267582",
+      "omie_codigo": "9728137620",
+      "omie_numero": "000000000012887",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 783,
+      "numero": "PED-322601",
+      "omie_codigo": "9728137961",
+      "omie_numero": "000000000012888",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 784,
+      "numero": "PED-770582",
+      "omie_codigo": "9728137596",
+      "omie_numero": "000000000012886",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 785,
+      "numero": "PED-402646",
+      "omie_codigo": "9728140528",
+      "omie_numero": "000000000012889",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 786,
+      "numero": "PED-861682",
+      "omie_codigo": "9728140534",
+      "omie_numero": "000000000012890",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 787,
+      "numero": "PED-133386",
+      "omie_codigo": "9728143657",
+      "omie_numero": "000000000012891",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 788,
+      "numero": "PED-138498",
+      "omie_codigo": "9728143666",
+      "omie_numero": "000000000012892",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 789,
+      "numero": "PED-073608",
+      "omie_codigo": "9728143672",
+      "omie_numero": "000000000012893",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 790,
+      "numero": "PED-588690",
+      "omie_codigo": "9728144879",
+      "omie_numero": "000000000012894",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 792,
+      "numero": "PED-395581",
+      "omie_codigo": "9728297448",
+      "omie_numero": "000000000012895",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 793,
+      "numero": "PED-313224",
+      "omie_codigo": "9729083856",
+      "omie_numero": "000000000012946",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 801,
+      "numero": "PED-377795",
+      "omie_codigo": "9728345770",
+      "omie_numero": "000000000012897",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 802,
+      "numero": "PED-463638",
+      "omie_codigo": "9728349101",
+      "omie_numero": "000000000012898",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 803,
+      "numero": "PED-989568",
+      "omie_codigo": "9728408862",
+      "omie_numero": "000000000012906",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 804,
+      "numero": "PED-170412",
+      "omie_codigo": "9728394179",
+      "omie_numero": "000000000012905",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 806,
+      "numero": "PED-880710",
+      "omie_codigo": "9728408889",
+      "omie_numero": "000000000012907",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 808,
+      "numero": "PED-459820",
+      "omie_codigo": "9728408928",
+      "omie_numero": "000000000012908",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 812,
+      "numero": "TESTE-CNPJ-1792167122524",
+      "omie_codigo": "9728391564",
+      "omie_numero": "000000000012903",
+      "omie_etapa": null,
+      "omie_status": "nao_encontrado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 817,
+      "numero": "PED-416125",
+      "omie_codigo": "9728437977",
+      "omie_numero": "000000000012913",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 822,
+      "numero": "PED-577250",
+      "omie_codigo": "9728471890",
+      "omie_numero": "000000000012938",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 823,
+      "numero": "PED-751553",
+      "omie_codigo": "9728795453",
+      "omie_numero": "000000000012939",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 824,
+      "numero": "PED-715720",
+      "omie_codigo": "9729141275",
+      "omie_numero": "000000000012949",
+      "omie_etapa": null,
+      "omie_status": "nao_encontrado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 825,
+      "numero": "PED-065341",
+      "omie_codigo": "9728807773",
+      "omie_numero": "000000000012940",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 826,
+      "numero": "PED-358397",
+      "omie_codigo": "9729141293",
+      "omie_numero": "000000000012950",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 827,
+      "numero": "PED-585805",
+      "omie_codigo": "9729141338",
+      "omie_numero": "000000000012951",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 828,
+      "numero": "PED-610990",
+      "omie_codigo": "9729141348",
+      "omie_numero": "000000000012952",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 829,
+      "numero": "PED-656977",
+      "omie_codigo": "9729141390",
+      "omie_numero": "000000000012953",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 830,
+      "numero": "PED-666973",
+      "omie_codigo": "9729141409",
+      "omie_numero": "000000000012954",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 831,
+      "numero": "PED-680984",
+      "omie_codigo": "9729141421",
+      "omie_numero": "000000000012955",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 832,
+      "numero": "PED-775983",
+      "omie_codigo": "9729141430",
+      "omie_numero": "000000000012956",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 833,
+      "numero": "PED-783966",
+      "omie_codigo": "9729141449",
+      "omie_numero": "000000000012957",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 834,
+      "numero": "PED-792052",
+      "omie_codigo": "9729141503",
+      "omie_numero": "000000000012958",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 835,
+      "numero": "PED-801479",
+      "omie_codigo": "9729141608",
+      "omie_numero": "000000000012959",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 836,
+      "numero": "PED-810918",
+      "omie_codigo": "9729141684",
+      "omie_numero": "000000000012960",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 837,
+      "numero": "PED-819001",
+      "omie_codigo": "9729141704",
+      "omie_numero": "000000000012961",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 838,
+      "numero": "PED-829977",
+      "omie_codigo": "9729141728",
+      "omie_numero": "000000000012962",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 839,
+      "numero": "PED-841977",
+      "omie_codigo": "9729141870",
+      "omie_numero": "000000000012963",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 840,
+      "numero": "PED-853979",
+      "omie_codigo": "9729141985",
+      "omie_numero": "000000000012964",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 841,
+      "numero": "PED-865985",
+      "omie_codigo": "9729142003",
+      "omie_numero": "000000000012965",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 842,
+      "numero": "PED-877981",
+      "omie_codigo": "9729142021",
+      "omie_numero": "000000000012966",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 843,
+      "numero": "PED-979603",
+      "omie_codigo": "9729142037",
+      "omie_numero": "000000000012967",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 844,
+      "numero": "PED-767729",
+      "omie_codigo": "9729142051",
+      "omie_numero": "000000000012968",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 853,
+      "numero": "PED-794073",
+      "omie_codigo": "9729185337",
+      "omie_numero": "000000000012971",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 855,
+      "numero": "PED-977168",
+      "omie_codigo": "9729185371",
+      "omie_numero": "000000000012972",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 856,
+      "numero": "PED-322614",
+      "omie_codigo": "9729185417",
+      "omie_numero": "000000000012973",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 857,
+      "numero": "PED-916444",
+      "omie_codigo": "9729185454",
+      "omie_numero": "000000000012974",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 858,
+      "numero": "PED-474545",
+      "omie_codigo": "9729188016",
+      "omie_numero": "000000000012975",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 859,
+      "numero": "PED-478661",
+      "omie_codigo": "9729188058",
+      "omie_numero": "000000000012976",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 860,
+      "numero": "PED-924242",
+      "omie_codigo": "9729198067",
+      "omie_numero": "000000000012977",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 861,
+      "numero": "PED-336378",
+      "omie_codigo": "9729517846",
+      "omie_numero": "000000000012978",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 862,
+      "numero": "PED-546150",
+      "omie_codigo": "9729550550",
+      "omie_numero": "000000000012979",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 863,
+      "numero": "PED-099574",
+      "omie_codigo": "9729696729",
+      "omie_numero": "000000000012984",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 864,
+      "numero": "PED-246674",
+      "omie_codigo": "9729672539",
+      "omie_numero": "000000000012982",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 865,
+      "numero": "PED-033293",
+      "omie_codigo": "9729697882",
+      "omie_numero": "000000000012985",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 866,
+      "numero": "PED-480361",
+      "omie_codigo": "9729736901",
+      "omie_numero": "000000000012987",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 867,
+      "numero": "PED-521433",
+      "omie_codigo": "9730076189",
+      "omie_numero": "000000000013004",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 872,
+      "numero": "PED-928893",
+      "omie_codigo": "9730123478",
+      "omie_numero": "000000000013007",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 874,
+      "numero": "PED-834654",
+      "omie_codigo": "9730123434",
+      "omie_numero": "000000000013006",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 875,
+      "numero": "PED-320693",
+      "omie_codigo": "9730123411",
+      "omie_numero": "000000000013005",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 876,
+      "numero": "PED-526411",
+      "omie_codigo": "9730130430",
+      "omie_numero": "000000000013008",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 877,
+      "numero": "PED-038502",
+      "omie_codigo": "9730216076",
+      "omie_numero": "000000000013013",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 878,
+      "numero": "PED-651646",
+      "omie_codigo": "9730216071",
+      "omie_numero": "000000000013012",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 879,
+      "numero": "PED-681221",
+      "omie_codigo": "9730246719",
+      "omie_numero": "000000000013015",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 880,
+      "numero": "PED-288852",
+      "omie_codigo": "9730246730",
+      "omie_numero": "000000000013016",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 881,
+      "numero": "PED-541442",
+      "omie_codigo": "9730246674",
+      "omie_numero": "000000000013014",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 882,
+      "numero": "PED-855211",
+      "omie_codigo": "9730277697",
+      "omie_numero": "000000000013017",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 883,
+      "numero": "PED-764429",
+      "omie_codigo": "9730383179",
+      "omie_numero": "000000000013018",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 884,
+      "numero": "PED-484281",
+      "omie_codigo": "9730383433",
+      "omie_numero": "000000000013019",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 886,
+      "numero": "PED-300203",
+      "omie_codigo": "9730384709",
+      "omie_numero": "000000000013020",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 887,
+      "numero": "PED-729371",
+      "omie_codigo": "9731169278",
+      "omie_numero": "000000000013023",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 888,
+      "numero": "PED-479541",
+      "omie_codigo": "9730694832",
+      "omie_numero": "000000000013021",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 889,
+      "numero": "PED-350181",
+      "omie_codigo": "9731169307",
+      "omie_numero": "000000000013024",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 890,
+      "numero": "PED-770413",
+      "omie_codigo": "9731169353",
+      "omie_numero": "000000000013025",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 891,
+      "numero": "PED-037365",
+      "omie_codigo": "9731169481",
+      "omie_numero": "000000000013026",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 892,
+      "numero": "PED-530194",
+      "omie_codigo": "9731227559",
+      "omie_numero": "000000000013027",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 893,
+      "numero": "PED-886516",
+      "omie_codigo": "9731459019",
+      "omie_numero": "000000000013033",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 894,
+      "numero": "PED-374107",
+      "omie_codigo": "9731496046",
+      "omie_numero": "000000000013039",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 895,
+      "numero": "PED-449799",
+      "omie_codigo": "9731494048",
+      "omie_numero": "000000000013038",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 896,
+      "numero": "PED-141725",
+      "omie_codigo": "9731497208",
+      "omie_numero": "000000000013040",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 897,
+      "numero": "PED-035704",
+      "omie_codigo": "9731480759",
+      "omie_numero": "000000000013035",
+      "omie_etapa": null,
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 898,
+      "numero": "PED-488133",
+      "omie_codigo": "9731506309",
+      "omie_numero": "000000000013041",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 899,
+      "numero": "PED-948746",
+      "omie_codigo": "9731491969",
+      "omie_numero": "000000000013037",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 900,
+      "numero": "PED-386664",
+      "omie_codigo": "9731485418",
+      "omie_numero": "000000000013036",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 901,
+      "numero": "PED-318508",
+      "omie_codigo": "9731794342",
+      "omie_numero": "000000000013052",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 902,
+      "numero": "PED-483329",
+      "omie_codigo": "9731794286",
+      "omie_numero": "000000000013051",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 903,
+      "numero": "PED-687515",
+      "omie_codigo": "9731794248",
+      "omie_numero": "000000000013050",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 904,
+      "numero": "PED-678286",
+      "omie_codigo": "9731794238",
+      "omie_numero": "000000000013049",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 905,
+      "numero": "PED-812256",
+      "omie_codigo": "9731794164",
+      "omie_numero": "000000000013048",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 906,
+      "numero": "PED-911464",
+      "omie_codigo": "9731794032",
+      "omie_numero": "000000000013047",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 907,
+      "numero": "PED-399209",
+      "omie_codigo": "9731792106",
+      "omie_numero": "000000000013044",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 908,
+      "numero": "PED-654078",
+      "omie_codigo": "9731794021",
+      "omie_numero": "000000000013046",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 910,
+      "numero": "PED-079667",
+      "omie_codigo": "9731794007",
+      "omie_numero": "000000000013045",
+      "omie_etapa": null,
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 911,
+      "numero": "PED-468832",
+      "omie_codigo": "9731815467",
+      "omie_numero": "000000000013054",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 912,
+      "numero": "PED-992496",
+      "omie_codigo": "9731818786",
+      "omie_numero": "000000000013055",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 913,
+      "numero": "PED-437877",
+      "omie_codigo": "9731818825",
+      "omie_numero": "000000000013056",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 914,
+      "numero": "PED-607329",
+      "omie_codigo": "9731846458",
+      "omie_numero": "000000000013057",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 915,
+      "numero": "PED-876360",
+      "omie_codigo": "9731913106",
+      "omie_numero": "000000000013059",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 917,
+      "numero": "PED-341819",
+      "omie_codigo": "9732097563",
+      "omie_numero": "000000000013061",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 918,
+      "numero": "PED-899250",
+      "omie_codigo": "9732097582",
+      "omie_numero": "000000000013062",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 919,
+      "numero": "PED-876444",
+      "omie_codigo": "9732097607",
+      "omie_numero": "000000000013063",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 920,
+      "numero": "PED-501346",
+      "omie_codigo": "9732097657",
+      "omie_numero": "000000000013064",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 921,
+      "numero": "PED-450016",
+      "omie_codigo": "9732097802",
+      "omie_numero": "000000000013065",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 922,
+      "numero": "PED-603494",
+      "omie_codigo": "9732100024",
+      "omie_numero": "000000000013066",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 923,
+      "numero": "PED-272988",
+      "omie_codigo": "9732100391",
+      "omie_numero": "000000000013067",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 925,
+      "numero": "PED-355854",
+      "omie_codigo": "9732119926",
+      "omie_numero": "000000000013071",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 926,
+      "numero": "PED-009864",
+      "omie_codigo": "9732125176",
+      "omie_numero": "000000000013073",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 928,
+      "numero": "PED-868714",
+      "omie_codigo": "9732139536",
+      "omie_numero": "000000000013075",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 930,
+      "numero": "PED-813734",
+      "omie_codigo": "9732156571",
+      "omie_numero": "000000000013079",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 931,
+      "numero": "PED-980037",
+      "omie_codigo": "9732156671",
+      "omie_numero": "000000000013080",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 932,
+      "numero": "PED-751164",
+      "omie_codigo": "9732175056",
+      "omie_numero": "000000000013081",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 933,
+      "numero": "PED-006337",
+      "omie_codigo": "9732175193",
+      "omie_numero": "000000000013082",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 934,
+      "numero": "PED-357125",
+      "omie_codigo": "9732220341",
+      "omie_numero": "000000000013086",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 937,
+      "numero": "PED-654292",
+      "omie_codigo": "9732308451",
+      "omie_numero": "000000000013089",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 939,
+      "numero": "PED-204668",
+      "omie_codigo": "9732326839",
+      "omie_numero": "000000000013091",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 940,
+      "numero": "PED-726045",
+      "omie_codigo": "9732332862",
+      "omie_numero": "000000000013093",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 941,
+      "numero": "PED-946589",
+      "omie_codigo": "9732332606",
+      "omie_numero": "000000000013092",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 942,
+      "numero": "PED-990396",
+      "omie_codigo": "9732332942",
+      "omie_numero": "000000000013094",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 943,
+      "numero": "PED-517130",
+      "omie_codigo": "9732332962",
+      "omie_numero": "000000000013095",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 945,
+      "numero": "PED-863521",
+      "omie_codigo": "9732334241",
+      "omie_numero": "000000000013096",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 947,
+      "numero": "PED-213135",
+      "omie_codigo": "9732343105",
+      "omie_numero": "000000000013097",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 948,
+      "numero": "PED-449470",
+      "omie_codigo": "9732343113",
+      "omie_numero": "000000000013098",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 949,
+      "numero": "PED-534476",
+      "omie_codigo": "9732343123",
+      "omie_numero": "000000000013099",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 950,
+      "numero": "PED-266327",
+      "omie_codigo": "9732425984",
+      "omie_numero": "000000000013103",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 951,
+      "numero": "PED-012414",
+      "omie_codigo": "9732447168",
+      "omie_numero": "000000000013104",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 952,
+      "numero": "PED-764745",
+      "omie_codigo": "9732465840",
+      "omie_numero": "000000000013120",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 954,
+      "numero": "PED-693942",
+      "omie_codigo": "9732467813",
+      "omie_numero": "000000000013121",
+      "omie_etapa": null,
+      "omie_status": "nao_encontrado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 955,
+      "numero": "PED-890736",
+      "omie_codigo": "9732604372",
+      "omie_numero": "000000000013124",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 957,
+      "numero": "PED-783602",
+      "omie_codigo": "9732646281",
+      "omie_numero": "000000000013125",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 958,
+      "numero": "PED-400933",
+      "omie_codigo": "9732834648",
+      "omie_numero": "000000000013141",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 960,
+      "numero": "PED-688621",
+      "omie_codigo": "9732834717",
+      "omie_numero": "000000000013142",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 961,
+      "numero": "TESTE-PESO-1793374363801",
+      "omie_codigo": "9732666205",
+      "omie_numero": "000000000013126",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 962,
+      "numero": "TESTE-TABELA-1793376920797",
+      "omie_codigo": "9732674645",
+      "omie_numero": "000000000013127",
+      "omie_etapa": null,
+      "omie_status": "nao_encontrado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 965,
+      "numero": "PED-917519",
+      "omie_codigo": "9734500748",
+      "omie_numero": "000000000013153",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 966,
+      "numero": "PED-334845",
+      "omie_codigo": "9734575427",
+      "omie_numero": "000000000013156",
+      "omie_etapa": "80",
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 967,
+      "numero": "PED-509471",
+      "omie_codigo": "9734534876",
+      "omie_numero": "000000000013154",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 968,
+      "numero": "PED-901221",
+      "omie_codigo": "9734685385",
+      "omie_numero": "000000000013165",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 969,
+      "numero": "PED-395833",
+      "omie_codigo": "9734587659",
+      "omie_numero": "000000000013157",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 970,
+      "numero": "PED-416819",
+      "omie_codigo": "9734587736",
+      "omie_numero": "000000000013158",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 971,
+      "numero": "PED-080521",
+      "omie_codigo": "9734611324",
+      "omie_numero": "000000000013159",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 972,
+      "numero": "PED-245715",
+      "omie_codigo": "9734611338",
+      "omie_numero": "000000000013160",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 973,
+      "numero": "PED-283235",
+      "omie_codigo": "9734685321",
+      "omie_numero": "000000000013164",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 974,
+      "numero": "PED-261728",
+      "omie_codigo": "9734685281",
+      "omie_numero": "000000000013163",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 975,
+      "numero": "PED-454607",
+      "omie_codigo": "9734611476",
+      "omie_numero": "000000000013161",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 984,
+      "numero": "PED-927424",
+      "omie_codigo": "9735017049",
+      "omie_numero": "000000000013168",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 987,
+      "numero": "PED-301519",
+      "omie_codigo": "9735030664",
+      "omie_numero": "000000000013169",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 990,
+      "numero": "PED-830249",
+      "omie_codigo": "9735181879",
+      "omie_numero": "000000000013170",
+      "omie_etapa": null,
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 991,
+      "numero": "PED-868097",
+      "omie_codigo": "9735300882",
+      "omie_numero": "000000000013171",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 992,
+      "numero": "PED-213092",
+      "omie_codigo": "9735370675",
+      "omie_numero": "000000000013176",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 993,
+      "numero": "PED-600967",
+      "omie_codigo": "9735370696",
+      "omie_numero": "000000000013177",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 994,
+      "numero": "PED-910834",
+      "omie_codigo": "9735507161",
+      "omie_numero": "000000000013189",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 995,
+      "numero": "PED-736221",
+      "omie_codigo": "9735421965",
+      "omie_numero": "000000000013186",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 996,
+      "numero": "PED-064596",
+      "omie_codigo": "9735514747",
+      "omie_numero": "000000000013190",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 997,
+      "numero": "PED-069353",
+      "omie_codigo": "9736102686",
+      "omie_numero": "000000000013195",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 998,
+      "numero": "PED-586161",
+      "omie_codigo": "9736102805",
+      "omie_numero": "000000000013196",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1001,
+      "numero": "PED-064768",
+      "omie_codigo": "9736145335",
+      "omie_numero": "000000000013198",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1005,
+      "numero": "PED-617367",
+      "omie_codigo": "9736492650",
+      "omie_numero": "000000000013205",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1006,
+      "numero": "PED-569289",
+      "omie_codigo": "9736443169",
+      "omie_numero": "000000000013202",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1007,
+      "numero": "PED-260471",
+      "omie_codigo": "9736441303",
+      "omie_numero": "000000000013201",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1008,
+      "numero": "PED-021135",
+      "omie_codigo": "9736492748",
+      "omie_numero": "000000000013206",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1009,
+      "numero": "PED-985491",
+      "omie_codigo": "9737260676",
+      "omie_numero": "000000000013209",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1010,
+      "numero": "PED-978678",
+      "omie_codigo": "9737555542",
+      "omie_numero": "000000000013212",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1011,
+      "numero": "PED-904792",
+      "omie_codigo": "9737892417",
+      "omie_numero": "000000000013235",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1012,
+      "numero": "PED-148148",
+      "omie_codigo": "9737892477",
+      "omie_numero": "000000000013236",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1013,
+      "numero": "PED-157467",
+      "omie_codigo": "9737892694",
+      "omie_numero": "000000000013237",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1014,
+      "numero": "PED-579698",
+      "omie_codigo": "9737892809",
+      "omie_numero": "000000000013238",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1015,
+      "numero": "PED-882754",
+      "omie_codigo": "9737906275",
+      "omie_numero": "000000000013239",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1016,
+      "numero": "PED-672239",
+      "omie_codigo": "9738005978",
+      "omie_numero": "000000000013241",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1017,
+      "numero": "PED-051227",
+      "omie_codigo": "9738006073",
+      "omie_numero": "000000000013242",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1018,
+      "numero": "PED-119802",
+      "omie_codigo": "9738006179",
+      "omie_numero": "000000000013243",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1020,
+      "numero": "PED-284701",
+      "omie_codigo": "9738065749",
+      "omie_numero": "000000000013245",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1021,
+      "numero": "PED-268417",
+      "omie_codigo": "9738219891",
+      "omie_numero": "000000000013249",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1022,
+      "numero": "PED-067017",
+      "omie_codigo": "9738220051",
+      "omie_numero": "000000000013250",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1023,
+      "numero": "PED-617609",
+      "omie_codigo": "9738220567",
+      "omie_numero": "000000000013251",
+      "omie_etapa": "80",
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1024,
+      "numero": "PED-649437",
+      "omie_codigo": "9738401611",
+      "omie_numero": "000000000013252",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1029,
+      "numero": "PED-323016",
+      "omie_codigo": "9738482283",
+      "omie_numero": "000000000013254",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1030,
+      "numero": "PED-983976",
+      "omie_codigo": "9738756228",
+      "omie_numero": "000000000013258",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1034,
+      "numero": "PED-566041",
+      "omie_codigo": "9739163498",
+      "omie_numero": "000000000013261",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1035,
+      "numero": "PED-642618",
+      "omie_codigo": "9738756237",
+      "omie_numero": "000000000013259",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1036,
+      "numero": "PED-706104",
+      "omie_codigo": "9738756246",
+      "omie_numero": "000000000013260",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1037,
+      "numero": "PED-102605",
+      "omie_codigo": "9739163530",
+      "omie_numero": "000000000013262",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1038,
+      "numero": "PED-708772",
+      "omie_codigo": "9739179187",
+      "omie_numero": "000000000013263",
+      "omie_etapa": "80",
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1039,
+      "numero": "PED-095408",
+      "omie_codigo": "9739191939",
+      "omie_numero": "000000000013264",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1042,
+      "numero": "PED-872982",
+      "omie_codigo": "9739818975",
+      "omie_numero": "000000000013277",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1043,
+      "numero": "PED-218235",
+      "omie_codigo": "9739818656",
+      "omie_numero": "000000000013275",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1044,
+      "numero": "PED-082024",
+      "omie_codigo": "9739818798",
+      "omie_numero": "000000000013276",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1045,
+      "numero": "PED-823059",
+      "omie_codigo": "9740673252",
+      "omie_numero": "000000000013280",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1053,
+      "numero": "PED-320123",
+      "omie_codigo": "9740913321",
+      "omie_numero": "000000000013283",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1055,
+      "numero": "PED-119538",
+      "omie_codigo": "9740906434",
+      "omie_numero": "000000000013281",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1057,
+      "numero": "PED-321599",
+      "omie_codigo": "9741047127",
+      "omie_numero": "000000000013285",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1058,
+      "numero": "PED-109241",
+      "omie_codigo": "9741071434",
+      "omie_numero": "000000000013286",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1059,
+      "numero": "PED-461887",
+      "omie_codigo": "9741140634",
+      "omie_numero": "000000000013289",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1060,
+      "numero": "PED-301405",
+      "omie_codigo": "9741580782",
+      "omie_numero": "000000000013292",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1061,
+      "numero": "PED-369269",
+      "omie_codigo": "9741580923",
+      "omie_numero": "000000000013293",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1062,
+      "numero": "PED-736942",
+      "omie_codigo": "9741730466",
+      "omie_numero": "000000000013294",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1063,
+      "numero": "PED-900311",
+      "omie_codigo": "9741992554",
+      "omie_numero": "000000000013295",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1064,
+      "numero": "PED-270790",
+      "omie_codigo": "9742186073",
+      "omie_numero": "000000000013298",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1065,
+      "numero": "PED-566475",
+      "omie_codigo": "9742186016",
+      "omie_numero": "000000000013297",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1066,
+      "numero": "PED-918777",
+      "omie_codigo": "9742541580",
+      "omie_numero": "000000000013304",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1069,
+      "numero": "PED-941832",
+      "omie_codigo": "9742540876",
+      "omie_numero": "000000000013303",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1075,
+      "numero": "PED-699375",
+      "omie_codigo": "9742154658",
+      "omie_numero": "000000000013296",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1076,
+      "numero": "PED-931023",
+      "omie_codigo": "9742538403",
+      "omie_numero": "000000000013302",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1077,
+      "numero": "PED-148078",
+      "omie_codigo": "9742538360",
+      "omie_numero": "000000000013301",
+      "omie_etapa": "70",
+      "omie_status": "expedido",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1078,
+      "numero": "PED-358605",
+      "omie_codigo": "9742217941",
+      "omie_numero": "000000000013300",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1079,
+      "numero": "PED-587977",
+      "omie_codigo": "9742541727",
+      "omie_numero": "000000000013305",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1080,
+      "numero": "PED-980698",
+      "omie_codigo": "9742541829",
+      "omie_numero": "000000000013306",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1081,
+      "numero": "PED-089429",
+      "omie_codigo": "9742542055",
+      "omie_numero": "000000000013307",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1082,
+      "numero": "PED-450686",
+      "omie_codigo": "9742542260",
+      "omie_numero": "000000000013309",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1083,
+      "numero": "PED-499820",
+      "omie_codigo": "9742542243",
+      "omie_numero": "000000000013308",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1085,
+      "numero": "PED-904890",
+      "omie_codigo": "9742665543",
+      "omie_numero": "000000000013317",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1086,
+      "numero": "PED-140283",
+      "omie_codigo": "9742665638",
+      "omie_numero": "000000000013318",
+      "omie_etapa": null,
+      "omie_status": "cancelado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1087,
+      "numero": "PED-219962",
+      "omie_codigo": "9742666238",
+      "omie_numero": "000000000013322",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1088,
+      "numero": "PED-702980",
+      "omie_codigo": "9742594412",
+      "omie_numero": "000000000013313",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1089,
+      "numero": "PED-920196",
+      "omie_codigo": "9742665663",
+      "omie_numero": "000000000013319",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1090,
+      "numero": "PED-019372",
+      "omie_codigo": "9742665717",
+      "omie_numero": "000000000013320",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1091,
+      "numero": "PED-648300",
+      "omie_codigo": "9742665897",
+      "omie_numero": "000000000013321",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1092,
+      "numero": "PED-814140",
+      "omie_codigo": "9744229586",
+      "omie_numero": "000000000013336",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1093,
+      "numero": "PED-13204",
+      "omie_codigo": "9736489140",
+      "omie_numero": "000000000013204",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1095,
+      "numero": "PED-253694",
+      "omie_codigo": "9744229540",
+      "omie_numero": "000000000013335",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1096,
+      "numero": "PED-938354",
+      "omie_codigo": "9744137516",
+      "omie_numero": "000000000013332",
+      "omie_etapa": null,
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1097,
+      "numero": "PED-376830",
+      "omie_codigo": "9744229469",
+      "omie_numero": "000000000013334",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1098,
+      "numero": "PED-161788",
+      "omie_codigo": "9745453987",
+      "omie_numero": "000000000013346",
+      "omie_etapa": "80",
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1099,
+      "numero": "PED-290585",
+      "omie_codigo": "9744228780",
+      "omie_numero": "000000000013333",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1100,
+      "numero": "PED-456705",
+      "omie_codigo": "9744550564",
+      "omie_numero": "000000000013338",
+      "omie_etapa": "10",
+      "omie_status": "pedido_aprovado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1101,
+      "numero": "PED-019857",
+      "omie_codigo": "9745454019",
+      "omie_numero": "000000000013347",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1102,
+      "numero": "PED-307846",
+      "omie_codigo": "9744656647",
+      "omie_numero": "000000000013339",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1103,
+      "numero": "PED-376527",
+      "omie_codigo": "9745454074",
+      "omie_numero": "000000000013348",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1104,
+      "numero": "PED-812590",
+      "omie_codigo": "9745454114",
+      "omie_numero": "000000000013349",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1112,
+      "numero": "PED-385604",
+      "omie_codigo": "9746157638",
+      "omie_numero": "000000000013372",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1117,
+      "numero": "PED-859601",
+      "omie_codigo": "9745594858",
+      "omie_numero": "000000000013350",
+      "omie_etapa": "60",
+      "omie_status": "faturado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1119,
+      "numero": "PED-981699",
+      "omie_codigo": "9745630934",
+      "omie_numero": "000000000013353",
+      "omie_etapa": "80",
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1120,
+      "numero": "PED-097447",
+      "omie_codigo": "9745631014",
+      "omie_numero": "000000000013354",
+      "omie_etapa": null,
+      "omie_status": "nao_encontrado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1121,
+      "numero": "PED-969800",
+      "omie_codigo": "9745635127",
+      "omie_numero": "000000000013355",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1123,
+      "numero": "PED-365854",
+      "omie_codigo": "9746159983",
+      "omie_numero": "000000000013381",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1125,
+      "numero": "PED-946919",
+      "omie_codigo": "9746157430",
+      "omie_numero": "000000000013371",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1126,
+      "numero": "PED-376462",
+      "omie_codigo": "9746157176",
+      "omie_numero": "000000000013370",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1127,
+      "numero": "PED-130212",
+      "omie_codigo": "9746156994",
+      "omie_numero": "000000000013369",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1128,
+      "numero": "PED-479747",
+      "omie_codigo": "9746157991",
+      "omie_numero": "000000000013373",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1129,
+      "numero": "PED-925238",
+      "omie_codigo": "9746158084",
+      "omie_numero": "000000000013374",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1130,
+      "numero": "PED-431084",
+      "omie_codigo": "9746158134",
+      "omie_numero": "000000000013375",
+      "omie_etapa": "80",
+      "omie_status": "entregue",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1131,
+      "numero": "PED-572831",
+      "omie_codigo": "9746158267",
+      "omie_numero": "000000000013376",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1132,
+      "numero": "PED-597511",
+      "omie_codigo": "9746158344",
+      "omie_numero": "000000000013377",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1133,
+      "numero": "PED-077092",
+      "omie_codigo": "9746158486",
+      "omie_numero": "000000000013378",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1134,
+      "numero": "PED-140132",
+      "omie_codigo": "9746158526",
+      "omie_numero": "000000000013379",
+      "omie_etapa": "10",
+      "omie_status": "pedido_aprovado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1135,
+      "numero": "PED-361059",
+      "omie_codigo": "9746158582",
+      "omie_numero": "000000000013380",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1136,
+      "numero": "PED-709784",
+      "omie_codigo": "9746196438",
+      "omie_numero": "000000000013382",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1137,
+      "numero": "PED-229729",
+      "omie_codigo": "9746317876",
+      "omie_numero": "000000000013397",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1138,
+      "numero": "PED-433163",
+      "omie_codigo": "9746318307",
+      "omie_numero": "000000000013398",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1139,
+      "numero": "PED-384655",
+      "omie_codigo": "9746320962",
+      "omie_numero": "000000000013399",
+      "omie_etapa": "20",
+      "omie_status": "em_producao",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1140,
+      "numero": "PED-341926",
+      "omie_codigo": "9746525382",
+      "omie_numero": "000000000013406",
+      "omie_etapa": "10",
+      "omie_status": "pedido_aprovado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    },
+    {
+      "id": 1141,
+      "numero": "PED-374900",
+      "omie_codigo": "9746525423",
+      "omie_numero": "000000000013407",
+      "omie_etapa": "10",
+      "omie_status": "pedido_aprovado",
+      "omie_nota_fiscal": null,
+      "omie_etapa_nome": null
+    }
+  ]
+}

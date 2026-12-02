@@ -1,0 +1,16 @@
+{
+ "fica": {
+  "id": 25018,
+  "created_at": "2026-12-01T17:37:40.656461+00:00",
+  "etapa": "proposta",
+  "vendedor_id": 25,
+  "ciclo_numero": 2
+ },
+ "sai": {
+  "id": 25020,
+  "created_at": "2026-12-01T17:38:24.319592+00:00",
+  "etapa": "proposta",
+  "vendedor_id": 25,
+  "ciclo_numero": 3
+ }
+}

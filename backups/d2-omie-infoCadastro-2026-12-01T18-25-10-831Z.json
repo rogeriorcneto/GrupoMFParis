@@ -1,0 +1,95 @@
+[
+  {
+    "numero": "PED-718132",
+    "codigo_pedido": 9682429697,
+    "etapa": null,
+    "infoCadastro": null,
+    "encerrado": null,
+    "bloqueado": null,
+    "fault": "ERROR: Consumo redundante detectado. Aguarde 47 segundos para tentar novamente (REDUNDANT)."
+  },
+  {
+    "numero": "PED-079667",
+    "codigo_pedido": 9731794007,
+    "etapa": "60",
+    "infoCadastro": {
+      "autorizado": "S",
+      "cancelado": "N",
+      "dAlt": "27/10/2026",
+      "dFat": "27/10/2026",
+      "dInc": "27/10/2026",
+      "denegado": "N",
+      "devolvido": "N",
+      "devolvido_parcial": "N",
+      "faturado": "S",
+      "hAlt": "12:33:57",
+      "hFat": "12:33:57",
+      "hInc": "09:49:42",
+      "uAlt": "P000175820",
+      "uFat": "P000175820",
+      "uInc": "WEBSERVICE"
+    },
+    "encerrado": null,
+    "bloqueado": "N",
+    "fault": null
+  },
+  {
+    "numero": "PED-830249",
+    "codigo_pedido": 9735181879,
+    "etapa": null,
+    "infoCadastro": null,
+    "encerrado": null,
+    "bloqueado": null,
+    "fault": "ERROR: Consumo redundante detectado. Aguarde 16 segundos para tentar novamente (REDUNDANT)."
+  },
+  {
+    "numero": "PED-508412",
+    "codigo_pedido": 9682863403,
+    "etapa": "80",
+    "infoCadastro": {
+      "autorizado": "S",
+      "cancelado": "N",
+      "dAlt": "13/09/2026",
+      "dFat": "17/08/2026",
+      "dInc": "16/07/2026",
+      "denegado": "N",
+      "devolvido": "N",
+      "devolvido_parcial": "N",
+      "faturado": "S",
+      "hAlt": "17:02:35",
+      "hFat": "14:16:10",
+      "hInc": "16:03:54",
+      "uAlt": "WEBSERVICE",
+      "uFat": "P000375131",
+      "uInc": "WEBSERVICE"
+    },
+    "encerrado": null,
+    "bloqueado": "N",
+    "fault": null
+  },
+  {
+    "numero": "PED-899463",
+    "codigo_pedido": 9682863379,
+    "etapa": "80",
+    "infoCadastro": {
+      "autorizado": "S",
+      "cancelado": "N",
+      "dAlt": "28/07/2026",
+      "dFat": "24/07/2026",
+      "dInc": "16/07/2026",
+      "denegado": "N",
+      "devolvido": "N",
+      "devolvido_parcial": "N",
+      "faturado": "S",
+      "hAlt": "15:58:43",
+      "hFat": "10:44:01",
+      "hInc": "16:03:52",
+      "uAlt": "P000725404",
+      "uFat": "P000375131",
+      "uInc": "WEBSERVICE"
+    },
+    "encerrado": null,
+    "bloqueado": "N",
+    "fault": null
+  }
+]

@@ -1,0 +1,293 @@
+{
+  "geradoEm": "2026-12-01T15:10:44.327Z",
+  "fontes": [
+    "backups/item28-relatorio-simulacao.json",
+    "backups/itemE-piloto-2026-12-01T03-02-33.json",
+    "backups/itemE-piloto-2026-12-01T03-29-38.json",
+    "backend/scripts/_item28-simulacao.cjs:101-108",
+    "backend/scripts/_importar-carteira-completo.cjs:168-180",
+    "tabela interacoes (somente contagem/verificação)"
+  ],
+  "totais": {
+    "trocasNaSimulacao": 82,
+    "trocasNaRodadaCompleta": 105,
+    "diferencaNumerica105Menos82": 23,
+    "trocasExecutadasQueNaoEstavamNaSimulacao": 26,
+    "trocasSimuladasMasJaExecutadasNoPiloto": 3,
+    "notasTrocaVendedorComLoteCarteira1911NoBanco": 108
+  },
+  "reconciliacao": "Não existe uma lista row-a-row de exatamente 23: 105 - 82 = 23 é apenas a diferença líquida. A composição real é +26 trocas para Banco de Clientes que a simulação omitia, menos 3 trocas simuladas que já haviam sido executadas no piloto e por isso não foram repetidas na rodada completa. 26 - 3 = 23. No histórico há 108 notas (105 da rodada completa + 3 do piloto).",
+  "porQueNaoEstavamNaSimulacao": "A simulação tem a condição tit !== Banco de Clientes antes de registrar mudança; logo ela nunca simulava transferências cujo destino fosse o Banco de Clientes. A execução não repetiu essa restrição: ela compara vendedor atual com titular da planilha, inclusive quando o titular é Banco de Clientes (vendedor_id null).",
+  "ondeFicamRegistradas": "Não há tabela de transferências no fluxo da importação. Cada troca vira uma interação/nota com assunto “Troca de vendedor titular” e descrição iniciada por [LOTE:CARTEIRA1911]; o campo clientes.vendedor_id é atualizado.",
+  "trocasNaoSimuladas": [
+    {
+      "doc": "00848817000114",
+      "cliente": "SORVETES BOMLIE",
+      "de": "Eridiane Couto",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "00.848.817/0001-14",
+      "cardIdProvavel": 22777,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    },
+    {
+      "doc": "01783782000145",
+      "cliente": "ACAI FRUTO DO PARA",
+      "de": "Flavia Batista",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "01.783.782/0001-45",
+      "cardIdProvavel": 18493,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    },
+    {
+      "doc": "04647466000134",
+      "cliente": "SORVETES GAROTO",
+      "de": "Flavia Batista",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "04.647.466/0001-34",
+      "cardIdProvavel": 24133,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    },
+    {
+      "doc": "08268657000146",
+      "cliente": "COLLOR FEST DISTRIBUIDORA",
+      "de": "Eridiane Couto",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "08.268.657/0001-46",
+      "cardIdProvavel": 22584,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    },
+    {
+      "doc": "08333474000167",
+      "cliente": "DAMATTA FOODS",
+      "de": "Eridiane Couto",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "08.333.474/0001-67",
+      "cardIdProvavel": 22608,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    },
+    {
+      "doc": "09523519000129",
+      "cliente": "VOX MERCEARIA",
+      "de": "Eridiane Couto",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "09.523.519/0001-29",
+      "cardIdProvavel": 24470,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    },
+    {
+      "doc": "10553813000162",
+      "cliente": "CENTRAL MIX",
+      "de": "Eridiane Couto",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "10.553.813/0001-62",
+      "cardIdProvavel": 22357,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    },
+    {
+      "doc": "10751284000101",
+      "cliente": "CAROL INDUSTRIA E COMERCIO DE SORVETES LTDA",
+      "de": "Eridiane Couto",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "10.751.284/0001-01",
+      "cardIdProvavel": 22786,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    },
+    {
+      "doc": "13556747000172",
+      "cliente": "CRISTALIA SORVETES LTDA",
+      "de": "Rafael",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "13.556.747/0001-72",
+      "cardIdProvavel": 22690,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    },
+    {
+      "doc": "15124974000154",
+      "cliente": "MR. ICE SORVETES",
+      "de": "Flavia Batista",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "15.124.974/0001-54",
+      "cardIdProvavel": 18445,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    },
+    {
+      "doc": "21136237000174",
+      "cliente": "ATAKADAO DOS FRIOS",
+      "de": "Eridiane Couto",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "21.136.237/0001-74",
+      "cardIdProvavel": 22315,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    },
+    {
+      "doc": "23769495000113",
+      "cliente": "FRUTATO COMERCIO DE SORVETES LTDA",
+      "de": "Eridiane Couto",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "23.769.495/0001-13",
+      "cardIdProvavel": 22787,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    },
+    {
+      "doc": "28661079000110",
+      "cliente": "SW DISTRIBUIDORA",
+      "de": "Eridiane Couto",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "28.661.079/0001-10",
+      "cardIdProvavel": 24013,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    },
+    {
+      "doc": "28744127000134",
+      "cliente": "BRUTUS ACAI",
+      "de": "Eridiane Couto",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "28.744.127/0001-34",
+      "cardIdProvavel": 22610,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    },
+    {
+      "doc": "28874926000125",
+      "cliente": "MC DISTRIBUIDORA DE DESCARTAVEIS",
+      "de": "Flavia Batista",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "28.874.926/0001-25",
+      "cardIdProvavel": 24150,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    },
+    {
+      "doc": "35143590000196",
+      "cliente": "ARMANDO PELISSER",
+      "de": "Eridiane Couto",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "35.143.590/0001-96",
+      "cardIdProvavel": 22578,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    },
+    {
+      "doc": "36951535000357",
+      "cliente": "COMERCIO DE MIX E ACAI DO VALLE",
+      "de": "Eridiane Couto",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "36.951.535/0003-57",
+      "cardIdProvavel": 24287,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    },
+    {
+      "doc": "39428152000125",
+      "cliente": "COTART CONFEITARIA",
+      "de": "Eridiane Couto",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "39.428.152/0001-25",
+      "cardIdProvavel": 22359,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    },
+    {
+      "doc": "44620141000182",
+      "cliente": "DELIRIO SORVETES",
+      "de": "Eridiane Couto",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "44.620.141/0001-82",
+      "cardIdProvavel": 22767,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    },
+    {
+      "doc": "49707999000100",
+      "cliente": "AÇAÍ DUBÃO",
+      "de": "Eridiane Couto",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "49.707.999/0001-00",
+      "cardIdProvavel": 22393,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    },
+    {
+      "doc": "53108844000117",
+      "cliente": "ACAI FRUTA BRASILEIRA BH",
+      "de": "Eridiane Couto",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "53.108.844/0001-17",
+      "cardIdProvavel": 22570,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    },
+    {
+      "doc": "64373103000180",
+      "cliente": "SORVETERIA  ÁGUA NA BOCA",
+      "de": "Eridiane Couto",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "64.373.103/0001-80",
+      "cardIdProvavel": 24602,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    },
+    {
+      "doc": "66430737000152",
+      "cliente": "EMBALAGENS BRASIL LTDA",
+      "de": "Eridiane Couto",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "66.430.737/0001-52",
+      "cardIdProvavel": 24012,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    },
+    {
+      "doc": "66632175000120",
+      "cliente": "KI-KAKAU",
+      "de": "Wiliam Rodrigues",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "66.632.175/0001-20",
+      "cardIdProvavel": 18699,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    },
+    {
+      "doc": "81727448000103",
+      "cliente": "KELLY SORVETES",
+      "de": "Eridiane Couto",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "81.727.448/0001-03",
+      "cardIdProvavel": 22785,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    },
+    {
+      "doc": "54420351000180",
+      "cliente": "SUN FOODS INDUSTRIA DE PRODUTOS ALIMENTICIOS LTDA",
+      "de": "Eridiane Couto",
+      "para": "Banco de Clientes",
+      "cnpjFormatado": "54.420.351/0001-80",
+      "cardIdProvavel": 22413,
+      "explicacao": "Não estava na simulação porque o destino era Banco de Clientes; a simulação só considerava troca quando o titular da planilha era diferente de Banco de Clientes."
+    }
+  ],
+  "compensacoesDoPiloto": [
+    {
+      "doc": "12464051000153",
+      "cliente": "FRIOBOM",
+      "de": "Bernardo Nery",
+      "para": "Ítalo Rodrigo",
+      "cardId": "24122",
+      "etapa": "proposta",
+      "tarefasAbertas": 6,
+      "cnpjFormatado": "12.464.051/0001-53",
+      "explicacao": "Estava na simulação, mas já tinha sido executada no piloto de Ítalo/Samara antes da rodada completa; por isso não reaparece no relatório de 105 trocas da rodada completa."
+    },
+    {
+      "doc": "11490138000132",
+      "cliente": "SORVETE CARIOCA",
+      "de": "Wiliam Rodrigues",
+      "para": "Samara Coelho",
+      "cardId": "18722",
+      "etapa": "prospecção",
+      "tarefasAbertas": 0,
+      "cnpjFormatado": "11.490.138/0001-32",
+      "explicacao": "Estava na simulação, mas já tinha sido executada no piloto de Ítalo/Samara antes da rodada completa; por isso não reaparece no relatório de 105 trocas da rodada completa."
+    },
+    {
+      "doc": "53319623000198",
+      "cliente": "BEIJO FRIO",
+      "de": "Wiliam Rodrigues",
+      "para": "Samara Coelho",
+      "cardId": "24198",
+      "etapa": "proposta",
+      "tarefasAbertas": 0,
+      "cnpjFormatado": "53.319.623/0001-98",
+      "explicacao": "Estava na simulação, mas já tinha sido executada no piloto de Ítalo/Samara antes da rodada completa; por isso não reaparece no relatório de 105 trocas da rodada completa."
+    }
+  ]
+}

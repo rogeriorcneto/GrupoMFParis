@@ -1,0 +1,221 @@
+{
+  "metadata": {
+    "gerado_em": "2026-12-02",
+    "escopo": "Inventário read-only de pontos que criam tarefas sem clicar em Nova tarefa. Nenhuma tabela/registro/código foi alterado.",
+    "banco": "backend/.env — Supabase project ref jwdbcjvdqxuhadttdfmt; credenciais não copiadas",
+    "janela": "created_at >= 2026-10-02T00:00:00Z",
+    "total_tarefas_janela": 1335,
+    "aviso_created_at": "created_at é histórico e foi preservado em restores; não é necessariamente a data de inserção no banco atual."
+  },
+  "estado_atual": {
+    "regras_automacao_ativas": [15],
+    "automacoes_construtor": 0,
+    "automacao_eventos": {
+      "total": 483,
+      "mudanca_etapa_nao_processados": 470,
+      "tarefa_concluida_nao_processados": 13,
+      "processados": 0,
+      "min": "2026-11-30T10:54:53.517369+00:00",
+      "max": "2026-12-01T18:36:23.274784+00:00"
+    },
+    "agente_ia": { "agentes": 1, "ativo": false, "leads": 0, "reuniao_quente_60d": 0 },
+    "evidencia_live_ids_maiores_10187": {
+      "total": 44,
+      "retorno": 21,
+      "cadastro_inicial": 8,
+      "coletar_satisfacao_dois_pontos": 7,
+      "regra23_ligar_para_fechar": 3,
+      "cobrar_resposta_regras15_22": 3,
+      "coletar_satisfacao_travessao": 2
+    }
+  },
+  "contagens_60d": [
+    { "grupo": "Retorno: {assunto}", "total": 759, "pendentes": 383, "classe": "semi-automático; usuário informa próximo passo/atividade" },
+    { "grupo": "Incluir produtos de interesse do cliente", "total": 79, "pendentes": 79, "classe": "cadastro inicial; 75 one-off + 4 orgânicas/live" },
+    { "grupo": "Completar cadastro", "total": 79, "pendentes": 78, "classe": "cadastro inicial; 75 one-off + 4 orgânicas/live" },
+    { "grupo": "Coletar satisfação — {cliente}", "total": 60, "pendentes": 48, "classe": "mistura regra 7/17 e botão do funil" },
+    { "grupo": "Cobrar resposta proposta — {cliente}", "total": 56, "pendentes": 31, "classe": "mistura regras 15 e 22" },
+    { "grupo": "Preparar proposta — {cliente}", "total": 52, "pendentes": 37, "classe": "regra 3/13 histórica/restaurada" },
+    { "grupo": "Follow-up proposta — {cliente}", "total": 52, "pendentes": 40, "classe": "regra 4/14 histórica/restaurada" },
+    { "grupo": "Acompanhar logística — {cliente}", "total": 49, "pendentes": 31, "classe": "regra 6/16 histórica/restaurada" },
+    { "grupo": "Preparar proposta comercial — {cliente}", "total": 47, "pendentes": 38, "classe": "regra 8/18 histórica/restaurada" },
+    { "grupo": "Coletar satisfação: {cliente}", "total": 38, "pendentes": 25, "classe": "sync Omie + lookalikes" },
+    { "grupo": "Entrar em Contato", "total": 23, "pendentes": 13, "classe": "regra 10 histórica/restaurada" },
+    { "grupo": "Avaliar 2ª tentativa amostra — {cliente}", "total": 11, "pendentes": 2, "classe": "regra 9/19 histórica/restaurada" },
+    { "grupo": "Cobrar resultado amostra — {cliente}", "total": 10, "pendentes": 8, "classe": "regra 2/12 histórica/restaurada" },
+    { "grupo": "Follow-up amostra — {cliente}", "total": 10, "pendentes": 9, "classe": "regra 1/11 histórica/restaurada" },
+    { "grupo": "Ligar para fechar — {cliente}", "total": 3, "pendentes": 3, "classe": "regra 23; evidência live 30/11" },
+    { "grupo": "Visita/missão", "total": 3, "pendentes": 0, "classe": "roteiro de missão" },
+    { "grupo": "Reunião quente: {lead}", "total": 0, "pendentes": 0, "classe": "Motor IA sem evidência; agente inativo" }
+  ],
+  "pontos": [
+    {
+      "id": "P01",
+      "nome": "Tarefas iniciais de cadastro — frontend",
+      "status": "ativo",
+      "linhas": ["frontend/src/lib/database.ts:1286-1315", "frontend/src/utils/tarefaFluxo.ts:264-318"],
+      "cria": ["Incluir produtos de interesse do cliente (+5d)", "Completar cadastro (+15d se houver campos faltantes)"],
+      "dedupe": "consulta exata cliente+título pendente",
+      "disparadores": [
+        "frontend/src/hooks/useClienteForm.ts:298-314 cadastro manual",
+        "frontend/src/components/AppRouter.tsx:529-536 importação de negócios CSV",
+        "frontend/src/components/AppRouter.tsx:636-648 importação de clientes CSV",
+        "frontend/src/components/views/BaseLeadsView.tsx:245-258 lead RF individual",
+        "frontend/src/components/views/BaseLeadsView.tsx:497-511 lead RF em lote",
+        "frontend/src/lib/database.ts:1446-1450 redistribuição de carteira sem pendente"
+      ]
+    },
+    {
+      "id": "P02",
+      "nome": "Tarefas iniciais de cadastro — backend",
+      "status": "ativo; sem dedupe",
+      "linhas": ["backend/src/database.ts:732-801"],
+      "disparadores": [
+        "backend/src/ai-functions.ts:714-730 IA createCliente",
+        "backend/src/handlers/clientes.ts:209-225 bot WhatsApp",
+        "backend/src/index.ts:2614 e 2648-2691 POST /api/maps/importar",
+        "backend/src/omie/sync.ts:227-247 sync pull Omie via backend/src/routes/omie.ts:444-457"
+      ]
+    },
+    {
+      "id": "P03",
+      "nome": "Regras por mudança de etapa",
+      "status": "motor ativo; só regra 15 ativa agora",
+      "linhas": ["frontend/src/lib/database.ts:2456-2531", "frontend/src/hooks/useFunilActions.ts:317-333"],
+      "config": ["frontend/src/components/views/ConfiguracaoTarefasView.tsx:152-279", "frontend/src/components/views/ConfiguracaoTarefasView.tsx:358-381", "frontend/src/components/views/ConfiguracaoTarefasView.tsx:410-445", "supabase_migrations/20250112_automacao_tarefas_mensagens.sql:116-133"],
+      "dedupe": "cliente+título pendente",
+      "observacao": "ids 1-9 e 11-19 são duplicatas lógicas; reativação futura volta a criar os títulos históricos"
+    },
+    {
+      "id": "P04",
+      "nome": "Regras por tarefa concluída",
+      "status": "motor ativo; nenhuma regra desse gatilho ativa agora",
+      "linhas": ["frontend/src/lib/database.ts:2546-2639", "frontend/src/components/AppRouter.tsx:837-856"],
+      "filtros": ["tarefaEspecifica", "tipoTarefaConcluida", "etapaCliente"],
+      "evidencia_live": ["ids 10197/10198/10201 origem_automacao_id=23", "id 10204 origem_automacao_id=22"]
+    },
+    {
+      "id": "P05",
+      "nome": "Próximo passo/Retorno ao concluir tarefa",
+      "status": "ativo — semi-automático",
+      "linhas": ["frontend/src/utils/tarefaFluxo.ts:236-262", "frontend/src/components/AppRouter.tsx:758-789", "frontend/src/components/ClientePanel.tsx:1227-1245"],
+      "cria": "Retorno: {canal} - {cliente}",
+      "condicao": "somente se não houver outra tarefa aberta; usuário informa canal/data/objetivo",
+      "contagem": "759; 383 pendentes"
+    },
+    {
+      "id": "P06",
+      "nome": "Retorno ao registrar atividade na ficha",
+      "status": "ativo — semi-automático",
+      "linhas": ["frontend/src/components/ClientePanel.tsx:1078-1098"],
+      "observacao": "mistura-se às 759 tarefas Retorno"
+    },
+    {
+      "id": "P07",
+      "nome": "Botão/bloqueio Coletar satisfação no funil",
+      "status": "ativo — clique manual, criação automática",
+      "linhas": ["frontend/src/App.tsx:769-782", "frontend/src/components/views/FunilView.tsx:1336-1349"],
+      "cria": "Coletar satisfação — {cliente}; ligacao/alta/hoje/pos_venda/origem automatica",
+      "ambiguidade": "mesmo título da regra 7/17 email/+30d"
+    },
+    {
+      "id": "P08",
+      "nome": "Sync logístico Omie — satisfação",
+      "status": "ativo — scheduled a cada 3 min",
+      "linhas": ["backend/src/omie/sync-logistics.ts:324-347", "backend/src/index.ts:2963-2970"],
+      "cria": "Coletar satisfação: {cliente}; ligacao/alta/+7d/pos_venda",
+      "dedupe": "cliente + ilike Coletar satisfação:% pendente/em_andamento",
+      "evidencia_live": ["ids 10219-10224 em 01/12"]
+    },
+    {
+      "id": "P09",
+      "nome": "Construtor de automações + automacao_eventos",
+      "status": "motor ativo, inerte por tabela automacoes vazia",
+      "linhas": ["backend/src/cron.ts:119-149", "backend/src/cron.ts:177-208", "backend/src/index.ts:2954-2960", "supabase/migrations/20261104000003_automacoes_ponte.sql:7-45"],
+      "cria": "tarefa arbitrária se ação criar_tarefa existir",
+      "estado": "0 automações; 483 eventos não processados"
+    },
+    {
+      "id": "P10",
+      "nome": "Motor de IA — Reunião quente",
+      "status": "código presente; agente inativo",
+      "linhas": ["backend/src/agente/pipeline/index.ts:214-228", "backend/src/agente/worker.ts:22 e 325-330", "backend/src/index.ts:2933-2944"],
+      "cria": "Reunião quente: {lead}; reuniao/alta/hoje/vendedor_id=1",
+      "gap": "converterLeadEmCliente backend/src/agente/pipeline/index.ts:251-267 não chama tarefas iniciais"
+    },
+    {
+      "id": "P11",
+      "nome": "IA createTarefa",
+      "status": "ativo sob comando explícito — borderline",
+      "linhas": ["backend/src/ai-functions.ts:839-858"],
+      "observacao": "grava origem manual/criado_por usuário; 5 atividades [IA] Criou tarefa em 20/10"
+    },
+    {
+      "id": "P12",
+      "nome": "IA createCliente dispara cadastro inicial",
+      "status": "ativo sob comando explícito — borderline",
+      "linhas": ["backend/src/ai-functions.ts:714-730"]
+    },
+    {
+      "id": "P13",
+      "nome": "Roteiro de missão",
+      "status": "ativo — ação em massa iniciada pelo usuário",
+      "linhas": ["backend/src/routes/missoes.ts:1395-1427"],
+      "contagem": "3 na janela; 0 pendentes; missao_id 9/10/11"
+    },
+    {
+      "id": "P14",
+      "nome": "Redistribuição de carteira",
+      "status": "ativo — condicional",
+      "linhas": ["frontend/src/lib/database.ts:1435-1450"],
+      "cria": "tarefas iniciais se empresa recebida não tiver pendente"
+    },
+    {
+      "id": "P15",
+      "nome": "Novo ciclo/legado de clones",
+      "status": "cópia/migração desativada; artefatos permanecem",
+      "linhas": ["frontend/src/hooks/useFunilActions.ts:10-20", "frontend/src/hooks/useFunilActions.ts:337-372", "frontend/src/hooks/useFunilActions.ts:545-552", "frontend/src/hooks/useFunilActions.ts:657-690"],
+      "observacao": "copiarHistoricoETarefas é no-op desde commit 5f5fc95 de 24/11/2026"
+    },
+    {
+      "id": "P16",
+      "nome": "Script one-off 75 clientes",
+      "status": "já executado; não recorrente",
+      "linhas": ["backend/scripts/_aplicar-tarefas-75-clientes.cjs:34-153"],
+      "efeito": "75x Incluir produtos + 75x Completar cadastro em 26/11 02:43; usa backend/.env.new nas linhas 5-15"
+    },
+    {
+      "id": "P17",
+      "nome": "Restores/scripts históricos",
+      "status": "forense",
+      "linhas": ["backend/scripts/_exec-lote-geral-completo.ts:251-275", "backend/scripts/_step2_restore.cjs:131-175,192-197,259-269,288-297"],
+      "efeito": "reinserta/preserva IDs e created_at; tarefas restauradas até id 10187"
+    },
+    {
+      "id": "P18",
+      "nome": "Importação manual CSV de tarefas",
+      "status": "não automático; explicação possível de lotes",
+      "linhas": ["frontend/src/components/views/TarefasView.tsx:871-1085 e 1534-1542", "frontend/src/components/AppRouter.tsx:871-876"]
+    }
+  ],
+  "ambiguidades": [
+    "Origem Manual não prova criação manual: Retorno e IA usam origem manual por design; registros antigos têm origem null por schema/metadados posteriores.",
+    "Coletar satisfação — mistura regra e botão; Coletar satisfação: mistura sync Omie e lookalikes.",
+    "Cobrar resposta proposta mistura regra 15 e regra 22; separar por origem_automacao_id quando presente.",
+    "A tabela regras_automacao atual difere do backup 31/10: backup tinha 21/22/23 ativas; atual só 15. updated_at não mudou e não é confiável para datar toggles.",
+    "Regras inativas hoje podem ter criado tarefas quando estavam ativas; contagens históricas não representam configuração atual.",
+    "Frontend tem dedupe no cadastro inicial; backend não.",
+    "automacao_eventos apenas enfileira; não é prova de criação de tarefa."
+  ],
+  "nao_criam_ou_excluidos": [
+    "Netlify functions: gemini/tts apenas, sem tarefas.",
+    "Cérebro Paris: agregação/leitura, sem insert em tarefas.",
+    "Campanhas/cadências/jobs de mensagem: criam jobs/mensagens, não tarefas, salvo ação criar_tarefa do construtor.",
+    "Triggers SQL não inserem em tarefas diretamente; só eventos em automacao_eventos.",
+    "Retorno é tratado como semi-automático, não como automação autônoma."
+  ],
+  "arquivos_apoio": [
+    "backups/regras-automacao-atual.json",
+    "backups/tarefas-60d-grupos.json"
+  ]
+}

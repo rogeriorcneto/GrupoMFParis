@@ -1,0 +1,43 @@
+{
+  "gerado_em": "2026-12-01T14:49:49.132Z",
+  "total_cards_com_selo": 2,
+  "divergentes": 2,
+  "casos": [
+    {
+      "card_id": 23275,
+      "cliente": "ARCOS DOURADOS COMERCIO DE ALIMENTOS SA",
+      "cnpj": "42.591.651/0001-43",
+      "etapa": "amostra_perdida",
+      "status_amostra": "solicitada",
+      "arquivado_duplicata": false,
+      "data_entrada_etapa": "2026-09-02T00:00:00+00:00",
+      "pedido_id": 459,
+      "pedido_numero": "PED-321009",
+      "pedido_status": "recusado",
+      "pedido_data_criacao": "2026-09-02T19:12:01.009+00:00",
+      "pedido_data_aprovacao": null,
+      "motivo_recusa": "tesdte",
+      "selo_exibe_aguardando": true,
+      "de_fato_na_fila": false,
+      "divergente": true
+    },
+    {
+      "card_id": 24044,
+      "cliente": "47.746.304 BERNARDO NERY BATISTA DA SILVA",
+      "cnpj": null,
+      "etapa": "amostra",
+      "status_amostra": "solicitada",
+      "arquivado_duplicata": false,
+      "data_entrada_etapa": "2026-11-05T00:00:00+00:00",
+      "pedido_id": 983,
+      "pedido_numero": "PED-746947",
+      "pedido_status": "confirmado",
+      "pedido_data_criacao": "2026-11-05T02:45:46.947+00:00",
+      "pedido_data_aprovacao": "2026-11-05T15:19:25.033+00:00",
+      "motivo_recusa": null,
+      "selo_exibe_aguardando": true,
+      "de_fato_na_fila": false,
+      "divergente": true
+    }
+  ]
+}

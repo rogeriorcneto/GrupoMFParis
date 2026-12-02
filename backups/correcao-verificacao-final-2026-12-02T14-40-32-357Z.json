@@ -1,0 +1,699 @@
+{
+  "examples": [
+    {
+      "busca": "PALETUBA",
+      "cards": [
+        {
+          "id": "23779",
+          "razao_social": "PALETUBA INDUSTRIA E COMERCIO DE SORVETES LTDA",
+          "etapa": "perdido",
+          "ciclo_numero": 1,
+          "status_amostra": "liberada",
+          "resultado_amostra": null,
+          "motivo_perda": "Duplicado — encerrado em 01/12",
+          "empresa_funil_id": "23779"
+        },
+        {
+          "id": "23781",
+          "razao_social": "PALETUBA INDUSTRIA E COMERCIO DE SORVETES LTDA",
+          "etapa": "amostra",
+          "ciclo_numero": 2,
+          "status_amostra": "liberada",
+          "resultado_amostra": null,
+          "motivo_perda": null,
+          "empresa_funil_id": "23781"
+        },
+        {
+          "id": "25056",
+          "razao_social": "PALETUBA INDUSTRIA E COMERCIO DE SORVETES LTDA",
+          "etapa": "proposta",
+          "ciclo_numero": 3,
+          "status_amostra": null,
+          "resultado_amostra": null,
+          "motivo_perda": null,
+          "empresa_funil_id": "23781"
+        }
+      ]
+    },
+    {
+      "busca": "MAX COMERCIO",
+      "cards": [
+        {
+          "id": "23678",
+          "razao_social": "MAX COMERCIO DE ACAI LTDA",
+          "etapa": "prospecção",
+          "ciclo_numero": 1,
+          "status_amostra": null,
+          "resultado_amostra": null,
+          "motivo_perda": null,
+          "empresa_funil_id": "23678"
+        },
+        {
+          "id": "23957",
+          "razao_social": "MAX COMERCIO E DISTRIBUIDORA DE ACAI LTDA",
+          "etapa": "perdido",
+          "ciclo_numero": 1,
+          "status_amostra": "liberada",
+          "resultado_amostra": null,
+          "motivo_perda": "Duplicado — encerrado em 01/12",
+          "empresa_funil_id": "23957"
+        },
+        {
+          "id": "23963",
+          "razao_social": "MAX COMERCIO E DISTRIBUIDORA DE ACAI LTDA",
+          "etapa": "amostra",
+          "ciclo_numero": 2,
+          "status_amostra": "liberada",
+          "resultado_amostra": null,
+          "motivo_perda": null,
+          "empresa_funil_id": "23963"
+        },
+        {
+          "id": "25055",
+          "razao_social": "MAX COMERCIO E DISTRIBUIDORA DE ACAI LTDA",
+          "etapa": "proposta",
+          "ciclo_numero": 3,
+          "status_amostra": null,
+          "resultado_amostra": null,
+          "motivo_perda": null,
+          "empresa_funil_id": "23963"
+        }
+      ]
+    },
+    {
+      "busca": "MOURA",
+      "cards": [
+        {
+          "id": "23561",
+          "razao_social": "BRANDAO FARIA MOURA RIBEIRO COMERCIO LTDA",
+          "etapa": "follow_up",
+          "ciclo_numero": 1,
+          "status_amostra": null,
+          "resultado_amostra": null,
+          "motivo_perda": null,
+          "empresa_funil_id": "23561"
+        },
+        {
+          "id": "24123",
+          "razao_social": "BRANDAO FARIA MOURA RIBEIRO COMERCIO LTDA",
+          "etapa": "perdido",
+          "ciclo_numero": 2,
+          "status_amostra": null,
+          "resultado_amostra": null,
+          "motivo_perda": "Ciclo anterior encerrado na restauração do histórico",
+          "empresa_funil_id": "23561"
+        },
+        {
+          "id": "24127",
+          "razao_social": "BRANDAO FARIA MOURA RIBEIRO COMERCIO LTDA",
+          "etapa": "proposta",
+          "ciclo_numero": 3,
+          "status_amostra": null,
+          "resultado_amostra": null,
+          "motivo_perda": null,
+          "empresa_funil_id": "23561"
+        },
+        {
+          "id": "24577",
+          "razao_social": "SORVETERIA MOURA LTDA",
+          "etapa": "perdido",
+          "ciclo_numero": 1,
+          "status_amostra": "liberada",
+          "resultado_amostra": null,
+          "motivo_perda": "Duplicado — encerrado em 01/12",
+          "empresa_funil_id": "24577"
+        },
+        {
+          "id": "24578",
+          "razao_social": "SORVETERIA MOURA LTDA",
+          "etapa": "amostra",
+          "ciclo_numero": 2,
+          "status_amostra": "liberada",
+          "resultado_amostra": null,
+          "motivo_perda": null,
+          "empresa_funil_id": "24577"
+        },
+        {
+          "id": "25059",
+          "razao_social": "SORVETERIA MOURA LTDA",
+          "etapa": "proposta",
+          "ciclo_numero": 3,
+          "status_amostra": null,
+          "resultado_amostra": null,
+          "motivo_perda": null,
+          "empresa_funil_id": "24577"
+        }
+      ]
+    },
+    {
+      "busca": "L. A. DE A. SOUZA",
+      "cards": [
+        {
+          "id": "23431",
+          "razao_social": "L. A. DE A. SOUZA - COMERCIO DE ACAI",
+          "etapa": "follow_up",
+          "ciclo_numero": 1,
+          "status_amostra": null,
+          "resultado_amostra": null,
+          "motivo_perda": null,
+          "empresa_funil_id": "23431"
+        },
+        {
+          "id": "23875",
+          "razao_social": "L. A. DE A. SOUZA - COMERCIO DE ACAI",
+          "etapa": "follow_up",
+          "ciclo_numero": 2,
+          "status_amostra": null,
+          "resultado_amostra": null,
+          "motivo_perda": null,
+          "empresa_funil_id": "23875"
+        },
+        {
+          "id": "24532",
+          "razao_social": "L. A. DE A. SOUZA - COMERCIO DE ACAI",
+          "etapa": "perdido",
+          "ciclo_numero": 4,
+          "status_amostra": "liberada",
+          "resultado_amostra": null,
+          "motivo_perda": "Duplicado — encerrado em 01/12",
+          "empresa_funil_id": "23875"
+        },
+        {
+          "id": "24565",
+          "razao_social": "L. A. DE A. SOUZA - COMERCIO DE ACAI",
+          "etapa": "amostra",
+          "ciclo_numero": 5,
+          "status_amostra": "liberada",
+          "resultado_amostra": null,
+          "motivo_perda": null,
+          "empresa_funil_id": "23875"
+        },
+        {
+          "id": "25052",
+          "razao_social": "L. A. DE A. SOUZA - COMERCIO DE ACAI",
+          "etapa": "proposta",
+          "ciclo_numero": 6,
+          "status_amostra": null,
+          "resultado_amostra": null,
+          "motivo_perda": null,
+          "empresa_funil_id": "23875"
+        }
+      ]
+    },
+    {
+      "busca": "AMOR GELADO",
+      "cards": [
+        {
+          "id": "24226",
+          "razao_social": "AMOR GELADO FABRICA DE PICOLE E SORVETES LTDA",
+          "etapa": "perdido",
+          "ciclo_numero": 1,
+          "status_amostra": "liberada",
+          "resultado_amostra": null,
+          "motivo_perda": "Duplicado — encerrado em 01/12",
+          "empresa_funil_id": "24226"
+        },
+        {
+          "id": "24227",
+          "razao_social": "AMOR GELADO FABRICA DE PICOLE E SORVETES LTDA",
+          "etapa": "amostra",
+          "ciclo_numero": 2,
+          "status_amostra": "liberada",
+          "resultado_amostra": null,
+          "motivo_perda": null,
+          "empresa_funil_id": "24226"
+        },
+        {
+          "id": "25048",
+          "razao_social": "AMOR GELADO FABRICA DE PICOLE E SORVETES LTDA",
+          "etapa": "proposta",
+          "ciclo_numero": 3,
+          "status_amostra": null,
+          "resultado_amostra": null,
+          "motivo_perda": null,
+          "empresa_funil_id": "24226"
+        }
+      ]
+    }
+  ],
+  "amostrasPendentesForaDaAmostra": [
+    {
+      "id": "18701",
+      "razao_social": "SANTINA MARIA PELICER MOREIRA",
+      "etapa": "proposta",
+      "pedido_id": "493",
+      "numero": "PED-640786",
+      "status": "confirmado"
+    },
+    {
+      "id": "18772",
+      "razao_social": "MACPAN - COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
+      "etapa": "proposta",
+      "pedido_id": "343",
+      "numero": "PED-170611",
+      "status": "confirmado"
+    },
+    {
+      "id": "18779",
+      "razao_social": "ALLPAN - COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
+      "etapa": "proposta",
+      "pedido_id": "319",
+      "numero": "PED-909435",
+      "status": "confirmado"
+    },
+    {
+      "id": "18780",
+      "razao_social": "FERPEREZ COMERCIO DE ALIMENTOS LTDA",
+      "etapa": "proposta",
+      "pedido_id": "336",
+      "numero": "PED-836974",
+      "status": "confirmado"
+    },
+    {
+      "id": "18785",
+      "razao_social": "AMERIPAN PRODUTOS PARA PANIFICACAO LTDA",
+      "etapa": "proposta",
+      "pedido_id": "325",
+      "numero": "PED-809566",
+      "status": "confirmado"
+    },
+    {
+      "id": "18789",
+      "razao_social": "CRIARPAN INDUSTRIA E COMERCIO DE PRODUTOS PARA PANIFICADORA LTDA",
+      "etapa": "proposta",
+      "pedido_id": "348",
+      "numero": "PED-812181",
+      "status": "confirmado"
+    },
+    {
+      "id": "18791",
+      "razao_social": "GAPAN DISTRIBUIDORA DE PRODUTOS PARA PANIFICACAO LTDA",
+      "etapa": "proposta",
+      "pedido_id": "326",
+      "numero": "PED-845770",
+      "status": "confirmado"
+    },
+    {
+      "id": "22272",
+      "razao_social": "DISTRIPACK DISTRIBUIDORA DE EMBALAGENS LTDA",
+      "etapa": "proposta",
+      "pedido_id": "400",
+      "numero": "PED-657506",
+      "status": "confirmado"
+    },
+    {
+      "id": "22504",
+      "razao_social": "Svp Comercio de Alimentos Ltda",
+      "etapa": "proposta",
+      "pedido_id": "334",
+      "numero": "PED-667569",
+      "status": "confirmado"
+    },
+    {
+      "id": "22531",
+      "razao_social": "DORIVALI COMERCIO E DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
+      "etapa": "proposta",
+      "pedido_id": "333",
+      "numero": "PED-290128",
+      "status": "confirmado"
+    },
+    {
+      "id": "22573",
+      "razao_social": "DISTRIBUIDORA ACAI BRASIL LTDA",
+      "etapa": "proposta",
+      "pedido_id": "407",
+      "numero": "PED-808557",
+      "status": "confirmado"
+    },
+    {
+      "id": "22589",
+      "razao_social": "Gelando A Serra Industria de Cremes e Acai LTDA",
+      "etapa": "proposta",
+      "pedido_id": "401",
+      "numero": "PED-241652",
+      "status": "confirmado"
+    },
+    {
+      "id": "22611",
+      "razao_social": "SUMMER SHAKE ACAI LTDA",
+      "etapa": "proposta",
+      "pedido_id": "406",
+      "numero": "PED-788613",
+      "status": "confirmado"
+    },
+    {
+      "id": "22666",
+      "razao_social": "S A V FRATELLI DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
+      "etapa": "proposta",
+      "pedido_id": "342",
+      "numero": "PED-128062",
+      "status": "confirmado"
+    },
+    {
+      "id": "24161",
+      "razao_social": "VIVA PALETERIA LANCHONETE E SORVETERIA LTDA",
+      "etapa": "proposta",
+      "pedido_id": "1000",
+      "numero": "PED-083533",
+      "status": "confirmado"
+    }
+  ],
+  "grupo3": [
+    {
+      "id": "18373",
+      "etapa": "prospecção",
+      "ciclo_numero": 1,
+      "status_amostra": null,
+      "data_envio_amostra": null,
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "18373",
+      "origem_ciclo_id": null
+    },
+    {
+      "id": "18773",
+      "etapa": "proposta",
+      "ciclo_numero": 1,
+      "status_amostra": null,
+      "data_envio_amostra": null,
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "18773",
+      "origem_ciclo_id": null
+    },
+    {
+      "id": "18813",
+      "etapa": "proposta",
+      "ciclo_numero": 1,
+      "status_amostra": null,
+      "data_envio_amostra": null,
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "18813",
+      "origem_ciclo_id": null
+    },
+    {
+      "id": "18814",
+      "etapa": "prospecção",
+      "ciclo_numero": 1,
+      "status_amostra": null,
+      "data_envio_amostra": null,
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "18814",
+      "origem_ciclo_id": null
+    },
+    {
+      "id": "22267",
+      "etapa": "proposta",
+      "ciclo_numero": 1,
+      "status_amostra": null,
+      "data_envio_amostra": null,
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "22267",
+      "origem_ciclo_id": null
+    },
+    {
+      "id": "22270",
+      "etapa": "proposta",
+      "ciclo_numero": 1,
+      "status_amostra": null,
+      "data_envio_amostra": null,
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "22270",
+      "origem_ciclo_id": null
+    },
+    {
+      "id": "22549",
+      "etapa": "proposta",
+      "ciclo_numero": 1,
+      "status_amostra": null,
+      "data_envio_amostra": null,
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "22549",
+      "origem_ciclo_id": null
+    },
+    {
+      "id": "22630",
+      "etapa": "proposta",
+      "ciclo_numero": 1,
+      "status_amostra": null,
+      "data_envio_amostra": null,
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "22630",
+      "origem_ciclo_id": null
+    },
+    {
+      "id": "22836",
+      "etapa": "proposta",
+      "ciclo_numero": 1,
+      "status_amostra": null,
+      "data_envio_amostra": null,
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "22836",
+      "origem_ciclo_id": null
+    },
+    {
+      "id": "22840",
+      "etapa": "proposta",
+      "ciclo_numero": 1,
+      "status_amostra": null,
+      "data_envio_amostra": null,
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "22840",
+      "origem_ciclo_id": null
+    },
+    {
+      "id": "22841",
+      "etapa": "proposta",
+      "ciclo_numero": 2,
+      "status_amostra": null,
+      "data_envio_amostra": null,
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "22841",
+      "origem_ciclo_id": null
+    },
+    {
+      "id": "22846",
+      "etapa": "proposta",
+      "ciclo_numero": 2,
+      "status_amostra": null,
+      "data_envio_amostra": null,
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "22846",
+      "origem_ciclo_id": null
+    },
+    {
+      "id": "23066",
+      "etapa": "proposta",
+      "ciclo_numero": 1,
+      "status_amostra": null,
+      "data_envio_amostra": null,
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "23066",
+      "origem_ciclo_id": null
+    },
+    {
+      "id": "23281",
+      "etapa": "proposta",
+      "ciclo_numero": 1,
+      "status_amostra": null,
+      "data_envio_amostra": null,
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "23281",
+      "origem_ciclo_id": null
+    },
+    {
+      "id": "23352",
+      "etapa": "proposta",
+      "ciclo_numero": 1,
+      "status_amostra": null,
+      "data_envio_amostra": null,
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "23352",
+      "origem_ciclo_id": null
+    },
+    {
+      "id": "23436",
+      "etapa": "proposta",
+      "ciclo_numero": 1,
+      "status_amostra": null,
+      "data_envio_amostra": null,
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "23436",
+      "origem_ciclo_id": null
+    },
+    {
+      "id": "23507",
+      "etapa": "proposta",
+      "ciclo_numero": 1,
+      "status_amostra": null,
+      "data_envio_amostra": null,
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "23507",
+      "origem_ciclo_id": null
+    },
+    {
+      "id": "24116",
+      "etapa": "negociacao",
+      "ciclo_numero": 4,
+      "status_amostra": null,
+      "data_envio_amostra": null,
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "24044",
+      "origem_ciclo_id": "24044"
+    },
+    {
+      "id": "24126",
+      "etapa": "proposta",
+      "ciclo_numero": 1,
+      "status_amostra": null,
+      "data_envio_amostra": null,
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "24126",
+      "origem_ciclo_id": null
+    },
+    {
+      "id": "24182",
+      "etapa": "proposta",
+      "ciclo_numero": 4,
+      "status_amostra": null,
+      "data_envio_amostra": null,
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "23573",
+      "origem_ciclo_id": "24181"
+    },
+    {
+      "id": "24227",
+      "etapa": "amostra",
+      "ciclo_numero": 2,
+      "status_amostra": "liberada",
+      "data_envio_amostra": "2026-11-12T03:00:00.000Z",
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "24226",
+      "origem_ciclo_id": "24226"
+    },
+    {
+      "id": "24229",
+      "etapa": "amostra",
+      "ciclo_numero": 2,
+      "status_amostra": "liberada",
+      "data_envio_amostra": "2026-11-12T03:00:00.000Z",
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "24228",
+      "origem_ciclo_id": "24228"
+    },
+    {
+      "id": "24231",
+      "etapa": "amostra",
+      "ciclo_numero": 2,
+      "status_amostra": "liberada",
+      "data_envio_amostra": "2026-11-12T03:00:00.000Z",
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "24230",
+      "origem_ciclo_id": "24230"
+    },
+    {
+      "id": "24233",
+      "etapa": "amostra",
+      "ciclo_numero": 2,
+      "status_amostra": "liberada",
+      "data_envio_amostra": "2026-11-12T03:00:00.000Z",
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "24232",
+      "origem_ciclo_id": "24232"
+    },
+    {
+      "id": "24238",
+      "etapa": "amostra",
+      "ciclo_numero": 2,
+      "status_amostra": "liberada",
+      "data_envio_amostra": "2026-11-13T03:00:00.000Z",
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "24237",
+      "origem_ciclo_id": "24237"
+    },
+    {
+      "id": "24240",
+      "etapa": "amostra",
+      "ciclo_numero": 2,
+      "status_amostra": "liberada",
+      "data_envio_amostra": "2026-11-13T03:00:00.000Z",
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "24239",
+      "origem_ciclo_id": "24239"
+    },
+    {
+      "id": "24242",
+      "etapa": "amostra",
+      "ciclo_numero": 2,
+      "status_amostra": "liberada",
+      "data_envio_amostra": "2026-11-13T03:00:00.000Z",
+      "motivo_perda": null,
+      "data_perda": null,
+      "empresa_funil_id": "24241",
+      "origem_ciclo_id": "24241"
+    }
+  ],
+  "liga": [
+    {
+      "id": "24341",
+      "etapa": "perdido",
+      "motivo_perda": "Duplicado — encerrado em 01/12",
+      "categoria_perda": "outro",
+      "data_perda": "2026-12-01T03:00:00.000Z"
+    },
+    {
+      "id": "24557",
+      "etapa": "proposta",
+      "motivo_perda": null,
+      "categoria_perda": null,
+      "data_perda": null
+    }
+  ],
+  "ligaVinculos": {
+    "interacoes": [
+      {
+        "cliente_id": "24557",
+        "n": 1
+      }
+    ],
+    "tarefas": [
+      {
+        "cliente_id": "24557",
+        "n": 2
+      }
+    ],
+    "pedidos": [],
+    "propostas": [],
+    "historico_etapas": [
+      {
+        "cliente_id": "24557",
+        "n": 2
+      }
+    ],
+    "notificacoes": []
+  }
+}

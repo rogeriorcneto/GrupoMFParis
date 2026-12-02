@@ -1,0 +1,5696 @@
+{
+  "geradoEm": "2026-12-01T22:14:25.946Z",
+  "escopo": "Todos os 48 cards atualmente em etapa Amostra com pedido de bonificação, classificados por status real no Omie e tipo_frete. StatusPedido foi consultado somente leitura na DMS; respostas brutas estão no JSON.",
+  "contagens": {
+    "cardsEmAmostraAvaliados": 48,
+    "corrigirConfirmadosCifCanceladoOmie": 17,
+    "candidatosCifSemOmieRevisar": 5,
+    "fobOuOutrosCanceladosRevisar": 9,
+    "jaVisitaSemOmie": 12,
+    "ativosOmieNaoMexerCardsAmostra": 5,
+    "ativosOmieNaoMexerContextoGrupo1": 2,
+    "pedidosVisitaZerados": 12
+  },
+  "observacaoStatus": "Não existe um enum status_amostra “aguardando_resultado” no banco. A tela mostra “Aguardando resultado” quando status_amostra=liberada e tipo_frete=VISITA. Portanto a mudança funcional proposta é CIF→VISITA; o texto do card muda pela regra de exibição.",
+  "correcaoConfirmada": [
+    {
+      "cliente": "KIBEMBOM SORVETERIA LTDA",
+      "nomeFantasia": "KIBEMBOM SORVETERIA EIRELI",
+      "vendedor": "Gabriel Vieira",
+      "card": {
+        "id": 23679,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 23679,
+        "origemCicloId": null,
+        "vendedorId": 27,
+        "vendedor": "Gabriel Vieira",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-10-17T18:11:47.692963+00:00",
+        "atualizadoEm": "2026-12-01T14:07:20.392629+00:00"
+      },
+      "pedido": {
+        "id": 843,
+        "numero": "PED-979603",
+        "clienteIdAtual": 23679,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": "9729142037",
+        "omieNumero": "000000000012967",
+        "omieStatusCrm": "cancelado",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-10-19T12:12:59.603+00:00",
+        "canceladoEm": null,
+        "itens": [
+          {
+            "produto": "LEITE EM PO INTEGRAL HORIZONTE 1KG",
+            "sku": "1230017",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "AMOSTRA - GLUCOSE EM PÓ 1KG",
+            "sku": "1240012",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 2,
+        "semItens": false,
+        "omieBruto": {
+          "codigo_pedido": 9729142037,
+          "numero_pedido": "000000000012967",
+          "etapa": "20",
+          "cancelada": "S",
+          "faturada": "N",
+          "valor_total_pedido": 0.2,
+          "ListaNfe": []
+        }
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 843,
+          "numero": "PED-979603",
+          "clienteIdAtual": 23679,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": "9729142037",
+          "omieNumero": "000000000012967",
+          "omieStatusCrm": "cancelado",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-10-19T12:12:59.603+00:00",
+          "canceladoEm": null,
+          "itens": [
+            {
+              "produto": "LEITE EM PO INTEGRAL HORIZONTE 1KG",
+              "sku": "1230017",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "AMOSTRA - GLUCOSE EM PÓ 1KG",
+              "sku": "1240012",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 2,
+          "semItens": false,
+          "omieBruto": {
+            "codigo_pedido": 9729142037,
+            "numero_pedido": "000000000012967",
+            "etapa": "20",
+            "cancelada": "S",
+            "faturada": "N",
+            "valor_total_pedido": 0.2,
+            "ListaNfe": []
+          }
+        }
+      ],
+      "categoria": "corrigir_confirmado_cif_cancelado_omie",
+      "statusRealOmieBruto": {
+        "codigo_pedido": 9729142037,
+        "numero_pedido": "000000000012967",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "valor_total_pedido": 0.2,
+        "ListaNfe": []
+      },
+      "mudancaProposta": "tipo_frete CIF → VISITA; card passa a exibir “Aguardando resultado”; não reenviar ao Omie"
+    },
+    {
+      "cliente": "FRUMAR SORVETES LTDA",
+      "nomeFantasia": "SORVETERIA GORILA PINDAMONHANGABA",
+      "vendedor": "Gabriel Vieira",
+      "card": {
+        "id": 23682,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 23682,
+        "origemCicloId": null,
+        "vendedorId": 27,
+        "vendedor": "Gabriel Vieira",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-10-17T18:12:23.080703+00:00",
+        "atualizadoEm": "2026-12-01T14:07:20.397579+00:00"
+      },
+      "pedido": {
+        "id": 842,
+        "numero": "PED-877981",
+        "clienteIdAtual": 23682,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": "9729142021",
+        "omieNumero": "000000000012966",
+        "omieStatusCrm": "cancelado",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-10-19T12:11:17.981+00:00",
+        "canceladoEm": null,
+        "itens": [
+          {
+            "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+            "sku": "1240002",
+            "quantidade": 20,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "AMOSTRA - GLUCOSE EM PÓ 1KG",
+            "sku": "1240012",
+            "quantidade": 3,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 23,
+        "semItens": false,
+        "omieBruto": {
+          "codigo_pedido": 9729142021,
+          "numero_pedido": "000000000012966",
+          "etapa": "20",
+          "cancelada": "S",
+          "faturada": "N",
+          "valor_total_pedido": 2.3,
+          "ListaNfe": []
+        }
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 842,
+          "numero": "PED-877981",
+          "clienteIdAtual": 23682,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": "9729142021",
+          "omieNumero": "000000000012966",
+          "omieStatusCrm": "cancelado",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-10-19T12:11:17.981+00:00",
+          "canceladoEm": null,
+          "itens": [
+            {
+              "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+              "sku": "1240002",
+              "quantidade": 20,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "AMOSTRA - GLUCOSE EM PÓ 1KG",
+              "sku": "1240012",
+              "quantidade": 3,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 23,
+          "semItens": false,
+          "omieBruto": {
+            "codigo_pedido": 9729142021,
+            "numero_pedido": "000000000012966",
+            "etapa": "20",
+            "cancelada": "S",
+            "faturada": "N",
+            "valor_total_pedido": 2.3,
+            "ListaNfe": []
+          }
+        }
+      ],
+      "categoria": "corrigir_confirmado_cif_cancelado_omie",
+      "statusRealOmieBruto": {
+        "codigo_pedido": 9729142021,
+        "numero_pedido": "000000000012966",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "valor_total_pedido": 2.3,
+        "ListaNfe": []
+      },
+      "mudancaProposta": "tipo_frete CIF → VISITA; card passa a exibir “Aguardando resultado”; não reenviar ao Omie"
+    },
+    {
+      "cliente": "COCO DO BEM LTDA",
+      "nomeFantasia": "COCO DO BEM",
+      "vendedor": "Gabriel Vieira",
+      "card": {
+        "id": 23688,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 23688,
+        "origemCicloId": null,
+        "vendedorId": 27,
+        "vendedor": "Gabriel Vieira",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-10-17T18:12:55.847753+00:00",
+        "atualizadoEm": "2026-12-01T14:07:20.378726+00:00"
+      },
+      "pedido": {
+        "id": 841,
+        "numero": "PED-865985",
+        "clienteIdAtual": 23688,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": "9729142003",
+        "omieNumero": "000000000012965",
+        "omieStatusCrm": "cancelado",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-10-19T12:11:05.985+00:00",
+        "canceladoEm": null,
+        "itens": [
+          {
+            "produto": "LEITE EM PO INTEGRAL HORIZONTE 1KG",
+            "sku": "1230017",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "AMOSTRA - GLUCOSE EM PÓ 1KG",
+            "sku": "1240012",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 2,
+        "semItens": false,
+        "omieBruto": {
+          "codigo_pedido": 9729142003,
+          "numero_pedido": "000000000012965",
+          "etapa": "20",
+          "cancelada": "S",
+          "faturada": "N",
+          "valor_total_pedido": 0.2,
+          "ListaNfe": []
+        }
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 841,
+          "numero": "PED-865985",
+          "clienteIdAtual": 23688,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": "9729142003",
+          "omieNumero": "000000000012965",
+          "omieStatusCrm": "cancelado",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-10-19T12:11:05.985+00:00",
+          "canceladoEm": null,
+          "itens": [
+            {
+              "produto": "LEITE EM PO INTEGRAL HORIZONTE 1KG",
+              "sku": "1230017",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "AMOSTRA - GLUCOSE EM PÓ 1KG",
+              "sku": "1240012",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 2,
+          "semItens": false,
+          "omieBruto": {
+            "codigo_pedido": 9729142003,
+            "numero_pedido": "000000000012965",
+            "etapa": "20",
+            "cancelada": "S",
+            "faturada": "N",
+            "valor_total_pedido": 0.2,
+            "ListaNfe": []
+          }
+        }
+      ],
+      "categoria": "corrigir_confirmado_cif_cancelado_omie",
+      "statusRealOmieBruto": {
+        "codigo_pedido": 9729142003,
+        "numero_pedido": "000000000012965",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "valor_total_pedido": 0.2,
+        "ListaNfe": []
+      },
+      "mudancaProposta": "tipo_frete CIF → VISITA; card passa a exibir “Aguardando resultado”; não reenviar ao Omie"
+    },
+    {
+      "cliente": "IRMAOS GARBELOTTO LTDA",
+      "nomeFantasia": "ARCOBALENO PRODUTOS ALIMENTICIOS",
+      "vendedor": "Gabriel Vieira",
+      "card": {
+        "id": 23690,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 23690,
+        "origemCicloId": null,
+        "vendedorId": 27,
+        "vendedor": "Gabriel Vieira",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-10-17T18:13:06.410249+00:00",
+        "atualizadoEm": "2026-12-01T14:07:20.389768+00:00"
+      },
+      "pedido": {
+        "id": 840,
+        "numero": "PED-853979",
+        "clienteIdAtual": 23690,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": "9729141985",
+        "omieNumero": "000000000012964",
+        "omieStatusCrm": "cancelado",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-10-19T12:10:53.979+00:00",
+        "canceladoEm": null,
+        "itens": [
+          {
+            "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+            "sku": "1240002",
+            "quantidade": 25,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "OKEY LAC ACAI 1KG",
+            "sku": "1210000",
+            "quantidade": 2,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 27,
+        "semItens": false,
+        "omieBruto": {
+          "codigo_pedido": 9729141985,
+          "numero_pedido": "000000000012964",
+          "etapa": "20",
+          "cancelada": "S",
+          "faturada": "N",
+          "valor_total_pedido": 2.7,
+          "ListaNfe": []
+        }
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 840,
+          "numero": "PED-853979",
+          "clienteIdAtual": 23690,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": "9729141985",
+          "omieNumero": "000000000012964",
+          "omieStatusCrm": "cancelado",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-10-19T12:10:53.979+00:00",
+          "canceladoEm": null,
+          "itens": [
+            {
+              "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+              "sku": "1240002",
+              "quantidade": 25,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "OKEY LAC ACAI 1KG",
+              "sku": "1210000",
+              "quantidade": 2,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 27,
+          "semItens": false,
+          "omieBruto": {
+            "codigo_pedido": 9729141985,
+            "numero_pedido": "000000000012964",
+            "etapa": "20",
+            "cancelada": "S",
+            "faturada": "N",
+            "valor_total_pedido": 2.7,
+            "ListaNfe": []
+          }
+        }
+      ],
+      "categoria": "corrigir_confirmado_cif_cancelado_omie",
+      "statusRealOmieBruto": {
+        "codigo_pedido": 9729141985,
+        "numero_pedido": "000000000012964",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "valor_total_pedido": 2.7,
+        "ListaNfe": []
+      },
+      "mudancaProposta": "tipo_frete CIF → VISITA; card passa a exibir “Aguardando resultado”; não reenviar ao Omie"
+    },
+    {
+      "cliente": "PARATI LANCHONETE E SORVETERIA LTDA",
+      "nomeFantasia": null,
+      "vendedor": "Gabriel Vieira",
+      "card": {
+        "id": 23691,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 23691,
+        "origemCicloId": null,
+        "vendedorId": 27,
+        "vendedor": "Gabriel Vieira",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-10-17T18:13:11.731996+00:00",
+        "atualizadoEm": "2026-12-01T14:07:20.378602+00:00"
+      },
+      "pedido": {
+        "id": 839,
+        "numero": "PED-841977",
+        "clienteIdAtual": 23691,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": "9729141870",
+        "omieNumero": "000000000012963",
+        "omieStatusCrm": "cancelado",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-10-19T12:10:41.977+00:00",
+        "canceladoEm": null,
+        "itens": [
+          {
+            "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+            "sku": "1240002",
+            "quantidade": 4,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "AMOSTRA - GLUCOSE EM PÓ 1KG",
+            "sku": "1240012",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 5,
+        "semItens": false,
+        "omieBruto": {
+          "codigo_pedido": 9729141870,
+          "numero_pedido": "000000000012963",
+          "etapa": "20",
+          "cancelada": "S",
+          "faturada": "N",
+          "valor_total_pedido": 0.5,
+          "ListaNfe": []
+        }
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 839,
+          "numero": "PED-841977",
+          "clienteIdAtual": 23691,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": "9729141870",
+          "omieNumero": "000000000012963",
+          "omieStatusCrm": "cancelado",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-10-19T12:10:41.977+00:00",
+          "canceladoEm": null,
+          "itens": [
+            {
+              "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+              "sku": "1240002",
+              "quantidade": 4,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "AMOSTRA - GLUCOSE EM PÓ 1KG",
+              "sku": "1240012",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 5,
+          "semItens": false,
+          "omieBruto": {
+            "codigo_pedido": 9729141870,
+            "numero_pedido": "000000000012963",
+            "etapa": "20",
+            "cancelada": "S",
+            "faturada": "N",
+            "valor_total_pedido": 0.5,
+            "ListaNfe": []
+          }
+        }
+      ],
+      "categoria": "corrigir_confirmado_cif_cancelado_omie",
+      "statusRealOmieBruto": {
+        "codigo_pedido": 9729141870,
+        "numero_pedido": "000000000012963",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "valor_total_pedido": 0.5,
+        "ListaNfe": []
+      },
+      "mudancaProposta": "tipo_frete CIF → VISITA; card passa a exibir “Aguardando resultado”; não reenviar ao Omie"
+    },
+    {
+      "cliente": "SORVETES SABOROSOS LTDA",
+      "nomeFantasia": "SORVETES KIDELICIA",
+      "vendedor": "Gabriel Vieira",
+      "card": {
+        "id": 23692,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 23692,
+        "origemCicloId": null,
+        "vendedorId": 27,
+        "vendedor": "Gabriel Vieira",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-10-17T18:13:17.045843+00:00",
+        "atualizadoEm": "2026-12-01T14:07:20.419629+00:00"
+      },
+      "pedido": {
+        "id": 838,
+        "numero": "PED-829977",
+        "clienteIdAtual": 23692,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": "9729141728",
+        "omieNumero": "000000000012962",
+        "omieStatusCrm": "cancelado",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-10-19T12:10:29.977+00:00",
+        "canceladoEm": null,
+        "itens": [
+          {
+            "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+            "sku": "1240002",
+            "quantidade": 2,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "OKEY LAC ACAI 1KG",
+            "sku": "1210000",
+            "quantidade": 2,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 4,
+        "semItens": false,
+        "omieBruto": {
+          "codigo_pedido": 9729141728,
+          "numero_pedido": "000000000012962",
+          "etapa": "20",
+          "cancelada": "S",
+          "faturada": "N",
+          "valor_total_pedido": 0.4,
+          "ListaNfe": []
+        }
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 838,
+          "numero": "PED-829977",
+          "clienteIdAtual": 23692,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": "9729141728",
+          "omieNumero": "000000000012962",
+          "omieStatusCrm": "cancelado",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-10-19T12:10:29.977+00:00",
+          "canceladoEm": null,
+          "itens": [
+            {
+              "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+              "sku": "1240002",
+              "quantidade": 2,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "OKEY LAC ACAI 1KG",
+              "sku": "1210000",
+              "quantidade": 2,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 4,
+          "semItens": false,
+          "omieBruto": {
+            "codigo_pedido": 9729141728,
+            "numero_pedido": "000000000012962",
+            "etapa": "20",
+            "cancelada": "S",
+            "faturada": "N",
+            "valor_total_pedido": 0.4,
+            "ListaNfe": []
+          }
+        }
+      ],
+      "categoria": "corrigir_confirmado_cif_cancelado_omie",
+      "statusRealOmieBruto": {
+        "codigo_pedido": 9729141728,
+        "numero_pedido": "000000000012962",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "valor_total_pedido": 0.4,
+        "ListaNfe": []
+      },
+      "mudancaProposta": "tipo_frete CIF → VISITA; card passa a exibir “Aguardando resultado”; não reenviar ao Omie"
+    },
+    {
+      "cliente": "F. C. BONVECHIO",
+      "nomeFantasia": "FLORENCA SORVETES",
+      "vendedor": "Gabriel Vieira",
+      "card": {
+        "id": 23695,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 23695,
+        "origemCicloId": null,
+        "vendedorId": 27,
+        "vendedor": "Gabriel Vieira",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-10-17T18:14:44.103959+00:00",
+        "atualizadoEm": "2026-12-01T14:07:20.317197+00:00"
+      },
+      "pedido": {
+        "id": 837,
+        "numero": "PED-819001",
+        "clienteIdAtual": 23695,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": "9729141704",
+        "omieNumero": "000000000012961",
+        "omieStatusCrm": "cancelado",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-10-19T12:10:19.001+00:00",
+        "canceladoEm": null,
+        "itens": [
+          {
+            "produto": "LEITE EM PO INTEGRAL HORIZONTE 1KG",
+            "sku": "1230017",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "AMOSTRA - GLUCOSE EM PÓ 1KG",
+            "sku": "1240012",
+            "quantidade": 4,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 5,
+        "semItens": false,
+        "omieBruto": {
+          "codigo_pedido": 9729141704,
+          "numero_pedido": "000000000012961",
+          "etapa": "20",
+          "cancelada": "S",
+          "faturada": "N",
+          "valor_total_pedido": 0.5,
+          "ListaNfe": []
+        }
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 837,
+          "numero": "PED-819001",
+          "clienteIdAtual": 23695,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": "9729141704",
+          "omieNumero": "000000000012961",
+          "omieStatusCrm": "cancelado",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-10-19T12:10:19.001+00:00",
+          "canceladoEm": null,
+          "itens": [
+            {
+              "produto": "LEITE EM PO INTEGRAL HORIZONTE 1KG",
+              "sku": "1230017",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "AMOSTRA - GLUCOSE EM PÓ 1KG",
+              "sku": "1240012",
+              "quantidade": 4,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 5,
+          "semItens": false,
+          "omieBruto": {
+            "codigo_pedido": 9729141704,
+            "numero_pedido": "000000000012961",
+            "etapa": "20",
+            "cancelada": "S",
+            "faturada": "N",
+            "valor_total_pedido": 0.5,
+            "ListaNfe": []
+          }
+        }
+      ],
+      "categoria": "corrigir_confirmado_cif_cancelado_omie",
+      "statusRealOmieBruto": {
+        "codigo_pedido": 9729141704,
+        "numero_pedido": "000000000012961",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "valor_total_pedido": 0.5,
+        "ListaNfe": []
+      },
+      "mudancaProposta": "tipo_frete CIF → VISITA; card passa a exibir “Aguardando resultado”; não reenviar ao Omie"
+    },
+    {
+      "cliente": "J.DOS S.BITENCOURT SORVETERIA",
+      "nomeFantasia": "SORVETERIA BIG BOM",
+      "vendedor": "Gabriel Vieira",
+      "card": {
+        "id": 23698,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 23698,
+        "origemCicloId": null,
+        "vendedorId": 27,
+        "vendedor": "Gabriel Vieira",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-10-17T18:23:18.819553+00:00",
+        "atualizadoEm": "2026-12-01T14:07:20.367807+00:00"
+      },
+      "pedido": {
+        "id": 836,
+        "numero": "PED-810918",
+        "clienteIdAtual": 23698,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": "9729141684",
+        "omieNumero": "000000000012960",
+        "omieStatusCrm": "cancelado",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-10-19T12:10:10.918+00:00",
+        "canceladoEm": null,
+        "itens": [
+          {
+            "produto": "OKEY LAC PRO 1 kG - AMOSTRA",
+            "sku": "1240001",
+            "quantidade": 2,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+            "sku": "1240002",
+            "quantidade": 2,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "OKEY LAC ACAI 1KG",
+            "sku": "1210000",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 5,
+        "semItens": false,
+        "omieBruto": {
+          "codigo_pedido": 9729141684,
+          "numero_pedido": "000000000012960",
+          "etapa": "20",
+          "cancelada": "S",
+          "faturada": "N",
+          "valor_total_pedido": 0.5,
+          "ListaNfe": []
+        }
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 836,
+          "numero": "PED-810918",
+          "clienteIdAtual": 23698,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": "9729141684",
+          "omieNumero": "000000000012960",
+          "omieStatusCrm": "cancelado",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-10-19T12:10:10.918+00:00",
+          "canceladoEm": null,
+          "itens": [
+            {
+              "produto": "OKEY LAC PRO 1 kG - AMOSTRA",
+              "sku": "1240001",
+              "quantidade": 2,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+              "sku": "1240002",
+              "quantidade": 2,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "OKEY LAC ACAI 1KG",
+              "sku": "1210000",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 5,
+          "semItens": false,
+          "omieBruto": {
+            "codigo_pedido": 9729141684,
+            "numero_pedido": "000000000012960",
+            "etapa": "20",
+            "cancelada": "S",
+            "faturada": "N",
+            "valor_total_pedido": 0.5,
+            "ListaNfe": []
+          }
+        }
+      ],
+      "categoria": "corrigir_confirmado_cif_cancelado_omie",
+      "statusRealOmieBruto": {
+        "codigo_pedido": 9729141684,
+        "numero_pedido": "000000000012960",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "valor_total_pedido": 0.5,
+        "ListaNfe": []
+      },
+      "mudancaProposta": "tipo_frete CIF → VISITA; card passa a exibir “Aguardando resultado”; não reenviar ao Omie"
+    },
+    {
+      "cliente": "ICE WORLD ACAI LTDA",
+      "nomeFantasia": "ICE WORLD",
+      "vendedor": "Gabriel Vieira",
+      "card": {
+        "id": 23701,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 23701,
+        "origemCicloId": null,
+        "vendedorId": 27,
+        "vendedor": "Gabriel Vieira",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-10-17T18:23:34.050351+00:00",
+        "atualizadoEm": "2026-12-01T14:07:20.772557+00:00"
+      },
+      "pedido": {
+        "id": 835,
+        "numero": "PED-801479",
+        "clienteIdAtual": 23701,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": "9729141608",
+        "omieNumero": "000000000012959",
+        "omieStatusCrm": "cancelado",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-10-19T12:10:01.479+00:00",
+        "canceladoEm": null,
+        "itens": [
+          {
+            "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+            "sku": "1240002",
+            "quantidade": 5,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "AMOSTRA - GLUCOSE EM PÓ 1KG",
+            "sku": "1240012",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "OKEY LAC ACAI 1KG",
+            "sku": "1210000",
+            "quantidade": 5,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 11,
+        "semItens": false,
+        "omieBruto": {
+          "codigo_pedido": 9729141608,
+          "numero_pedido": "000000000012959",
+          "etapa": "20",
+          "cancelada": "S",
+          "faturada": "N",
+          "valor_total_pedido": 1.1,
+          "ListaNfe": []
+        }
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 835,
+          "numero": "PED-801479",
+          "clienteIdAtual": 23701,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": "9729141608",
+          "omieNumero": "000000000012959",
+          "omieStatusCrm": "cancelado",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-10-19T12:10:01.479+00:00",
+          "canceladoEm": null,
+          "itens": [
+            {
+              "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+              "sku": "1240002",
+              "quantidade": 5,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "AMOSTRA - GLUCOSE EM PÓ 1KG",
+              "sku": "1240012",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "OKEY LAC ACAI 1KG",
+              "sku": "1210000",
+              "quantidade": 5,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 11,
+          "semItens": false,
+          "omieBruto": {
+            "codigo_pedido": 9729141608,
+            "numero_pedido": "000000000012959",
+            "etapa": "20",
+            "cancelada": "S",
+            "faturada": "N",
+            "valor_total_pedido": 1.1,
+            "ListaNfe": []
+          }
+        }
+      ],
+      "categoria": "corrigir_confirmado_cif_cancelado_omie",
+      "statusRealOmieBruto": {
+        "codigo_pedido": 9729141608,
+        "numero_pedido": "000000000012959",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "valor_total_pedido": 1.1,
+        "ListaNfe": []
+      },
+      "mudancaProposta": "tipo_frete CIF → VISITA; card passa a exibir “Aguardando resultado”; não reenviar ao Omie"
+    },
+    {
+      "cliente": "L VEIGA SORVETERIA LTDA",
+      "nomeFantasia": "CHUP S SORVETE ARTESANAL",
+      "vendedor": "Gabriel Vieira",
+      "card": {
+        "id": 23702,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 23702,
+        "origemCicloId": null,
+        "vendedorId": 27,
+        "vendedor": "Gabriel Vieira",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-10-17T18:23:39.329609+00:00",
+        "atualizadoEm": "2026-12-01T14:07:20.792703+00:00"
+      },
+      "pedido": {
+        "id": 834,
+        "numero": "PED-792052",
+        "clienteIdAtual": 23702,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": "9729141503",
+        "omieNumero": "000000000012958",
+        "omieStatusCrm": "cancelado",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-10-19T12:09:52.052+00:00",
+        "canceladoEm": null,
+        "itens": [
+          {
+            "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+            "sku": "1240002",
+            "quantidade": 2,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "OKEY LAC ACAI 1KG",
+            "sku": "1210000",
+            "quantidade": 2,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 4,
+        "semItens": false,
+        "omieBruto": {
+          "codigo_pedido": 9729141503,
+          "numero_pedido": "000000000012958",
+          "etapa": "20",
+          "cancelada": "S",
+          "faturada": "N",
+          "valor_total_pedido": 0.4,
+          "ListaNfe": []
+        }
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 834,
+          "numero": "PED-792052",
+          "clienteIdAtual": 23702,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": "9729141503",
+          "omieNumero": "000000000012958",
+          "omieStatusCrm": "cancelado",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-10-19T12:09:52.052+00:00",
+          "canceladoEm": null,
+          "itens": [
+            {
+              "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+              "sku": "1240002",
+              "quantidade": 2,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "OKEY LAC ACAI 1KG",
+              "sku": "1210000",
+              "quantidade": 2,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 4,
+          "semItens": false,
+          "omieBruto": {
+            "codigo_pedido": 9729141503,
+            "numero_pedido": "000000000012958",
+            "etapa": "20",
+            "cancelada": "S",
+            "faturada": "N",
+            "valor_total_pedido": 0.4,
+            "ListaNfe": []
+          }
+        }
+      ],
+      "categoria": "corrigir_confirmado_cif_cancelado_omie",
+      "statusRealOmieBruto": {
+        "codigo_pedido": 9729141503,
+        "numero_pedido": "000000000012958",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "valor_total_pedido": 0.4,
+        "ListaNfe": []
+      },
+      "mudancaProposta": "tipo_frete CIF → VISITA; card passa a exibir “Aguardando resultado”; não reenviar ao Omie"
+    },
+    {
+      "cliente": "KELLO MAIS SORVETES LTDA",
+      "nomeFantasia": "KELLO MAIS SORVETES",
+      "vendedor": "Gabriel Vieira",
+      "card": {
+        "id": 23703,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 23703,
+        "origemCicloId": null,
+        "vendedorId": 27,
+        "vendedor": "Gabriel Vieira",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-10-17T18:23:44.661976+00:00",
+        "atualizadoEm": "2026-12-01T14:07:20.798865+00:00"
+      },
+      "pedido": {
+        "id": 833,
+        "numero": "PED-783966",
+        "clienteIdAtual": 23703,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": "9729141449",
+        "omieNumero": "000000000012957",
+        "omieStatusCrm": "cancelado",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-10-19T12:09:43.966+00:00",
+        "canceladoEm": null,
+        "itens": [
+          {
+            "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+            "sku": "1240002",
+            "quantidade": 25,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 25,
+        "semItens": false,
+        "omieBruto": {
+          "codigo_pedido": 9729141449,
+          "numero_pedido": "000000000012957",
+          "etapa": "20",
+          "cancelada": "S",
+          "faturada": "N",
+          "valor_total_pedido": 2.5,
+          "ListaNfe": []
+        }
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 833,
+          "numero": "PED-783966",
+          "clienteIdAtual": 23703,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": "9729141449",
+          "omieNumero": "000000000012957",
+          "omieStatusCrm": "cancelado",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-10-19T12:09:43.966+00:00",
+          "canceladoEm": null,
+          "itens": [
+            {
+              "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+              "sku": "1240002",
+              "quantidade": 25,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 25,
+          "semItens": false,
+          "omieBruto": {
+            "codigo_pedido": 9729141449,
+            "numero_pedido": "000000000012957",
+            "etapa": "20",
+            "cancelada": "S",
+            "faturada": "N",
+            "valor_total_pedido": 2.5,
+            "ListaNfe": []
+          }
+        }
+      ],
+      "categoria": "corrigir_confirmado_cif_cancelado_omie",
+      "statusRealOmieBruto": {
+        "codigo_pedido": 9729141449,
+        "numero_pedido": "000000000012957",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "valor_total_pedido": 2.5,
+        "ListaNfe": []
+      },
+      "mudancaProposta": "tipo_frete CIF → VISITA; card passa a exibir “Aguardando resultado”; não reenviar ao Omie"
+    },
+    {
+      "cliente": "ICE POWER ACAI LTDA",
+      "nomeFantasia": "ICE TUNES",
+      "vendedor": "Gabriel Vieira",
+      "card": {
+        "id": 23704,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 23704,
+        "origemCicloId": null,
+        "vendedorId": 27,
+        "vendedor": "Gabriel Vieira",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-10-17T18:23:49.985336+00:00",
+        "atualizadoEm": "2026-12-01T14:07:20.802198+00:00"
+      },
+      "pedido": {
+        "id": 832,
+        "numero": "PED-775983",
+        "clienteIdAtual": 23704,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": "9729141430",
+        "omieNumero": "000000000012956",
+        "omieStatusCrm": "cancelado",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-10-19T12:09:35.983+00:00",
+        "canceladoEm": null,
+        "itens": [
+          {
+            "produto": "OKEY LAC ACAI 1KG",
+            "sku": "1210000",
+            "quantidade": 2,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+            "sku": "1240002",
+            "quantidade": 2,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 4,
+        "semItens": false,
+        "omieBruto": {
+          "codigo_pedido": 9729141430,
+          "numero_pedido": "000000000012956",
+          "etapa": "20",
+          "cancelada": "S",
+          "faturada": "N",
+          "valor_total_pedido": 0.4,
+          "ListaNfe": []
+        }
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 832,
+          "numero": "PED-775983",
+          "clienteIdAtual": 23704,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": "9729141430",
+          "omieNumero": "000000000012956",
+          "omieStatusCrm": "cancelado",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-10-19T12:09:35.983+00:00",
+          "canceladoEm": null,
+          "itens": [
+            {
+              "produto": "OKEY LAC ACAI 1KG",
+              "sku": "1210000",
+              "quantidade": 2,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+              "sku": "1240002",
+              "quantidade": 2,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 4,
+          "semItens": false,
+          "omieBruto": {
+            "codigo_pedido": 9729141430,
+            "numero_pedido": "000000000012956",
+            "etapa": "20",
+            "cancelada": "S",
+            "faturada": "N",
+            "valor_total_pedido": 0.4,
+            "ListaNfe": []
+          }
+        }
+      ],
+      "categoria": "corrigir_confirmado_cif_cancelado_omie",
+      "statusRealOmieBruto": {
+        "codigo_pedido": 9729141430,
+        "numero_pedido": "000000000012956",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "valor_total_pedido": 0.4,
+        "ListaNfe": []
+      },
+      "mudancaProposta": "tipo_frete CIF → VISITA; card passa a exibir “Aguardando resultado”; não reenviar ao Omie"
+    },
+    {
+      "cliente": "GRUPO OH DELICIA LTDA",
+      "nomeFantasia": "OH DELICIA",
+      "vendedor": "Gabriel Vieira",
+      "card": {
+        "id": 23705,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 23705,
+        "origemCicloId": null,
+        "vendedorId": 27,
+        "vendedor": "Gabriel Vieira",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-10-17T18:23:55.267741+00:00",
+        "atualizadoEm": "2026-12-01T14:07:20.811849+00:00"
+      },
+      "pedido": {
+        "id": 831,
+        "numero": "PED-680984",
+        "clienteIdAtual": 23705,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": "9729141421",
+        "omieNumero": "000000000012955",
+        "omieStatusCrm": "cancelado",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-10-19T12:08:00.984+00:00",
+        "canceladoEm": null,
+        "itens": [
+          {
+            "produto": "MALTODEXTRINA 25KG",
+            "sku": "12300002",
+            "quantidade": 5,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+            "sku": "1240002",
+            "quantidade": 5,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "AMOSTRA - GLUCOSE EM PÓ 1KG",
+            "sku": "1240012",
+            "quantidade": 5,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 15,
+        "semItens": false,
+        "omieBruto": {
+          "codigo_pedido": 9729141421,
+          "numero_pedido": "000000000012955",
+          "etapa": "20",
+          "cancelada": "S",
+          "faturada": "N",
+          "valor_total_pedido": 1.5,
+          "ListaNfe": []
+        }
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 831,
+          "numero": "PED-680984",
+          "clienteIdAtual": 23705,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": "9729141421",
+          "omieNumero": "000000000012955",
+          "omieStatusCrm": "cancelado",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-10-19T12:08:00.984+00:00",
+          "canceladoEm": null,
+          "itens": [
+            {
+              "produto": "MALTODEXTRINA 25KG",
+              "sku": "12300002",
+              "quantidade": 5,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+              "sku": "1240002",
+              "quantidade": 5,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "AMOSTRA - GLUCOSE EM PÓ 1KG",
+              "sku": "1240012",
+              "quantidade": 5,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 15,
+          "semItens": false,
+          "omieBruto": {
+            "codigo_pedido": 9729141421,
+            "numero_pedido": "000000000012955",
+            "etapa": "20",
+            "cancelada": "S",
+            "faturada": "N",
+            "valor_total_pedido": 1.5,
+            "ListaNfe": []
+          }
+        }
+      ],
+      "categoria": "corrigir_confirmado_cif_cancelado_omie",
+      "statusRealOmieBruto": {
+        "codigo_pedido": 9729141421,
+        "numero_pedido": "000000000012955",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "valor_total_pedido": 1.5,
+        "ListaNfe": []
+      },
+      "mudancaProposta": "tipo_frete CIF → VISITA; card passa a exibir “Aguardando resultado”; não reenviar ao Omie"
+    },
+    {
+      "cliente": "D. S. MIZOGUCHI SORVETERIA",
+      "nomeFantasia": "SORVETE DO JAPA",
+      "vendedor": "Gabriel Vieira",
+      "card": {
+        "id": 23707,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 23707,
+        "origemCicloId": null,
+        "vendedorId": 27,
+        "vendedor": "Gabriel Vieira",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-10-17T18:24:05.888433+00:00",
+        "atualizadoEm": "2026-12-01T14:07:20.802781+00:00"
+      },
+      "pedido": {
+        "id": 827,
+        "numero": "PED-585805",
+        "clienteIdAtual": 23707,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": "9729141338",
+        "omieNumero": "000000000012951",
+        "omieStatusCrm": "cancelado",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-10-19T12:06:25.805+00:00",
+        "canceladoEm": null,
+        "itens": [
+          {
+            "produto": "OKEY LAC PRO 1 kG - AMOSTRA",
+            "sku": "1240001",
+            "quantidade": 2,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+            "sku": "1240002",
+            "quantidade": 2,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 4,
+        "semItens": false,
+        "omieBruto": {
+          "codigo_pedido": 9729141338,
+          "numero_pedido": "000000000012951",
+          "etapa": "20",
+          "cancelada": "S",
+          "faturada": "N",
+          "valor_total_pedido": 0.4,
+          "ListaNfe": []
+        }
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 827,
+          "numero": "PED-585805",
+          "clienteIdAtual": 23707,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": "9729141338",
+          "omieNumero": "000000000012951",
+          "omieStatusCrm": "cancelado",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-10-19T12:06:25.805+00:00",
+          "canceladoEm": null,
+          "itens": [
+            {
+              "produto": "OKEY LAC PRO 1 kG - AMOSTRA",
+              "sku": "1240001",
+              "quantidade": 2,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+              "sku": "1240002",
+              "quantidade": 2,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 4,
+          "semItens": false,
+          "omieBruto": {
+            "codigo_pedido": 9729141338,
+            "numero_pedido": "000000000012951",
+            "etapa": "20",
+            "cancelada": "S",
+            "faturada": "N",
+            "valor_total_pedido": 0.4,
+            "ListaNfe": []
+          }
+        }
+      ],
+      "categoria": "corrigir_confirmado_cif_cancelado_omie",
+      "statusRealOmieBruto": {
+        "codigo_pedido": 9729141338,
+        "numero_pedido": "000000000012951",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "valor_total_pedido": 0.4,
+        "ListaNfe": []
+      },
+      "mudancaProposta": "tipo_frete CIF → VISITA; card passa a exibir “Aguardando resultado”; não reenviar ao Omie"
+    },
+    {
+      "cliente": "MB COMERCIO, DISTRIBUICAO E LOGISTICA LTDA",
+      "nomeFantasia": null,
+      "vendedor": "Gabriel Vieira",
+      "card": {
+        "id": 23710,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 23710,
+        "origemCicloId": null,
+        "vendedorId": 27,
+        "vendedor": "Gabriel Vieira",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-10-17T18:34:27.008314+00:00",
+        "atualizadoEm": "2026-12-01T14:07:21.100515+00:00"
+      },
+      "pedido": {
+        "id": 830,
+        "numero": "PED-666973",
+        "clienteIdAtual": 23710,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": "9729141409",
+        "omieNumero": "000000000012954",
+        "omieStatusCrm": "cancelado",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-10-19T12:07:46.973+00:00",
+        "canceladoEm": null,
+        "itens": [
+          {
+            "produto": "OKEY LAC ACAI 1KG",
+            "sku": "1210000",
+            "quantidade": 4,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 4,
+        "semItens": false,
+        "omieBruto": {
+          "codigo_pedido": 9729141409,
+          "numero_pedido": "000000000012954",
+          "etapa": "20",
+          "cancelada": "S",
+          "faturada": "N",
+          "valor_total_pedido": 0.4,
+          "ListaNfe": []
+        }
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 830,
+          "numero": "PED-666973",
+          "clienteIdAtual": 23710,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": "9729141409",
+          "omieNumero": "000000000012954",
+          "omieStatusCrm": "cancelado",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-10-19T12:07:46.973+00:00",
+          "canceladoEm": null,
+          "itens": [
+            {
+              "produto": "OKEY LAC ACAI 1KG",
+              "sku": "1210000",
+              "quantidade": 4,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 4,
+          "semItens": false,
+          "omieBruto": {
+            "codigo_pedido": 9729141409,
+            "numero_pedido": "000000000012954",
+            "etapa": "20",
+            "cancelada": "S",
+            "faturada": "N",
+            "valor_total_pedido": 0.4,
+            "ListaNfe": []
+          }
+        }
+      ],
+      "categoria": "corrigir_confirmado_cif_cancelado_omie",
+      "statusRealOmieBruto": {
+        "codigo_pedido": 9729141409,
+        "numero_pedido": "000000000012954",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "valor_total_pedido": 0.4,
+        "ListaNfe": []
+      },
+      "mudancaProposta": "tipo_frete CIF → VISITA; card passa a exibir “Aguardando resultado”; não reenviar ao Omie"
+    },
+    {
+      "cliente": "46.376.898 CHRISTIAM FERNANDO DINIZ LOPES",
+      "nomeFantasia": null,
+      "vendedor": "Gabriel Vieira",
+      "card": {
+        "id": 23712,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 23712,
+        "origemCicloId": null,
+        "vendedorId": 27,
+        "vendedor": "Gabriel Vieira",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-10-17T18:34:37.924109+00:00",
+        "atualizadoEm": "2026-12-01T14:07:21.104484+00:00"
+      },
+      "pedido": {
+        "id": 829,
+        "numero": "PED-656977",
+        "clienteIdAtual": 23712,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": "9729141390",
+        "omieNumero": "000000000012953",
+        "omieStatusCrm": "cancelado",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-10-19T12:07:36.977+00:00",
+        "canceladoEm": null,
+        "itens": [
+          {
+            "produto": "LEITE EM PO INTEGRAL HORIZONTE 1KG",
+            "sku": "1230017",
+            "quantidade": 3,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "AMOSTRA - GLUCOSE EM PÓ 1KG",
+            "sku": "1240012",
+            "quantidade": 3,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 6,
+        "semItens": false,
+        "omieBruto": {
+          "codigo_pedido": 9729141390,
+          "numero_pedido": "000000000012953",
+          "etapa": "20",
+          "cancelada": "S",
+          "faturada": "N",
+          "valor_total_pedido": 0.6,
+          "ListaNfe": []
+        }
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 829,
+          "numero": "PED-656977",
+          "clienteIdAtual": 23712,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": "9729141390",
+          "omieNumero": "000000000012953",
+          "omieStatusCrm": "cancelado",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-10-19T12:07:36.977+00:00",
+          "canceladoEm": null,
+          "itens": [
+            {
+              "produto": "LEITE EM PO INTEGRAL HORIZONTE 1KG",
+              "sku": "1230017",
+              "quantidade": 3,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "AMOSTRA - GLUCOSE EM PÓ 1KG",
+              "sku": "1240012",
+              "quantidade": 3,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 6,
+          "semItens": false,
+          "omieBruto": {
+            "codigo_pedido": 9729141390,
+            "numero_pedido": "000000000012953",
+            "etapa": "20",
+            "cancelada": "S",
+            "faturada": "N",
+            "valor_total_pedido": 0.6,
+            "ListaNfe": []
+          }
+        }
+      ],
+      "categoria": "corrigir_confirmado_cif_cancelado_omie",
+      "statusRealOmieBruto": {
+        "codigo_pedido": 9729141390,
+        "numero_pedido": "000000000012953",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "valor_total_pedido": 0.6,
+        "ListaNfe": []
+      },
+      "mudancaProposta": "tipo_frete CIF → VISITA; card passa a exibir “Aguardando resultado”; não reenviar ao Omie"
+    },
+    {
+      "cliente": "ASTURIAS DO GUARUJA SORVETES LTDA",
+      "nomeFantasia": null,
+      "vendedor": "Gabriel Vieira",
+      "card": {
+        "id": 23716,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 23716,
+        "origemCicloId": null,
+        "vendedorId": 27,
+        "vendedor": "Gabriel Vieira",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-10-17T18:34:59.637885+00:00",
+        "atualizadoEm": "2026-12-01T14:07:21.135508+00:00"
+      },
+      "pedido": {
+        "id": 828,
+        "numero": "PED-610990",
+        "clienteIdAtual": 23716,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": "9729141348",
+        "omieNumero": "000000000012952",
+        "omieStatusCrm": "cancelado",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-10-19T12:06:50.99+00:00",
+        "canceladoEm": null,
+        "itens": [
+          {
+            "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+            "sku": "1240002",
+            "quantidade": 4,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 4,
+        "semItens": false,
+        "omieBruto": {
+          "codigo_pedido": 9729141348,
+          "numero_pedido": "000000000012952",
+          "etapa": "20",
+          "cancelada": "S",
+          "faturada": "N",
+          "valor_total_pedido": 0.4,
+          "ListaNfe": []
+        }
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 828,
+          "numero": "PED-610990",
+          "clienteIdAtual": 23716,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": "9729141348",
+          "omieNumero": "000000000012952",
+          "omieStatusCrm": "cancelado",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-10-19T12:06:50.99+00:00",
+          "canceladoEm": null,
+          "itens": [
+            {
+              "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+              "sku": "1240002",
+              "quantidade": 4,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 4,
+          "semItens": false,
+          "omieBruto": {
+            "codigo_pedido": 9729141348,
+            "numero_pedido": "000000000012952",
+            "etapa": "20",
+            "cancelada": "S",
+            "faturada": "N",
+            "valor_total_pedido": 0.4,
+            "ListaNfe": []
+          }
+        }
+      ],
+      "categoria": "corrigir_confirmado_cif_cancelado_omie",
+      "statusRealOmieBruto": {
+        "codigo_pedido": 9729141348,
+        "numero_pedido": "000000000012952",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "valor_total_pedido": 0.4,
+        "ListaNfe": []
+      },
+      "mudancaProposta": "tipo_frete CIF → VISITA; card passa a exibir “Aguardando resultado”; não reenviar ao Omie"
+    }
+  ],
+  "candidatosSemOmieRevisar": [
+    {
+      "cliente": "R M GARCIA REPRESENTACOES LTDA",
+      "nomeFantasia": "2R 2M REPRESENTACOES",
+      "vendedor": "Rafael",
+      "card": {
+        "id": 22708,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 22708,
+        "origemCicloId": null,
+        "vendedorId": 1,
+        "vendedor": "Rafael",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "amostra_perdida",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-07-23T02:13:50.931877+00:00",
+        "atualizadoEm": "2026-12-01T00:40:19.209152+00:00"
+      },
+      "pedido": {
+        "id": 210,
+        "numero": "PED-112981",
+        "clienteIdAtual": 22708,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": null,
+        "omieNumero": null,
+        "omieStatusCrm": null,
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-07-23T02:51:52.981+00:00",
+        "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+        "itens": [
+          {
+            "produto": "COMPOSTO LACTEO C/ MALTODEXTRINA SABOR LEITE 200G",
+            "sku": "1210055",
+            "quantidade": 4,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "CAFE ALMOFADA GRAO DE MINAS EXTRA FORTE 250G",
+            "sku": "1110024",
+            "quantidade": 5,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "OKEY LAC ACAI 1KG",
+            "sku": "1210000",
+            "quantidade": 20,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+            "sku": "1230019",
+            "quantidade": 4,
+            "unidade": "kg",
+            "preco": 0.12,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "ACHOCOLATADO CHOCOMINAS PREMIUM 200G",
+            "sku": "1230011",
+            "quantidade": 4,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "OKEY LAC PANIFICACAO 1KG",
+            "sku": "12100020",
+            "quantidade": 20,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 57,
+        "semItens": false,
+        "omieBruto": null
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 210,
+          "numero": "PED-112981",
+          "clienteIdAtual": 22708,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": null,
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-07-23T02:51:52.981+00:00",
+          "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+          "itens": [
+            {
+              "produto": "COMPOSTO LACTEO C/ MALTODEXTRINA SABOR LEITE 200G",
+              "sku": "1210055",
+              "quantidade": 4,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "CAFE ALMOFADA GRAO DE MINAS EXTRA FORTE 250G",
+              "sku": "1110024",
+              "quantidade": 5,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "OKEY LAC ACAI 1KG",
+              "sku": "1210000",
+              "quantidade": 20,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+              "sku": "1230019",
+              "quantidade": 4,
+              "unidade": "kg",
+              "preco": 0.12,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "ACHOCOLATADO CHOCOMINAS PREMIUM 200G",
+              "sku": "1230011",
+              "quantidade": 4,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "OKEY LAC PANIFICACAO 1KG",
+              "sku": "12100020",
+              "quantidade": 20,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 57,
+          "semItens": false,
+          "omieBruto": null
+        },
+        {
+          "id": 208,
+          "numero": "PED-619471",
+          "clienteIdAtual": 22708,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": null,
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-07-23T02:26:59.471+00:00",
+          "canceladoEm": null,
+          "itens": [
+            {
+              "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+              "sku": "1230019",
+              "quantidade": 4,
+              "unidade": "kg",
+              "preco": 0,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "COMPOSTO LACTEO C/ MALTODEXTRINA SABOR LEITE 200G",
+              "sku": "1210055",
+              "quantidade": 4,
+              "unidade": "kg",
+              "preco": 0,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "CAFE ALMOFADA GRAO DE MINAS EXTRA FORTE 250G",
+              "sku": "1110024",
+              "quantidade": 5,
+              "unidade": "kg",
+              "preco": 0,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "OKEY LAC ACAI 1KG",
+              "sku": "1210000",
+              "quantidade": 20,
+              "unidade": "kg",
+              "preco": 0,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "ACHOCOLATADO CHOCOMINAS PREMIUM 200G",
+              "sku": "1230011",
+              "quantidade": 4,
+              "unidade": "kg",
+              "preco": 0,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "OKEY LAC PANIFICACAO 1KG",
+              "sku": "12100020",
+              "quantidade": 20,
+              "unidade": "kg",
+              "preco": 0,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 57,
+          "semItens": false,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "candidato_cif_sem_omie_revisar",
+      "statusRealOmieBruto": null,
+      "mudancaProposta": "se o vendedor confirmar entrega em visita: tipo_frete CIF → VISITA; sem confirmação, não aplicar"
+    },
+    {
+      "cliente": "JACKSON DE SOUSA SILVA",
+      "nomeFantasia": "J S S CORPORATION",
+      "vendedor": "Rafael",
+      "card": {
+        "id": 22709,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 22709,
+        "origemCicloId": null,
+        "vendedorId": 1,
+        "vendedor": "Rafael",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-07-23T02:33:37.740334+00:00",
+        "atualizadoEm": "2026-12-01T00:40:19.200779+00:00"
+      },
+      "pedido": {
+        "id": 209,
+        "numero": "PED-407475",
+        "clienteIdAtual": 22709,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": null,
+        "omieNumero": null,
+        "omieStatusCrm": null,
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-07-23T02:40:07.475+00:00",
+        "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+        "itens": [
+          {
+            "produto": "COMPOSTO LACTEO C/ MALTODEXTRINA SABOR LEITE 200G",
+            "sku": "1210055",
+            "quantidade": 5,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "CAFE ALMOFADA GRAO DE MINAS EXTRA FORTE 250G",
+            "sku": "1110024",
+            "quantidade": 6,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+            "sku": "1230019",
+            "quantidade": 5,
+            "unidade": "kg",
+            "preco": 0.09,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "ACHOCOLATADO CHOCOMINAS PREMIUM 200G",
+            "sku": "1230011",
+            "quantidade": 5,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "OKEY LAC PANIFICACAO 1KG",
+            "sku": "12100020",
+            "quantidade": 10,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 31,
+        "semItens": false,
+        "omieBruto": null
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 209,
+          "numero": "PED-407475",
+          "clienteIdAtual": 22709,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": null,
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-07-23T02:40:07.475+00:00",
+          "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+          "itens": [
+            {
+              "produto": "COMPOSTO LACTEO C/ MALTODEXTRINA SABOR LEITE 200G",
+              "sku": "1210055",
+              "quantidade": 5,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "CAFE ALMOFADA GRAO DE MINAS EXTRA FORTE 250G",
+              "sku": "1110024",
+              "quantidade": 6,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+              "sku": "1230019",
+              "quantidade": 5,
+              "unidade": "kg",
+              "preco": 0.09,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "ACHOCOLATADO CHOCOMINAS PREMIUM 200G",
+              "sku": "1230011",
+              "quantidade": 5,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "OKEY LAC PANIFICACAO 1KG",
+              "sku": "12100020",
+              "quantidade": 10,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 31,
+          "semItens": false,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "candidato_cif_sem_omie_revisar",
+      "statusRealOmieBruto": null,
+      "mudancaProposta": "se o vendedor confirmar entrega em visita: tipo_frete CIF → VISITA; sem confirmação, não aplicar"
+    },
+    {
+      "cliente": "JEFERSON FREITAS DE MELO ",
+      "nomeFantasia": null,
+      "vendedor": "Rafael",
+      "card": {
+        "id": 22710,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 22710,
+        "origemCicloId": null,
+        "vendedorId": 1,
+        "vendedor": "Rafael",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-07-23T02:56:18.241961+00:00",
+        "atualizadoEm": "2026-12-01T00:40:19.200265+00:00"
+      },
+      "pedido": {
+        "id": 211,
+        "numero": "PED-630814",
+        "clienteIdAtual": 22710,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": null,
+        "omieNumero": null,
+        "omieStatusCrm": null,
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-07-23T03:00:30.814+00:00",
+        "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+        "itens": [
+          {
+            "produto": "COMPOSTO LACTEO C/ MALTODEXTRINA SABOR LEITE 200G",
+            "sku": "1210055",
+            "quantidade": 5,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "CAFE ALMOFADA GRAO DE MINAS EXTRA FORTE 250G",
+            "sku": "1110024",
+            "quantidade": 6,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+            "sku": "1230019",
+            "quantidade": 5,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "ACHOCOLATADO CHOCOMINAS PREMIUM 200G",
+            "sku": "1230011",
+            "quantidade": 5,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "OKEY LAC PANIFICACAO 1KG",
+            "sku": "12100020",
+            "quantidade": 10,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 31,
+        "semItens": false,
+        "omieBruto": null
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 211,
+          "numero": "PED-630814",
+          "clienteIdAtual": 22710,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": null,
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-07-23T03:00:30.814+00:00",
+          "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+          "itens": [
+            {
+              "produto": "COMPOSTO LACTEO C/ MALTODEXTRINA SABOR LEITE 200G",
+              "sku": "1210055",
+              "quantidade": 5,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "CAFE ALMOFADA GRAO DE MINAS EXTRA FORTE 250G",
+              "sku": "1110024",
+              "quantidade": 6,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+              "sku": "1230019",
+              "quantidade": 5,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "ACHOCOLATADO CHOCOMINAS PREMIUM 200G",
+              "sku": "1230011",
+              "quantidade": 5,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "OKEY LAC PANIFICACAO 1KG",
+              "sku": "12100020",
+              "quantidade": 10,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 31,
+          "semItens": false,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "candidato_cif_sem_omie_revisar",
+      "statusRealOmieBruto": null,
+      "mudancaProposta": "se o vendedor confirmar entrega em visita: tipo_frete CIF → VISITA; sem confirmação, não aplicar"
+    },
+    {
+      "cliente": "MSD COMERCIO DE ALIMENTOS LTDA",
+      "nomeFantasia": "MSD DISTRIBUIDORA",
+      "vendedor": "Sem vendedor",
+      "card": {
+        "id": 23336,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 23336,
+        "origemCicloId": null,
+        "vendedorId": null,
+        "vendedor": "Sem vendedor",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-09-14T22:36:46.122598+00:00",
+        "atualizadoEm": "2026-12-01T00:40:21.887336+00:00"
+      },
+      "pedido": {
+        "id": 532,
+        "numero": "PED-522176",
+        "clienteIdAtual": 23336,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": null,
+        "omieNumero": null,
+        "omieStatusCrm": null,
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-09-14T22:38:42.176+00:00",
+        "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+        "itens": [
+          {
+            "produto": "OKEY LAC PRO 1 kG - AMOSTRA",
+            "sku": "1240001",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+            "sku": "1240002",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "OKEY LAC ACAI 1KG",
+            "sku": "1210000",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 3,
+        "semItens": false,
+        "omieBruto": null
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 532,
+          "numero": "PED-522176",
+          "clienteIdAtual": 23336,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": null,
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-09-14T22:38:42.176+00:00",
+          "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+          "itens": [
+            {
+              "produto": "OKEY LAC PRO 1 kG - AMOSTRA",
+              "sku": "1240001",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "OKEY LAC CREAM 1KG - AMOSTRA",
+              "sku": "1240002",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "OKEY LAC ACAI 1KG",
+              "sku": "1210000",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 3,
+          "semItens": false,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "candidato_cif_sem_omie_revisar",
+      "statusRealOmieBruto": null,
+      "mudancaProposta": "se o vendedor confirmar entrega em visita: tipo_frete CIF → VISITA; sem confirmação, não aplicar"
+    },
+    {
+      "cliente": "ROCA DISTRIBUIDORA DE PRODUTOS ALIMENTICIOS LTDA",
+      "nomeFantasia": "ROCA DISTRIBUIDORA",
+      "vendedor": "Sem vendedor",
+      "card": {
+        "id": 23341,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 23341,
+        "origemCicloId": null,
+        "vendedorId": null,
+        "vendedor": "Sem vendedor",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-09-15T21:46:02.739963+00:00",
+        "atualizadoEm": "2026-12-01T00:40:22.24417+00:00"
+      },
+      "pedido": {
+        "id": 542,
+        "numero": "PED-810089",
+        "clienteIdAtual": 23341,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": null,
+        "omieNumero": null,
+        "omieStatusCrm": null,
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-09-15T21:46:50.09+00:00",
+        "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+        "itens": [
+          {
+            "produto": "OKEY LAC ACAI 1KG",
+            "sku": "1210000",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 1,
+        "semItens": false,
+        "omieBruto": null
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 542,
+          "numero": "PED-810089",
+          "clienteIdAtual": 23341,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": null,
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-09-15T21:46:50.09+00:00",
+          "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+          "itens": [
+            {
+              "produto": "OKEY LAC ACAI 1KG",
+              "sku": "1210000",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 1,
+          "semItens": false,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "candidato_cif_sem_omie_revisar",
+      "statusRealOmieBruto": null,
+      "mudancaProposta": "se o vendedor confirmar entrega em visita: tipo_frete CIF → VISITA; sem confirmação, não aplicar"
+    }
+  ],
+  "foraEscopoFobOuOutrosRevisar": [
+    {
+      "cliente": "FAUSTINIANO JONAS CARDOSO LOPES",
+      "nomeFantasia": "SUPERMERCADOS EXTRABARATO",
+      "vendedor": "Antônio Ferreira",
+      "card": {
+        "id": 22685,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 22685,
+        "origemCicloId": null,
+        "vendedorId": 23,
+        "vendedor": "Antônio Ferreira",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "proposta",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-07-21T21:55:59.701863+00:00",
+        "atualizadoEm": "2026-12-01T00:40:19.158925+00:00"
+      },
+      "pedido": {
+        "id": 192,
+        "numero": "PED-341708",
+        "clienteIdAtual": 22685,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "FOB",
+        "omieCodigo": null,
+        "omieNumero": null,
+        "omieStatusCrm": null,
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-07-21T22:02:21.708+00:00",
+        "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+        "itens": [
+          {
+            "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+            "sku": "1230019",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "COMPOSTO LACTEO C/ MALTODEXTRINA SABOR LEITE 200G",
+            "sku": "1210055",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "CAFE ALMOFADA GRAO DE MINAS EXTRA FORTE 250G",
+            "sku": "1110024",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "OKEY LAC ACAI 1KG",
+            "sku": "1210000",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 4,
+        "semItens": false,
+        "omieBruto": null
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 192,
+          "numero": "PED-341708",
+          "clienteIdAtual": 22685,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "FOB",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": null,
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-07-21T22:02:21.708+00:00",
+          "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+          "itens": [
+            {
+              "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+              "sku": "1230019",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "COMPOSTO LACTEO C/ MALTODEXTRINA SABOR LEITE 200G",
+              "sku": "1210055",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "CAFE ALMOFADA GRAO DE MINAS EXTRA FORTE 250G",
+              "sku": "1110024",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "OKEY LAC ACAI 1KG",
+              "sku": "1210000",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 4,
+          "semItens": false,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "fora_escopo_fob_ou_outro_revisar",
+      "statusRealOmieBruto": null,
+      "mudancaProposta": "fora do escopo CIF→Visita; revisar manualmente"
+    },
+    {
+      "cliente": "HIPER MERCADO CORACAO LTDA",
+      "nomeFantasia": "CENTRO DE DISTRIBUICAO HIPER MERCADO IRECE",
+      "vendedor": "Antônio Ferreira",
+      "card": {
+        "id": 22686,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 22686,
+        "origemCicloId": null,
+        "vendedorId": 23,
+        "vendedor": "Antônio Ferreira",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "proposta",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-07-21T22:11:17.409486+00:00",
+        "atualizadoEm": "2026-12-01T00:40:19.167235+00:00"
+      },
+      "pedido": {
+        "id": 193,
+        "numero": "PED-998619",
+        "clienteIdAtual": 22686,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "FOB",
+        "omieCodigo": null,
+        "omieNumero": null,
+        "omieStatusCrm": null,
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-07-21T22:13:18.619+00:00",
+        "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+        "itens": [
+          {
+            "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+            "sku": "1230019",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "CAFE ALMOFADA GRAO DE MINAS EXTRA FORTE 250G",
+            "sku": "1110024",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "COMPOSTO LACTEO C/ MALTODEXTRINA SABOR LEITE 200G",
+            "sku": "1210055",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 3,
+        "semItens": false,
+        "omieBruto": null
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 193,
+          "numero": "PED-998619",
+          "clienteIdAtual": 22686,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "FOB",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": null,
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-07-21T22:13:18.619+00:00",
+          "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+          "itens": [
+            {
+              "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+              "sku": "1230019",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "CAFE ALMOFADA GRAO DE MINAS EXTRA FORTE 250G",
+              "sku": "1110024",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "COMPOSTO LACTEO C/ MALTODEXTRINA SABOR LEITE 200G",
+              "sku": "1210055",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 3,
+          "semItens": false,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "fora_escopo_fob_ou_outro_revisar",
+      "statusRealOmieBruto": null,
+      "mudancaProposta": "fora do escopo CIF→Visita; revisar manualmente"
+    },
+    {
+      "cliente": "COMERCIAL DE ALIMENTOS UNIAO - MERCFRUT LTDA",
+      "nomeFantasia": "MERCFRUT UNIAO",
+      "vendedor": "Antônio Ferreira",
+      "card": {
+        "id": 22687,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 22687,
+        "origemCicloId": null,
+        "vendedorId": 23,
+        "vendedor": "Antônio Ferreira",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-07-21T22:18:07.148098+00:00",
+        "atualizadoEm": "2026-12-01T00:40:19.167122+00:00"
+      },
+      "pedido": {
+        "id": 194,
+        "numero": "PED-460634",
+        "clienteIdAtual": 22687,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "FOB",
+        "omieCodigo": null,
+        "omieNumero": null,
+        "omieStatusCrm": null,
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-07-21T22:21:00.634+00:00",
+        "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+        "itens": [
+          {
+            "produto": "CAFE ALMOFADA GRAO DE MINAS EXTRA FORTE 250G",
+            "sku": "1110024",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+            "sku": "1230019",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "COMPOSTO LACTEO C/ MALTODEXTRINA SABOR LEITE 200G",
+            "sku": "1210055",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 3,
+        "semItens": false,
+        "omieBruto": null
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 194,
+          "numero": "PED-460634",
+          "clienteIdAtual": 22687,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "FOB",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": null,
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-07-21T22:21:00.634+00:00",
+          "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+          "itens": [
+            {
+              "produto": "CAFE ALMOFADA GRAO DE MINAS EXTRA FORTE 250G",
+              "sku": "1110024",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+              "sku": "1230019",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "COMPOSTO LACTEO C/ MALTODEXTRINA SABOR LEITE 200G",
+              "sku": "1210055",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 3,
+          "semItens": false,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "fora_escopo_fob_ou_outro_revisar",
+      "statusRealOmieBruto": null,
+      "mudancaProposta": "fora do escopo CIF→Visita; revisar manualmente"
+    },
+    {
+      "cliente": "ADELZI ALVES DA SILVA NUNES",
+      "nomeFantasia": "MERCADINHO OLIVEIRA",
+      "vendedor": "Antônio Ferreira",
+      "card": {
+        "id": 22699,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 22699,
+        "origemCicloId": null,
+        "vendedorId": 23,
+        "vendedor": "Antônio Ferreira",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-07-22T18:42:24.443675+00:00",
+        "atualizadoEm": "2026-12-01T00:40:19.172118+00:00"
+      },
+      "pedido": {
+        "id": 202,
+        "numero": "PED-953117",
+        "clienteIdAtual": 22699,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "FOB",
+        "omieCodigo": null,
+        "omieNumero": null,
+        "omieStatusCrm": null,
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-07-22T18:45:53.117+00:00",
+        "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+        "itens": [
+          {
+            "produto": "COMPOSTO LACTEO C/ MALTODEXTRINA SABOR LEITE 200G",
+            "sku": "1210055",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "CAFE ALMOFADA GRAO DE MINAS EXTRA FORTE 250G",
+            "sku": "1110024",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "LEITE EM PO INTEGRAL HORIZONTE 25KG",
+            "sku": "1230021",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 3,
+        "semItens": false,
+        "omieBruto": null
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 202,
+          "numero": "PED-953117",
+          "clienteIdAtual": 22699,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "FOB",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": null,
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-07-22T18:45:53.117+00:00",
+          "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+          "itens": [
+            {
+              "produto": "COMPOSTO LACTEO C/ MALTODEXTRINA SABOR LEITE 200G",
+              "sku": "1210055",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "CAFE ALMOFADA GRAO DE MINAS EXTRA FORTE 250G",
+              "sku": "1110024",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "LEITE EM PO INTEGRAL HORIZONTE 25KG",
+              "sku": "1230021",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 3,
+          "semItens": false,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "fora_escopo_fob_ou_outro_revisar",
+      "statusRealOmieBruto": null,
+      "mudancaProposta": "fora do escopo CIF→Visita; revisar manualmente"
+    },
+    {
+      "cliente": "RITA ALINE SOUZA LIMA LTDA",
+      "nomeFantasia": "SUPERMERCADO CECILIA",
+      "vendedor": "Antônio Ferreira",
+      "card": {
+        "id": 22700,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 22700,
+        "origemCicloId": null,
+        "vendedorId": 23,
+        "vendedor": "Antônio Ferreira",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-07-22T18:51:45.268078+00:00",
+        "atualizadoEm": "2026-12-01T00:40:19.187769+00:00"
+      },
+      "pedido": {
+        "id": 203,
+        "numero": "PED-542420",
+        "clienteIdAtual": 22700,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "FOB",
+        "omieCodigo": null,
+        "omieNumero": null,
+        "omieStatusCrm": null,
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-07-22T18:55:42.421+00:00",
+        "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+        "itens": [
+          {
+            "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+            "sku": "1230019",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "CAFE ALMOFADA GRAO DE MINAS EXTRA FORTE 250G",
+            "sku": "1110024",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "COMPOSTO LACTEO C/ MALTODEXTRINA SABOR LEITE 200G",
+            "sku": "1210055",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 3,
+        "semItens": false,
+        "omieBruto": null
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 203,
+          "numero": "PED-542420",
+          "clienteIdAtual": 22700,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "FOB",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": null,
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-07-22T18:55:42.421+00:00",
+          "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+          "itens": [
+            {
+              "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+              "sku": "1230019",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "CAFE ALMOFADA GRAO DE MINAS EXTRA FORTE 250G",
+              "sku": "1110024",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "COMPOSTO LACTEO C/ MALTODEXTRINA SABOR LEITE 200G",
+              "sku": "1210055",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 3,
+          "semItens": false,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "fora_escopo_fob_ou_outro_revisar",
+      "statusRealOmieBruto": null,
+      "mudancaProposta": "fora do escopo CIF→Visita; revisar manualmente"
+    },
+    {
+      "cliente": "MACIA ALENCAR SOUSA",
+      "nomeFantasia": "SUPER BOM DE PRECO",
+      "vendedor": "Antônio Ferreira",
+      "card": {
+        "id": 22701,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 22701,
+        "origemCicloId": null,
+        "vendedorId": 23,
+        "vendedor": "Antônio Ferreira",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-07-22T19:10:16.341908+00:00",
+        "atualizadoEm": "2026-12-01T00:40:19.194696+00:00"
+      },
+      "pedido": {
+        "id": 204,
+        "numero": "PED-176442",
+        "clienteIdAtual": 22701,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "FOB",
+        "omieCodigo": null,
+        "omieNumero": null,
+        "omieStatusCrm": null,
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-07-22T19:22:56.442+00:00",
+        "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+        "itens": [
+          {
+            "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+            "sku": "1230019",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "CAFE ALMOFADA GRAO DE MINAS EXTRA FORTE 250G",
+            "sku": "1110024",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "COMPOSTO LACTEO C/ MALTODEXTRINA SABOR LEITE 200G",
+            "sku": "1210055",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 3,
+        "semItens": false,
+        "omieBruto": null
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 204,
+          "numero": "PED-176442",
+          "clienteIdAtual": 22701,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "FOB",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": null,
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-07-22T19:22:56.442+00:00",
+          "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+          "itens": [
+            {
+              "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+              "sku": "1230019",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "CAFE ALMOFADA GRAO DE MINAS EXTRA FORTE 250G",
+              "sku": "1110024",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "COMPOSTO LACTEO C/ MALTODEXTRINA SABOR LEITE 200G",
+              "sku": "1210055",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 3,
+          "semItens": false,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "fora_escopo_fob_ou_outro_revisar",
+      "statusRealOmieBruto": null,
+      "mudancaProposta": "fora do escopo CIF→Visita; revisar manualmente"
+    },
+    {
+      "cliente": "JOSE MENDES FILHO DE PRESIDENTE DUTRA",
+      "nomeFantasia": "SUPERMERCADO ZUZAO",
+      "vendedor": "Antônio Ferreira",
+      "card": {
+        "id": 22702,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 22702,
+        "origemCicloId": null,
+        "vendedorId": 23,
+        "vendedor": "Antônio Ferreira",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-07-22T19:30:30.620724+00:00",
+        "atualizadoEm": "2026-12-01T00:40:19.17483+00:00"
+      },
+      "pedido": {
+        "id": 205,
+        "numero": "PED-049351",
+        "clienteIdAtual": 22702,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "FOB",
+        "omieCodigo": null,
+        "omieNumero": null,
+        "omieStatusCrm": null,
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-07-22T19:37:29.352+00:00",
+        "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+        "itens": [
+          {
+            "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+            "sku": "1230019",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "COMPOSTO LACTEO C/ MALTODEXTRINA SABOR LEITE 200G",
+            "sku": "1210055",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "CAFE ALMOFADA GRAO DE MINAS EXTRA FORTE 250G",
+            "sku": "1110024",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 3,
+        "semItens": false,
+        "omieBruto": null
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 205,
+          "numero": "PED-049351",
+          "clienteIdAtual": 22702,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "FOB",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": null,
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-07-22T19:37:29.352+00:00",
+          "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+          "itens": [
+            {
+              "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+              "sku": "1230019",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "COMPOSTO LACTEO C/ MALTODEXTRINA SABOR LEITE 200G",
+              "sku": "1210055",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "CAFE ALMOFADA GRAO DE MINAS EXTRA FORTE 250G",
+              "sku": "1110024",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 3,
+          "semItens": false,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "fora_escopo_fob_ou_outro_revisar",
+      "statusRealOmieBruto": null,
+      "mudancaProposta": "fora do escopo CIF→Visita; revisar manualmente"
+    },
+    {
+      "cliente": "MARENDA & HAUER LTDA",
+      "nomeFantasia": "SORVETES GLACIALE",
+      "vendedor": "Bernardo Nery",
+      "card": {
+        "id": 23237,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 23237,
+        "origemCicloId": null,
+        "vendedorId": 3,
+        "vendedor": "Bernardo Nery",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": "2026-08-19",
+        "motivoPerda": "PROPOSTA DEMOSTRATIVA",
+        "etapaAnterior": "amostra_perdida",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-08-19T01:36:33.013593+00:00",
+        "atualizadoEm": "2026-12-01T00:40:21.459525+00:00"
+      },
+      "pedido": {
+        "id": 352,
+        "numero": "PED-994012",
+        "clienteIdAtual": 23237,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "FOB",
+        "omieCodigo": "9699338972",
+        "omieNumero": "000000000012292",
+        "omieStatusCrm": "cancelado",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-08-19T01:46:34.013+00:00",
+        "canceladoEm": null,
+        "itens": [
+          {
+            "produto": "OKEY LAC CREAM PLUS 25KG",
+            "sku": "1230096",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+            "sku": "1230019",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 2,
+        "semItens": false,
+        "omieBruto": {
+          "codigo_pedido": 9699338972,
+          "numero_pedido": "000000000012292",
+          "etapa": "20",
+          "cancelada": "S",
+          "faturada": "N",
+          "valor_total_pedido": 0.2,
+          "ListaNfe": []
+        }
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 352,
+          "numero": "PED-994012",
+          "clienteIdAtual": 23237,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "FOB",
+          "omieCodigo": "9699338972",
+          "omieNumero": "000000000012292",
+          "omieStatusCrm": "cancelado",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-08-19T01:46:34.013+00:00",
+          "canceladoEm": null,
+          "itens": [
+            {
+              "produto": "OKEY LAC CREAM PLUS 25KG",
+              "sku": "1230096",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+              "sku": "1230019",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 2,
+          "semItens": false,
+          "omieBruto": {
+            "codigo_pedido": 9699338972,
+            "numero_pedido": "000000000012292",
+            "etapa": "20",
+            "cancelada": "S",
+            "faturada": "N",
+            "valor_total_pedido": 0.2,
+            "ListaNfe": []
+          }
+        },
+        {
+          "id": 351,
+          "numero": "PED-907876",
+          "clienteIdAtual": 23237,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "FOB",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": null,
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-08-19T01:45:07.876+00:00",
+          "canceladoEm": null,
+          "itens": [
+            {
+              "produto": "OKEY LAC CREAM PLUS 25KG",
+              "sku": "1230096",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+              "sku": "1230019",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 2,
+          "semItens": false,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "fora_escopo_fob_ou_outro_revisar",
+      "statusRealOmieBruto": {
+        "codigo_pedido": 9699338972,
+        "numero_pedido": "000000000012292",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "valor_total_pedido": 0.2,
+        "ListaNfe": []
+      },
+      "mudancaProposta": "fora do escopo CIF→Visita; revisar manualmente"
+    },
+    {
+      "cliente": "ARITA SORVETES & ACAI LTDA",
+      "nomeFantasia": "ARITA SORVETES & ACAI",
+      "vendedor": "Glayvson Timoteo",
+      "card": {
+        "id": 23426,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 23426,
+        "origemCicloId": null,
+        "vendedorId": 28,
+        "vendedor": "Glayvson Timoteo",
+        "statusAmostra": "solicitada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-09-23T13:42:10.731138+00:00",
+        "atualizadoEm": "2026-12-01T18:11:53.407685+00:00"
+      },
+      "pedido": {
+        "id": 616,
+        "numero": "PED-835583",
+        "clienteIdAtual": 23426,
+        "statusCrm": "cancelado",
+        "tipo": "bonificacao",
+        "tipoFrete": "FOB",
+        "omieCodigo": null,
+        "omieNumero": null,
+        "omieStatusCrm": null,
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-09-24T01:20:35.583+00:00",
+        "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+        "itens": [
+          {
+            "produto": "LEITE EM PÓ INTEGRAL IMPORTADO 25KG",
+            "sku": "1230031",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 1,
+        "semItens": false,
+        "omieBruto": null
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 616,
+          "numero": "PED-835583",
+          "clienteIdAtual": 23426,
+          "statusCrm": "cancelado",
+          "tipo": "bonificacao",
+          "tipoFrete": "FOB",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": null,
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-09-24T01:20:35.583+00:00",
+          "canceladoEm": "2026-12-01T01:45:32.125+00:00",
+          "itens": [
+            {
+              "produto": "LEITE EM PÓ INTEGRAL IMPORTADO 25KG",
+              "sku": "1230031",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 1,
+          "semItens": false,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "fora_escopo_fob_ou_outro_revisar",
+      "statusRealOmieBruto": null,
+      "mudancaProposta": "fora do escopo CIF→Visita; revisar manualmente"
+    }
+  ],
+  "jaVisitaSemOmie": [
+    {
+      "cliente": "CSA FABRICA DE GELADOS COMESTIVEIS LTDA",
+      "nomeFantasia": "CASARAO DO ACAI",
+      "vendedor": "Wiliam Rodrigues",
+      "card": {
+        "id": 24183,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 24183,
+        "origemCicloId": null,
+        "vendedorId": 6,
+        "vendedor": "Wiliam Rodrigues",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-11-10T21:05:31.127866+00:00",
+        "atualizadoEm": "2026-12-01T11:12:17.408789+00:00"
+      },
+      "pedido": {
+        "id": 1105,
+        "numero": "PED-378329",
+        "clienteIdAtual": 24183,
+        "statusCrm": "confirmado",
+        "tipo": "bonificacao",
+        "tipoFrete": "VISITA",
+        "omieCodigo": null,
+        "omieNumero": null,
+        "omieStatusCrm": "pendente",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-11-27T11:36:18.329+00:00",
+        "canceladoEm": null,
+        "itens": [],
+        "totalQuantidade": 0,
+        "semItens": true,
+        "omieBruto": null
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 1105,
+          "numero": "PED-378329",
+          "clienteIdAtual": 24183,
+          "statusCrm": "confirmado",
+          "tipo": "bonificacao",
+          "tipoFrete": "VISITA",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": "pendente",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-11-27T11:36:18.329+00:00",
+          "canceladoEm": null,
+          "itens": [],
+          "totalQuantidade": 0,
+          "semItens": true,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "ja_visita_sem_omie",
+      "statusRealOmieBruto": null,
+      "mudancaProposta": "não mudar frete (já é VISITA); corrigir itens zerados antes/na regularização"
+    },
+    {
+      "cliente": "SORVETERIA SOL KARIOKA LTDA.",
+      "nomeFantasia": "SORVETERIA KARIOKA",
+      "vendedor": "Wiliam Rodrigues",
+      "card": {
+        "id": 24185,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 24185,
+        "origemCicloId": null,
+        "vendedorId": 6,
+        "vendedor": "Wiliam Rodrigues",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-11-10T21:08:55.810856+00:00",
+        "atualizadoEm": "2026-12-01T11:12:16.24686+00:00"
+      },
+      "pedido": {
+        "id": 1106,
+        "numero": "PED-503664",
+        "clienteIdAtual": 24185,
+        "statusCrm": "confirmado",
+        "tipo": "bonificacao",
+        "tipoFrete": "VISITA",
+        "omieCodigo": null,
+        "omieNumero": null,
+        "omieStatusCrm": "pendente",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-11-27T11:38:23.664+00:00",
+        "canceladoEm": null,
+        "itens": [],
+        "totalQuantidade": 0,
+        "semItens": true,
+        "omieBruto": null
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 1106,
+          "numero": "PED-503664",
+          "clienteIdAtual": 24185,
+          "statusCrm": "confirmado",
+          "tipo": "bonificacao",
+          "tipoFrete": "VISITA",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": "pendente",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-11-27T11:38:23.664+00:00",
+          "canceladoEm": null,
+          "itens": [],
+          "totalQuantidade": 0,
+          "semItens": true,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "ja_visita_sem_omie",
+      "statusRealOmieBruto": null,
+      "mudancaProposta": "não mudar frete (já é VISITA); corrigir itens zerados antes/na regularização"
+    },
+    {
+      "cliente": "SORVETECO II SORVETERIA LTDA",
+      "nomeFantasia": null,
+      "vendedor": "Wiliam Rodrigues",
+      "card": {
+        "id": 24186,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 24186,
+        "origemCicloId": null,
+        "vendedorId": 6,
+        "vendedor": "Wiliam Rodrigues",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-11-10T21:13:14.258054+00:00",
+        "atualizadoEm": "2026-12-01T11:12:16.24687+00:00"
+      },
+      "pedido": {
+        "id": 1115,
+        "numero": "PED-034401",
+        "clienteIdAtual": 24186,
+        "statusCrm": "confirmado",
+        "tipo": "bonificacao",
+        "tipoFrete": "VISITA",
+        "omieCodigo": null,
+        "omieNumero": null,
+        "omieStatusCrm": "pendente",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-11-27T12:03:54.401+00:00",
+        "canceladoEm": null,
+        "itens": [],
+        "totalQuantidade": 0,
+        "semItens": true,
+        "omieBruto": null
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 1115,
+          "numero": "PED-034401",
+          "clienteIdAtual": 24186,
+          "statusCrm": "confirmado",
+          "tipo": "bonificacao",
+          "tipoFrete": "VISITA",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": "pendente",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-11-27T12:03:54.401+00:00",
+          "canceladoEm": null,
+          "itens": [],
+          "totalQuantidade": 0,
+          "semItens": true,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "ja_visita_sem_omie",
+      "statusRealOmieBruto": null,
+      "mudancaProposta": "não mudar frete (já é VISITA); corrigir itens zerados antes/na regularização"
+    },
+    {
+      "cliente": "MEXICANDO SORVETERIA LTDA",
+      "nomeFantasia": "MEXICANDO SORVETERIA",
+      "vendedor": "Wiliam Rodrigues",
+      "card": {
+        "id": 24187,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 24187,
+        "origemCicloId": null,
+        "vendedorId": 6,
+        "vendedor": "Wiliam Rodrigues",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-11-10T21:15:59.233571+00:00",
+        "atualizadoEm": "2026-12-01T11:12:16.277811+00:00"
+      },
+      "pedido": {
+        "id": 1116,
+        "numero": "PED-404335",
+        "clienteIdAtual": 24187,
+        "statusCrm": "confirmado",
+        "tipo": "bonificacao",
+        "tipoFrete": "VISITA",
+        "omieCodigo": null,
+        "omieNumero": null,
+        "omieStatusCrm": "pendente",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-11-27T12:26:44.335+00:00",
+        "canceladoEm": null,
+        "itens": [],
+        "totalQuantidade": 0,
+        "semItens": true,
+        "omieBruto": null
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 1116,
+          "numero": "PED-404335",
+          "clienteIdAtual": 24187,
+          "statusCrm": "confirmado",
+          "tipo": "bonificacao",
+          "tipoFrete": "VISITA",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": "pendente",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-11-27T12:26:44.335+00:00",
+          "canceladoEm": null,
+          "itens": [],
+          "totalQuantidade": 0,
+          "semItens": true,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "ja_visita_sem_omie",
+      "statusRealOmieBruto": null,
+      "mudancaProposta": "não mudar frete (já é VISITA); corrigir itens zerados antes/na regularização"
+    },
+    {
+      "cliente": "SORVETERIA PAINEIRAS LTDA",
+      "nomeFantasia": null,
+      "vendedor": "Wiliam Rodrigues",
+      "card": {
+        "id": 24189,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 24189,
+        "origemCicloId": null,
+        "vendedorId": 6,
+        "vendedor": "Wiliam Rodrigues",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-11-10T21:21:07.512441+00:00",
+        "atualizadoEm": "2026-12-01T11:12:16.294557+00:00"
+      },
+      "pedido": {
+        "id": 1118,
+        "numero": "PED-486266",
+        "clienteIdAtual": 24189,
+        "statusCrm": "confirmado",
+        "tipo": "bonificacao",
+        "tipoFrete": "VISITA",
+        "omieCodigo": null,
+        "omieNumero": null,
+        "omieStatusCrm": "pendente",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-11-27T12:44:46.266+00:00",
+        "canceladoEm": null,
+        "itens": [],
+        "totalQuantidade": 0,
+        "semItens": true,
+        "omieBruto": null
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 1118,
+          "numero": "PED-486266",
+          "clienteIdAtual": 24189,
+          "statusCrm": "confirmado",
+          "tipo": "bonificacao",
+          "tipoFrete": "VISITA",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": "pendente",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-11-27T12:44:46.266+00:00",
+          "canceladoEm": null,
+          "itens": [],
+          "totalQuantidade": 0,
+          "semItens": true,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "ja_visita_sem_omie",
+      "statusRealOmieBruto": null,
+      "mudancaProposta": "não mudar frete (já é VISITA); corrigir itens zerados antes/na regularização"
+    },
+    {
+      "cliente": "SPESSE RODRIGUES SORVETERIA LTDA",
+      "nomeFantasia": "VALLU MIX",
+      "vendedor": "Wiliam Rodrigues",
+      "card": {
+        "id": 24582,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 24582,
+        "origemCicloId": null,
+        "vendedorId": 6,
+        "vendedor": "Wiliam Rodrigues",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "proposta",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-11-23T18:08:17.815197+00:00",
+        "atualizadoEm": "2026-12-01T11:12:19.465855+00:00"
+      },
+      "pedido": {
+        "id": 1110,
+        "numero": "PED-795565",
+        "clienteIdAtual": 24582,
+        "statusCrm": "confirmado",
+        "tipo": "bonificacao",
+        "tipoFrete": "VISITA",
+        "omieCodigo": null,
+        "omieNumero": null,
+        "omieStatusCrm": "pendente",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-11-27T11:43:15.565+00:00",
+        "canceladoEm": null,
+        "itens": [],
+        "totalQuantidade": 0,
+        "semItens": true,
+        "omieBruto": null
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 1110,
+          "numero": "PED-795565",
+          "clienteIdAtual": 24582,
+          "statusCrm": "confirmado",
+          "tipo": "bonificacao",
+          "tipoFrete": "VISITA",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": "pendente",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-11-27T11:43:15.565+00:00",
+          "canceladoEm": null,
+          "itens": [],
+          "totalQuantidade": 0,
+          "semItens": true,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "ja_visita_sem_omie",
+      "statusRealOmieBruto": null,
+      "mudancaProposta": "não mudar frete (já é VISITA); corrigir itens zerados antes/na regularização"
+    },
+    {
+      "cliente": "ACAI DO FORTE LTDA",
+      "nomeFantasia": "ACAI DO FORTE",
+      "vendedor": "Wiliam Rodrigues",
+      "card": {
+        "id": 24612,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 24612,
+        "origemCicloId": null,
+        "vendedorId": 6,
+        "vendedor": "Wiliam Rodrigues",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-11-26T11:24:13.276482+00:00",
+        "atualizadoEm": "2026-12-01T11:12:19.951525+00:00"
+      },
+      "pedido": {
+        "id": 1107,
+        "numero": "PED-586378",
+        "clienteIdAtual": 24612,
+        "statusCrm": "confirmado",
+        "tipo": "bonificacao",
+        "tipoFrete": "VISITA",
+        "omieCodigo": null,
+        "omieNumero": null,
+        "omieStatusCrm": "pendente",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-11-27T11:39:46.378+00:00",
+        "canceladoEm": null,
+        "itens": [],
+        "totalQuantidade": 0,
+        "semItens": true,
+        "omieBruto": null
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 1107,
+          "numero": "PED-586378",
+          "clienteIdAtual": 24612,
+          "statusCrm": "confirmado",
+          "tipo": "bonificacao",
+          "tipoFrete": "VISITA",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": "pendente",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-11-27T11:39:46.378+00:00",
+          "canceladoEm": null,
+          "itens": [],
+          "totalQuantidade": 0,
+          "semItens": true,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "ja_visita_sem_omie",
+      "statusRealOmieBruto": null,
+      "mudancaProposta": "não mudar frete (já é VISITA); corrigir itens zerados antes/na regularização"
+    },
+    {
+      "cliente": "G. L. SORVETERIA LTDA",
+      "nomeFantasia": "GUI GUI SORVETE ARTESANAL",
+      "vendedor": "Wiliam Rodrigues",
+      "card": {
+        "id": 24613,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 24613,
+        "origemCicloId": null,
+        "vendedorId": 6,
+        "vendedor": "Wiliam Rodrigues",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-11-26T11:29:55.817956+00:00",
+        "atualizadoEm": "2026-12-01T11:12:19.939042+00:00"
+      },
+      "pedido": {
+        "id": 1108,
+        "numero": "PED-640696",
+        "clienteIdAtual": 24613,
+        "statusCrm": "confirmado",
+        "tipo": "bonificacao",
+        "tipoFrete": "VISITA",
+        "omieCodigo": null,
+        "omieNumero": null,
+        "omieStatusCrm": "pendente",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-11-27T11:40:40.696+00:00",
+        "canceladoEm": null,
+        "itens": [],
+        "totalQuantidade": 0,
+        "semItens": true,
+        "omieBruto": null
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 1108,
+          "numero": "PED-640696",
+          "clienteIdAtual": 24613,
+          "statusCrm": "confirmado",
+          "tipo": "bonificacao",
+          "tipoFrete": "VISITA",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": "pendente",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-11-27T11:40:40.696+00:00",
+          "canceladoEm": null,
+          "itens": [],
+          "totalQuantidade": 0,
+          "semItens": true,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "ja_visita_sem_omie",
+      "statusRealOmieBruto": null,
+      "mudancaProposta": "não mudar frete (já é VISITA); corrigir itens zerados antes/na regularização"
+    },
+    {
+      "cliente": "ICE RIO SORVETES LTDA",
+      "nomeFantasia": "ICE RIO SORVETES",
+      "vendedor": "Wiliam Rodrigues",
+      "card": {
+        "id": 24614,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 24614,
+        "origemCicloId": null,
+        "vendedorId": 6,
+        "vendedor": "Wiliam Rodrigues",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-11-26T11:33:16.102841+00:00",
+        "atualizadoEm": "2026-12-01T11:12:20.733036+00:00"
+      },
+      "pedido": {
+        "id": 1109,
+        "numero": "PED-740916",
+        "clienteIdAtual": 24614,
+        "statusCrm": "confirmado",
+        "tipo": "bonificacao",
+        "tipoFrete": "VISITA",
+        "omieCodigo": null,
+        "omieNumero": null,
+        "omieStatusCrm": "pendente",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-11-27T11:42:20.916+00:00",
+        "canceladoEm": null,
+        "itens": [],
+        "totalQuantidade": 0,
+        "semItens": true,
+        "omieBruto": null
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 1109,
+          "numero": "PED-740916",
+          "clienteIdAtual": 24614,
+          "statusCrm": "confirmado",
+          "tipo": "bonificacao",
+          "tipoFrete": "VISITA",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": "pendente",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-11-27T11:42:20.916+00:00",
+          "canceladoEm": null,
+          "itens": [],
+          "totalQuantidade": 0,
+          "semItens": true,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "ja_visita_sem_omie",
+      "statusRealOmieBruto": null,
+      "mudancaProposta": "não mudar frete (já é VISITA); corrigir itens zerados antes/na regularização"
+    },
+    {
+      "cliente": "J A O PORTO LTDA",
+      "nomeFantasia": "PICOLE E SORVETE PINGO DOCE",
+      "vendedor": "Wiliam Rodrigues",
+      "card": {
+        "id": 24617,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 24617,
+        "origemCicloId": null,
+        "vendedorId": 6,
+        "vendedor": "Wiliam Rodrigues",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-11-26T11:51:40.03757+00:00",
+        "atualizadoEm": "2026-12-01T11:12:19.951397+00:00"
+      },
+      "pedido": {
+        "id": 1111,
+        "numero": "PED-169252",
+        "clienteIdAtual": 24617,
+        "statusCrm": "confirmado",
+        "tipo": "bonificacao",
+        "tipoFrete": "VISITA",
+        "omieCodigo": null,
+        "omieNumero": null,
+        "omieStatusCrm": "pendente",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-11-27T11:49:29.252+00:00",
+        "canceladoEm": null,
+        "itens": [],
+        "totalQuantidade": 0,
+        "semItens": true,
+        "omieBruto": null
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 1111,
+          "numero": "PED-169252",
+          "clienteIdAtual": 24617,
+          "statusCrm": "confirmado",
+          "tipo": "bonificacao",
+          "tipoFrete": "VISITA",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": "pendente",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-11-27T11:49:29.252+00:00",
+          "canceladoEm": null,
+          "itens": [],
+          "totalQuantidade": 0,
+          "semItens": true,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "ja_visita_sem_omie",
+      "statusRealOmieBruto": null,
+      "mudancaProposta": "não mudar frete (já é VISITA); corrigir itens zerados antes/na regularização"
+    },
+    {
+      "cliente": "PICOLES KISABOR INDUSTRIA E COMERCIO LTDA",
+      "nomeFantasia": "PICOLES KISABOR",
+      "vendedor": "Wiliam Rodrigues",
+      "card": {
+        "id": 24618,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 24618,
+        "origemCicloId": null,
+        "vendedorId": 6,
+        "vendedor": "Wiliam Rodrigues",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-11-26T11:59:45.791388+00:00",
+        "atualizadoEm": "2026-12-01T11:12:19.949463+00:00"
+      },
+      "pedido": {
+        "id": 1113,
+        "numero": "PED-483521",
+        "clienteIdAtual": 24618,
+        "statusCrm": "confirmado",
+        "tipo": "bonificacao",
+        "tipoFrete": "VISITA",
+        "omieCodigo": null,
+        "omieNumero": null,
+        "omieStatusCrm": "pendente",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-11-27T11:54:43.521+00:00",
+        "canceladoEm": null,
+        "itens": [],
+        "totalQuantidade": 0,
+        "semItens": true,
+        "omieBruto": null
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 1113,
+          "numero": "PED-483521",
+          "clienteIdAtual": 24618,
+          "statusCrm": "confirmado",
+          "tipo": "bonificacao",
+          "tipoFrete": "VISITA",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": "pendente",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-11-27T11:54:43.521+00:00",
+          "canceladoEm": null,
+          "itens": [],
+          "totalQuantidade": 0,
+          "semItens": true,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "ja_visita_sem_omie",
+      "statusRealOmieBruto": null,
+      "mudancaProposta": "não mudar frete (já é VISITA); corrigir itens zerados antes/na regularização"
+    },
+    {
+      "cliente": "ACAI DA SERRA INDUSTRIA E COMERCIO DE SORVETE LTDA",
+      "nomeFantasia": "ACAI BRASIL",
+      "vendedor": "Wiliam Rodrigues",
+      "card": {
+        "id": 24619,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 24619,
+        "origemCicloId": null,
+        "vendedorId": 6,
+        "vendedor": "Wiliam Rodrigues",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-11-26T12:30:10.755435+00:00",
+        "atualizadoEm": "2026-12-01T11:12:20.658313+00:00"
+      },
+      "pedido": {
+        "id": 1114,
+        "numero": "PED-564173",
+        "clienteIdAtual": 24619,
+        "statusCrm": "confirmado",
+        "tipo": "bonificacao",
+        "tipoFrete": "VISITA",
+        "omieCodigo": null,
+        "omieNumero": null,
+        "omieStatusCrm": "pendente",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-11-27T11:56:04.173+00:00",
+        "canceladoEm": null,
+        "itens": [],
+        "totalQuantidade": 0,
+        "semItens": true,
+        "omieBruto": null
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 1114,
+          "numero": "PED-564173",
+          "clienteIdAtual": 24619,
+          "statusCrm": "confirmado",
+          "tipo": "bonificacao",
+          "tipoFrete": "VISITA",
+          "omieCodigo": null,
+          "omieNumero": null,
+          "omieStatusCrm": "pendente",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-11-27T11:56:04.173+00:00",
+          "canceladoEm": null,
+          "itens": [],
+          "totalQuantidade": 0,
+          "semItens": true,
+          "omieBruto": null
+        }
+      ],
+      "categoria": "ja_visita_sem_omie",
+      "statusRealOmieBruto": null,
+      "mudancaProposta": "não mudar frete (já é VISITA); corrigir itens zerados antes/na regularização"
+    }
+  ],
+  "ativosNaoMexer": [
+    {
+      "cliente": "COMERCIAL DE ALIMENTOS JSMC LTDA",
+      "nomeFantasia": "DESTAK CENTER",
+      "vendedor": "Antônio Ferreira",
+      "card": {
+        "id": 22727,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 22727,
+        "origemCicloId": null,
+        "vendedorId": 23,
+        "vendedor": "Antônio Ferreira",
+        "statusAmostra": "entregue",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "proposta",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-07-24T14:18:02.156428+00:00",
+        "atualizadoEm": "2026-12-01T00:40:19.488353+00:00"
+      },
+      "pedido": {
+        "id": 225,
+        "numero": "PED-735324",
+        "clienteIdAtual": 22727,
+        "statusCrm": "confirmado",
+        "tipo": "bonificacao",
+        "tipoFrete": "FOB",
+        "omieCodigo": "9689069206",
+        "omieNumero": "000000000012097",
+        "omieStatusCrm": "entregue",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-07-24T16:32:15.324+00:00",
+        "canceladoEm": null,
+        "itens": [
+          {
+            "produto": "CAFE ALMOFADA GRAO DE MINAS EXTRA FORTE 250G",
+            "sku": "1110024",
+            "quantidade": 2,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "COMPOSTO LACTEO C/ MALTODEXTRINA SABOR LEITE 200G",
+            "sku": "1210055",
+            "quantidade": 2,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+            "sku": "1230019",
+            "quantidade": 2,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "ACHOCOLATADO CHOCOMINAS PREMIUM 200G",
+            "sku": "1230011",
+            "quantidade": 2,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 8,
+        "semItens": false,
+        "omieBruto": {
+          "codigo_pedido": 9689069206,
+          "numero_pedido": "000000000012097",
+          "etapa": "80",
+          "cancelada": "N",
+          "faturada": "S",
+          "valor_total_pedido": 0.8,
+          "ListaNfe": [
+            {
+              "chave_nfe": "31260733174960000127558030000120711276049703",
+              "contingencia": "N",
+              "danfe": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/c26baf25050fd06951aa7ca6ede38fc0/31260733174960000127558030000120711276049703.pdf?response-content-type=application%2Fpdf&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247875&Signature=pcdbt3hmatRXpkv6E6h9D0jgGUA%3D",
+              "data_emissao": "31/07/2026",
+              "data_fatura": "31/07/2026",
+              "data_saida": "31/07/2026",
+              "hora_emissao": "09:29:36",
+              "hora_fatura": "09:28:58",
+              "hora_saida": "09:28:58",
+              "mensagens": [],
+              "numero_lote": 9689471988,
+              "numero_nfe": "00012071",
+              "protocolo": 131267774290556,
+              "recibo": 0,
+              "serie_nfe": "803",
+              "status_lote": "005",
+              "status_nfe": "006",
+              "tipo": "S",
+              "xml_distr": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/b574ad15fb97cd32448cfeeb4685b0f5/31260733174960000127558030000120711276049703-procNFe.xml?response-content-type=application%2Foctet-stream&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247875&Signature=p6hiaQnPVDbFxVH%2Fwp1tX5Y9Nb4%3D"
+            }
+          ]
+        }
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 225,
+          "numero": "PED-735324",
+          "clienteIdAtual": 22727,
+          "statusCrm": "confirmado",
+          "tipo": "bonificacao",
+          "tipoFrete": "FOB",
+          "omieCodigo": "9689069206",
+          "omieNumero": "000000000012097",
+          "omieStatusCrm": "entregue",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-07-24T16:32:15.324+00:00",
+          "canceladoEm": null,
+          "itens": [
+            {
+              "produto": "CAFE ALMOFADA GRAO DE MINAS EXTRA FORTE 250G",
+              "sku": "1110024",
+              "quantidade": 2,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "COMPOSTO LACTEO C/ MALTODEXTRINA SABOR LEITE 200G",
+              "sku": "1210055",
+              "quantidade": 2,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+              "sku": "1230019",
+              "quantidade": 2,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "ACHOCOLATADO CHOCOMINAS PREMIUM 200G",
+              "sku": "1230011",
+              "quantidade": 2,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 8,
+          "semItens": false,
+          "omieBruto": {
+            "codigo_pedido": 9689069206,
+            "numero_pedido": "000000000012097",
+            "etapa": "80",
+            "cancelada": "N",
+            "faturada": "S",
+            "valor_total_pedido": 0.8,
+            "ListaNfe": [
+              {
+                "chave_nfe": "31260733174960000127558030000120711276049703",
+                "contingencia": "N",
+                "danfe": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/c26baf25050fd06951aa7ca6ede38fc0/31260733174960000127558030000120711276049703.pdf?response-content-type=application%2Fpdf&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247875&Signature=pcdbt3hmatRXpkv6E6h9D0jgGUA%3D",
+                "data_emissao": "31/07/2026",
+                "data_fatura": "31/07/2026",
+                "data_saida": "31/07/2026",
+                "hora_emissao": "09:29:36",
+                "hora_fatura": "09:28:58",
+                "hora_saida": "09:28:58",
+                "mensagens": [],
+                "numero_lote": 9689471988,
+                "numero_nfe": "00012071",
+                "protocolo": 131267774290556,
+                "recibo": 0,
+                "serie_nfe": "803",
+                "status_lote": "005",
+                "status_nfe": "006",
+                "tipo": "S",
+                "xml_distr": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/b574ad15fb97cd32448cfeeb4685b0f5/31260733174960000127558030000120711276049703-procNFe.xml?response-content-type=application%2Foctet-stream&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247875&Signature=p6hiaQnPVDbFxVH%2Fwp1tX5Y9Nb4%3D"
+              }
+            ]
+          }
+        }
+      ],
+      "categoria": "ativo_omie_nao_mexer",
+      "statusRealOmieBruto": {
+        "codigo_pedido": 9689069206,
+        "numero_pedido": "000000000012097",
+        "etapa": "80",
+        "cancelada": "N",
+        "faturada": "S",
+        "valor_total_pedido": 0.8,
+        "ListaNfe": [
+          {
+            "chave_nfe": "31260733174960000127558030000120711276049703",
+            "contingencia": "N",
+            "danfe": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/c26baf25050fd06951aa7ca6ede38fc0/31260733174960000127558030000120711276049703.pdf?response-content-type=application%2Fpdf&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247875&Signature=pcdbt3hmatRXpkv6E6h9D0jgGUA%3D",
+            "data_emissao": "31/07/2026",
+            "data_fatura": "31/07/2026",
+            "data_saida": "31/07/2026",
+            "hora_emissao": "09:29:36",
+            "hora_fatura": "09:28:58",
+            "hora_saida": "09:28:58",
+            "mensagens": [],
+            "numero_lote": 9689471988,
+            "numero_nfe": "00012071",
+            "protocolo": 131267774290556,
+            "recibo": 0,
+            "serie_nfe": "803",
+            "status_lote": "005",
+            "status_nfe": "006",
+            "tipo": "S",
+            "xml_distr": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/b574ad15fb97cd32448cfeeb4685b0f5/31260733174960000127558030000120711276049703-procNFe.xml?response-content-type=application%2Foctet-stream&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247875&Signature=p6hiaQnPVDbFxVH%2Fwp1tX5Y9Nb4%3D"
+          }
+        ]
+      },
+      "mudancaProposta": "não mexer"
+    },
+    {
+      "cliente": "MERCADO SOBRAL LTDA",
+      "nomeFantasia": null,
+      "vendedor": "Antônio Ferreira",
+      "card": {
+        "id": 22728,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 22728,
+        "origemCicloId": null,
+        "vendedorId": 23,
+        "vendedor": "Antônio Ferreira",
+        "statusAmostra": "entregue",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-07-24T17:35:27.774564+00:00",
+        "atualizadoEm": "2026-12-01T00:40:19.469501+00:00"
+      },
+      "pedido": {
+        "id": 226,
+        "numero": "PED-056604",
+        "clienteIdAtual": 22728,
+        "statusCrm": "confirmado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": "9689069517",
+        "omieNumero": "000000000012098",
+        "omieStatusCrm": "entregue",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-07-24T17:44:16.604+00:00",
+        "canceladoEm": null,
+        "itens": [
+          {
+            "produto": "COMPOSTO LACTEO C/ MALTODEXTRINA SABOR LEITE 200G",
+            "sku": "1210055",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "CAFE ALMOFADA GRAO DE MINAS EXTRA FORTE 250G",
+            "sku": "1110024",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+            "sku": "1230019",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 3,
+        "semItens": false,
+        "omieBruto": {
+          "codigo_pedido": 9689069517,
+          "numero_pedido": "000000000012098",
+          "etapa": "80",
+          "cancelada": "N",
+          "faturada": "S",
+          "valor_total_pedido": 0.3,
+          "ListaNfe": [
+            {
+              "chave_nfe": "31260733174960000127558030000120721300140423",
+              "contingencia": "N",
+              "danfe": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/41362d5e33ec0a61858940485b766cef/31260733174960000127558030000120721300140423.pdf?response-content-type=application%2Fpdf&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247878&Signature=JaxulOcyRGO0Qn3T8I1V6C%2BvFNw%3D",
+              "data_emissao": "31/07/2026",
+              "data_fatura": "31/07/2026",
+              "data_saida": "31/07/2026",
+              "hora_emissao": "09:29:51",
+              "hora_fatura": "09:29:44",
+              "hora_saida": "09:29:44",
+              "mensagens": [],
+              "numero_lote": 9689472590,
+              "numero_nfe": "00012072",
+              "protocolo": 131267774290834,
+              "recibo": 0,
+              "serie_nfe": "803",
+              "status_lote": "005",
+              "status_nfe": "006",
+              "tipo": "S",
+              "xml_distr": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/23d6b25ff534e02230ffb9a7b8ad5e3a/31260733174960000127558030000120721300140423-procNFe.xml?response-content-type=application%2Foctet-stream&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247878&Signature=zgbp1M38LvrURGP4AaU3jrCOvBA%3D"
+            }
+          ]
+        }
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 226,
+          "numero": "PED-056604",
+          "clienteIdAtual": 22728,
+          "statusCrm": "confirmado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": "9689069517",
+          "omieNumero": "000000000012098",
+          "omieStatusCrm": "entregue",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-07-24T17:44:16.604+00:00",
+          "canceladoEm": null,
+          "itens": [
+            {
+              "produto": "COMPOSTO LACTEO C/ MALTODEXTRINA SABOR LEITE 200G",
+              "sku": "1210055",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "CAFE ALMOFADA GRAO DE MINAS EXTRA FORTE 250G",
+              "sku": "1110024",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "LEITE EM PO INTEGRAL HORIZONTE 200G",
+              "sku": "1230019",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 3,
+          "semItens": false,
+          "omieBruto": {
+            "codigo_pedido": 9689069517,
+            "numero_pedido": "000000000012098",
+            "etapa": "80",
+            "cancelada": "N",
+            "faturada": "S",
+            "valor_total_pedido": 0.3,
+            "ListaNfe": [
+              {
+                "chave_nfe": "31260733174960000127558030000120721300140423",
+                "contingencia": "N",
+                "danfe": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/41362d5e33ec0a61858940485b766cef/31260733174960000127558030000120721300140423.pdf?response-content-type=application%2Fpdf&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247878&Signature=JaxulOcyRGO0Qn3T8I1V6C%2BvFNw%3D",
+                "data_emissao": "31/07/2026",
+                "data_fatura": "31/07/2026",
+                "data_saida": "31/07/2026",
+                "hora_emissao": "09:29:51",
+                "hora_fatura": "09:29:44",
+                "hora_saida": "09:29:44",
+                "mensagens": [],
+                "numero_lote": 9689472590,
+                "numero_nfe": "00012072",
+                "protocolo": 131267774290834,
+                "recibo": 0,
+                "serie_nfe": "803",
+                "status_lote": "005",
+                "status_nfe": "006",
+                "tipo": "S",
+                "xml_distr": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/23d6b25ff534e02230ffb9a7b8ad5e3a/31260733174960000127558030000120721300140423-procNFe.xml?response-content-type=application%2Foctet-stream&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247878&Signature=zgbp1M38LvrURGP4AaU3jrCOvBA%3D"
+              }
+            ]
+          }
+        }
+      ],
+      "categoria": "ativo_omie_nao_mexer",
+      "statusRealOmieBruto": {
+        "codigo_pedido": 9689069517,
+        "numero_pedido": "000000000012098",
+        "etapa": "80",
+        "cancelada": "N",
+        "faturada": "S",
+        "valor_total_pedido": 0.3,
+        "ListaNfe": [
+          {
+            "chave_nfe": "31260733174960000127558030000120721300140423",
+            "contingencia": "N",
+            "danfe": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/41362d5e33ec0a61858940485b766cef/31260733174960000127558030000120721300140423.pdf?response-content-type=application%2Fpdf&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247878&Signature=JaxulOcyRGO0Qn3T8I1V6C%2BvFNw%3D",
+            "data_emissao": "31/07/2026",
+            "data_fatura": "31/07/2026",
+            "data_saida": "31/07/2026",
+            "hora_emissao": "09:29:51",
+            "hora_fatura": "09:29:44",
+            "hora_saida": "09:29:44",
+            "mensagens": [],
+            "numero_lote": 9689472590,
+            "numero_nfe": "00012072",
+            "protocolo": 131267774290834,
+            "recibo": 0,
+            "serie_nfe": "803",
+            "status_lote": "005",
+            "status_nfe": "006",
+            "tipo": "S",
+            "xml_distr": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/23d6b25ff534e02230ffb9a7b8ad5e3a/31260733174960000127558030000120721300140423-procNFe.xml?response-content-type=application%2Foctet-stream&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247878&Signature=zgbp1M38LvrURGP4AaU3jrCOvBA%3D"
+          }
+        ]
+      },
+      "mudancaProposta": "não mexer"
+    },
+    {
+      "cliente": "INDUSTRIA E COMERCIO DE PRODUTOS ALIMENTICIOS GELONI LTDA",
+      "nomeFantasia": "SORVETES GELONI",
+      "vendedor": "Bernardo Nery",
+      "card": {
+        "id": 23399,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 23399,
+        "origemCicloId": null,
+        "vendedorId": 3,
+        "vendedor": "Bernardo Nery",
+        "statusAmostra": "entregue",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-09-18T00:31:01.095671+00:00",
+        "atualizadoEm": "2026-12-01T00:40:22.253359+00:00"
+      },
+      "pedido": {
+        "id": 591,
+        "numero": "PED-511038",
+        "clienteIdAtual": 23399,
+        "statusCrm": "confirmado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": "9718188827",
+        "omieNumero": "000000000012605",
+        "omieStatusCrm": "entregue",
+        "omieEtapaCrm": null,
+        "dataCriacao": "2026-09-18T00:31:51.038+00:00",
+        "canceladoEm": null,
+        "itens": [
+          {
+            "produto": "LEITE EM PO DESNATADO HORIZONTE 25KG",
+            "sku": "1230064",
+            "quantidade": 2,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 2,
+        "semItens": false,
+        "omieBruto": {
+          "codigo_pedido": 9718188827,
+          "numero_pedido": "000000000012605",
+          "etapa": "80",
+          "cancelada": "N",
+          "faturada": "S",
+          "valor_total_pedido": 0.2,
+          "ListaNfe": [
+            {
+              "chave_nfe": "31260933174960000127558030000124911003999831",
+              "contingencia": "N",
+              "danfe": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/8a779de17c59f9170a29b05adcca54ee/31260933174960000127558030000124911003999831.pdf?response-content-type=application%2Fpdf&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247883&Signature=ZDOI1JeXLSSyJNYAHG%2FRDna58OI%3D",
+              "data_emissao": "18/09/2026",
+              "data_fatura": "18/09/2026",
+              "data_saida": "18/09/2026",
+              "hora_emissao": "09:49:19",
+              "hora_fatura": "09:49:16",
+              "hora_saida": "09:49:16",
+              "mensagens": [],
+              "numero_lote": 9718289656,
+              "numero_nfe": "00012491",
+              "protocolo": 131267920923454,
+              "recibo": 0,
+              "serie_nfe": "803",
+              "status_lote": "005",
+              "status_nfe": "006",
+              "tipo": "S",
+              "xml_distr": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/24fd6c3fda506e2e021e165619c35af2/31260933174960000127558030000124911003999831-procNFe.xml?response-content-type=application%2Foctet-stream&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247883&Signature=Xg9gnfHhQ6DuZGG3w9frB5PtzqM%3D"
+            }
+          ]
+        }
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 591,
+          "numero": "PED-511038",
+          "clienteIdAtual": 23399,
+          "statusCrm": "confirmado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": "9718188827",
+          "omieNumero": "000000000012605",
+          "omieStatusCrm": "entregue",
+          "omieEtapaCrm": null,
+          "dataCriacao": "2026-09-18T00:31:51.038+00:00",
+          "canceladoEm": null,
+          "itens": [
+            {
+              "produto": "LEITE EM PO DESNATADO HORIZONTE 25KG",
+              "sku": "1230064",
+              "quantidade": 2,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 2,
+          "semItens": false,
+          "omieBruto": {
+            "codigo_pedido": 9718188827,
+            "numero_pedido": "000000000012605",
+            "etapa": "80",
+            "cancelada": "N",
+            "faturada": "S",
+            "valor_total_pedido": 0.2,
+            "ListaNfe": [
+              {
+                "chave_nfe": "31260933174960000127558030000124911003999831",
+                "contingencia": "N",
+                "danfe": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/8a779de17c59f9170a29b05adcca54ee/31260933174960000127558030000124911003999831.pdf?response-content-type=application%2Fpdf&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247883&Signature=ZDOI1JeXLSSyJNYAHG%2FRDna58OI%3D",
+                "data_emissao": "18/09/2026",
+                "data_fatura": "18/09/2026",
+                "data_saida": "18/09/2026",
+                "hora_emissao": "09:49:19",
+                "hora_fatura": "09:49:16",
+                "hora_saida": "09:49:16",
+                "mensagens": [],
+                "numero_lote": 9718289656,
+                "numero_nfe": "00012491",
+                "protocolo": 131267920923454,
+                "recibo": 0,
+                "serie_nfe": "803",
+                "status_lote": "005",
+                "status_nfe": "006",
+                "tipo": "S",
+                "xml_distr": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/24fd6c3fda506e2e021e165619c35af2/31260933174960000127558030000124911003999831-procNFe.xml?response-content-type=application%2Foctet-stream&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247883&Signature=Xg9gnfHhQ6DuZGG3w9frB5PtzqM%3D"
+              }
+            ]
+          }
+        }
+      ],
+      "categoria": "ativo_omie_nao_mexer",
+      "statusRealOmieBruto": {
+        "codigo_pedido": 9718188827,
+        "numero_pedido": "000000000012605",
+        "etapa": "80",
+        "cancelada": "N",
+        "faturada": "S",
+        "valor_total_pedido": 0.2,
+        "ListaNfe": [
+          {
+            "chave_nfe": "31260933174960000127558030000124911003999831",
+            "contingencia": "N",
+            "danfe": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/8a779de17c59f9170a29b05adcca54ee/31260933174960000127558030000124911003999831.pdf?response-content-type=application%2Fpdf&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247883&Signature=ZDOI1JeXLSSyJNYAHG%2FRDna58OI%3D",
+            "data_emissao": "18/09/2026",
+            "data_fatura": "18/09/2026",
+            "data_saida": "18/09/2026",
+            "hora_emissao": "09:49:19",
+            "hora_fatura": "09:49:16",
+            "hora_saida": "09:49:16",
+            "mensagens": [],
+            "numero_lote": 9718289656,
+            "numero_nfe": "00012491",
+            "protocolo": 131267920923454,
+            "recibo": 0,
+            "serie_nfe": "803",
+            "status_lote": "005",
+            "status_nfe": "006",
+            "tipo": "S",
+            "xml_distr": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/24fd6c3fda506e2e021e165619c35af2/31260933174960000127558030000124911003999831-procNFe.xml?response-content-type=application%2Foctet-stream&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247883&Signature=Xg9gnfHhQ6DuZGG3w9frB5PtzqM%3D"
+          }
+        ]
+      },
+      "mudancaProposta": "não mexer"
+    },
+    {
+      "cliente": "TASSY SORVETES E ALIMENTOS LTDA",
+      "nomeFantasia": "TASSY SORVETES",
+      "vendedor": "Gabriel Vieira",
+      "card": {
+        "id": 23505,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 23505,
+        "origemCicloId": null,
+        "vendedorId": 27,
+        "vendedor": "Gabriel Vieira",
+        "statusAmostra": "faturado",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-09-30T13:26:15.084018+00:00",
+        "atualizadoEm": "2026-12-01T21:57:52.374978+00:00"
+      },
+      "pedido": {
+        "id": 857,
+        "numero": "PED-916444",
+        "clienteIdAtual": 23505,
+        "statusCrm": "confirmado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": "9729185454",
+        "omieNumero": "000000000012974",
+        "omieStatusCrm": "faturado",
+        "omieEtapaCrm": "60",
+        "dataCriacao": "2026-10-19T17:28:36.444+00:00",
+        "canceladoEm": null,
+        "itens": [
+          {
+            "produto": "OKEY LAC PRO 1 kG - AMOSTRA",
+            "sku": "1240001",
+            "quantidade": 2,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "AMOSTRA - GLUCOSE EM PÓ 1KG",
+            "sku": "1240012",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 3,
+        "semItens": false,
+        "omieBruto": {
+          "codigo_pedido": 9729185454,
+          "numero_pedido": "000000000012974",
+          "etapa": "60",
+          "cancelada": "N",
+          "faturada": "S",
+          "valor_total_pedido": 0.3,
+          "ListaNfe": [
+            {
+              "chave_nfe": "31261133174960000127558030000130121337029540",
+              "contingencia": "N",
+              "danfe": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/7d91ee52b13c7c20237a3da8ef033b78/31261133174960000127558030000130121337029540.pdf?response-content-type=application%2Fpdf&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247932&Signature=fHpOUbmevNAogX1RWVcI0K7%2FxPM%3D",
+              "data_emissao": "12/11/2026",
+              "data_fatura": "12/11/2026",
+              "data_saida": "12/11/2026",
+              "hora_emissao": "15:14:13",
+              "hora_fatura": "15:12:53",
+              "hora_saida": "15:12:53",
+              "mensagens": [],
+              "numero_lote": 9738020469,
+              "numero_nfe": "00013012",
+              "protocolo": 131268087040159,
+              "recibo": 0,
+              "serie_nfe": "803",
+              "status_lote": "005",
+              "status_nfe": "006",
+              "tipo": "S",
+              "xml_distr": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/3f312f60f9a286679ab40d67bde6c353/31261133174960000127558030000130121337029540-procNFe.xml?response-content-type=application%2Foctet-stream&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247932&Signature=qKY%2BbvykoRitkQ44DV8PBPfUvlM%3D"
+            }
+          ]
+        }
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 857,
+          "numero": "PED-916444",
+          "clienteIdAtual": 23505,
+          "statusCrm": "confirmado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": "9729185454",
+          "omieNumero": "000000000012974",
+          "omieStatusCrm": "faturado",
+          "omieEtapaCrm": "60",
+          "dataCriacao": "2026-10-19T17:28:36.444+00:00",
+          "canceladoEm": null,
+          "itens": [
+            {
+              "produto": "OKEY LAC PRO 1 kG - AMOSTRA",
+              "sku": "1240001",
+              "quantidade": 2,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "AMOSTRA - GLUCOSE EM PÓ 1KG",
+              "sku": "1240012",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 3,
+          "semItens": false,
+          "omieBruto": {
+            "codigo_pedido": 9729185454,
+            "numero_pedido": "000000000012974",
+            "etapa": "60",
+            "cancelada": "N",
+            "faturada": "S",
+            "valor_total_pedido": 0.3,
+            "ListaNfe": [
+              {
+                "chave_nfe": "31261133174960000127558030000130121337029540",
+                "contingencia": "N",
+                "danfe": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/7d91ee52b13c7c20237a3da8ef033b78/31261133174960000127558030000130121337029540.pdf?response-content-type=application%2Fpdf&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247932&Signature=fHpOUbmevNAogX1RWVcI0K7%2FxPM%3D",
+                "data_emissao": "12/11/2026",
+                "data_fatura": "12/11/2026",
+                "data_saida": "12/11/2026",
+                "hora_emissao": "15:14:13",
+                "hora_fatura": "15:12:53",
+                "hora_saida": "15:12:53",
+                "mensagens": [],
+                "numero_lote": 9738020469,
+                "numero_nfe": "00013012",
+                "protocolo": 131268087040159,
+                "recibo": 0,
+                "serie_nfe": "803",
+                "status_lote": "005",
+                "status_nfe": "006",
+                "tipo": "S",
+                "xml_distr": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/3f312f60f9a286679ab40d67bde6c353/31261133174960000127558030000130121337029540-procNFe.xml?response-content-type=application%2Foctet-stream&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247932&Signature=qKY%2BbvykoRitkQ44DV8PBPfUvlM%3D"
+              }
+            ]
+          }
+        }
+      ],
+      "categoria": "ativo_omie_nao_mexer",
+      "statusRealOmieBruto": {
+        "codigo_pedido": 9729185454,
+        "numero_pedido": "000000000012974",
+        "etapa": "60",
+        "cancelada": "N",
+        "faturada": "S",
+        "valor_total_pedido": 0.3,
+        "ListaNfe": [
+          {
+            "chave_nfe": "31261133174960000127558030000130121337029540",
+            "contingencia": "N",
+            "danfe": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/7d91ee52b13c7c20237a3da8ef033b78/31261133174960000127558030000130121337029540.pdf?response-content-type=application%2Fpdf&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247932&Signature=fHpOUbmevNAogX1RWVcI0K7%2FxPM%3D",
+            "data_emissao": "12/11/2026",
+            "data_fatura": "12/11/2026",
+            "data_saida": "12/11/2026",
+            "hora_emissao": "15:14:13",
+            "hora_fatura": "15:12:53",
+            "hora_saida": "15:12:53",
+            "mensagens": [],
+            "numero_lote": 9738020469,
+            "numero_nfe": "00013012",
+            "protocolo": 131268087040159,
+            "recibo": 0,
+            "serie_nfe": "803",
+            "status_lote": "005",
+            "status_nfe": "006",
+            "tipo": "S",
+            "xml_distr": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/3f312f60f9a286679ab40d67bde6c353/31261133174960000127558030000130121337029540-procNFe.xml?response-content-type=application%2Foctet-stream&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247932&Signature=qKY%2BbvykoRitkQ44DV8PBPfUvlM%3D"
+          }
+        ]
+      },
+      "mudancaProposta": "não mexer"
+    },
+    {
+      "cliente": "SORVETERIA MR LTDA",
+      "nomeFantasia": "MR SORVETES",
+      "vendedor": "Gabriel Vieira",
+      "card": {
+        "id": 23728,
+        "etapa": "amostra",
+        "ciclo": 1,
+        "empresaFunilId": 23728,
+        "origemCicloId": null,
+        "vendedorId": 27,
+        "vendedor": "Gabriel Vieira",
+        "statusAmostra": "liberada",
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "prospecção",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-10-19T14:32:17.602783+00:00",
+        "atualizadoEm": "2026-12-01T21:57:35.593442+00:00"
+      },
+      "pedido": {
+        "id": 874,
+        "numero": "PED-834654",
+        "clienteIdAtual": 23728,
+        "statusCrm": "confirmado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": "9730123434",
+        "omieNumero": "000000000013006",
+        "omieStatusCrm": "faturar",
+        "omieEtapaCrm": "20",
+        "dataCriacao": "2026-10-21T12:47:14.654+00:00",
+        "canceladoEm": null,
+        "itens": [
+          {
+            "produto": "LEITE EM PO INTEGRAL HORIZONTE 1KG",
+            "sku": "1230017",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "LEITE EM PO DESNATADO HORIZONTE 25KG",
+            "sku": "1230064",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          },
+          {
+            "produto": "SORO DE LEITE EM PO HORIZONTE 25KG",
+            "sku": "1230045",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 3,
+        "semItens": false,
+        "omieBruto": {
+          "codigo_pedido": 9730123434,
+          "numero_pedido": "000000000013006",
+          "etapa": "20",
+          "cancelada": "N",
+          "faturada": "N",
+          "valor_total_pedido": 0.3,
+          "ListaNfe": []
+        }
+      },
+      "todosPedidosBonificacao": [
+        {
+          "id": 874,
+          "numero": "PED-834654",
+          "clienteIdAtual": 23728,
+          "statusCrm": "confirmado",
+          "tipo": "bonificacao",
+          "tipoFrete": "CIF",
+          "omieCodigo": "9730123434",
+          "omieNumero": "000000000013006",
+          "omieStatusCrm": "faturar",
+          "omieEtapaCrm": "20",
+          "dataCriacao": "2026-10-21T12:47:14.654+00:00",
+          "canceladoEm": null,
+          "itens": [
+            {
+              "produto": "LEITE EM PO INTEGRAL HORIZONTE 1KG",
+              "sku": "1230017",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "LEITE EM PO DESNATADO HORIZONTE 25KG",
+              "sku": "1230064",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            },
+            {
+              "produto": "SORO DE LEITE EM PO HORIZONTE 25KG",
+              "sku": "1230045",
+              "quantidade": 1,
+              "unidade": "kg",
+              "preco": 0.1,
+              "zeradoOuAusente": false
+            }
+          ],
+          "totalQuantidade": 3,
+          "semItens": false,
+          "omieBruto": {
+            "codigo_pedido": 9730123434,
+            "numero_pedido": "000000000013006",
+            "etapa": "20",
+            "cancelada": "N",
+            "faturada": "N",
+            "valor_total_pedido": 0.3,
+            "ListaNfe": []
+          }
+        }
+      ],
+      "categoria": "ativo_omie_nao_mexer",
+      "statusRealOmieBruto": {
+        "codigo_pedido": 9730123434,
+        "numero_pedido": "000000000013006",
+        "etapa": "20",
+        "cancelada": "N",
+        "faturada": "N",
+        "valor_total_pedido": 0.3,
+        "ListaNfe": []
+      },
+      "mudancaProposta": "não mexer"
+    },
+    {
+      "cliente": "L. A. DE A. SOUZA - COMERCIO DE ACAI",
+      "vendedor": "Gabriel Vieira",
+      "card": {
+        "id": 24565,
+        "etapa": "proposta",
+        "ciclo": 5,
+        "empresaFunilId": 23875,
+        "origemCicloId": 24532,
+        "vendedorId": 27,
+        "vendedor": "Gabriel Vieira",
+        "statusAmostra": null,
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "amostra",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-11-23T13:12:47.239087+00:00",
+        "atualizadoEm": "2026-12-01T21:58:28.3126+00:00"
+      },
+      "pedido": {
+        "id": 1065,
+        "numero": "PED-566475",
+        "clienteIdAtual": 24565,
+        "statusCrm": "confirmado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": "9742186016",
+        "omieNumero": "000000000013297",
+        "omieStatusCrm": "faturar",
+        "omieEtapaCrm": "20",
+        "dataCriacao": "2026-11-23T13:12:46.476+00:00",
+        "canceladoEm": null,
+        "itens": [
+          {
+            "produto": "OKEY LAC CREAM 25KG",
+            "sku": "1230095",
+            "quantidade": 25,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 25,
+        "semItens": false,
+        "omieBruto": {
+          "codigo_pedido": 9742186016,
+          "numero_pedido": "000000000013297",
+          "etapa": "20",
+          "cancelada": "N",
+          "faturada": "N",
+          "valor_total_pedido": 2.5,
+          "ListaNfe": []
+        }
+      },
+      "categoria": "ativo_omie_nao_mexer_contexto_grupo1",
+      "statusRealOmieBruto": {
+        "codigo_pedido": 9742186016,
+        "numero_pedido": "000000000013297",
+        "etapa": "20",
+        "cancelada": "N",
+        "faturada": "N",
+        "valor_total_pedido": 2.5,
+        "ListaNfe": []
+      },
+      "mudancaProposta": "não mexer no pedido/Omie; tratar somente o vínculo do card no Grupo 1"
+    },
+    {
+      "cliente": "MAX COMERCIO E DISTRIBUIDORA DE ACAI LTDA",
+      "vendedor": "Gabriel Vieira",
+      "card": {
+        "id": 23963,
+        "etapa": "proposta",
+        "ciclo": 2,
+        "empresaFunilId": 23963,
+        "origemCicloId": null,
+        "vendedorId": 27,
+        "vendedor": "Gabriel Vieira",
+        "statusAmostra": null,
+        "resultadoAmostra": null,
+        "dataPerda": null,
+        "motivoPerda": null,
+        "etapaAnterior": "amostra",
+        "arquivadoDuplicata": false,
+        "cardPrincipalId": null,
+        "criadoEm": "2026-10-28T18:24:57.096402+00:00",
+        "atualizadoEm": "2026-12-01T22:14:28.368397+00:00"
+      },
+      "pedido": {
+        "id": 942,
+        "numero": "PED-990396",
+        "clienteIdAtual": 23963,
+        "statusCrm": "confirmado",
+        "tipo": "bonificacao",
+        "tipoFrete": "CIF",
+        "omieCodigo": "9732332942",
+        "omieNumero": "000000000013094",
+        "omieStatusCrm": "faturar",
+        "omieEtapaCrm": "20",
+        "dataCriacao": "2026-10-29T13:19:50.396+00:00",
+        "canceladoEm": null,
+        "itens": [
+          {
+            "produto": "AMOSTRA - OKEY LAC ACAI 50G",
+            "sku": "1210049",
+            "quantidade": 1,
+            "unidade": "kg",
+            "preco": 0.1,
+            "zeradoOuAusente": false
+          }
+        ],
+        "totalQuantidade": 1,
+        "semItens": false,
+        "omieBruto": {
+          "codigo_pedido": 9732332942,
+          "numero_pedido": "000000000013094",
+          "etapa": "20",
+          "cancelada": "N",
+          "faturada": "N",
+          "valor_total_pedido": 0.1,
+          "ListaNfe": []
+        }
+      },
+      "categoria": "ativo_omie_nao_mexer_contexto_grupo1",
+      "statusRealOmieBruto": {
+        "codigo_pedido": 9732332942,
+        "numero_pedido": "000000000013094",
+        "etapa": "20",
+        "cancelada": "N",
+        "faturada": "N",
+        "valor_total_pedido": 0.1,
+        "ListaNfe": []
+      },
+      "mudancaProposta": "não mexer no pedido/Omie; tratar somente o vínculo do card no Grupo 1"
+    }
+  ],
+  "arquivoBrutoOmie": "backups/_omie-status-consulta-investigacao.json"
+}

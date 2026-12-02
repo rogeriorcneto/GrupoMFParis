@@ -1,0 +1,589 @@
+{
+  "geradoEm": "2026-12-01T15:10:44.327Z",
+  "fontes": [
+    "backups/item7-relatorio-2026-12-01T02-03-05.json",
+    "backend/scripts/_item7-corrigir-v2.cjs:43-49",
+    "frontend/src/utils/relatoriosFase2.ts:289-297",
+    "frontend/src/components/views/RelatoriosView.tsx:816-823",
+    "frontend/src/components/views/RelatoriosView.tsx:908-925",
+    "frontend/src/utils/relatoriosFase2.ts:889-905",
+    "frontend/src/components/views/DashboardView.tsx:160,180-181,704-709",
+    "backend/src/database.ts:473-485",
+    "backend/src/ai-functions.ts:1054-1057,1123-1132"
+  ],
+  "estadoAtual": {
+    "duplicadosNoRelatorioFinalItem7": 26,
+    "duplicadosExtrasProcessadosNaPrimeiraExecucao": 1,
+    "totalRealComMesmoMotivoNoBanco": 27,
+    "aindaEtapaPerdidoRelatorio26": 26,
+    "comMotivoDuplicadoRelatorio26": 26,
+    "categoriaPerdaNulaRelatorio26": 26,
+    "arquivadoDuplicataTrueRelatorio26": 0,
+    "documentosDistintosRelatorio26": 26,
+    "documentosDistintosIncluindoExtra": 27,
+    "totalClientesPerdidosNoBanco": 229
+  },
+  "resposta": "Sim, entram nas contagens. Eles estão com etapa=perdido, motivo_perda preenchido, categoria_perda nula e arquivado_duplicata=false. Como os filtros dos indicadores removem apenas arquivado_duplicata (quando removem), mas não excluem motivo/categoria de duplicidade, esses cards aparecem como perdas e caem no motivo/categoria Outro. Achado adicional: além dos 26 do relatório final, há 1 card extra com o mesmo motivo (24532), processado na primeira execução interrompida; portanto o banco tem 27 cards com esse motivo, não 26.",
+  "impactos": [
+    "Relatórios > Perdas: entram em cardsPerdidos e, por categoria_perda nula, inflam o grupo Outro.",
+    "Relatórios > Perdidas (período): entram se data_perda estiver dentro do período; os 26 do relatório e o 1 extra têm data_perda=2026-12-01.",
+    "Conversão do período: entram no conjunto de empresas perdidas usado no denominador ganhas ÷ (ganhas + perdidas), agrupados por empresa única. Como são 27 documentos distintos incluindo o extra, podem representar até +27 empresas perdidas no denominador.",
+    "Dashboard clássico/IA: também contam como perdidos e como Outro; no Dashboard clássico a entrada no recorte depende primeiro de dataEntradaEtapa ou ultimaInteracao estar no período, pois o filtro não usa dataPerda.",
+    "Não foram marcados arquivado_duplicata=true; portanto passam pelo filtro que exclui duplicatas arquivadas."
+  ],
+  "codigoDecisivo": [
+    {
+      "arquivo": "frontend/src/utils/relatoriosFase2.ts:296",
+      "trecho": "clientesRaw.filter(c => !c.arquivadoDuplicata)",
+      "efeito": "somente duplicatas arquivadas saem da consolidação; estes 26 não saem"
+    },
+    {
+      "arquivo": "frontend/src/components/views/RelatoriosView.tsx:822",
+      "trecho": "clientesProp.filter(c => !c.arquivadoDuplicata && ids.has(c.id))",
+      "efeito": "mantém os 26 nos cards visíveis"
+    },
+    {
+      "arquivo": "frontend/src/components/views/RelatoriosView.tsx:909-921",
+      "trecho": "filter(c => c.etapa === 'perdido'); categoriaPerda || 'outro'",
+      "efeito": "conta como perda e classifica em Outro"
+    },
+    {
+      "arquivo": "frontend/src/utils/relatoriosFase2.ts:889-895",
+      "trecho": "c.etapa !== 'perdido' ... dataPerda dentro da janela",
+      "efeito": "inclui em Perdidas (período)"
+    },
+    {
+      "arquivo": "frontend/src/utils/relatoriosFase2.ts:899-904",
+      "trecho": "empresasPerdidasNoPeriodo entra no denominador da taxa de conversão",
+      "efeito": "impacta conversão por empresa única"
+    },
+    {
+      "arquivo": "frontend/src/components/views/DashboardView.tsx:181,704-709",
+      "trecho": "fc.filter(c => c.etapa === 'perdido')",
+      "efeito": "dashboard clássico também conta, sem excluir motivo de duplicidade"
+    },
+    {
+      "arquivo": "backend/src/ai-functions.ts:1124-1131",
+      "trecho": "clientes.filter(c => c.etapa === 'perdido' ...)",
+      "efeito": "relatório de IA/backend também conta"
+    }
+  ],
+  "motivoUsadoNaDeduplicacao": "Duplicado — encerrado em 30/11",
+  "duplicados": [
+    {
+      "cliente": "SORVETERIA MOURA LTDA",
+      "doc": "18967018000122",
+      "cnpjFormatado": "18.967.018/0001-22",
+      "cardQueFicou": {
+        "id": "24578",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "24577",
+        "etapa": "amostra"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Gabriel Vieira"
+    },
+    {
+      "cliente": "LEITETEM SORVETERIA LTDA",
+      "doc": "52024046000144",
+      "cnpjFormatado": "52.024.046/0001-44",
+      "cardQueFicou": {
+        "id": "24279",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "24278",
+        "etapa": "amostra"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Izidório dos Santos"
+    },
+    {
+      "cliente": "ICELEX SORVETES E PICOLES LTDA",
+      "doc": "12561772000181",
+      "cnpjFormatado": "12.561.772/0001-81",
+      "cardQueFicou": {
+        "id": "24371",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "24370",
+        "etapa": "amostra"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Izidório dos Santos"
+    },
+    {
+      "cliente": "SORVETERIA ASPUMEL LTDA",
+      "doc": "38596154000160",
+      "cnpjFormatado": "38.596.154/0001-60",
+      "cardQueFicou": {
+        "id": "24368",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "24367",
+        "etapa": "amostra"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Izidório dos Santos"
+    },
+    {
+      "cliente": "AMOR GELADO FABRICA DE PICOLE E SORVETES LTDA",
+      "doc": "39922108000177",
+      "cnpjFormatado": "39.922.108/0001-77",
+      "cardQueFicou": {
+        "id": "24227",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "24226",
+        "etapa": "amostra"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Izidório dos Santos"
+    },
+    {
+      "cliente": "MAIS SABOR DE ACAI SORVETERIA LTDA",
+      "doc": "19836140000122",
+      "cnpjFormatado": "19.836.140/0001-22",
+      "cardQueFicou": {
+        "id": "24275",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "24274",
+        "etapa": "amostra"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Izidório dos Santos"
+    },
+    {
+      "cliente": "WINICIUS COMERCIO DE ALIMENTOS LTDA",
+      "doc": "67532434000103",
+      "cnpjFormatado": "67.532.434/0001-03",
+      "cardQueFicou": {
+        "id": "24277",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "24276",
+        "etapa": "amostra"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Izidório dos Santos"
+    },
+    {
+      "cliente": "SORVETERIA Q DELICIA GELADA LTDA",
+      "doc": "02998688000176",
+      "cnpjFormatado": "02.998.688/0001-76",
+      "cardQueFicou": {
+        "id": "24273",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "24272",
+        "etapa": "amostra"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Izidório dos Santos"
+    },
+    {
+      "cliente": "CARAMUJO DISTRIBUIDORA DE EMBALAGENS LTDA",
+      "doc": "37989605000167",
+      "cnpjFormatado": "37.989.605/0001-67",
+      "cardQueFicou": {
+        "id": "24271",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "24270",
+        "etapa": "amostra"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Izidório dos Santos"
+    },
+    {
+      "cliente": "REINALDO PEREIRA DA SILVA",
+      "doc": "24347626000137",
+      "cnpjFormatado": "24.347.626/0001-37",
+      "cardQueFicou": {
+        "id": "24283",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "24282",
+        "etapa": "amostra"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Izidório dos Santos"
+    },
+    {
+      "cliente": "J M SORVETERIA LTDA",
+      "doc": "07669115000112",
+      "cnpjFormatado": "07.669.115/0001-12",
+      "cardQueFicou": {
+        "id": "24281",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "24280",
+        "etapa": "amostra"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Izidório dos Santos"
+    },
+    {
+      "cliente": "MALTA COMERCIO DE SORVETES LTDA",
+      "doc": "61520002000104",
+      "cnpjFormatado": "61.520.002/0001-04",
+      "cardQueFicou": {
+        "id": "24231",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "24230",
+        "etapa": "amostra"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Izidório dos Santos"
+    },
+    {
+      "cliente": "AMAZZON EASY COMERCIO DE ALIMENTOS, IMPORTACAO E EXPORTACAO LTDA",
+      "doc": "31093609000186",
+      "cnpjFormatado": "31.093.609/0001-86",
+      "cardQueFicou": {
+        "id": "24240",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "24239",
+        "etapa": "amostra"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Izidório dos Santos"
+    },
+    {
+      "cliente": "SORVETES PRESTIGIO LTDA",
+      "doc": "11519358000141",
+      "cnpjFormatado": "11.519.358/0001-41",
+      "cardQueFicou": {
+        "id": "24238",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "24237",
+        "etapa": "amostra"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Izidório dos Santos"
+    },
+    {
+      "cliente": "LA BAMBA INDUSTRIA DE SORVETES LTDA",
+      "doc": "34084938000159",
+      "cnpjFormatado": "34.084.938/0001-59",
+      "cardQueFicou": {
+        "id": "24229",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "24228",
+        "etapa": "amostra"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Izidório dos Santos"
+    },
+    {
+      "cliente": "TEKOA ACAI E SORVETE LTDA",
+      "doc": "49851198000106",
+      "cnpjFormatado": "49.851.198/0001-06",
+      "cardQueFicou": {
+        "id": "24242",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "24241",
+        "etapa": "amostra"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Izidório dos Santos"
+    },
+    {
+      "cliente": "MAGIA GELADA SORVETERIA LTDA",
+      "doc": "20862180000128",
+      "cnpjFormatado": "20.862.180/0001-28",
+      "cardQueFicou": {
+        "id": "24233",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "24232",
+        "etapa": "amostra"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Izidório dos Santos"
+    },
+    {
+      "cliente": "MAX COMERCIO E DISTRIBUIDORA DE ACAI LTDA",
+      "doc": "68798287000180",
+      "cnpjFormatado": "68.798.287/0001-80",
+      "cardQueFicou": {
+        "id": "23963",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "23957",
+        "etapa": "amostra"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Gabriel Vieira"
+    },
+    {
+      "cliente": "PALETUBA INDUSTRIA E COMERCIO DE SORVETES LTDA",
+      "doc": "33630303000147",
+      "cnpjFormatado": "33.630.303/0001-47",
+      "cardQueFicou": {
+        "id": "23781",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "23779",
+        "etapa": "amostra"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Gabriel Vieira"
+    },
+    {
+      "cliente": "60.842.398 DARLAN HUMBERTO GONCALVES SOUSA",
+      "doc": "60842398000135",
+      "cnpjFormatado": "60.842.398/0001-35",
+      "cardQueFicou": {
+        "id": "24471",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "23609",
+        "etapa": "prospecção"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Eridiane Couto"
+    },
+    {
+      "cliente": "54.625.527 LUAN VIEIRA MOREIRA DOS SANTOS",
+      "doc": "54625527000130",
+      "cnpjFormatado": "54.625.527/0001-30",
+      "cardQueFicou": {
+        "id": "24472",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "23605",
+        "etapa": "prospecção"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Eridiane Couto"
+    },
+    {
+      "cliente": "TATIANE CRISTINA MARCELINO",
+      "doc": "11433721000101",
+      "cnpjFormatado": "11.433.721/0001-01",
+      "cardQueFicou": {
+        "id": "24286",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "23276",
+        "etapa": "prospecção"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Wiliam Rodrigues"
+    },
+    {
+      "cliente": "CAMPOS COMERCIO DE PRODUTOS ALIMENTICIOS LTDA",
+      "doc": "28246853000127",
+      "cnpjFormatado": "28.246.853/0001-27",
+      "cardQueFicou": {
+        "id": "18595",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "22553",
+        "etapa": "prospecção"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Eridiane Couto"
+    },
+    {
+      "cliente": "INDUSTRIA E COMERCIO DE SORVETES E PICOLES LTDA",
+      "doc": "02687843000133",
+      "cnpjFormatado": "02.687.843/0001-33",
+      "cardQueFicou": {
+        "id": "24538",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "23880",
+        "etapa": "prospecção"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Wiliam Rodrigues"
+    },
+    {
+      "cliente": "SORVETERIA KI-SABOR VARGEM GRANDE LTDA",
+      "doc": "52891836000127",
+      "cnpjFormatado": "52.891.836/0001-27",
+      "cardQueFicou": {
+        "id": "24334",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "23353",
+        "etapa": "prospecção"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Wiliam Rodrigues"
+    },
+    {
+      "cliente": "SORVETERIA SIMOES LTDA",
+      "doc": "32416636000105",
+      "cnpjFormatado": "32.416.636/0001-05",
+      "cardQueFicou": {
+        "id": "18597",
+        "etapa": "prospecção"
+      },
+      "cardQueSaiu": {
+        "id": "23639",
+        "etapa": "prospecção"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "vendedorAtual": "Wiliam Rodrigues"
+    }
+  ],
+  "duplicadosForaDoRelatorioFinal": [
+    {
+      "cliente": "L. A. DE A. SOUZA - COMERCIO DE ACAI",
+      "doc": "21993460000138",
+      "cnpjFormatado": "21.993.460/0001-38",
+      "cardQueFicou": {
+        "id": "24565",
+        "etapa": "proposta"
+      },
+      "cardQueSaiu": {
+        "id": "24532",
+        "etapa": "amostra"
+      },
+      "etapaAtual": "perdido",
+      "motivoPerda": "Duplicado — encerrado em 30/11",
+      "categoriaPerda": null,
+      "dataPerda": "2026-12-01",
+      "arquivadoDuplicata": false,
+      "observacao": "Não está no relatório final de 26 porque foi processado na primeira execução interrompida das 02:02; consta no backup backup-item7-2026-12-01T02-02-10.json e foi pulado na segunda execução por já estar perdido."
+    }
+  ]
+}

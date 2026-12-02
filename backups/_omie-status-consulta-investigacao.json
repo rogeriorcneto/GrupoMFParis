@@ -1,0 +1,588 @@
+{
+  "geradoEm": "2026-12-01T21:44:33.507Z",
+  "metodo": "StatusPedido somente leitura, empresa DMS, chamadas sequenciais",
+  "resultados": {
+    "9689069206": {
+      "pedidoCrmId": 225,
+      "numeroCrm": "PED-735324",
+      "clienteId": 22727,
+      "omieCodigo": "9689069206",
+      "omieNumeroCrm": "000000000012097",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9689069206,
+        "codigo_pedido_integracao": "CRM-AMT-225",
+        "numero_pedido": "000000000012097",
+        "etapa": "80",
+        "cancelada": "N",
+        "faturada": "S",
+        "ambiente": "P",
+        "valor_total_pedido": 0.8,
+        "ListaNfe": [
+          {
+            "chave_nfe": "31260733174960000127558030000120711276049703",
+            "contingencia": "N",
+            "danfe": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/c26baf25050fd06951aa7ca6ede38fc0/31260733174960000127558030000120711276049703.pdf?response-content-type=application%2Fpdf&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247875&Signature=pcdbt3hmatRXpkv6E6h9D0jgGUA%3D",
+            "data_emissao": "31/07/2026",
+            "data_fatura": "31/07/2026",
+            "data_saida": "31/07/2026",
+            "hora_emissao": "09:29:36",
+            "hora_fatura": "09:28:58",
+            "hora_saida": "09:28:58",
+            "mensagens": [],
+            "numero_lote": 9689471988,
+            "numero_nfe": "00012071",
+            "protocolo": 131267774290556,
+            "recibo": 0,
+            "serie_nfe": "803",
+            "status_lote": "005",
+            "status_nfe": "006",
+            "tipo": "S",
+            "xml_distr": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/b574ad15fb97cd32448cfeeb4685b0f5/31260733174960000127558030000120711276049703-procNFe.xml?response-content-type=application%2Foctet-stream&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247875&Signature=p6hiaQnPVDbFxVH%2Fwp1tX5Y9Nb4%3D"
+          }
+        ]
+      }
+    },
+    "9689069517": {
+      "pedidoCrmId": 226,
+      "numeroCrm": "PED-056604",
+      "clienteId": 22728,
+      "omieCodigo": "9689069517",
+      "omieNumeroCrm": "000000000012098",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9689069517,
+        "codigo_pedido_integracao": "CRM-AMT-226",
+        "numero_pedido": "000000000012098",
+        "etapa": "80",
+        "cancelada": "N",
+        "faturada": "S",
+        "ambiente": "P",
+        "valor_total_pedido": 0.3,
+        "ListaNfe": [
+          {
+            "chave_nfe": "31260733174960000127558030000120721300140423",
+            "contingencia": "N",
+            "danfe": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/41362d5e33ec0a61858940485b766cef/31260733174960000127558030000120721300140423.pdf?response-content-type=application%2Fpdf&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247878&Signature=JaxulOcyRGO0Qn3T8I1V6C%2BvFNw%3D",
+            "data_emissao": "31/07/2026",
+            "data_fatura": "31/07/2026",
+            "data_saida": "31/07/2026",
+            "hora_emissao": "09:29:51",
+            "hora_fatura": "09:29:44",
+            "hora_saida": "09:29:44",
+            "mensagens": [],
+            "numero_lote": 9689472590,
+            "numero_nfe": "00012072",
+            "protocolo": 131267774290834,
+            "recibo": 0,
+            "serie_nfe": "803",
+            "status_lote": "005",
+            "status_nfe": "006",
+            "tipo": "S",
+            "xml_distr": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/23d6b25ff534e02230ffb9a7b8ad5e3a/31260733174960000127558030000120721300140423-procNFe.xml?response-content-type=application%2Foctet-stream&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247878&Signature=zgbp1M38LvrURGP4AaU3jrCOvBA%3D"
+          }
+        ]
+      }
+    },
+    "9699338972": {
+      "pedidoCrmId": 352,
+      "numeroCrm": "PED-994012",
+      "clienteId": 23237,
+      "omieCodigo": "9699338972",
+      "omieNumeroCrm": "000000000012292",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9699338972,
+        "codigo_pedido_integracao": "CRM-AMT-352",
+        "numero_pedido": "000000000012292",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "ambiente": "",
+        "valor_total_pedido": 0.2,
+        "ListaNfe": []
+      }
+    },
+    "9718188827": {
+      "pedidoCrmId": 591,
+      "numeroCrm": "PED-511038",
+      "clienteId": 23399,
+      "omieCodigo": "9718188827",
+      "omieNumeroCrm": "000000000012605",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9718188827,
+        "codigo_pedido_integracao": "CRM-AMT-591",
+        "numero_pedido": "000000000012605",
+        "etapa": "80",
+        "cancelada": "N",
+        "faturada": "S",
+        "ambiente": "P",
+        "valor_total_pedido": 0.2,
+        "ListaNfe": [
+          {
+            "chave_nfe": "31260933174960000127558030000124911003999831",
+            "contingencia": "N",
+            "danfe": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/8a779de17c59f9170a29b05adcca54ee/31260933174960000127558030000124911003999831.pdf?response-content-type=application%2Fpdf&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247883&Signature=ZDOI1JeXLSSyJNYAHG%2FRDna58OI%3D",
+            "data_emissao": "18/09/2026",
+            "data_fatura": "18/09/2026",
+            "data_saida": "18/09/2026",
+            "hora_emissao": "09:49:19",
+            "hora_fatura": "09:49:16",
+            "hora_saida": "09:49:16",
+            "mensagens": [],
+            "numero_lote": 9718289656,
+            "numero_nfe": "00012491",
+            "protocolo": 131267920923454,
+            "recibo": 0,
+            "serie_nfe": "803",
+            "status_lote": "005",
+            "status_nfe": "006",
+            "tipo": "S",
+            "xml_distr": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/24fd6c3fda506e2e021e165619c35af2/31260933174960000127558030000124911003999831-procNFe.xml?response-content-type=application%2Foctet-stream&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247883&Signature=Xg9gnfHhQ6DuZGG3w9frB5PtzqM%3D"
+          }
+        ]
+      }
+    },
+    "9729141338": {
+      "pedidoCrmId": 827,
+      "numeroCrm": "PED-585805",
+      "clienteId": 23707,
+      "omieCodigo": "9729141338",
+      "omieNumeroCrm": "000000000012951",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9729141338,
+        "codigo_pedido_integracao": "CRM-AMT-827",
+        "numero_pedido": "000000000012951",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "ambiente": "",
+        "valor_total_pedido": 0.4,
+        "ListaNfe": []
+      }
+    },
+    "9729141348": {
+      "pedidoCrmId": 828,
+      "numeroCrm": "PED-610990",
+      "clienteId": 23716,
+      "omieCodigo": "9729141348",
+      "omieNumeroCrm": "000000000012952",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9729141348,
+        "codigo_pedido_integracao": "CRM-AMT-828",
+        "numero_pedido": "000000000012952",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "ambiente": "",
+        "valor_total_pedido": 0.4,
+        "ListaNfe": []
+      }
+    },
+    "9729141390": {
+      "pedidoCrmId": 829,
+      "numeroCrm": "PED-656977",
+      "clienteId": 23712,
+      "omieCodigo": "9729141390",
+      "omieNumeroCrm": "000000000012953",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9729141390,
+        "codigo_pedido_integracao": "CRM-AMT-829",
+        "numero_pedido": "000000000012953",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "ambiente": "",
+        "valor_total_pedido": 0.6,
+        "ListaNfe": []
+      }
+    },
+    "9729141409": {
+      "pedidoCrmId": 830,
+      "numeroCrm": "PED-666973",
+      "clienteId": 23710,
+      "omieCodigo": "9729141409",
+      "omieNumeroCrm": "000000000012954",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9729141409,
+        "codigo_pedido_integracao": "CRM-AMT-830",
+        "numero_pedido": "000000000012954",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "ambiente": "",
+        "valor_total_pedido": 0.4,
+        "ListaNfe": []
+      }
+    },
+    "9729141421": {
+      "pedidoCrmId": 831,
+      "numeroCrm": "PED-680984",
+      "clienteId": 23705,
+      "omieCodigo": "9729141421",
+      "omieNumeroCrm": "000000000012955",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9729141421,
+        "codigo_pedido_integracao": "CRM-AMT-831",
+        "numero_pedido": "000000000012955",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "ambiente": "",
+        "valor_total_pedido": 1.5,
+        "ListaNfe": []
+      }
+    },
+    "9729141430": {
+      "pedidoCrmId": 832,
+      "numeroCrm": "PED-775983",
+      "clienteId": 23704,
+      "omieCodigo": "9729141430",
+      "omieNumeroCrm": "000000000012956",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9729141430,
+        "codigo_pedido_integracao": "CRM-AMT-832",
+        "numero_pedido": "000000000012956",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "ambiente": "",
+        "valor_total_pedido": 0.4,
+        "ListaNfe": []
+      }
+    },
+    "9729141449": {
+      "pedidoCrmId": 833,
+      "numeroCrm": "PED-783966",
+      "clienteId": 23703,
+      "omieCodigo": "9729141449",
+      "omieNumeroCrm": "000000000012957",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9729141449,
+        "codigo_pedido_integracao": "CRM-AMT-833",
+        "numero_pedido": "000000000012957",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "ambiente": "",
+        "valor_total_pedido": 2.5,
+        "ListaNfe": []
+      }
+    },
+    "9729141503": {
+      "pedidoCrmId": 834,
+      "numeroCrm": "PED-792052",
+      "clienteId": 23702,
+      "omieCodigo": "9729141503",
+      "omieNumeroCrm": "000000000012958",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9729141503,
+        "codigo_pedido_integracao": "CRM-AMT-834",
+        "numero_pedido": "000000000012958",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "ambiente": "",
+        "valor_total_pedido": 0.4,
+        "ListaNfe": []
+      }
+    },
+    "9729141608": {
+      "pedidoCrmId": 835,
+      "numeroCrm": "PED-801479",
+      "clienteId": 23701,
+      "omieCodigo": "9729141608",
+      "omieNumeroCrm": "000000000012959",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9729141608,
+        "codigo_pedido_integracao": "CRM-AMT-835",
+        "numero_pedido": "000000000012959",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "ambiente": "",
+        "valor_total_pedido": 1.1,
+        "ListaNfe": []
+      }
+    },
+    "9729141684": {
+      "pedidoCrmId": 836,
+      "numeroCrm": "PED-810918",
+      "clienteId": 23698,
+      "omieCodigo": "9729141684",
+      "omieNumeroCrm": "000000000012960",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9729141684,
+        "codigo_pedido_integracao": "CRM-AMT-836",
+        "numero_pedido": "000000000012960",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "ambiente": "",
+        "valor_total_pedido": 0.5,
+        "ListaNfe": []
+      }
+    },
+    "9729141704": {
+      "pedidoCrmId": 837,
+      "numeroCrm": "PED-819001",
+      "clienteId": 23695,
+      "omieCodigo": "9729141704",
+      "omieNumeroCrm": "000000000012961",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9729141704,
+        "codigo_pedido_integracao": "CRM-AMT-837",
+        "numero_pedido": "000000000012961",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "ambiente": "",
+        "valor_total_pedido": 0.5,
+        "ListaNfe": []
+      }
+    },
+    "9729141728": {
+      "pedidoCrmId": 838,
+      "numeroCrm": "PED-829977",
+      "clienteId": 23692,
+      "omieCodigo": "9729141728",
+      "omieNumeroCrm": "000000000012962",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9729141728,
+        "codigo_pedido_integracao": "CRM-AMT-838",
+        "numero_pedido": "000000000012962",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "ambiente": "",
+        "valor_total_pedido": 0.4,
+        "ListaNfe": []
+      }
+    },
+    "9729141870": {
+      "pedidoCrmId": 839,
+      "numeroCrm": "PED-841977",
+      "clienteId": 23691,
+      "omieCodigo": "9729141870",
+      "omieNumeroCrm": "000000000012963",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9729141870,
+        "codigo_pedido_integracao": "CRM-AMT-839",
+        "numero_pedido": "000000000012963",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "ambiente": "",
+        "valor_total_pedido": 0.5,
+        "ListaNfe": []
+      }
+    },
+    "9729141985": {
+      "pedidoCrmId": 840,
+      "numeroCrm": "PED-853979",
+      "clienteId": 23690,
+      "omieCodigo": "9729141985",
+      "omieNumeroCrm": "000000000012964",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9729141985,
+        "codigo_pedido_integracao": "CRM-AMT-840",
+        "numero_pedido": "000000000012964",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "ambiente": "",
+        "valor_total_pedido": 2.7,
+        "ListaNfe": []
+      }
+    },
+    "9729142003": {
+      "pedidoCrmId": 841,
+      "numeroCrm": "PED-865985",
+      "clienteId": 23688,
+      "omieCodigo": "9729142003",
+      "omieNumeroCrm": "000000000012965",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9729142003,
+        "codigo_pedido_integracao": "CRM-AMT-841",
+        "numero_pedido": "000000000012965",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "ambiente": "",
+        "valor_total_pedido": 0.2,
+        "ListaNfe": []
+      }
+    },
+    "9729142021": {
+      "pedidoCrmId": 842,
+      "numeroCrm": "PED-877981",
+      "clienteId": 23682,
+      "omieCodigo": "9729142021",
+      "omieNumeroCrm": "000000000012966",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9729142021,
+        "codigo_pedido_integracao": "CRM-AMT-842",
+        "numero_pedido": "000000000012966",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "ambiente": "",
+        "valor_total_pedido": 2.3,
+        "ListaNfe": []
+      }
+    },
+    "9729142037": {
+      "pedidoCrmId": 843,
+      "numeroCrm": "PED-979603",
+      "clienteId": 23679,
+      "omieCodigo": "9729142037",
+      "omieNumeroCrm": "000000000012967",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9729142037,
+        "codigo_pedido_integracao": "CRM-AMT-843",
+        "numero_pedido": "000000000012967",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "ambiente": "",
+        "valor_total_pedido": 0.2,
+        "ListaNfe": []
+      }
+    },
+    "9729185454": {
+      "pedidoCrmId": 857,
+      "numeroCrm": "PED-916444",
+      "clienteId": 23505,
+      "omieCodigo": "9729185454",
+      "omieNumeroCrm": "000000000012974",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9729185454,
+        "codigo_pedido_integracao": "CRM-AMT-857",
+        "numero_pedido": "000000000012974",
+        "etapa": "60",
+        "cancelada": "N",
+        "faturada": "S",
+        "ambiente": "P",
+        "valor_total_pedido": 0.3,
+        "ListaNfe": [
+          {
+            "chave_nfe": "31261133174960000127558030000130121337029540",
+            "contingencia": "N",
+            "danfe": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/7d91ee52b13c7c20237a3da8ef033b78/31261133174960000127558030000130121337029540.pdf?response-content-type=application%2Fpdf&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247932&Signature=fHpOUbmevNAogX1RWVcI0K7%2FxPM%3D",
+            "data_emissao": "12/11/2026",
+            "data_fatura": "12/11/2026",
+            "data_saida": "12/11/2026",
+            "hora_emissao": "15:14:13",
+            "hora_fatura": "15:12:53",
+            "hora_saida": "15:12:53",
+            "mensagens": [],
+            "numero_lote": 9738020469,
+            "numero_nfe": "00013012",
+            "protocolo": 131268087040159,
+            "recibo": 0,
+            "serie_nfe": "803",
+            "status_lote": "005",
+            "status_nfe": "006",
+            "tipo": "S",
+            "xml_distr": "https://cdn.omie.com.br/repository/099381a43128af6a46834dc12735aa5a/3f312f60f9a286679ab40d67bde6c353/31261133174960000127558030000130121337029540-procNFe.xml?response-content-type=application%2Foctet-stream&AWSAccessKeyId=AKIA4INFFOTW32V2D24T&Expires=1796247932&Signature=qKY%2BbvykoRitkQ44DV8PBPfUvlM%3D"
+          }
+        ]
+      }
+    },
+    "9730123434": {
+      "pedidoCrmId": 874,
+      "numeroCrm": "PED-834654",
+      "clienteId": 23728,
+      "omieCodigo": "9730123434",
+      "omieNumeroCrm": "000000000013006",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9730123434,
+        "codigo_pedido_integracao": "CRM-AMT-874",
+        "numero_pedido": "000000000013006",
+        "etapa": "20",
+        "cancelada": "N",
+        "faturada": "N",
+        "ambiente": "",
+        "valor_total_pedido": 0.3,
+        "ListaNfe": []
+      }
+    },
+    "9730246730": {
+      "pedidoCrmId": 880,
+      "numeroCrm": "PED-288852",
+      "clienteId": 23781,
+      "omieCodigo": "9730246730",
+      "omieNumeroCrm": "000000000013016",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9730246730,
+        "codigo_pedido_integracao": "CRM-AMT-880",
+        "numero_pedido": "000000000013016",
+        "etapa": "20",
+        "cancelada": "S",
+        "faturada": "N",
+        "ambiente": "",
+        "valor_total_pedido": 0.2,
+        "ListaNfe": []
+      }
+    },
+    "9732332942": {
+      "pedidoCrmId": 942,
+      "numeroCrm": "PED-990396",
+      "clienteId": 23963,
+      "omieCodigo": "9732332942",
+      "omieNumeroCrm": "000000000013094",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9732332942,
+        "codigo_pedido_integracao": "CRM-AMT-942",
+        "numero_pedido": "000000000013094",
+        "etapa": "20",
+        "cancelada": "N",
+        "faturada": "N",
+        "ambiente": "",
+        "valor_total_pedido": 0.1,
+        "ListaNfe": []
+      }
+    },
+    "9742186016": {
+      "pedidoCrmId": 1065,
+      "numeroCrm": "PED-566475",
+      "clienteId": 24565,
+      "omieCodigo": "9742186016",
+      "omieNumeroCrm": "000000000013297",
+      "httpStatus": 200,
+      "resposta": {
+        "codigo_pedido": 9742186016,
+        "codigo_pedido_integracao": "CRM-AMT-1065-N2",
+        "numero_pedido": "000000000013297",
+        "etapa": "20",
+        "cancelada": "N",
+        "faturada": "N",
+        "ambiente": "",
+        "valor_total_pedido": 2.5,
+        "ListaNfe": []
+      }
+    }
+  }
+}

@@ -1,0 +1,379 @@
+{
+  "item1_tabela": [
+    {
+      "codigo": "00",
+      "nomeRealDMS": "Proposta",
+      "descrPadrao": "Proposta",
+      "inativo": "S",
+      "abaPedidosExibe": "(sem mapeamento)",
+      "cardFunilExibe": "(sem mapeamento)"
+    },
+    {
+      "codigo": "10",
+      "nomeRealDMS": "Ordem de Serviço",
+      "descrPadrao": "Ordem de Serviço",
+      "inativo": "N",
+      "abaPedidosExibe": "Análise Financeira",
+      "cardFunilExibe": "Análise Financeira"
+    },
+    {
+      "codigo": "20",
+      "nomeRealDMS": "Em Execução",
+      "descrPadrao": "Em Execução",
+      "inativo": "N",
+      "abaPedidosExibe": "Separado no Estoque",
+      "cardFunilExibe": "Faturar"
+    },
+    {
+      "codigo": "30",
+      "nomeRealDMS": "Executada",
+      "descrPadrao": "Executada",
+      "inativo": "N",
+      "abaPedidosExibe": "Separado no Estoque",
+      "cardFunilExibe": "Separado no Estoque"
+    },
+    {
+      "codigo": "40",
+      "nomeRealDMS": "<disponível>",
+      "descrPadrao": "<disponível>",
+      "inativo": "S",
+      "abaPedidosExibe": "Faturar",
+      "cardFunilExibe": "Faturado"
+    },
+    {
+      "codigo": "50",
+      "nomeRealDMS": "Faturar",
+      "descrPadrao": "Faturar",
+      "inativo": "N",
+      "abaPedidosExibe": "Faturado",
+      "cardFunilExibe": "Coletado"
+    },
+    {
+      "codigo": "60",
+      "nomeRealDMS": "Faturado",
+      "descrPadrao": "Faturado",
+      "inativo": "N",
+      "abaPedidosExibe": "Faturado",
+      "cardFunilExibe": "Entregue"
+    },
+    {
+      "codigo": "00",
+      "nomeRealDMS": "Proposta",
+      "descrPadrao": "Proposta",
+      "inativo": "S",
+      "abaPedidosExibe": "(sem mapeamento)",
+      "cardFunilExibe": "(sem mapeamento)"
+    },
+    {
+      "codigo": "10",
+      "nomeRealDMS": "Pedidos",
+      "descrPadrao": "Pedido de Venda",
+      "inativo": "N",
+      "abaPedidosExibe": "Análise Financeira",
+      "cardFunilExibe": "Análise Financeira"
+    },
+    {
+      "codigo": "20",
+      "nomeRealDMS": "Faturar",
+      "descrPadrao": "Separar Estoque",
+      "inativo": "N",
+      "abaPedidosExibe": "Separado no Estoque",
+      "cardFunilExibe": "Faturar"
+    },
+    {
+      "codigo": "50",
+      "nomeRealDMS": "Separado no Estoque",
+      "descrPadrao": "Faturar",
+      "inativo": "N",
+      "abaPedidosExibe": "Faturado",
+      "cardFunilExibe": "Coletado"
+    },
+    {
+      "codigo": "60",
+      "nomeRealDMS": "Faturado",
+      "descrPadrao": "Faturado",
+      "inativo": "N",
+      "abaPedidosExibe": "Faturado",
+      "cardFunilExibe": "Entregue"
+    },
+    {
+      "codigo": "70",
+      "nomeRealDMS": "Coletado",
+      "descrPadrao": "Entrega",
+      "inativo": "N",
+      "abaPedidosExibe": "Coletado",
+      "cardFunilExibe": "Entregue"
+    },
+    {
+      "codigo": "80",
+      "nomeRealDMS": "Entregue",
+      "descrPadrao": "<disponível>",
+      "inativo": "N",
+      "abaPedidosExibe": "Entregue",
+      "cardFunilExibe": "Entregue"
+    },
+    {
+      "codigo": "10",
+      "nomeRealDMS": "Devolução de Venda",
+      "descrPadrao": "Devolução de Venda",
+      "inativo": "N",
+      "abaPedidosExibe": "Análise Financeira",
+      "cardFunilExibe": "Análise Financeira"
+    },
+    {
+      "codigo": "10",
+      "nomeRealDMS": "Remessa de Produto",
+      "descrPadrao": "Remessa de Produto",
+      "inativo": "N",
+      "abaPedidosExibe": "Análise Financeira",
+      "cardFunilExibe": "Análise Financeira"
+    },
+    {
+      "codigo": "10",
+      "nomeRealDMS": "Nota Complementar ou de Ajuste",
+      "descrPadrao": "Nota Complementar ou de Ajuste",
+      "inativo": "N",
+      "abaPedidosExibe": "Análise Financeira",
+      "cardFunilExibe": "Análise Financeira"
+    },
+    {
+      "codigo": "10",
+      "nomeRealDMS": "Pedido de Compra",
+      "descrPadrao": "Pedido de Compra",
+      "inativo": "N",
+      "abaPedidosExibe": "Análise Financeira",
+      "cardFunilExibe": "Análise Financeira"
+    },
+    {
+      "codigo": "15",
+      "nomeRealDMS": "Aprovação",
+      "descrPadrao": "Aprovação",
+      "inativo": "N",
+      "abaPedidosExibe": "(sem mapeamento)",
+      "cardFunilExibe": "(sem mapeamento)"
+    },
+    {
+      "codigo": "20",
+      "nomeRealDMS": "Requisição",
+      "descrPadrao": "Requisição",
+      "inativo": "N",
+      "abaPedidosExibe": "Separado no Estoque",
+      "cardFunilExibe": "Faturar"
+    },
+    {
+      "codigo": "30",
+      "nomeRealDMS": "Marketplace",
+      "descrPadrao": "Marketplace",
+      "inativo": "S",
+      "abaPedidosExibe": "Separado no Estoque",
+      "cardFunilExibe": "Separado no Estoque"
+    },
+    {
+      "codigo": "40",
+      "nomeRealDMS": "Faturado pelo Fornecedor",
+      "descrPadrao": "Faturado pelo Fornecedor",
+      "inativo": "N",
+      "abaPedidosExibe": "Faturar",
+      "cardFunilExibe": "Faturado"
+    },
+    {
+      "codigo": "60",
+      "nomeRealDMS": "Recebido",
+      "descrPadrao": "Recebido",
+      "inativo": "N",
+      "abaPedidosExibe": "Faturado",
+      "cardFunilExibe": "Entregue"
+    },
+    {
+      "codigo": "80",
+      "nomeRealDMS": "Conferido",
+      "descrPadrao": "Conferido",
+      "inativo": "N",
+      "abaPedidosExibe": "Entregue",
+      "cardFunilExibe": "Entregue"
+    },
+    {
+      "codigo": "10",
+      "nomeRealDMS": "Importação de Mercadoria",
+      "descrPadrao": "Importação de Mercadoria",
+      "inativo": "N",
+      "abaPedidosExibe": "Análise Financeira",
+      "cardFunilExibe": "Análise Financeira"
+    },
+    {
+      "codigo": "10",
+      "nomeRealDMS": "Devolução ao Fornecedor",
+      "descrPadrao": "Devolução ao Fornecedor",
+      "inativo": "N",
+      "abaPedidosExibe": "Análise Financeira",
+      "cardFunilExibe": "Análise Financeira"
+    },
+    {
+      "codigo": "10",
+      "nomeRealDMS": "Nota de Entrada",
+      "descrPadrao": "Nota de Entrada",
+      "inativo": "N",
+      "abaPedidosExibe": "Análise Financeira",
+      "cardFunilExibe": "Análise Financeira"
+    },
+    {
+      "codigo": "10",
+      "nomeRealDMS": "Complementar ou Ajuste",
+      "descrPadrao": "Complementar ou Ajuste",
+      "inativo": "N",
+      "abaPedidosExibe": "Análise Financeira",
+      "cardFunilExibe": "Análise Financeira"
+    },
+    {
+      "codigo": "10",
+      "nomeRealDMS": "A Produzir",
+      "descrPadrao": "A Produzir",
+      "inativo": "N",
+      "abaPedidosExibe": "Análise Financeira",
+      "cardFunilExibe": "Análise Financeira"
+    },
+    {
+      "codigo": "20",
+      "nomeRealDMS": "Produzindo",
+      "descrPadrao": "Produzindo",
+      "inativo": "N",
+      "abaPedidosExibe": "Separado no Estoque",
+      "cardFunilExibe": "Faturar"
+    },
+    {
+      "codigo": "30",
+      "nomeRealDMS": "Qualidade",
+      "descrPadrao": "Qualidade",
+      "inativo": "N",
+      "abaPedidosExibe": "Separado no Estoque",
+      "cardFunilExibe": "Separado no Estoque"
+    },
+    {
+      "codigo": "40",
+      "nomeRealDMS": "Conferido",
+      "descrPadrao": "Conferido",
+      "inativo": "N",
+      "abaPedidosExibe": "Faturar",
+      "cardFunilExibe": "Faturado"
+    },
+    {
+      "codigo": "60",
+      "nomeRealDMS": "Concluído",
+      "descrPadrao": "Concluído",
+      "inativo": "N",
+      "abaPedidosExibe": "Faturado",
+      "cardFunilExibe": "Entregue"
+    },
+    {
+      "codigo": "80",
+      "nomeRealDMS": "Armazenado",
+      "descrPadrao": "Armazenado",
+      "inativo": "N",
+      "abaPedidosExibe": "Entregue",
+      "cardFunilExibe": "Entregue"
+    }
+  ],
+  "item2_pedidos": {
+    "13195": [
+      {
+        "pedido": {
+          "id": 997,
+          "numero": "PED-069353",
+          "omie_numero": "000000000013195",
+          "omie_etapa": "60",
+          "omie_status": "faturado",
+          "omie_nota_fiscal": null,
+          "tipo": "venda",
+          "cliente_id": 24156,
+          "data_aprovacao": "2026-11-09T14:34:35.942+00:00",
+          "data_envio": "2026-11-09T12:41:09.353+00:00",
+          "data_criacao": "2026-11-09T12:41:09.353+00:00",
+          "status": "confirmado"
+        },
+        "cliente": {
+          "id": 24156,
+          "razao_social": "SORVETERIA SABOR TOTAL LTDA",
+          "omie_status_logistico": "60"
+        }
+      }
+    ],
+    "13380": [
+      {
+        "pedido": {
+          "id": 1135,
+          "numero": "PED-361059",
+          "omie_numero": "000000000013380",
+          "omie_etapa": "20",
+          "omie_status": "em_producao",
+          "omie_nota_fiscal": null,
+          "tipo": "venda",
+          "cliente_id": 24347,
+          "data_aprovacao": "2026-11-30T15:13:40.79+00:00",
+          "data_envio": "2026-11-30T15:09:21.059+00:00",
+          "data_criacao": "2026-11-30T15:09:21.059+00:00",
+          "status": "confirmado"
+        },
+        "cliente": {
+          "id": 24347,
+          "razao_social": "J D A ROCHA SERENA SORVETES",
+          "omie_status_logistico": "20"
+        }
+      }
+    ],
+    "13382": [
+      {
+        "pedido": {
+          "id": 1136,
+          "numero": "PED-709784",
+          "omie_numero": "000000000013382",
+          "omie_etapa": "20",
+          "omie_status": "em_producao",
+          "omie_nota_fiscal": null,
+          "tipo": "venda",
+          "cliente_id": 24110,
+          "data_aprovacao": "2026-11-30T16:41:57.096+00:00",
+          "data_envio": "2026-11-30T16:38:29.784+00:00",
+          "data_criacao": "2026-11-30T16:38:29.784+00:00",
+          "status": "confirmado"
+        },
+        "cliente": {
+          "id": 24110,
+          "razao_social": "GRIFUS ACAI DISTRIBUIDORA",
+          "omie_status_logistico": "20"
+        }
+      }
+    ]
+  },
+  "item3": {
+    "analisados": 470,
+    "divergencias": 307
+  },
+  "item4": {
+    "testados": [
+      {
+        "pedido_numero": "PED-722187",
+        "omie_numero": "000000000012788",
+        "omie_etapa": "60",
+        "omie_status": "faturado",
+        "statusPedido_error": "Omie StatusPedido: ERROR: Tag [NUMERO_PEDIDO] não faz parte da estrutura do tipo complexo [pvpStatusRequest]!"
+      },
+      {
+        "pedido_numero": "PED-789592",
+        "omie_numero": "000000000012447",
+        "omie_etapa": "70",
+        "omie_status": "expedido",
+        "statusPedido_error": "Omie StatusPedido: ERROR: Tag [NUMERO_PEDIDO] não faz parte da estrutura do tipo complexo [pvpStatusRequest]!"
+      }
+    ],
+    "listarDocumentos_error": "Omie ListarDocumentos: ERROR: Tag [FILTRAR_POR_DATA_DE] não faz parte da estrutura do tipo complexo [documentosfiscais_listardocumentos_request]!"
+  },
+  "item5": {
+    "pontuado": 1258,
+    "digitos14": 1236,
+    "nulo": 172,
+    "vazio": 51,
+    "outros": 0,
+    "outros_exemplos": [],
+    "cremosy": []
+  }
+}
