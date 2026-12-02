@@ -4,7 +4,6 @@ import { log } from '../logger.js'
 import { CONFIG } from '../config.js'
 import { getVendedorByAuthId } from '../database.js'
 import { requireAuth, requireGerente } from '../middleware/auth.js'
-import { geracaoAutomaticaTarefasAtiva } from '../tarefas-automaticas.js'
 
 export const missoesRouter = Router()
 missoesRouter.use(requireAuth)
@@ -1408,13 +1407,9 @@ missoesRouter.post('/:id/roteiro', async (req: any, res: any) => {
       return
     }
 
-    // Chave master: as tarefas de visita geradas em lote pelo roteiro são criação operacional autônoma.
-    // O cadastro/edição manual da missão e suas despesas/check-ins continuam funcionando normalmente.
-    if (!(await geracaoAutomaticaTarefasAtiva())) {
-      res.json({ success: true, data: [], geracaoAutomaticaTarefas: false, message: 'Geração automática de tarefas desligada em Parâmetros; roteiro não gerou tarefas.' })
-      return
-    }
-
+    // Item 3 (lote dez/2026): o roteiro é montado pelo vendedor e gerado por clique —
+    // é ação do usuário, não automação autônoma. Por isso NÃO passa pela chave master
+    // "Geração automática de tarefas" (o cadastro/edição da missão nunca dependeu dela).
     const inserts = visitas.map((v: any) => ({
       titulo: v.titulo || 'Visita',
       descricao: v.descricao || '',
@@ -1431,11 +1426,30 @@ missoesRouter.post('/:id/roteiro', async (req: any, res: any) => {
       amostras_entregues: 0,
     }))
 
-    const { data: tarefas, error: insertError } = await supabase.from('tarefas').insert(inserts).select()
+    // Trava anti-duplicidade (item 1b): se o mesmo roteiro for gerado duas vezes em
+    // poucos segundos (clique duplo/retry), as visitas repetidas são descartadas.
+    const doisMinAtras = new Date(Date.now() - 2 * 60 * 1000).toISOString()
+    const cliIds = [...new Set(inserts.map(i => i.cliente_id).filter(Boolean))]
+    const { data: recentes } = cliIds.length > 0
+      ? await supabase.from('tarefas').select('cliente_id,titulo,data').in('cliente_id', cliIds).gte('created_at', doisMinAtras)
+      : { data: [] as any[] }
+    const existe = new Set((recentes || []).map((r: any) => `${r.cliente_id}|${r.titulo}|${(r.data || '').slice(0, 10)}`))
+    const insertsFiltrados = inserts.filter(i => {
+      const k = `${i.cliente_id}|${i.titulo}|${(i.data || '').slice(0, 10)}`
+      if (existe.has(k)) return false
+      existe.add(k)
+      return true
+    })
+    if (insertsFiltrados.length === 0) {
+      res.json({ success: true, data: [], duplicadasEvitadas: inserts.length })
+      return
+    }
+
+    const { data: tarefas, error: insertError } = await supabase.from('tarefas').insert(insertsFiltrados).select()
     if (insertError) { res.status(400).json({ success: false, error: insertError.message }); return }
 
     await supabase.from('missoes').update({ updated_at: new Date().toISOString() }).eq('id', id)
-    res.json({ success: true, data: (tarefas || []).map(tarefaFromDb) })
+    res.json({ success: true, data: (tarefas || []).map(tarefaFromDb), duplicadasEvitadas: inserts.length - insertsFiltrados.length })
   } catch (err: any) {
     log.error({ err }, 'Erro ao criar roteiro')
     res.status(500).json({ success: false, error: err.message || 'Erro interno' })

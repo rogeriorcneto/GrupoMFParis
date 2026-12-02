@@ -151,10 +151,10 @@ export function obterSaudacaoBrasilia(agora: Date = new Date()): 'Bom dia' | 'Bo
 }
 
 export function clienteJaTemOutraTarefaAberta(
-  tarefaAtual: Pick<Tarefa, 'id' | 'clienteId'>,
+  tarefaAtual: Pick<Tarefa, 'id' | 'clienteId' | 'titulo' | 'data'>,
   todasTarefas: Tarefa[],
   todosClientes: Cliente[] = [],
-  _referencia: Date = new Date(),
+  referencia: Date = new Date(),
 ): Tarefa | undefined {
   if (!tarefaAtual.clienteId) return undefined
   const clienteBase = todosClientes.length > 20
@@ -162,8 +162,21 @@ export function clienteJaTemOutraTarefaAberta(
     : todosClientes.find(c => c.id === tarefaAtual.clienteId)
   const familia = clienteBase ? familiaDoClienteNoFunil(clienteBase, todosClientes) : []
 
-  // Regra oficial (Item 4): se o cliente possui QUALQUER outra tarefa aberta (pendente, seja vencida, hoje ou futura)
-  // além da que está sendo finalizada, NÃO exige nem abre próximo passo!
+  // Regra definitiva (lote dez/2026, item 2): a outra tarefa só dispensa o próximo passo
+  // se estiver aberta com data de HOJE ou FUTURA. Tarefa atrasada não garante contato
+  // futuro — nesse caso a finalização exige próximo passo completo.
+  // Duplicatas da que está sendo finalizada (mesmo título e mesma data) também não contam.
+  const hojeISO = `${referencia.getFullYear()}-${String(referencia.getMonth() + 1).padStart(2, '0')}-${String(referencia.getDate()).padStart(2, '0')}`
+  const tituloAtual = (tarefaAtual.titulo || '').trim().toLowerCase()
+  const dataAtual = (tarefaAtual.data || '').slice(0, 10)
+  const elegivel = (t: Tarefa): boolean => {
+    if (t.id === tarefaAtual.id) return false
+    const dataT = (t.data || '').slice(0, 10)
+    if (!dataT || dataT < hojeISO) return false
+    if (tituloAtual && (t.titulo || '').trim().toLowerCase() === tituloAtual && dataT === dataAtual) return false
+    return true
+  }
+
   if (todasTarefas.length > 30) {
     const porCli = getTarefasPendentesPorClienteMap(todasTarefas)
     const ids = familia.length > 0 ? familia.map(c => c.id) : [tarefaAtual.clienteId]
@@ -173,7 +186,7 @@ export function clienteJaTemOutraTarefaAberta(
       const lista = porCli.get(cid)
       if (!lista) continue
       for (const t of lista) {
-        if (t.id === tarefaAtual.id) continue
+        if (!elegivel(t)) continue
         if (!melhor || (t.data || '') < (melhor.data || '')) melhor = t
       }
     }
@@ -184,10 +197,10 @@ export function clienteJaTemOutraTarefaAberta(
   idsFamilia.add(tarefaAtual.clienteId)
   const candidatas = todasTarefas
     .filter(t =>
-      t.id !== tarefaAtual.id
-      && t.status === 'pendente'
+      t.status === 'pendente'
       && t.clienteId != null
       && idsFamilia.has(t.clienteId)
+      && elegivel(t)
     )
     .sort((a, b) => (a.data || '').localeCompare(b.data || ''))
   return candidatas[0]

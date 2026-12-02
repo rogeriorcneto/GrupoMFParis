@@ -746,12 +746,17 @@ export default function ClientePanel({
   // dentro da nota automática "Cliente cadastrado por...", fazendo as tarefas sumirem da ficha do cliente!
   const tarefasVinculadasIds = new Set<number>()
   for (const inter of clienteInteracoesFiltradas) {
-    if (inter.automatico || inter.tipo === 'nota') continue
+    if (inter.automatico) continue
     const interDescBase = limparConclusao(inter.descricao)
+    const ehNota = inter.tipo === 'nota'
     const t = clienteTarefasBase.find(t => {
       if (tarefasVinculadasIds.has(t.id)) return false
       const tDescBase = limparConclusao(t.descricao)
       const descMatch = tDescBase.length > 3 && tDescBase === interDescBase
+      // Item 1b (dez/2026): notas-espelho gravadas pelo fluxo antigo de registro têm
+      // o texto IDÊNTICO ao da tarefa — absorve só por descrição exata (nunca por assunto,
+      // para não engolir notas legítimas que apenas mencionam a tarefa).
+      if (ehNota) return descMatch
       const tituloLower = (t.titulo || '').toLowerCase()
       const assuntoLower = (inter.assunto || '').toLowerCase()
       const assuntoMatch = assuntoLower.length > 5 && tituloLower.includes(assuntoLower.slice(0, 30))
