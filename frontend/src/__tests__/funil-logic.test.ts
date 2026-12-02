@@ -9,8 +9,11 @@ import {
   prazosEtapa,
   buildNovoCicloCliente,
   existeCardAtivoNoFunil,
+  buscarConflitoCardUnico,
+  isAmostraPendenteResultado,
+  isSaidaAmostraDesfechoPermitida,
 } from '../utils/funil-logic'
-import type { Cliente } from '../types'
+import type { Cliente, Pedido } from '../types'
 
 function makeCliente(overrides: Partial<Cliente> = {}): Cliente {
   return {
@@ -590,5 +593,45 @@ describe('existeCardAtivoNoFunil (anti-duplicata de ciclo)', () => {
     const origem = { id: 10, razaoSocial: 'X', etapa: 'perdido', cnpj: '' } as Cliente
     const ativo = { id: 2, razaoSocial: 'Y', etapa: 'proposta', empresaFunilId: 10, cnpj: '' } as Cliente
     expect(existeCardAtivoNoFunil([ativo], origem)).toBe(true)
+  })
+})
+
+describe('travas aprovadas do funil', () => {
+  const empresa = { razaoSocial: 'ACME LTDA', cnpj: '11.111.111/0001-11' }
+
+  it('bloqueia dois cards abertos em Leads da mesma empresa', () => {
+    const novoLead = makeCliente({ ...empresa, etapa: 'lead' })
+    const leadExistente = makeCliente({ ...empresa, id: 2, etapa: 'lead' })
+    expect(buscarConflitoCardUnico([leadExistente], novoLead, 'lead')).toBe(leadExistente)
+  })
+
+  it('permite coexistência aprovada entre Amostra e Proposta/Negociação', () => {
+    const amostra = makeCliente({ ...empresa, etapa: 'amostra' })
+    const proposta = makeCliente({ ...empresa, id: 2, etapa: 'proposta' })
+    expect(buscarConflitoCardUnico([amostra], proposta, 'proposta')).toBeUndefined()
+    expect(buscarConflitoCardUnico([proposta], amostra, 'amostra')).toBeUndefined()
+  })
+
+  it('mantém conflito comercial entre Prospecção, Proposta e Negociação', () => {
+    const novo = makeCliente({ ...empresa, etapa: 'prospecção' })
+    const negociacao = makeCliente({ ...empresa, id: 2, etapa: 'negociacao' })
+    expect(buscarConflitoCardUnico([negociacao], novo, 'prospecção')).toBe(negociacao)
+  })
+
+  it('detecta amostra operacional pendente e ignora BON comercial/cancelado', () => {
+    const card = makeCliente({ id: 10, etapa: 'amostra', statusAmostra: 'em_teste' })
+    const pedido = { clienteId: 10, tipo: 'bonificacao', numero: 'PED-1', status: 'enviado' } as Pedido
+    expect(isAmostraPendenteResultado(card, [pedido])).toBe(true)
+    expect(isAmostraPendenteResultado({ ...card, resultadoAmostra: 'aprovada' }, [pedido])).toBe(false)
+    expect(isAmostraPendenteResultado({ ...card, statusAmostra: undefined }, [{ ...pedido, numero: 'BON-1' }])).toBe(false)
+    expect(isAmostraPendenteResultado({ ...card, statusAmostra: undefined }, [{ ...pedido, status: 'cancelado' }])).toBe(false)
+  })
+
+  it('reconhece desfechos legítimos de saída da Amostra', () => {
+    const card = makeCliente({ id: 10, etapa: 'amostra', statusAmostra: 'em_teste' })
+    expect(isSaidaAmostraDesfechoPermitida(card, 'prospecção', { resultadoAmostra: 'reprovada' })).toBe(true)
+    expect(isSaidaAmostraDesfechoPermitida(card, 'amostra_perdida', { motivoReprovacao: 'Amostra não recebida' })).toBe(true)
+    expect(isSaidaAmostraDesfechoPermitida({ ...card, statusAmostra: 'cancelamento_pendente' }, 'prospecção')).toBe(true)
+    expect(isSaidaAmostraDesfechoPermitida(card, 'prospecção')).toBe(false)
   })
 })

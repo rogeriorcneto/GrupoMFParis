@@ -1,4 +1,4 @@
-import type { Cliente } from '../types'
+import type { Cliente, Pedido } from '../types'
 
 export const prazosEtapa: Record<string, number> = { amostra: 45, proposta: 60, negociacao: 45, follow_up: 60 }
 
@@ -337,4 +337,79 @@ export function mesmaEmpresaNoFunil(a: Cliente, b: Cliente): boolean {
  */
 export function existeCardAtivoNoFunil(lista: Cliente[], cliente: Cliente, etapas = ['proposta', 'negociacao']): boolean {
   return lista.some(c => !c.arquivadoDuplicata && c.id !== cliente.id && etapas.includes(c.etapa) && mesmaEmpresaNoFunil(c, cliente))
+}
+
+/**
+ * Matriz oficial de unicidade/coexistência do funil.
+ *
+ * - lead conflita apenas com outro lead da mesma empresa (Banco não bloqueia o funil);
+ * - prospecção conflita com prospecção/amostra/proposta/negociação;
+ * - amostra conflita com prospecção/amostra, mas pode coexistir com proposta/negociação
+ *   (exceção aprovada da Correção 4 — trilha técnica paralela à venda);
+ * - proposta/negociação conflitam com prospecção/proposta/negociação, mas coexistem
+ *   com amostra e com follow-up (pós-venda/ciclo anterior);
+ * - follow_up e etapas encerradas não participam da trava de card único.
+ */
+export function etapasConflitoCardUnico(etapaDestino?: string): string[] {
+  switch (etapaDestino) {
+    case 'lead': return ['lead']
+    case 'prospecção': return ['prospecção', 'amostra', 'proposta', 'negociacao']
+    case 'amostra': return ['prospecção', 'amostra']
+    case 'proposta':
+    case 'negociacao': return ['prospecção', 'proposta', 'negociacao']
+    default: return []
+  }
+}
+
+export function buscarConflitoCardUnico(
+  lista: Cliente[],
+  cliente: Cliente,
+  etapaDestino: string,
+  excluirId: number | undefined = cliente.id,
+): Cliente | undefined {
+  const etapas = etapasConflitoCardUnico(etapaDestino)
+  if (etapas.length === 0) return undefined
+  return lista.find(c => !c.arquivadoDuplicata && c.id !== excluirId && etapas.includes(c.etapa) && mesmaEmpresaNoFunil(c, cliente))
+}
+
+function normalizarTextoRegra(t?: string): string {
+  return (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase()
+}
+
+/** Pedido operacional de amostra; pedidos BON-* são bonificações comerciais, não a trilha de amostra. */
+export function pedidoEhAmostraOperacional(p: Pick<Pedido, 'tipo' | 'numero' | 'status'>): boolean {
+  if (p.tipo !== 'bonificacao') return false
+  if ((p.numero || '').toUpperCase().startsWith('BON-')) return false
+  return p.status !== 'cancelado'
+}
+
+/**
+ * Amostra pendente de resultado: card ainda na coluna Amostra, sem resultado gravado,
+ * com pedido operacional de amostra ativo ou dados de envio/status da trilha.
+ */
+export function isAmostraPendenteResultado(cliente: Cliente, pedidos: Pedido[] = []): boolean {
+  if (cliente.etapa !== 'amostra' || cliente.resultadoAmostra) return false
+  const temPedidoAmostra = pedidos.some(p => p.clienteId === cliente.id && pedidoEhAmostraOperacional(p))
+  return temPedidoAmostra || Boolean(cliente.statusAmostra || cliente.dataEnvioAmostra)
+}
+
+/**
+ * Desfechos legítimos do ciclo de amostra. Eles encerram/movem o card porque a amostra
+ * já teve desfecho operacional — não são bypass da trava:
+ * - resultado aprovado/reprovado registrado (inclusive avaliação por item);
+ * - amostra perdida/não recebida/cancelada, sinalizada no motivo de reprovação;
+ * - cancelamento de envio já pendente e aprovado pelo gerente, voltando à Prospecção.
+ */
+export function isSaidaAmostraDesfechoPermitida(
+  cliente: Cliente,
+  toStage: string,
+  extras: Partial<Cliente> = {},
+): boolean {
+  if (extras.resultadoAmostra) return true
+  const motivo = normalizarTextoRegra(extras.motivoReprovacao)
+  if (toStage === 'amostra_perdida' && motivo && (
+    motivo.includes('nao receb') || motivo.includes('perdida') || motivo.includes('cancelad')
+  )) return true
+  if (cliente.statusAmostra === 'cancelamento_pendente' && ['prospecção', 'amostra_perdida', 'perdido'].includes(toStage)) return true
+  return false
 }

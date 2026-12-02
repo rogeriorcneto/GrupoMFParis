@@ -1,8 +1,15 @@
 import { useState, useRef } from 'react'
-import type { Cliente, Interacao, Atividade, Vendedor, Tarefa, JobAutomacao, Campanha, Cadencia, HistoricoEtapa } from '../types'
+import type { Cliente, Interacao, Atividade, Vendedor, Tarefa, JobAutomacao, Campanha, Cadencia, HistoricoEtapa, Pedido } from '../types'
 import * as db from '../lib/database'
 import { stageLabels, transicoesPermitidas } from '../utils/constants'
-import { buildNovoCicloCliente, existeCardAtivoNoFunil, mesmaEmpresaNoFunil } from '../utils/funil-logic'
+import {
+  buildNovoCicloCliente,
+  buscarConflitoCardUnico,
+  existeCardAtivoNoFunil,
+  isAmostraPendenteResultado,
+  isSaidaAmostraDesfechoPermitida,
+  mesmaEmpresaNoFunil,
+} from '../utils/funil-logic'
 import { logger } from '../utils/logger'
 
 interface DragItem { cliente: Cliente; fromStage: string }
@@ -22,6 +29,7 @@ async function copiarHistoricoETarefas(
 interface UseFunilActionsParams {
   clientes: Cliente[]
   setClientes: React.Dispatch<React.SetStateAction<Cliente[]>>
+  pedidos?: Pedido[]
   interacoes: Interacao[]
   setInteracoes: React.Dispatch<React.SetStateAction<Interacao[]>>
   loggedUser: Vendedor | null
@@ -39,13 +47,16 @@ interface UseFunilActionsParams {
 }
 
 export function useFunilActions({
-  clientes, setClientes, interacoes, setInteracoes, loggedUser,
+  clientes, setClientes, pedidos = [], interacoes, setInteracoes, loggedUser,
   setAtividades, addNotificacao, jobs, setJobs, campanhas, setCampanhas,
   cadencias, tarefas, setTarefas, loadAllData, onConflictCard
 }: UseFunilActionsParams) {
-  // Regra anti-duplicata: só pode existir 1 card em proposta/negociacao por cliente.
+  // Regra anti-duplicata: matriz de card único por empresa (inclui Leads),
+  // com as exceções aprovadas de coexistência amostra↔comercial e follow-up↔comercial.
   const clientesRef = useRef({ origem: clientes, atuais: clientes })
   if (clientesRef.current.origem !== clientes) clientesRef.current = { origem: clientes, atuais: clientes }
+  const pedidosRef = useRef(pedidos)
+  pedidosRef.current = pedidos
   const ciclosPendentes = useRef<Cliente[]>([])
   const buscarCardAtivo = (cliente: Cliente, etapas: string[], lista?: Cliente[]) =>
     (lista || clientesRef.current.atuais).find(c => !c.arquivadoDuplicata && c.id !== cliente.id && etapas.includes(c.etapa) && mesmaEmpresaNoFunil(c, cliente))
@@ -53,12 +64,10 @@ export function useFunilActions({
     existeCardAtivoNoFunil(lista || clientesRef.current.atuais, cliente, etapas)
   const inserirNovoCiclo = async (cliente: Cliente, novoCard: Omit<Cliente, 'id'>) => {
     const atuais = clientesRef.current.atuais
-    // Regra de coexistência: card de AMOSTRA pode coexistir com card comercial aberto
-    // (Proposta/Negociação) do mesmo cliente. A trava de card único continua valendo
-    // para cards comerciais (proposta/negociacao) — só é ignorada quando o NOVO card
-    // é de amostra, porque amostra é uma trilha paralela que não concorre com a venda.
-    const novoCardEhAmostra = novoCard.etapa === 'amostra'
-    const conflito = novoCardEhAmostra ? undefined : buscarCardAtivo(cliente, ['proposta', 'negociacao'], atuais)
+    // Matriz de coexistência aprovada: Leads são únicos entre si; Prospecção/
+    // Proposta/Negociação não duplicam ciclo comercial; Amostra pode coexistir
+    // com Proposta/Negociação; Follow-up não bloqueia novo ciclo comercial.
+    const conflito = buscarConflitoCardUnico(atuais, cliente, novoCard.etapa, cliente.id)
     if (conflito) {
       onConflictCard?.(conflito)
       throw new Error(`Já existe um card ativo em ${stageLabels[conflito.etapa] || conflito.etapa} para este cliente. Abrindo o card existente.`)
@@ -227,6 +236,16 @@ export function useFunilActions({
 
     const fromStage = cliente.etapa || ''
     const isGerente = loggedUser?.cargo === 'gerente'
+    // Trava dura: amostra pendente de resultado não sai da coluna Amostra,
+    // exceto pelos desfechos legítimos do próprio ciclo (resultado registrado,
+    // amostra não recebida/perdida ou cancelamento de envio aprovado).
+    if (fromStage === 'amostra' && toStage !== fromStage && isAmostraPendenteResultado(cliente, pedidosRef.current) && !isSaidaAmostraDesfechoPermitida(cliente, toStage, extras)) {
+      const msg = 'Amostra pendente de resultado — registre o resultado antes de mover.'
+      addNotificacao('warning', 'Amostra pendente', msg, cliente.id)
+      setTransicaoInvalida(msg)
+      setTimeout(() => setTransicaoInvalida(''), 5000)
+      return false
+    }
     if (fromStage === 'negociacao' && toStage === 'proposta') {
       const msg = 'Negociação não pode voltar para Proposta. Use Ganhou ou Perdido.'
       addNotificacao('warning', 'Transição bloqueada', msg, cliente.id)
@@ -249,8 +268,8 @@ export function useFunilActions({
         return false
       }
     }
-    if (fromStage !== toStage && ['proposta', 'negociacao'].includes(toStage)) {
-      const conflito = buscarCardAtivo(cliente, ['proposta', 'negociacao'])
+    if (fromStage !== toStage) {
+      const conflito = buscarConflitoCardUnico(clientesRef.current.atuais, cliente, toStage, cliente.id)
       if (conflito) {
         const msg = `Este cliente já possui um card aberto em ${stageLabels[conflito.etapa] || conflito.etapa}. Redirecionando para o card existente.`
         addNotificacao('warning', 'Card ativo existente', msg, conflito.id)
@@ -409,6 +428,16 @@ export function useFunilActions({
   // quanto pelo menu "Mover" dos cards (mobile), que não tem DragEvent.
   const requestStageMove = (cliente: Cliente, fromStage: string, toStage: string) => {
     if (fromStage === toStage) { setDraggedItem(null); return }
+    // Drag/menu nunca move amostra pendente: os desfechos legítimos passam pelos
+    // botões próprios do painel (resultado, não recebida, cancelamento aprovado).
+    if (fromStage === 'amostra' && isAmostraPendenteResultado(cliente, pedidosRef.current)) {
+      const msg = 'Amostra pendente de resultado — registre o resultado antes de mover.'
+      addNotificacao('warning', 'Amostra pendente', msg, cliente.id)
+      setTransicaoInvalida(msg)
+      setTimeout(() => setTransicaoInvalida(''), 5000)
+      setDraggedItem(null)
+      return
+    }
     // Garante draggedItem para os confirms dos modais (perda, amostra, proposta)
     setDraggedItem({ cliente, fromStage })
 

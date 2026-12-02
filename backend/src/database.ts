@@ -54,6 +54,12 @@ export interface Cliente {
   dataPerda?: string
   dataProposta?: string
   dataEnvioAmostra?: string
+  statusAmostra?: string
+  resultadoAmostra?: string
+  dataResultadoAmostra?: string
+  motivoReprovacao?: string
+  empresaFunilId?: number
+  arquivadoDuplicata?: boolean
   criadoEm?: string
   valorProposta?: number
   whatsappValido?: boolean | null
@@ -196,6 +202,12 @@ function clienteFromDb(row: any): Cliente {
     dataPerda: row.data_perda,
     dataProposta: row.data_proposta,
     dataEnvioAmostra: row.data_envio_amostra ?? undefined,
+    statusAmostra: row.status_amostra ?? undefined,
+    resultadoAmostra: row.resultado_amostra ?? undefined,
+    dataResultadoAmostra: row.data_resultado_amostra ?? undefined,
+    motivoReprovacao: row.motivo_reprovacao ?? undefined,
+    empresaFunilId: row.empresa_funil_id ?? undefined,
+    arquivadoDuplicata: row.arquivado_duplicata ?? false,
     criadoEm: row.created_at ?? undefined,
     valorProposta: row.valor_proposta ? Number(row.valor_proposta) : undefined,
     whatsappValido: row.whatsapp_valido ?? null,
@@ -231,6 +243,11 @@ function clienteToDb(c: Partial<Cliente>): any {
   if (c.dataEntradaEtapa !== undefined) row.data_entrada_etapa = c.dataEntradaEtapa
   if (c.notas !== undefined) row.notas = c.notas
   if (c.origemLead !== undefined) row.origem_lead = c.origemLead
+  if (c.dataEnvioAmostra !== undefined) row.data_envio_amostra = c.dataEnvioAmostra
+  if (c.statusAmostra !== undefined) row.status_amostra = c.statusAmostra
+  if (c.resultadoAmostra !== undefined) row.resultado_amostra = c.resultadoAmostra
+  if (c.dataResultadoAmostra !== undefined) row.data_resultado_amostra = c.dataResultadoAmostra
+  if (c.motivoReprovacao !== undefined) row.motivo_reprovacao = c.motivoReprovacao
   if (c.whatsappValido !== undefined) row.whatsapp_valido = c.whatsappValido
   if (c.whatsappJid !== undefined) row.whatsapp_jid = c.whatsappJid
   if (c.whatsappValidadoEm !== undefined) row.whatsapp_validado_em = c.whatsappValidadoEm
@@ -580,7 +597,87 @@ export async function fetchClientesByIds(ids: number[]): Promise<Cliente[]> {
   return (data || []).map(clienteFromDb)
 }
 
+// ── Travas de funil (espelho da matriz aplicada no frontend) ───────────────
+function normEmpresaFunil(t?: string): string {
+  return (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase().replace(/\s+/g, ' ')
+}
+
+function mesmaEmpresaRows(a: any, b: any): boolean {
+  if (!a || !b) return false
+  if (a.id && b.id && a.id === b.id) return true
+  const famA = a.empresa_funil_id || a.empresaFunilId || a.id
+  const famB = b.empresa_funil_id || b.empresaFunilId || b.id
+  if (famA && famB && famA === famB) return true
+  const docA = String(a.cnpj || a.cpf || '').replace(/\D/g, '')
+  const docB = String(b.cnpj || b.cpf || '').replace(/\D/g, '')
+  if (docA && docB) return docA === docB
+  if (a.omie_codigo && b.omie_codigo) return String(a.omie_codigo) === String(b.omie_codigo)
+  const nomeA = normEmpresaFunil(a.razao_social || a.razaoSocial)
+  const nomeB = normEmpresaFunil(b.razao_social || b.razaoSocial)
+  return Boolean(nomeA) && nomeA === nomeB
+}
+
+function etapasConflitoCardUnicoBackend(etapaDestino?: string): string[] {
+  switch (etapaDestino) {
+    case 'lead': return ['lead']
+    case 'prospecção': return ['prospecção', 'amostra', 'proposta', 'negociacao']
+    case 'amostra': return ['prospecção', 'amostra']
+    case 'proposta':
+    case 'negociacao': return ['prospecção', 'proposta', 'negociacao']
+    default: return []
+  }
+}
+
+function pedidoAmostraOperacionalRow(p: any): boolean {
+  return p?.tipo === 'bonificacao' && !String(p?.numero || '').toUpperCase().startsWith('BON-') && p?.status !== 'cancelado'
+}
+
+function saidaAmostraDesfechoPermitidaBackend(row: any, toStage: string, changes: Partial<Cliente>): boolean {
+  if (changes.resultadoAmostra) return true
+  const motivo = normEmpresaFunil(changes.motivoReprovacao)
+  if (toStage === 'amostra_perdida' && motivo && (motivo.includes('nao receb') || motivo.includes('perdida') || motivo.includes('cancelad'))) return true
+  if (row.status_amostra === 'cancelamento_pendente' && ['prospecção', 'amostra_perdida', 'perdido'].includes(toStage)) return true
+  return false
+}
+
+async function validarCardUnicoBackend(candidate: any, etapaDestino: string, excludeId?: number): Promise<void> {
+  const etapas = etapasConflitoCardUnicoBackend(etapaDestino)
+  if (etapas.length === 0) return
+  const { data, error } = await supabase
+    .from('clientes')
+    .select('id, razao_social, cnpj, cpf, omie_codigo, empresa_funil_id, etapa, arquivado_duplicata')
+    .in('etapa', etapas)
+    .eq('arquivado_duplicata', false)
+    .limit(1000)
+  if (error) throw error
+  const conflito = (data || []).find((row: any) => row.id !== excludeId && mesmaEmpresaRows(row, candidate))
+  if (conflito) throw new Error(`Já existe um card aberto em ${conflito.etapa} para este cliente (card ${conflito.id}).`)
+}
+
+async function validarMudancaEtapaFunilBackend(clienteId: number, toStage: string, changes: Partial<Cliente>): Promise<void> {
+  const { data: row, error } = await supabase.from('clientes').select('*').eq('id', clienteId).maybeSingle()
+  if (error) throw error
+  if (!row || row.etapa === toStage) return
+
+  if (row.etapa === 'amostra' && !row.resultado_amostra) {
+    const { data: pedidosRows, error: pedidosError } = await supabase
+      .from('pedidos')
+      .select('id, numero, status, tipo')
+      .eq('cliente_id', clienteId)
+      .eq('tipo', 'bonificacao')
+      .neq('status', 'cancelado')
+      .limit(20)
+    if (pedidosError) throw pedidosError
+    const pendente = Boolean((pedidosRows || []).some(pedidoAmostraOperacionalRow) || row.status_amostra || row.data_envio_amostra)
+    if (pendente && !saidaAmostraDesfechoPermitidaBackend(row, toStage, changes)) {
+      throw new Error('Amostra pendente de resultado — registre o resultado antes de mover.')
+    }
+  }
+  await validarCardUnicoBackend(row, toStage, clienteId)
+}
+
 export async function insertCliente(c: Omit<Cliente, 'id'>): Promise<Cliente> {
+  await validarCardUnicoBackend({ ...c, id: -1 }, c.etapa, -1)
   const row = clienteToDb(c)
   const { data, error } = await supabase.from('clientes').insert(row).select().single()
   if (error) throw error
@@ -588,6 +685,7 @@ export async function insertCliente(c: Omit<Cliente, 'id'>): Promise<Cliente> {
 }
 
 export async function updateCliente(id: number, c: Partial<Cliente>): Promise<void> {
+  if (c.etapa !== undefined) await validarMudancaEtapaFunilBackend(id, c.etapa, c)
   const row = clienteToDb(c)
   row.updated_at = new Date().toISOString()
   const { error } = await supabase.from('clientes').update(row).eq('id', id)
@@ -1639,8 +1737,12 @@ export async function updateAutomacaoExecucao(id: string, execucoes: number): Pr
 }
 
 export async function updateClienteEtapa(clienteId: number, etapa: string): Promise<void> {
-  const { error } = await supabase.from('clientes').update({ etapa }).eq('id', clienteId)
-  if (error) log.error({ error }, 'Erro updateClienteEtapa')
+  try {
+    await updateCliente(clienteId, { etapa })
+  } catch (error) {
+    log.error({ error }, 'Erro updateClienteEtapa')
+    throw error
+  }
 }
 
 export async function updateClienteScore(clienteId: number, score: number): Promise<void> {

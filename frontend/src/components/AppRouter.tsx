@@ -14,7 +14,12 @@ import {
 import type { ClientePanelFocus } from './ClientePanel'
 import * as db from '../lib/database'
 import { logger } from '../utils/logger'
-import { existeCardAtivoNoFunil } from '../utils/funil-logic'
+import {
+  buscarConflitoCardUnico,
+  existeCardAtivoNoFunil,
+  isAmostraPendenteResultado,
+  isSaidaAmostraDesfechoPermitida,
+} from '../utils/funil-logic'
 import { registrarTarefaExcluida } from '../utils/exportacaoAuditoria'
 import { getParametrosAprovacao, pedidoPassaAutoAprovacao } from './views/AprovacaoView'
 import { aprovarPedidoComOmie, cancelarPedidoOmie, enviarPedidoOmie, checkCnpjsGlobais, dispararAuditoriaIA } from '../lib/botApi'
@@ -500,13 +505,15 @@ export default function AppRouter({
         onColetarSatisfacao={onColetarSatisfacao}
         onImportNegocios={async (updates, novos) => {
           try {
-            // Item 4: respeitar 1 único card em Proposta/Negociação por empresa também na importação
+            // Item 4 + travas aprovadas: importação/merge não pode criar duplicidade
+            // de card único (inclusive Leads) nem tirar amostra pendente da coluna.
             const updatesSeguros = updates.filter(u => {
               const etapaNova = u.changes?.etapa
-              if (etapaNova && ['proposta', 'negociacao'].includes(etapaNova)) {
-                const cli = clientes.find(c => c.id === u.clienteId)
-                if (cli && existeCardAtivoNoFunil(clientes, cli, ['proposta', 'negociacao'])) return false
-              }
+              if (!etapaNova) return true
+              const cli = clientes.find(c => c.id === u.clienteId)
+              if (!cli || cli.etapa === etapaNova) return true
+              if (cli.etapa === 'amostra' && isAmostraPendenteResultado(cli, pedidos) && !isSaidaAmostraDesfechoPermitida(cli, etapaNova, u.changes || {})) return false
+              if (buscarConflitoCardUnico(clientes, cli, etapaNova, cli.id)) return false
               return true
             })
             if (updatesSeguros.length > 0) {
@@ -520,12 +527,12 @@ export default function AppRouter({
                 })
               })
             }
-            const novosSeguros = novos.filter(n => {
-              if (['proposta', 'negociacao'].includes(n.etapa)) {
-                if (existeCardAtivoNoFunil(clientes, { ...n, id: -1 } as Cliente, ['proposta', 'negociacao'])) return false
-              }
-              return true
-            })
+            const novosSeguros: typeof novos = []
+            for (const n of novos) {
+              const candidato = { ...n, id: -1 } as Cliente
+              const base = [...clientes, ...novosSeguros.map((x, idx) => ({ ...x, id: -1000 - idx }) as Cliente)]
+              if (!buscarConflitoCardUnico(base, candidato, n.etapa, -1)) novosSeguros.push(n)
+            }
             if (novosSeguros.length > 0) {
               const comVendedor = novosSeguros.map(c => ({ ...c, vendedorId: c.vendedorId || loggedUser?.id }))
               const { saved: savedNovos } = await db.insertClientesBatch(comVendedor as Omit<Cliente, 'id'>[])

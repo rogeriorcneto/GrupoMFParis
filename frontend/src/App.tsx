@@ -570,7 +570,7 @@ function App({ preloadedUser, onVoltarPortal }: { preloadedUser?: Vendedor | nul
     transicaoInvalida, pendingDrop, setPendingDrop,
   } = useFunilActions({
 
-    clientes, setClientes, interacoes, setInteracoes, loggedUser,
+    clientes, setClientes, pedidos, interacoes, setInteracoes, loggedUser,
     setAtividades, addNotificacao, jobs, setJobs, campanhas, setCampanhas,
     cadencias, tarefas, setTarefas, loadAllData,
     onConflictCard: (card) => { setActiveView('funil'); setSelectedClientePanel(card) }

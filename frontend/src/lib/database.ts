@@ -7,6 +7,7 @@ import type {
   ModuloTreinamento, PerfilTreinamento
 } from '../types'
 import { montarTarefasIniciaisCliente, normalizarTipoTarefaNovoFluxo } from '../utils/tarefaFluxo'
+import { buscarConflitoCardUnico, etapasConflitoCardUnico, isAmostraPendenteResultado, isSaidaAmostraDesfechoPermitida, mesmaEmpresaNoFunil } from '../utils/funil-logic'
 import { loadParametrosListas } from './parametrosListas'
 
 // ============================================
@@ -815,8 +816,46 @@ export async function checkCnpjDuplicado(cnpj: string, excludeId?: number): Prom
   return matches.length > 0 ? clienteFromDb(matches[0]) : null
 }
 
+async function buscarConflitoCardUnicoDb(candidate: Cliente, etapaDestino: string, excludeId?: number): Promise<Cliente | undefined> {
+  const etapas = etapasConflitoCardUnico(etapaDestino)
+  if (etapas.length === 0) return undefined
+
+  const consultas: any[] = []
+  const base = () => supabase.from('clientes').select('*').in('etapa', etapas).eq('arquivado_duplicata', false) as any
+  const familiaId = candidate.empresaFunilId || (candidate.id > 0 ? candidate.id : undefined)
+  if (familiaId) consultas.push(base().or(`empresa_funil_id.eq.${familiaId},id.eq.${familiaId}`))
+
+  const documento = (candidate.cnpj || candidate.cpf || '').replace(/\D/g, '')
+  if (documento.length >= 11) {
+    const pattern = '%' + documento.split('').join('%') + '%'
+    consultas.push(base().or(`cnpj.ilike.${pattern},cpf.ilike.${pattern}`))
+  }
+  const nome = (candidate.razaoSocial || '').trim()
+  if (nome) consultas.push(base().ilike('razao_social', nome))
+  if (consultas.length === 0) return undefined
+
+  const encontrados = new Map<number, Cliente>()
+  for (const consulta of consultas) {
+    const { data, error } = await consulta
+    if (error) throw error
+    for (const row of data || []) {
+      const cli = clienteFromDb(row)
+      if (cli.id !== excludeId) encontrados.set(cli.id, cli)
+    }
+  }
+  return Array.from(encontrados.values()).find(c => mesmaEmpresaNoFunil(c, candidate))
+}
+
+async function validarCardUnicoDb(candidate: Cliente, etapaDestino: string, excludeId?: number): Promise<void> {
+  const conflito = await buscarConflitoCardUnicoDb(candidate, etapaDestino, excludeId)
+  if (conflito) {
+    throw new Error(`Já existe um card aberto em ${conflito.etapa} para este cliente (card ${conflito.id}).`)
+  }
+}
+
 export async function insertCliente(c: Omit<Cliente, 'id'>): Promise<Cliente> {
   if (c.novoCiclo && !c.origemCicloId) throw new Error('Novo ciclo exige referência ao card de origem.')
+  await validarCardUnicoDb({ ...c, id: -1 } as Cliente, c.etapa, -1)
   // Anti-duplicata: cadastro novo (não ciclo) não pode repetir CNPJ nem razão social
   if (!c.novoCiclo) {
     const doc = (c.cnpj || c.cpf || '').replace(/\D/g, '')
@@ -860,7 +899,23 @@ export async function insertClientesBatch(clientes: Omit<Cliente, 'id'>[]): Prom
 
   for (let i = 0; i < clientes.length; i += BATCH_SIZE) {
     const slice = clientes.slice(i, i + BATCH_SIZE)
-    const batch = slice.map(c => clienteToDb(c))
+    const validados: Omit<Cliente, 'id'>[] = []
+    for (const c of slice) {
+      const candidato = { ...c, id: -1 } as Cliente
+      try {
+        await validarCardUnicoDb(candidato, c.etapa, -1)
+        const candidatosBatch = validados.map((x, idx) => ({ ...x, id: -1000 - idx }) as Cliente)
+        if (buscarConflitoCardUnico(candidatosBatch, candidato, c.etapa, -1)) {
+          falhas.push({ razaoSocial: c.razaoSocial, cnpj: c.cnpj, erro: `Já existe outro card aberto em ${c.etapa} para este cliente nesta importação.` })
+          continue
+        }
+        validados.push(c)
+      } catch (err: any) {
+        falhas.push({ razaoSocial: c.razaoSocial, cnpj: c.cnpj, erro: err?.message || 'Card duplicado no funil' })
+      }
+    }
+    if (validados.length === 0) continue
+    const batch = validados.map(c => clienteToDb(c))
     const { data, error } = await supabase.from('clientes').insert(batch).select()
     if (!error) {
       if (data) allSaved.push(...data.map(clienteFromDb))
@@ -868,7 +923,7 @@ export async function insertClientesBatch(clientes: Omit<Cliente, 'id'>[]): Prom
     }
     // Batch falhou: tenta linha-a-linha para salvar as válidas e identificar as quebradas
     console.warn(`Batch de clientes falhou (${error.message}). Tentando linha-a-linha...`)
-    for (const c of slice) {
+    for (const c of validados) {
       const { data: one, error: oneErr } = await supabase.from('clientes').insert(clienteToDb(c)).select().single()
       if (oneErr) {
         falhas.push({ razaoSocial: c.razaoSocial, cnpj: c.cnpj, erro: oneErr.message })
@@ -885,7 +940,33 @@ export async function insertClientesBatch(clientes: Omit<Cliente, 'id'>[]): Prom
   return { saved: allSaved, falhas }
 }
 
+async function validarSaidaAmostraPendenteDb(clienteId: number, toStage: string, extras: Partial<Cliente> = {}): Promise<void> {
+  const { data: row, error } = await supabase.from('clientes').select('*').eq('id', clienteId).maybeSingle()
+  if (error) throw error
+  if (!row || row.etapa === toStage) return
+
+  const cliente = clienteFromDb(row)
+  if (row.etapa === 'amostra') {
+    let pedidosQuery: any = supabase
+      .from('pedidos')
+      .select('id, cliente_id, numero, status, tipo')
+      .eq('cliente_id', clienteId)
+      .eq('tipo', 'bonificacao')
+      .neq('status', 'cancelado')
+    if (typeof pedidosQuery.limit === 'function') pedidosQuery = pedidosQuery.limit(20)
+    const { data: pedidosRows, error: pedidosError } = await pedidosQuery
+    if (pedidosError) throw pedidosError
+
+    const pedidos = (pedidosRows || []) as Pedido[]
+    if (isAmostraPendenteResultado(cliente, pedidos) && !isSaidaAmostraDesfechoPermitida(cliente, toStage, extras)) {
+      throw new Error('Amostra pendente de resultado — registre o resultado antes de mover.')
+    }
+  }
+  await validarCardUnicoDb(cliente, toStage, clienteId)
+}
+
 export async function updateCliente(id: number, c: Partial<Cliente>): Promise<void> {
+  if (c.etapa !== undefined) await validarSaidaAmostraPendenteDb(id, c.etapa, c)
   const row = clienteToDb(c)
   // Trigger no banco já atualiza atualizado_em; não enviar updated_at (coluna não existe)
   const { error } = await withAuthRetry(async () => { const r = await supabase.from('clientes').update(row).eq('id', id); return r })
@@ -897,7 +978,8 @@ export async function updateClientesBatch(updates: { id: number; changes: Partia
   const BATCH = 50
   for (let i = 0; i < updates.length; i += BATCH) {
     const chunk = updates.slice(i, i + BATCH)
-    await Promise.all(chunk.map(({ id, changes }) => {
+    await Promise.all(chunk.map(async ({ id, changes }) => {
+      if (changes.etapa !== undefined) await validarSaidaAmostraPendenteDb(id, changes.etapa, changes)
       const row = clienteToDb(changes)
       // Trigger no banco já atualiza atualizado_em
       return supabase.from('clientes').update(row).eq('id', id)
@@ -977,6 +1059,7 @@ export async function moverClienteAtomico(
   dataEntradaEtapa: string,
   extras: Partial<Cliente> = {}
 ): Promise<void> {
+  await validarSaidaAmostraPendenteDb(clienteId, etapa, extras)
   const extrasDb: any = {}
   if (extras.motivoPerda !== undefined) extrasDb.motivo_perda = extras.motivoPerda
   if (extras.categoriaPerda !== undefined) extrasDb.categoria_perda = extras.categoriaPerda
