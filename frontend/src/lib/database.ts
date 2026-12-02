@@ -1303,6 +1303,18 @@ function missingColumnName(error: any): string | null {
 
 async function insertTarefaRow(rowIn: any) {
   const row = { ...rowIn }
+  // Trava anti-duplicidade (item 1b): recusa tarefa repetida para o mesmo cliente
+  // com mesmo título e mesma data criada nos últimos 2 minutos — cobre disparo
+  // em dobro por clique duplo ou corrida entre fluxos, em qualquer caminho de criação.
+  try {
+    if (row.cliente_id && row.titulo && row.data) {
+      const doisMinAtras = new Date(Date.now() - 2 * 60 * 1000).toISOString()
+      const { data: dup } = await supabase.from('tarefas').select('*')
+        .eq('cliente_id', row.cliente_id).eq('titulo', row.titulo).eq('data', row.data)
+        .gte('created_at', doisMinAtras).order('created_at', { ascending: false }).limit(1)
+      if (dup && dup.length > 0) return dup[0]
+    }
+  } catch { /* falha na checagem não impede a criação */ }
   for (let attempt = 0; attempt < 8; attempt++) {
     const { data, error } = await supabase.from('tarefas').insert(row).select().single()
     if (!error) return data

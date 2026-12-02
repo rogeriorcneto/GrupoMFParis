@@ -735,6 +735,17 @@ export async function remarcarTarefa(id: number, data: string, hora?: string): P
 
 export async function insertTarefa(t: Omit<Tarefa, 'id'>): Promise<Tarefa> {
   const tipo = normalizarTipoTarefaNovoFluxo(t.tipo, `${t.titulo || ''} ${t.descricao || ''}`)
+  // Trava anti-duplicidade (item 1b): recusa tarefa repetida para o mesmo cliente
+  // com mesmo título e mesma data criada nos últimos 2 minutos.
+  if (t.clienteId && t.titulo && t.data) {
+    try {
+      const doisMinAtras = new Date(Date.now() - 2 * 60 * 1000).toISOString()
+      const { data: dup } = await supabase.from('tarefas').select('*')
+        .eq('cliente_id', t.clienteId).eq('titulo', t.titulo).eq('data', t.data)
+        .gte('created_at', doisMinAtras).order('created_at', { ascending: false }).limit(1)
+      if (dup && dup.length > 0) return tarefaFromDb(dup[0])
+    } catch { /* falha na checagem não impede a criação */ }
+  }
   const { data, error } = await supabase.from('tarefas').insert({
     titulo: t.titulo, descricao: t.descricao, data: t.data, hora: t.hora || null,
     tipo, status: t.status, prioridade: t.prioridade,

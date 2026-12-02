@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useMemo, useRef, useState } from 'react'
 import { CheckCircleIcon, PlusIcon, TrashIcon } from '@heroicons/react/24/outline'
 import type { Cliente, Produto, Tarefa } from '../types'
 import {
@@ -95,8 +95,11 @@ export default function FinalizarTarefaInline({
     && produtosValidos
     && proximoValido
 
+  const confirmandoRef = useRef(false)
   const confirmar = async () => {
     if (!formValido || !canalUsado) return
+    if (confirmandoRef.current) return
+    confirmandoRef.current = true
     let produtosInteresseRegistro: FinalizacaoTarefaInput['produtosInteresseRegistro']
     if (exigeProdutosInteresse) {
       const agoraISO = new Date().toISOString()
@@ -115,6 +118,7 @@ export default function FinalizarTarefaInline({
       }
     }
 
+    try {
     await onConfirm({
       canalUsado,
       conclusao: conclusao.trim(),
@@ -129,6 +133,9 @@ export default function FinalizarTarefaInline({
       } : {}),
       ...(produtosInteresseRegistro ? { produtosInteresseRegistro } : {}),
     })
+    } finally {
+      confirmandoRef.current = false
+    }
   }
 
   const datalistId = `produtos-interesse-${tarefa.id}`
