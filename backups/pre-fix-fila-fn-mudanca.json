@@ -1,0 +1,5 @@
+[
+ {
+  "f1": "CREATE OR REPLACE FUNCTION public.fn_evento_mudanca_etapa()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\nAS $function$\nBEGIN\n  IF OLD.etapa IS DISTINCT FROM NEW.etapa THEN\n    INSERT INTO public.automacao_eventos (evento, cliente_id, dados)\n    VALUES ('mudanca_etapa', NEW.id, jsonb_build_object('de', OLD.etapa, 'para', NEW.etapa));\n  END IF;\n  RETURN NEW;\nEND; $function$\n"
+ }
+]

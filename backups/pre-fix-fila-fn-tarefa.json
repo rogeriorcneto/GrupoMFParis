@@ -1,0 +1,5 @@
+[
+ {
+  "f2": "CREATE OR REPLACE FUNCTION public.fn_evento_tarefa_concluida()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\nAS $function$\nBEGIN\n  IF OLD.status IS DISTINCT FROM 'concluida' AND NEW.status = 'concluida' AND NEW.cliente_id IS NOT NULL THEN\n    INSERT INTO public.automacao_eventos (evento, cliente_id, tarefa_id, dados)\n    VALUES ('tarefa_concluida', NEW.cliente_id, NEW.id, jsonb_build_object('tipo_tarefa', NEW.tipo, 'titulo', NEW.titulo));\n  END IF;\n  RETURN NEW;\nEND; $function$\n"
+ }
+]
