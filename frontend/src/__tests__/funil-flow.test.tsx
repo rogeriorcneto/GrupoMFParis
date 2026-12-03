@@ -1289,7 +1289,9 @@ describe('K — Novo ciclo automático', () => {
     })
   })
 
-  it('perda em qualquer etapa (ex.: prospecção) → abre novo ciclo em proposta (funil 100% fechado)', async () => {
+  // Matriz de 16/11: ciclo novo automático SOMENTE quando a perda vem de Negociação.
+  // Perda em Prospecção ou Proposta encerra o card sem abrir ciclo novo.
+  it('perda em prospecção → NÃO abre ciclo novo (matriz de 16/11)', async () => {
     const cliente = makeCliente({ id: 71, etapa: 'prospecção' })
     await loginAs('gerente', [cliente])
 
@@ -1301,9 +1303,27 @@ describe('K — Novo ciclo automático', () => {
       expect(db.moverClienteAtomico).toHaveBeenCalledWith(
         71, 'perdido', 'prospecção', expect.any(String), expect.any(Object)
       )
-      expect(db.insertCliente).toHaveBeenCalledWith(
-        expect.objectContaining({ etapa: 'proposta', novoCiclo: true, origemCicloId: 71 })
+    })
+    expect(db.insertCliente).not.toHaveBeenCalledWith(
+      expect.objectContaining({ novoCiclo: true })
+    )
+  })
+
+  it('perda em proposta → NÃO abre ciclo novo (matriz de 16/11, opção a)', async () => {
+    const cliente = makeCliente({ id: 72, etapa: 'proposta' })
+    await loginAs('gerente', [cliente])
+
+    await doDragAndDropK(72, 'perdido')
+    await waitFor(() => expect(screen.getByTestId('modal-motivo-perda')).toBeInTheDocument())
+    await userEvent.click(screen.getByTestId('btn-confirmar-perda'))
+
+    await waitFor(() => {
+      expect(db.moverClienteAtomico).toHaveBeenCalledWith(
+        72, 'perdido', 'proposta', expect.any(String), expect.any(Object)
       )
     })
+    expect(db.insertCliente).not.toHaveBeenCalledWith(
+      expect.objectContaining({ novoCiclo: true })
+    )
   })
 })

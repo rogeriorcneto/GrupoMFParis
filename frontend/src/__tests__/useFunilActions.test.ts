@@ -556,6 +556,18 @@ describe('useFunilActions', () => {
       expect(db.insertCliente).not.toHaveBeenCalled()
     })
 
+    it('NÃO cria novo ciclo ao perder de proposta (matriz de 16/11: ciclo só de negociacao)', async () => {
+      const params = defaultParams()
+      params.clientes.push(sampleCliente({ id: 8, etapa: 'proposta', cicloNumero: 1 }))
+      const { result } = renderHook(() => useFunilActions(params))
+
+      await act(async () => {
+        await result.current.moverCliente(8, 'perdido', { motivoPerda: 'Sem verba' })
+      })
+
+      expect(db.insertCliente).not.toHaveBeenCalled()
+    })
+
     it('novo ciclo a partir de follow-up NÃO puxa status anterior', async () => {
       const params = defaultParams()
       params.clientes.push(sampleCliente({
