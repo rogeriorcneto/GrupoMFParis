@@ -75,6 +75,16 @@ export function useClienteForm({ loggedUser, clientes = [], vendedores = [], set
   const buscarCnpj = async (cnpj: string) => {
     const digits = cnpj.replace(/\D/g, '')
     if (digits.length !== 14) { showToast('error', 'Informe um CNPJ válido com 14 dígitos.'); return }
+    // Antes de consultar a Receita: se o CNPJ já está cadastrado, avisar na hora e não preencher o formulário
+    if (!editingCliente) {
+      const existente = clientes.find(c => !c.arquivadoDuplicata && (c.cnpj || '').replace(/\D/g, '') === digits)
+      if (existente) {
+        const dono = vendedores.find(v => v.id === existente.vendedorId)?.nome || 'sem vendedor atribuído'
+        showToast('error', `CNPJ já cadastrado: "${existente.razaoSocial}" (vendedor: ${dono}). Não é possível criar outro cadastro.`)
+        if (onOpenExistingCliente) onOpenExistingCliente(existente)
+        return
+      }
+    }
     setIsLoadingCnpj(true)
     try {
       const data = await fetchCnpjViaBackend(digits)

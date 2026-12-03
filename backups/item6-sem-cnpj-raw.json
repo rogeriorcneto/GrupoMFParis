@@ -1,0 +1,362 @@
+[
+ {
+  "id": "18432",
+  "razao_social": "BFCA INDUSTRIA E COMERCIO DE ALIMENTOS LTDA",
+  "etapa": "lead",
+  "vendedor_id": null
+ },
+ {
+  "id": "22449",
+  "razao_social": "GELADUS",
+  "etapa": "lead",
+  "vendedor_id": null
+ },
+ {
+  "id": "18540",
+  "razao_social": "chicoba industrial e comercial",
+  "etapa": "lead",
+  "vendedor_id": null
+ },
+ {
+  "id": "18538",
+  "razao_social": "FELIPE",
+  "etapa": "lead",
+  "vendedor_id": null
+ },
+ {
+  "id": "18543",
+  "razao_social": "Dom Fruiti",
+  "etapa": "lead",
+  "vendedor_id": null
+ },
+ {
+  "id": "18577",
+  "razao_social": "GILMAR JUIZ DE FORA",
+  "etapa": "lead",
+  "vendedor_id": null
+ },
+ {
+  "id": "22490",
+  "razao_social": "Lagos Distribuidora De Açaí Frutal",
+  "etapa": "lead",
+  "vendedor_id": null
+ },
+ {
+  "id": "22502",
+  "razao_social": "TERRA DISTRIBUIDORA",
+  "etapa": "lead",
+  "vendedor_id": null
+ },
+ {
+  "id": "18451",
+  "razao_social": "Alaska Sorvetes Financeiro",
+  "etapa": "lead",
+  "vendedor_id": null
+ },
+ {
+  "id": "22448",
+  "razao_social": "ENERGY FRUIT",
+  "etapa": "lead",
+  "vendedor_id": null
+ },
+ {
+  "id": "24116",
+  "razao_social": "47.746.304 BERNARDO NERY BATISTA DA SILVA",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "24166",
+  "razao_social": "LUCIANA DA SILVA PINHO MEDEIROS 07538385754",
+  "etapa": "negociacao",
+  "vendedor_id": "14"
+ },
+ {
+  "id": "23864",
+  "razao_social": "INDUSTRIA E COMERCIO DE SORVETES E PICOLES LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "23975",
+  "razao_social": "R S TOLEDO - MIX",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "23865",
+  "razao_social": "INDUSTRIA E COMERCIO DE SORVETES E PICOLES LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "23861",
+  "razao_social": "KAIQUE MARTINS MARQUES 02085279660",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "23919",
+  "razao_social": "L. A. DE A. SOUZA - COMERCIO DE ACAI",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "23876",
+  "razao_social": "GENIVAL BATISTA DA SILVA",
+  "etapa": "negociacao",
+  "vendedor_id": "22"
+ },
+ {
+  "id": "23939",
+  "razao_social": "J D A ROCHA SERENA SORVETES",
+  "etapa": "negociacao",
+  "vendedor_id": "6"
+ },
+ {
+  "id": "23782",
+  "razao_social": "GENIVAL BATISTA DA SILVA",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "23917",
+  "razao_social": "SUMMERLAND INDUSTRIA E COMERCIO LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "24028",
+  "razao_social": "ERLAN S/A - EM RECUPERACAO JUDICIAL EM RECUPERACAO JUDICIAL",
+  "etapa": "negociacao",
+  "vendedor_id": "7"
+ },
+ {
+  "id": "23970",
+  "razao_social": "DONA DINDA COMERCIO E PRODUCAO DE ALIMENTOS LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "23930",
+  "razao_social": "EXPRESSO INDUSTRIA E COMERCIO DE ALIMENTOS LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "23926",
+  "razao_social": "Laticinios Santa Maria",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "23918",
+  "razao_social": "65.578.275 KENNEDY CRISTOFF PEREIRA LACERDA",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "24029",
+  "razao_social": "ERLAN S/A - EM RECUPERACAO JUDICIAL EM RECUPERACAO JUDICIAL",
+  "etapa": "negociacao",
+  "vendedor_id": "7"
+ },
+ {
+  "id": "23742",
+  "razao_social": "ITAVALE DISTRIBUIDORA LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "24005",
+  "razao_social": "VILA VITORIA MERCANTIL DO BRASIL LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "24018",
+  "razao_social": "TIA CELIA INDUSTRIA E COMERCIO LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "23977",
+  "razao_social": "C G SANTANA DE OLIVEIRA FILHO",
+  "etapa": "negociacao",
+  "vendedor_id": "1"
+ },
+ {
+  "id": "24008",
+  "razao_social": "C G SANTANA DE OLIVEIRA FILHO",
+  "etapa": "negociacao",
+  "vendedor_id": "6"
+ },
+ {
+  "id": "24009",
+  "razao_social": "EMBALAGENS SANTOS LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "24011",
+  "razao_social": "L. A. DE A. SOUZA - COMERCIO DE ACAI",
+  "etapa": "negociacao",
+  "vendedor_id": "27"
+ },
+ {
+  "id": "23874",
+  "razao_social": "BRITO & SIQUEIRA LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "23878",
+  "razao_social": "MANU ACAI E SORVETE LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "22"
+ },
+ {
+  "id": "23879",
+  "razao_social": "MA ATACADO LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "22"
+ },
+ {
+  "id": "23745",
+  "razao_social": "ITAVALE DISTRIBUIDORA LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "23614",
+  "razao_social": "54.625.527 LUAN VIEIRA MOREIRA DOS SANTOS",
+  "etapa": "negociacao",
+  "vendedor_id": "2"
+ },
+ {
+  "id": "23635",
+  "razao_social": "SUMMERLAND INDUSTRIA E COMERCIO LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "2"
+ },
+ {
+  "id": "23736",
+  "razao_social": "SUMMERLAND INDUSTRIA E COMERCIO LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "23667",
+  "razao_social": "FLORENCO AMORIM COSTA",
+  "etapa": "negociacao",
+  "vendedor_id": "2"
+ },
+ {
+  "id": "23971",
+  "razao_social": "23.710.096 RODRIGO BOBBIO PRATA",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "23860",
+  "razao_social": "ZERO GRAU BEACH LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "23867",
+  "razao_social": "L. PESSOA SARAIVA",
+  "etapa": "negociacao",
+  "vendedor_id": "22"
+ },
+ {
+  "id": "23840",
+  "razao_social": "ELECIO INDUSTRIA E COMERCIO DE SORVETES LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "23783",
+  "razao_social": "FABRICACAO DE SORVETES E PICOLES OLIVEIRA E CARVALHO LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "23777",
+  "razao_social": "FOFINHO ALIMENTOS LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "23844",
+  "razao_social": "GOMES & PEREIRA PICOLES E SORVETES LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "23762",
+  "razao_social": "ITAVALE DISTRIBUIDORA LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "23603",
+  "razao_social": "PATRICIA MARTINS DE MELO VIEIRA",
+  "etapa": "negociacao",
+  "vendedor_id": "2"
+ },
+ {
+  "id": "23674",
+  "razao_social": "TORRES COMERCIO DE SORVETES LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "2"
+ },
+ {
+  "id": "23676",
+  "razao_social": "SORVDOCE COMERCIAL DE ALIMENTOS LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "23738",
+  "razao_social": "CCM INDUSTRIA E COMERCIO DE ALIMENTOS LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "23746",
+  "razao_social": "XODO DE MINAS INDUSTRIA E COMERCIO DE ALIMENTOS LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "5"
+ },
+ {
+  "id": "23731",
+  "razao_social": "SUPRA ACAI DISTRIBUIDORA",
+  "etapa": "negociacao",
+  "vendedor_id": "3"
+ },
+ {
+  "id": "23503",
+  "razao_social": "SUMMERLAND INDUSTRIA E COMERCIO LTDA",
+  "etapa": "negociacao",
+  "vendedor_id": "2"
+ },
+ {
+  "id": "23612",
+  "razao_social": "J D A ROCHA SERENA SORVETES",
+  "etapa": "negociacao",
+  "vendedor_id": "6"
+ },
+ {
+  "id": "23610",
+  "razao_social": "AÇAI DIVINO SABOR  EIRELLI",
+  "etapa": "negociacao",
+  "vendedor_id": "6"
+ },
+ {
+  "id": "23576",
+  "razao_social": "PAULO HENRIQUE ALVES TOLEDO 07649111636",
+  "etapa": "negociacao",
+  "vendedor_id": "2"
+ }
+]

@@ -6,6 +6,8 @@ import { fetchPropostasByCliente, savePropostaHistorico, atualizarPropostaMesmoN
 import { gerarPropostaPDF } from '../utils/pdfGenerator'
 import * as db from '../lib/database'
 import { logger } from '../utils/logger'
+import { verificarDadosFinanceiros } from '../utils/pedidoValidacao'
+import { DadosFinanceirosModal } from './DadosFinanceirosModal'
 import { formatCNPJ, formatBrazilianPhone } from '../utils/validators'
 import { isMobileDevice } from '../utils/device'
 import { mesmaEmpresaNoFunil, existeCardAtivoNoFunil } from '../utils/funil-logic'
@@ -528,6 +530,7 @@ export default function ClientePanel({
   const [editPedidoProdutoSel, setEditPedidoProdutoSel] = useState<number | ''>('')
   const [editPedidoSaving, setEditPedidoSaving] = useState(false)
   const [ganhouLoading, setGanhouLoading] = useState(false)
+  const [bloqueioFinanceiro, setBloqueioFinanceiro] = useState<Cliente | null>(null)
 
   // Item 15: modal de solicitação de cancelamento de amostra (motivo obrigatório)
   const [showCancelAmostraModal, setShowCancelAmostraModal] = useState(false)
@@ -1780,6 +1783,15 @@ export default function ClientePanel({
                       }
                       try {
                         const ehBonificacao = proposta.numero.toUpperCase().startsWith('BON-')
+                        // Item 8 (dez/2026): pedido de venda exige Contato Financeiro + E-mail para boleto
+                        if (!ehBonificacao && verificarDadosFinanceiros(c)) {
+                          const msgFalta = 'Preencha o Contato Financeiro e o E-mail para boleto do cliente antes de enviar'
+                          addNotificacao('warning', 'Dados financeiros pendentes', msgFalta, c.id)
+                          showToast?.('error', msgFalta)
+                          setGanhouLoading(false)
+                          setBloqueioFinanceiro(c)
+                          return
+                        }
                         const formaPgtoFinal = ehBonificacao ? 'À vista' : (proposta.pagamento || DEFAULT_PAYMENT_TERM)
                         const freteFinal = (proposta.frete as 'CIF' | 'FOB') || undefined
                         let numeroPedidoEnviado = ''
@@ -4886,6 +4898,17 @@ export default function ClientePanel({
             </div>
           </div>
         </div>
+      )}
+      {bloqueioFinanceiro && (
+        <DadosFinanceirosModal
+          cliente={bloqueioFinanceiro}
+          onCancelar={() => setBloqueioFinanceiro(null)}
+          onSalvo={(cliAtualizado) => {
+            setClientes(prev => prev.map(cl => cl.id === cliAtualizado.id ? { ...cl, ...cliAtualizado } : cl))
+            setBloqueioFinanceiro(null)
+            showToast?.('success', 'Dados financeiros salvos! Pode reenviar o pedido.')
+          }}
+        />
       )}
     </div>
   )

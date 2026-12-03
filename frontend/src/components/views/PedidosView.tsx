@@ -5,6 +5,8 @@ import { enviarPedidoOmie } from '../../lib/botApi'
 import { gerarPropostaPDF } from '../../utils/pdfGenerator'
 import { savePropostaHistorico } from '../../lib/database'
 import { DEFAULT_PAYMENT_TERM } from '../../constants/paymentTerms'
+import { verificarDadosFinanceiros, MSG_TRAVA_FINANCEIRO } from '../../utils/pedidoValidacao'
+import { DadosFinanceirosModal } from '../DadosFinanceirosModal'
 import { useParametrosListas } from '../../lib/parametrosListas'
 import SimuladorPrecoPanel from '../SimuladorPrecoPanel'
 
@@ -40,6 +42,8 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
   const [filtroStatus, setFiltroStatus] = React.useState<string>('')
   const [filtroCliente, setFiltroCliente] = React.useState<string>('')
   const [isSaving, setIsSaving] = React.useState(false)
+  const [bloqueioFinanceiro, setBloqueioFinanceiro] = React.useState<Cliente | null>(null)
+  const [finOverride, setFinOverride] = React.useState<Record<number, Partial<Cliente>>>({})
   const [searchCliente, setSearchCliente] = React.useState('')
   const [showClienteDropdown, setShowClienteDropdown] = React.useState(false)
   const [enviandoOmie, setEnviandoOmie] = React.useState<number | null>(null)
@@ -140,9 +144,10 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
     setSearchCliente('')
   }
 
-  const handleEnviarPedido = async (status: 'rascunho' | 'enviado') => {
+  const handleEnviarPedido = async (status: 'rascunho' | 'enviado', clienteAtualizado?: Cliente) => {
     if (!selectedClienteId || isSaving) return
-    const clienteAlvo = clientes.find(c => c.id === Number(selectedClienteId))
+    const base = clientes.find(c => c.id === Number(selectedClienteId))
+    const clienteAlvo = clienteAtualizado || (base ? { ...base, ...(finOverride[base.id] || {}) } : base)
     if (clienteAlvo && (clienteAlvo.etapa === 'perdido' || clienteAlvo.etapa === 'inativo')) {
       showToast?.('error', `Cliente "${clienteAlvo.etapa === 'perdido' ? 'Perdido' : 'Inativo'}". Mova-o no funil primeiro.`)
       return
@@ -157,6 +162,12 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
     if (!formaPagamento.trim()) { showToast?.('error', 'Selecione a forma de pagamento.'); return }
     if (!observacoes.trim()) { showToast?.('error', 'Informe as observações do pedido.'); return }
     if (itensPedido.some(i => !i.sku?.trim())) { showToast?.('error', 'Todos os produtos devem ter SKU preenchido.'); return }
+    // Item 8 (dez/2026): pedido de venda exige Contato Financeiro + E-mail para boleto no cadastro
+    if (status === 'enviado' && tipoPedido === 'venda' && verificarDadosFinanceiros(clienteAlvo)) {
+      showToast?.('error', MSG_TRAVA_FINANCEIRO)
+      if (clienteAlvo) setBloqueioFinanceiro(clienteAlvo)
+      return
+    }
     setIsSaving(true)
     const numero = `PED-${Date.now().toString().slice(-6)}`
     const novoPedido: Omit<Pedido, 'id'> = {
@@ -636,6 +647,18 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
             })}
           </div>
         </div>
+      )}
+      {bloqueioFinanceiro && (
+        <DadosFinanceirosModal
+          cliente={bloqueioFinanceiro}
+          onCancelar={() => setBloqueioFinanceiro(null)}
+          onSalvo={(cliAtualizado) => {
+            setFinOverride(prev => ({ ...prev, [cliAtualizado.id]: cliAtualizado }))
+            setBloqueioFinanceiro(null)
+            showToast?.('success', 'Dados financeiros salvos! Enviando pedido...')
+            setTimeout(() => { handleEnviarPedido('enviado', cliAtualizado) }, 50)
+          }}
+        />
       )}
     </div>
   )
