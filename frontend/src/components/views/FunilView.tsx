@@ -182,15 +182,14 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
   const situacaoCompraDoCard = (cliente: Cliente) =>
     situacaoPorCardId.get(cliente.id) || { situacao: 'prospecto' as SituacaoCompra, dias: null }
   // Lock detection: clients in amostra 45+ days or follow_up entregue 45+ days
+  // Item 1 (dez/2026): avisos bloqueantes desligados — retorno fixo vazio
   const amostraLockedClients = useMemo(() => {
-    if (!loggedUser || isGerente) return []
-    return getAmostraLocked(clientes, loggedUser.id)
-  }, [clientes, loggedUser, isGerente])
+    return [] as typeof clientes
+  }, [])
 
   const followUpLockedClients = useMemo(() => {
-    if (!loggedUser || isGerente) return []
-    return getFollowUpLocked(clientes, loggedUser.id)
-  }, [clientes, loggedUser, isGerente])
+    return [] as typeof clientes
+  }, [])
 
   const hasLock = amostraLockedClients.length > 0 || followUpLockedClients.length > 0
 

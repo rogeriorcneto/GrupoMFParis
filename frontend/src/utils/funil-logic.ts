@@ -321,8 +321,8 @@ export function chaveClienteFunil(c: Pick<Cliente, 'razaoSocial' | 'cnpj'>): str
 }
 
 export function mesmaEmpresaNoFunil(a: Cliente, b: Cliente): boolean {
-  if (a.id === b.id) return true
-  if ((a.empresaFunilId || a.id) === (b.empresaFunilId || b.id)) return true
+  if (String(a.id) === String(b.id)) return true
+  if (String(a.empresaFunilId || a.id) === String(b.empresaFunilId || b.id)) return true
   const documentoA = (a.cnpj || a.cpf || '').replace(/\D/g, '')
   const documentoB = (b.cnpj || b.cpf || '').replace(/\D/g, '')
   if (documentoA && documentoB) return documentoA === documentoB
@@ -372,7 +372,7 @@ export function buscarConflitoCardUnico(
 ): Cliente | undefined {
   const etapas = etapasConflitoCardUnico(etapaDestino)
   if (etapas.length === 0) return undefined
-  return lista.find(c => !c.arquivadoDuplicata && c.id !== excluirId && etapas.includes(c.etapa) && mesmaEmpresaNoFunil(c, cliente))
+  return lista.find(c => !c.arquivadoDuplicata && String(c.id) !== String(excluirId) && etapas.includes(c.etapa) && mesmaEmpresaNoFunil(c, cliente))
 }
 
 function normalizarTextoRegra(t?: string): string {

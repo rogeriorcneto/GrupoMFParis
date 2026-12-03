@@ -277,6 +277,9 @@ export function buildProximaTarefa(
 export function montarTarefasIniciaisCliente(
   cliente: Cliente,
   opcoes: {
+  // Item 2 (dez/2026): criação automática de tarefas desligada
+  return []
+
     camposObrigatorios?: CampoCadastroKey[]
     nomesTarefas?: Partial<TarefasPadraoCadastroConfig>
     todosClientes?: Cliente[]

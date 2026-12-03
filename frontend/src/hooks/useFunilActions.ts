@@ -59,7 +59,7 @@ export function useFunilActions({
   pedidosRef.current = pedidos
   const ciclosPendentes = useRef<Cliente[]>([])
   const buscarCardAtivo = (cliente: Cliente, etapas: string[], lista?: Cliente[]) =>
-    (lista || clientesRef.current.atuais).find(c => !c.arquivadoDuplicata && c.id !== cliente.id && etapas.includes(c.etapa) && mesmaEmpresaNoFunil(c, cliente))
+    (lista || clientesRef.current.atuais).find(c => !c.arquivadoDuplicata && String(c.id) !== String(cliente.id) && etapas.includes(c.etapa) && mesmaEmpresaNoFunil(c, cliente))
   const existeCardAtivo = (cliente: Cliente, etapas: string[], lista?: Cliente[]) =>
     existeCardAtivoNoFunil(lista || clientesRef.current.atuais, cliente, etapas)
   const inserirNovoCiclo = async (cliente: Cliente, novoCard: Omit<Cliente, 'id'>) => {
