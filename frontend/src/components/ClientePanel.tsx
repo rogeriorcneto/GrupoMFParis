@@ -2,7 +2,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react'
 import { XMarkIcon, PencilIcon, MagnifyingGlassIcon } from '@heroicons/react/24/outline'
 import WhatsAppIcon from './icons/WhatsAppIcon'
 import type { Cliente, Interacao, Atividade, Tarefa, Vendedor, Produto, Pedido, ItemPedido, PropostaHistorico, ConsumoProdutoInfo, ProdutosConsumoMap } from '../types'
-import { fetchPropostasByCliente, savePropostaHistorico, atualizarPropostaMesmoNumero, fetchPropostaVersoes } from '../lib/database'
+import { fetchPropostasByCliente, savePropostaHistorico, atualizarPropostaMesmoNumero, fetchPropostaVersoes, retirarPedidoAprovacao } from '../lib/database'
 import { gerarPropostaPDF } from '../utils/pdfGenerator'
 import * as db from '../lib/database'
 import { logger } from '../utils/logger'
@@ -531,6 +531,7 @@ export default function ClientePanel({
   const [editPedidoSaving, setEditPedidoSaving] = useState(false)
   const [ganhouLoading, setGanhouLoading] = useState(false)
   const [bloqueioFinanceiro, setBloqueioFinanceiro] = useState<Cliente | null>(null)
+  const [retirandoAprovacao, setRetirandoAprovacao] = useState(false)
 
   // Item 15: modal de solicitação de cancelamento de amostra (motivo obrigatório)
   const [showCancelAmostraModal, setShowCancelAmostraModal] = useState(false)
@@ -583,7 +584,7 @@ export default function ClientePanel({
   const pedidoAguardandoAprovacao = (todosPedidos || []).some(p => p.clienteId === c.id && p.status === 'enviado')
   const pedidoRecusadoEditavel = React.useMemo(() => {
     const recusados = (todosPedidos || [])
-      .filter(p => p.clienteId === c.id && p.status === 'recusado' && Boolean(p.motivoRecusa) && !p.omieCodigo)
+      .filter(p => p.clienteId === c.id && !p.omieCodigo && ((p.status === 'recusado' && Boolean(p.motivoRecusa)) || p.status === 'retirado'))
       .sort((a, b) => new Date(b.dataCriacao).getTime() - new Date(a.dataCriacao).getTime())
     return recusados[0] || null
   }, [todosPedidos, c.id])
@@ -1629,7 +1630,7 @@ export default function ClientePanel({
 
           {/* === AÇÕES RÁPIDAS === */}
           <div className="space-y-2">
-            {c.etapa === 'negociacao' && !pedidoAguardandoAprovacao && pedidoRecusadoEditavel && (
+            {c.etapa === 'negociacao' && !pedidoAguardandoAprovacao && pedidoRecusadoEditavel && pedidoRecusadoEditavel.status === 'recusado' && (
               <div className="rounded-apple border border-red-300 bg-red-50 p-3">
                 <p className="text-xs font-bold text-red-800 whitespace-pre-line">
                   Pedido {pedidoRecusadoEditavel.numero} recusado na aprovação — Motivo: {pedidoRecusadoEditavel.motivoRecusa}
@@ -1638,7 +1639,7 @@ export default function ClientePanel({
             )}
             <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400">Ações da etapa</h3>
             <div className="flex flex-wrap gap-1.5">
-              {c.etapa === 'negociacao' && ultimaProposta && (
+              {c.etapa === 'negociacao' && ultimaProposta && !pedidoAguardandoAprovacao && (
                 <button
                   onClick={abrirEdicaoProposta}
                   className="px-3 py-1.5 text-xs font-medium bg-[#EFEFF4] dark:bg-[#2C2C30] text-gray-800 dark:text-gray-200 rounded-lg hover:bg-black/[0.08]"
@@ -1647,7 +1648,7 @@ export default function ClientePanel({
                   Editar proposta
                 </button>
               )}
-              {ultimaProposta && (isGerente || c.etapa === 'follow_up') && (
+              {ultimaProposta && (isGerente || c.etapa === 'follow_up' || (c.etapa === 'negociacao' && pedidoAguardandoAprovacao)) && (
                 <button
                   onClick={() => gerarPropostaPDF(c, ultimaProposta.itens, ultimaProposta.observacoes, ultimaProposta.vendedorNome, ultimaProposta.numero, { tipoFrete: (ultimaProposta.frete as 'CIF' | 'FOB' | '') || '', formaPagamento: ultimaProposta.pagamento, dataLancamento: ultimaProposta.criadoEm })}
                   className="px-3 py-1.5 text-xs font-medium bg-[#EFEFF4] dark:bg-[#2C2C30] text-gray-800 dark:text-gray-200 rounded-lg hover:bg-black/[0.08]"
@@ -1744,7 +1745,43 @@ export default function ClientePanel({
                   <button onClick={() => { onTriggerNegociacao(c); onClose() }} className="px-3 py-1.5 text-xs font-medium bg-primary-700 text-white rounded-lg hover:bg-primary-800 shadow-apple-sm">Criar proposta</button>
                 </>
               )}
-              {c.etapa === 'negociacao' && (
+              {/* Item 2a (dez/2026): enquanto aguarda aprovação, só selo + Baixar PDF + Cancelar solicitação */}
+              {c.etapa === 'negociacao' && pedidoAguardandoAprovacao && (
+                <>
+                  <span className="px-3 py-1.5 text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200 rounded-lg">⏳ Aguardando aprovação</span>
+                  <button
+                    onClick={async () => {
+                      const pedEnv = (todosPedidos || []).filter(p => p.clienteId === c.id && p.status === 'enviado').sort((a, b) => new Date(b.dataCriacao).getTime() - new Date(a.dataCriacao).getTime())[0]
+                      if (!pedEnv) return
+                      if (!confirm(`Retirar o pedido ${pedEnv.numero} da aprovação?`)) return
+                      setRetirandoAprovacao(true)
+                      try {
+                        await retirarPedidoAprovacao(pedEnv.id)
+                        if (c.statusFollowUp === 'aguardando_aprovacao_gerente') {
+                          await db.updateCliente(c.id, { statusFollowUp: undefined as any }).catch(() => {})
+                          setClientes(prev => prev.map(cl => cl.id === c.id ? { ...cl, statusFollowUp: undefined } : cl))
+                        }
+                        try {
+                          await db.insertInteracao({
+                            clienteId: c.id,
+                            tipo: 'sistema',
+                            assunto: 'Pedido retirado da aprovação',
+                            descricao: `Pedido ${pedEnv.numero} retirado da aprovação por ${loggedUser?.nome || 'usuário'} em ${new Date().toLocaleString('pt-BR')} — o pedido mantém o mesmo número e voltou a ser editável.`,
+                            data: new Date().toISOString(),
+                          } as any)
+                        } catch { /* histórico é best-effort */ }
+                        showToast?.('success', `Pedido ${pedEnv.numero} retirado da aprovação — editável novamente.`)
+                      } catch (err: any) {
+                        showToast?.('error', err?.message || 'Falha ao retirar o pedido da aprovação.')
+                      } finally { setRetirandoAprovacao(false) }
+                    }}
+                    disabled={retirandoAprovacao}
+                    className="px-3 py-1.5 text-xs font-medium bg-red-50 text-red-700 border border-red-200 rounded-lg hover:bg-red-100 disabled:opacity-50"
+                    title="Tira o pedido da fila de aprovação sem cancelá-lo — mantém o número e volta a ser editável"
+                  >{retirandoAprovacao ? 'Retirando...' : 'Cancelar solicitação'}</button>
+                </>
+              )}
+              {c.etapa === 'negociacao' && !pedidoAguardandoAprovacao && (
                 <>
                   <button
                     onClick={() => { onTriggerAmostra(c); onClose() }}
@@ -1891,9 +1928,11 @@ export default function ClientePanel({
                   </button>
                 )
               })()}
-              {(isGerente
-                ? ['prospecção', 'proposta', 'amostra_perdida', 'negociacao', 'inativo'].includes(c.etapa)
-                : ['proposta', 'negociacao', 'amostra_perdida'].includes(c.etapa)
+              {/* Item 1 (dez/2026): botão Perdido não existe mais em Proposta.
+                  Item 2a: escondido também enquanto pedido aguarda aprovação em Negociação. */}
+              {!pedidoAguardandoAprovacao && (isGerente
+                ? ['prospecção', 'amostra_perdida', 'negociacao', 'inativo'].includes(c.etapa)
+                : ['negociacao', 'amostra_perdida'].includes(c.etapa)
               ) && (
                 <button onClick={() => {
                   onTriggerPerda(c)

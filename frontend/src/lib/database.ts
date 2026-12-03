@@ -3294,3 +3294,12 @@ export async function insertSaidaCarteiraDecisao(input: {
   })
   if (error) throw error
 }
+
+/** Item 2b (dez/2026): retira pedido da fila de aprovação sem cancelar —
+ *  mantém o número, status vira 'retirado' e volta a ser editável. */
+export async function retirarPedidoAprovacao(id: number): Promise<void> {
+  const { authFetch, BOT_URL } = await import('./botApi')
+  const res = await authFetch(`${BOT_URL}/api/pedidos/${id}/retirar-aprovacao`, { method: 'POST' })
+  const json = await res.json().catch(() => ({}))
+  if (!res.ok || !json?.success) throw new Error(json?.error || 'Falha ao retirar pedido da aprovação')
+}

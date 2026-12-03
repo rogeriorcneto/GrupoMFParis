@@ -2113,6 +2113,27 @@ app.put('/api/pedidos/:id/editar', requireAuth, async (req, res) => {
   }
 })
 
+
+// Item 2b (dez/2026): vendedor retira o pedido da fila de aprovacao.
+// NAO cancela: mesmo numero, status 'retirado', volta a ser editavel.
+app.post('/api/pedidos/:id/retirar-aprovacao', requireAuth, async (req, res) => {
+  const pedidoId = parseInt(req.params.id, 10)
+  if (isNaN(pedidoId)) { res.status(400).json({ error: 'ID inválido' }); return }
+  try {
+    const me = reqVendedor(req)
+    if (!me) { res.status(403).json({ error: 'Acesso negado' }); return }
+    const { data: ped, error: pedErr } = await supabase.from('pedidos').select('*').eq('id', pedidoId).single()
+    if (pedErr || !ped) { res.status(404).json({ error: 'Pedido não encontrado' }); return }
+    if (me.cargo !== 'gerente' && Number(ped.vendedor_id) !== me.id) { res.status(403).json({ error: 'Sem permissão' }); return }
+    if (ped.status !== 'enviado') { res.status(400).json({ error: 'Pedido não está aguardando aprovação' }); return }
+    const { data: atualizado, error: upErr } = await supabase.from('pedidos').update({ status: 'retirado' }).eq('id', pedidoId).select().single()
+    if (upErr) { res.status(500).json({ error: upErr.message }); return }
+    res.json({ success: true, pedido: atualizado })
+  } catch (err: any) {
+    res.status(500).json({ error: err?.message || 'Erro ao retirar pedido' })
+  }
+})
+
 // ─── Pedido → Omie (automático ao aprovar) ───
 
 /**

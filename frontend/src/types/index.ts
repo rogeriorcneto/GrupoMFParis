@@ -509,7 +509,7 @@ export interface Pedido {
   vendedorId: number
   itens: ItemPedido[]
   observacoes: string
-  status: 'rascunho' | 'enviado' | 'confirmado' | 'cancelado' | 'cancelamento_solicitado' | 'recusado'
+  status: 'rascunho' | 'enviado' | 'confirmado' | 'cancelado' | 'cancelamento_solicitado' | 'recusado' | 'retirado'
   dataCriacao: string
   dataEnvio?: string
   dataAprovacao?: string
