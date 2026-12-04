@@ -49,6 +49,8 @@ interface Props {
   onClickCliente?: (c: Cliente) => void
   showToast?: (tipo: 'success' | 'error', texto: string) => void
   prazosAtivos?: { valor: string; label: string }[]
+  /** Etiqueta de situação do cliente (ex.: "Ativo · 17d"), mesma regra dos cards */
+  situacaoTag?: string
 }
 
 function extrairPesoEmbalagemKg(p?: Produto, nomeFallback?: string): number {
@@ -94,7 +96,7 @@ export function validadePropostaData(): Date {
 
 export default function NegociacaoModal({
   mode, cliente, produtos, pedidosCliente, initial, propostaNumero, propostaCriadoEm,
-  vendedorNome, saving, onSubmit, onClose, onClickCliente, showToast, prazosAtivos,
+  vendedorNome, saving, onSubmit, onClose, onClickCliente, showToast, prazosAtivos, situacaoTag,
 }: Props) {
   const [tipo, setTipo] = React.useState<'venda' | 'bonificacao'>(initial?.tipo || 'venda')
   const [pagamento, setPagamento] = React.useState(initial?.pagamento || DEFAULT_PAYMENT_TERM)
@@ -334,6 +336,9 @@ export default function NegociacaoModal({
               {cicloNum ? (
                 <span className="px-2 py-0.5 text-[12px] bg-[#EEF0FB] text-[#3B3F8C] rounded-full">Ciclo {cicloNum}</span>
               ) : null}
+              {situacaoTag && (
+                <span className="px-2 py-0.5 text-[12px] bg-[#EEF0FB] text-[#3B3F8C] rounded-full">{situacaoTag}</span>
+              )}
             </div>
             <p className="text-[15px] font-semibold text-[#1F2333] mt-1 truncate">
               <button type="button" onClick={() => onClickCliente?.(cliente)} className="hover:underline text-left">

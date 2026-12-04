@@ -7,6 +7,7 @@ import { savePropostaHistorico, fetchPropostasByCliente } from '../lib/database'
 import { formatCNPJ } from '../utils/validators'
 import SimuladorPrecoPanel from './SimuladorPrecoPanel'
 import NegociacaoModal, { type NegociacaoDados } from './NegociacaoModal'
+import { obterSituacaoCompraCliente, SITUACAO_COMPRA_CONFIG } from '../utils/situacaoCompra'
 
 function extrairPesoEmbalagemKg(p?: Produto, nomeFallback?: string): number {
   if (p?.pesoKg && p.pesoKg > 1) return p.pesoKg
@@ -438,6 +439,14 @@ const pedidosParaNegociacao = React.useMemo(() => {
     return pedidos.filter(pd => pd.clienteId === draggedItem.cliente.id)
   }, [pedidos, draggedItem])
 
+  const situacaoTagNegociacao = React.useMemo(() => {
+    if (!draggedItem?.cliente) return undefined
+    try {
+      const info = obterSituacaoCompraCliente(draggedItem.cliente, clientes, pedidos)
+      return `${SITUACAO_COMPRA_CONFIG[info.situacao].label}${info.dias != null ? ` · ${info.dias}d` : ''}`
+    } catch { return undefined }
+  }, [draggedItem, clientes, pedidos])
+
   return (
     <>
       {/* Modal Motivo de Perda */}
@@ -592,6 +601,7 @@ const pedidosParaNegociacao = React.useMemo(() => {
           onClickCliente={onClickCliente}
           showToast={showToast}
           prazosAtivos={prazosAtivos}
+          situacaoTag={situacaoTagNegociacao}
         />
       )}
       {false && (

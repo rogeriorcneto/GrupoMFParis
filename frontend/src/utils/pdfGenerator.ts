@@ -46,7 +46,11 @@ function formatCurrency(value: number): string {
 }
 
 function formatDate(date: Date): string {
-  return date.toLocaleDateString('pt-BR')
+  // Lote nova tela de negociação: datas do PDF em dd/mm/aa
+  const dd = String(date.getDate()).padStart(2, '0')
+  const mm = String(date.getMonth() + 1).padStart(2, '0')
+  const aa = String(date.getFullYear()).slice(-2)
+  return `${dd}/${mm}/${aa}`
 }
 
 function formatDateLong(date: Date): string {

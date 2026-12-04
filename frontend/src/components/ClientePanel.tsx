@@ -4214,6 +4214,7 @@ export default function ClientePanel({
           } : undefined}
           vendedorNome={loggedUser?.nome || 'Vendedor'}
           saving={editPropostaSaving}
+          situacaoTag={situacaoCompraInfo ? `${SITUACAO_COMPRA_CONFIG[situacaoCompraInfo.situacao].label}${situacaoCompraInfo.dias != null ? ` · ${situacaoCompraInfo.dias}d` : ''}` : undefined}
           showToast={showToast}
           prazosAtivos={prazosAtivos.map(o => ({ valor: o.valor, label: o.label }))}
           onClose={() => { setShowEditProposta(false); setEditPropostaProdSearch('') }}
