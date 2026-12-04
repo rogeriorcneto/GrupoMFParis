@@ -235,8 +235,8 @@ export default function PedidosListaView({ pedidos, clientes, vendedores, tarefa
                     <button onClick={() => setEspelho(p)} className="text-blue-700 dark:text-blue-400 hover:underline font-mono text-xs">{p.omieNumero}</button>
                   </td>
                   <td className="px-3 py-2.5 text-gray-600 dark:text-gray-300 font-mono text-xs">{p.omieNotaFiscal || ''}</td>
-                  <td className="px-3 py-2.5">
-                    <span className={`inline-block px-2 py-0.5 text-xs font-medium rounded-full border ${st.cls}`}>{st.label}</span>
+                  <td className="px-3 py-2.5 whitespace-nowrap">
+                    <span className={`inline-block px-2 py-0.5 text-xs font-medium rounded-full border whitespace-nowrap ${st.cls}`}>{st.label}</span>
                   </td>
                   <td className="px-3 py-2.5 text-gray-600 dark:text-gray-300 whitespace-nowrap text-xs">{p.dataUltimaMudancaStatus ? new Date(p.dataUltimaMudancaStatus).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'}</td>
                   <td className="px-3 py-2.5 text-right text-gray-700 dark:text-gray-200 whitespace-nowrap">{fmtKg(kg)}</td>
