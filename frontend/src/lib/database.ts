@@ -427,6 +427,10 @@ export function pedidoFromDb(row: any, itens: any[] = []): Pedido {
     enderecoEntregaEstado: row.endereco_entrega_estado || undefined,
     enderecoEntregaCep: row.endereco_entrega_cep || undefined,
     tabelaPreco: row.tabela_preco || undefined,
+    desconto: Number(row.desconto) || 0,
+    descarga: row.descarga || undefined,
+    valorDescarga: row.valor_descarga != null ? Number(row.valor_descarga) : undefined,
+    freteValorKg: row.frete_valor_kg != null ? Number(row.frete_valor_kg) : undefined,
   }
 }
 
@@ -1753,14 +1757,15 @@ export async function fetchPedidoById(id: number): Promise<Pedido> {
 const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100
 
 async function assertPedidoIntegridade(id: number): Promise<void> {
-  const { data: pedido, error: pedErr } = await supabase.from('pedidos').select('numero,total_valor').eq('id', id).single()
+  const { data: pedido, error: pedErr } = await supabase.from('pedidos').select('numero,total_valor,desconto').eq('id', id).single()
   if (pedErr || !pedido) throw new Error('Pedido não encontrado')
   const { data: itens, error: itensErr } = await supabase.from('itens_pedido').select('preco,quantidade').eq('pedido_id', id)
   if (itensErr) throw new Error(`Falha ao validar os itens do pedido: ${itensErr.message}`)
   if (!itens || itens.length === 0) throw new Error(`Pedido ${pedido.numero} está sem itens e não pode ser enviado/aprovado`)
   const soma = round2(itens.reduce((s, i) => s + Number(i.preco || 0) * Number(i.quantidade || 0), 0))
   const total = round2(Number(pedido.total_valor || 0))
-  if (soma !== total) throw new Error(`Pedido ${pedido.numero} tem total divergente: pedido R$ ${total.toFixed(2)} × itens R$ ${soma.toFixed(2)}`)
+  const esperado = round2(soma - round2(Number(pedido.desconto || 0)))
+  if (esperado !== total) throw new Error(`Pedido ${pedido.numero} tem total divergente: pedido R$ ${total.toFixed(2)} × itens menos desconto R$ ${esperado.toFixed(2)}`)
 }
 
 export async function insertPedido(p: Omit<Pedido, 'id'>): Promise<Pedido> {
@@ -1774,8 +1779,10 @@ export async function insertPedido(p: Omit<Pedido, 'id'>): Promise<Pedido> {
   }))
   if (itensJson.length === 0) throw new Error('Pedido não pode ser criado sem itens')
   const somaItens = round2(itensJson.reduce((s, i) => s + Number(i.preco || 0) * Number(i.quantidade || 0), 0))
-  if (round2(Number(p.totalValor || 0)) !== somaItens) {
-    throw new Error(`Total do pedido (R$ ${round2(Number(p.totalValor || 0)).toFixed(2)}) difere da soma dos itens (R$ ${somaItens.toFixed(2)})`)
+  const descontoPedido = round2(Number(p.desconto || 0))
+  const totalEsperado = round2(somaItens - descontoPedido)
+  if (round2(Number(p.totalValor || 0)) !== totalEsperado) {
+    throw new Error(`Total do pedido (R$ ${round2(Number(p.totalValor || 0)).toFixed(2)}) difere da soma dos itens menos desconto (R$ ${totalEsperado.toFixed(2)})`)
   }
 
   const { data, error } = await supabase.rpc('insert_pedido_atomico_v2', {
@@ -1798,6 +1805,10 @@ export async function insertPedido(p: Omit<Pedido, 'id'>): Promise<Pedido> {
     p_endereco_entrega_cidade: p.enderecoEntregaCidade || null,
     p_endereco_entrega_estado: p.enderecoEntregaEstado || null,
     p_endereco_entrega_cep: p.enderecoEntregaCep || null,
+    p_desconto: descontoPedido,
+    p_descarga: p.descarga || null,
+    p_valor_descarga: p.valorDescarga ?? null,
+    p_frete_valor_kg: p.freteValorKg ?? null,
   })
   if (error) throw error
   return pedidoFromDb(data, itensJson)
@@ -1881,13 +1892,18 @@ export async function updatePedido(id: number, fields: {
   tipoFrete?: 'CIF' | 'FOB' | 'VISITA' | null
   itens?: ItemPedido[]
   totalValor?: number
+  desconto?: number
+  descarga?: string
+  valorDescarga?: number
+  freteValorKg?: number
   reenviar?: boolean
 }): Promise<Pedido> {
   if (fields.itens !== undefined) {
     if (!Array.isArray(fields.itens) || fields.itens.length === 0) throw new Error('Pedido não pode ser salvo sem itens')
     const somaItens = round2(fields.itens.reduce((s, i) => s + Number(i.preco || 0) * Number(i.quantidade || 0), 0))
-    if (fields.totalValor !== undefined && round2(Number(fields.totalValor || 0)) !== somaItens) {
-      throw new Error(`Total do pedido (R$ ${round2(Number(fields.totalValor || 0)).toFixed(2)}) difere da soma dos itens (R$ ${somaItens.toFixed(2)})`)
+    const esperado = round2(somaItens - round2(Number(fields.desconto || 0)))
+    if (fields.totalValor !== undefined && round2(Number(fields.totalValor || 0)) !== esperado) {
+      throw new Error(`Total do pedido (R$ ${round2(Number(fields.totalValor || 0)).toFixed(2)}) difere da soma dos itens menos desconto (R$ ${esperado.toFixed(2)})`)
     }
   }
 
@@ -2138,6 +2154,11 @@ export async function savePropostaHistorico(
         pagamento: p.pagamento || null,
         total_valor: totalValor,
         criado_em: p.criadoEm,
+        tipo: p.tipo || null,
+        desconto: p.desconto || 0,
+        descarga: p.descarga || null,
+        valor_descarga: p.valorDescarga ?? null,
+        frete_valor_kg: p.freteValorKg ?? null,
       })
       .select()
       .single()
@@ -2186,6 +2207,10 @@ function propostaFromDb(row: any): PropostaHistorico {
     tipo: row.tipo || undefined,
     totalValor: Number(row.total_valor) || 0,
     criadoEm: row.criado_em,
+    desconto: Number(row.desconto) || 0,
+    descarga: row.descarga || undefined,
+    valorDescarga: row.valor_descarga != null ? Number(row.valor_descarga) : undefined,
+    freteValorKg: row.frete_valor_kg != null ? Number(row.frete_valor_kg) : undefined,
   }
 }
 
@@ -2193,7 +2218,7 @@ function propostaFromDb(row: any): PropostaHistorico {
 // Antes do update, a versão anterior é arquivada em propostas_versoes para a aba Anteriores.
 export async function atualizarPropostaMesmoNumero(
   propostaId: number,
-  dados: { itens: ItemPedido[]; observacoes: string; frete?: string; pagamento?: string; tipo?: string; totalValor: number },
+  dados: { itens: ItemPedido[]; observacoes: string; frete?: string; pagamento?: string; tipo?: string; totalValor: number; desconto?: number; descarga?: string; valorDescarga?: number; freteValorKg?: number },
   editadoPor: string
 ): Promise<void> {
   const { data: atual, error: eBusca } = await supabase.from('propostas').select('*').eq('id', propostaId).single()
@@ -2220,6 +2245,10 @@ export async function atualizarPropostaMesmoNumero(
     pagamento: dados.pagamento || null,
     tipo: dados.tipo || null,
     total_valor: dados.totalValor,
+    desconto: dados.desconto || 0,
+    descarga: dados.descarga || null,
+    valor_descarga: dados.valorDescarga ?? null,
+    frete_valor_kg: dados.freteValorKg ?? null,
   }).eq('id', propostaId)
   if (eUpd) throw new Error('Falha ao salvar proposta: ' + eUpd.message)
 }

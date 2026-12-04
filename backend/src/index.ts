@@ -2018,6 +2018,11 @@ app.post('/api/propostas', requireAuth, async (req, res) => {
         pagamento: b.pagamento || null,
         total_valor: totalValor,
         criado_em: b.criadoEm || new Date().toISOString(),
+        tipo: b.tipo || null,
+        desconto: Number(b.desconto) || 0,
+        descarga: b.descarga || null,
+        valor_descarga: b.valorDescarga != null ? Number(b.valorDescarga) : null,
+        frete_valor_kg: b.freteValorKg != null ? Number(b.freteValorKg) : null,
       })
       .select()
       .single()
@@ -2066,11 +2071,16 @@ app.put('/api/pedidos/:id/editar', requireAuth, async (req, res) => {
       return
     }
 
-    const { observacoes, formaPagamento, tipoFrete, itens, reenviar } = req.body || {}
+    const { observacoes, formaPagamento, tipoFrete, itens, reenviar, desconto, descarga, valorDescarga, freteValorKg } = req.body || {}
     const campos: Record<string, any> = {}
     if (observacoes !== undefined) campos.observacoes = observacoes
     if (formaPagamento !== undefined) campos.forma_pagamento = formaPagamento
     if (tipoFrete !== undefined) campos.tipo_frete = tipoFrete
+    // Lote nova tela de negociação: campos de desconto/descarga
+    if (desconto !== undefined) campos.desconto = Number(desconto) || 0
+    if (descarga !== undefined) campos.descarga = descarga
+    if (valorDescarga !== undefined) campos.valor_descarga = valorDescarga != null ? String(valorDescarga) : null
+    if (freteValorKg !== undefined) campos.frete_valor_kg = freteValorKg != null ? String(freteValorKg) : null
 
     let itensRows: any[] | null = null
     if (itens !== undefined) {

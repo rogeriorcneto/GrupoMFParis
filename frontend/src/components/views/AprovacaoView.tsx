@@ -284,7 +284,7 @@ export default function AprovacaoView({
         pedido.observacoes,
         vendedor?.nome || loggedUser.nome,
         pedido.numero,
-        { tipoFrete: pedido.tipoFrete, formaPagamento: pedido.formaPagamento }
+        { tipoFrete: pedido.tipoFrete, formaPagamento: pedido.formaPagamento, freteValorKg: pedido.freteValorKg, descarga: pedido.descarga, valorDescarga: pedido.valorDescarga, desconto: pedido.desconto || 0 }
       )
     } catch {
       showToast('error', 'Erro ao gerar PDF da proposta.')
@@ -310,7 +310,7 @@ export default function AprovacaoView({
     const isRecusando = recusandoId === pedido.id
     const diasEspera = Math.floor((Date.now() - new Date(pedido.dataEnvio || pedido.dataCriacao).getTime()) / 86400000)
     const somaItens = pedido.itens.reduce((acc, item) => acc + Number(item.preco || 0) * Number(item.quantidade || 0), 0)
-    const totalDivergente = pedido.itens.length > 0 && Math.abs(somaItens - Number(pedido.totalValor || 0)) > 0.01
+    const totalDivergente = pedido.itens.length > 0 && Math.abs((somaItens - Number(pedido.desconto || 0)) - Number(pedido.totalValor || 0)) > 0.01
     const erroIntegridade = pedido.itens.length === 0
       ? 'Pedido sem itens. A composição precisa ser restaurada antes da aprovação.'
       : totalDivergente
@@ -550,7 +550,21 @@ export default function AprovacaoView({
             <div className="mt-3 pt-3 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-gray-600">
               <div>
                 <span className="font-semibold text-gray-700">Frete:</span> {pedido.tipoFrete || '—'}
+                {pedido.tipoFrete === 'CIF' && pedido.freteValorKg ? ` · R$ ${Number(pedido.freteValorKg).toFixed(2).replace('.', ',')}/kg` : ''}
               </div>
+              {pedido.descarga && (
+                <div>
+                  <span className="font-semibold text-gray-700">Descarga:</span>{' '}
+                  {pedido.descarga === 'sim' ? 'Tem descarga própria' : 'Não tem descarga (necessário chapa)'}
+                  {pedido.valorDescarga ? ` · R$ ${Number(pedido.valorDescarga).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : ''}
+                </div>
+              )}
+              {(pedido.desconto || 0) > 0 && (
+                <div>
+                  <span className="font-semibold text-gray-700">Desconto:</span>{' '}
+                  - R$ {Number(pedido.desconto).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+                </div>
+              )}
               <div>
                 <span className="font-semibold text-gray-700">Pagamento:</span> {pedido.formaPagamento || '—'}
               </div>

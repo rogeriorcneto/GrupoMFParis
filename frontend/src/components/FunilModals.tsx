@@ -6,6 +6,7 @@ import { gerarPropostaPDF } from '../utils/pdfGenerator'
 import { savePropostaHistorico, fetchPropostasByCliente } from '../lib/database'
 import { formatCNPJ } from '../utils/validators'
 import SimuladorPrecoPanel from './SimuladorPrecoPanel'
+import NegociacaoModal, { type NegociacaoDados } from './NegociacaoModal'
 
 function extrairPesoEmbalagemKg(p?: Produto, nomeFallback?: string): number {
   if (p?.pesoKg && p.pesoKg > 1) return p.pesoKg
@@ -61,6 +62,7 @@ interface FunilModalsProps {
   setPendingDrop: (v: any) => void
   produtos?: Produto[]
   clientes?: Cliente[]
+  pedidos?: Pedido[]
   onAddPedido?: (p: Omit<Pedido, 'id'>) => Promise<void>
   showToast?: (tipo: 'success' | 'error', texto: string) => void
   isNovoCiclo?: boolean
@@ -91,7 +93,7 @@ export default function FunilModals({
   showModalAmostra, setShowModalAmostra, modalAmostraData, setModalAmostraData, confirmAmostra,
   showModalProposta, setShowModalProposta, modalPropostaValor, setModalPropostaValor, confirmProposta,
   draggedItem, setDraggedItem, setPendingDrop,
-  produtos = [], clientes = [], onAddPedido, showToast,
+  produtos = [], clientes = [], pedidos = [], onAddPedido, showToast,
   isNovoCiclo = false, onCloseNovoCiclo, onClickCliente, onCriarNovoCiclo,
   showModalSatisfacao = false, setShowModalSatisfacao, modalSatisfacaoNota = 5, setModalSatisfacaoNota, modalSatisfacaoFeedback = '', setModalSatisfacaoFeedback, confirmSatisfacao
 }: FunilModalsProps) {
@@ -223,28 +225,24 @@ export default function FunilModals({
     return partes.join(' | ')
   }
 
-  const handleConfirmNegociacao = async () => {
+  const handleConfirmNegociacao = async (dados: NegociacaoDados) => {
     if (!draggedItem || propostaSaving || propostaLockRef.current) return
     setPropostaErroInline('')
-    if (propostaFrete === 'CIF' && !cifDescargaPropria) {
-      const msg = 'Para frete CIF, informe se o cliente tem descarga própria (Sim / Não).'
-      setPropostaErroInline(msg)
-      showToast?.('error', msg)
-      return
-    }
     propostaLockRef.current = true
     setPropostaSaving(true)
     try {
       const clienteSnapshot = draggedItem.cliente
-      const itensSnapshot = propostaItens.map(i => ({ ...i }))
-      const totalFromProducts = itensSnapshot.reduce((s, i) => s + i.preco * i.quantidade, 0)
-      const valorFinal = totalFromProducts > 0 ? totalFromProducts : (Number(modalPropostaValor) || clienteSnapshot.valorEstimado || 0)
+      const itensSnapshot = dados.itens.map(i => ({ ...i }))
+      const valorFinal = dados.totalValor > 0
+        ? dados.totalValor
+        : itensSnapshot.reduce((sa, i) => sa + i.preco * i.quantidade, 0)
       setModalPropostaValor(String(valorFinal))
       const sufixoNum = Date.now().toString().slice(-6)
-      const numero = propostaTipo === 'bonificacao' ? `BON-PROP-${sufixoNum}` : `PROP-${sufixoNum}`
-      const pagamentoEfetivo = propostaTipo === 'bonificacao' ? 'À vista' : propostaPagamento
-      const obsFinal = comporObservacaoComDescarga()
+      const numero = dados.tipo === 'bonificacao' ? `BON-PROP-${sufixoNum}` : `PROP-${sufixoNum}`
+      const pagamentoEfetivo = dados.tipo === 'bonificacao' ? 'À vista' : dados.pagamento
+      const obsFinal = dados.observacoes
       const vendedorNome = loggedUser?.nome || 'Vendedor'
+      const freteEfetivo = dados.frete || ''
 
       // 1) Novo ciclo: validar/criar o card em Negociação ANTES de salvar a proposta
       let clienteIdProposta = clienteSnapshot.id
@@ -259,8 +257,8 @@ export default function FunilModals({
         }
         if (itensSnapshot.length > 0) extrasNovoCiclo.produtosInteresse = itensSnapshot.map(i => i.nomeProduto)
         const notasParts: string[] = ['Novo ciclo de vendas iniciado']
-        if (propostaTipo === 'bonificacao') notasParts.push('BONIFICAÇÃO')
-        if (propostaFrete) notasParts.push(`Frete: ${propostaFrete}`)
+        if (dados.tipo === 'bonificacao') notasParts.push('BONIFICAÇÃO')
+        if (freteEfetivo) notasParts.push(`Frete: ${freteEfetivo}`)
         if (pagamentoEfetivo && pagamentoEfetivo !== DEFAULT_PAYMENT_TERM) notasParts.push(`Pagamento: ${pagamentoEfetivo}`)
         if (obsFinal) notasParts.push(obsFinal)
         extrasNovoCiclo.notas = notasParts.join(' | ')
@@ -286,10 +284,15 @@ export default function FunilModals({
           vendedorNome,
           itens: itensSnapshot,
           observacoes: obsFinal,
-          frete: propostaFrete || undefined,
+          frete: freteEfetivo || undefined,
           pagamento: pagamentoEfetivo || undefined,
+          tipo: dados.tipo,
           totalValor: valorFinal,
           criadoEm: new Date().toISOString(),
+          desconto: dados.desconto || 0,
+          descarga: dados.descarga || undefined,
+          valorDescarga: dados.valorDescarga,
+          freteValorKg: dados.freteValorKg,
         })
         setPropostaHistorico(prev => prev.some(x => x.id === saved.id) ? prev : [saved, ...prev])
       } catch {
@@ -309,8 +312,8 @@ export default function FunilModals({
         const extras: Partial<Cliente> = { valorProposta: valorFinal }
         if (itensSnapshot.length > 0) extras.produtosInteresse = itensSnapshot.map(i => i.nomeProduto)
         const notasParts: string[] = []
-        if (propostaTipo === 'bonificacao') notasParts.push('BONIFICAÇÃO')
-        if (propostaFrete) notasParts.push(`Frete: ${propostaFrete}`)
+        if (dados.tipo === 'bonificacao') notasParts.push('BONIFICAÇÃO')
+        if (freteEfetivo) notasParts.push(`Frete: ${freteEfetivo}`)
         if (pagamentoEfetivo && pagamentoEfetivo !== DEFAULT_PAYMENT_TERM) notasParts.push(`Pagamento: ${pagamentoEfetivo}`)
         if (obsFinal) notasParts.push(obsFinal)
         if (notasParts.length > 0) extras.notas = notasParts.join(' | ')
@@ -331,7 +334,14 @@ export default function FunilModals({
           obsFinal,
           vendedorNome,
           numero,
-          { formaPagamento: pagamentoEfetivo, tipoFrete: propostaFrete as 'CIF' | 'FOB' | '' }
+          {
+            formaPagamento: pagamentoEfetivo,
+            tipoFrete: freteEfetivo as 'CIF' | 'FOB' | '',
+            freteValorKg: dados.freteValorKg,
+            descarga: dados.descarga || undefined,
+            valorDescarga: dados.valorDescarga,
+            desconto: dados.desconto || 0,
+          }
         )
       } catch {
         showToast?.('error', `Proposta ${numero} já está salva em Negociação, mas não foi possível gerar/abrir o PDF agora. Use o botão PDF no card para baixar ou compartilhar.`)
@@ -352,7 +362,7 @@ export default function FunilModals({
         p.observacoes,
         p.vendedorNome,
         p.numero,
-        { formaPagamento: p.pagamento, tipoFrete: p.frete as 'CIF' | 'FOB' | '', dataLancamento: p.criadoEm }
+        { formaPagamento: p.pagamento, tipoFrete: p.frete as 'CIF' | 'FOB' | '', dataLancamento: p.criadoEm, freteValorKg: p.freteValorKg, descarga: p.descarga, valorDescarga: p.valorDescarga, desconto: p.desconto || 0 }
       )
     } catch {
       showToast?.('error', 'Erro ao baixar PDF.')
@@ -422,6 +432,11 @@ export default function FunilModals({
   const cancelPerda = () => { setShowMotivoPerda(false); setDraggedItem(null); setPendingDrop(null); setMotivoPerdaTexto(''); setCategoriaPerdaSel('outro') }
   const cancelAmostra = () => { setShowModalAmostra(false); setDraggedItem(null); setPendingDrop(null) }
   const cancelProposta = () => { setShowModalProposta(false); setDraggedItem(null); setPendingDrop(null); setModalPropostaValor(''); if (isNovoCiclo) onCloseNovoCiclo?.() }
+
+const pedidosParaNegociacao = React.useMemo(() => {
+    if (!draggedItem?.cliente?.id) return []
+    return pedidos.filter(pd => pd.clienteId === draggedItem.cliente.id)
+  }, [pedidos, draggedItem])
 
   return (
     <>
@@ -563,374 +578,24 @@ export default function FunilModals({
         </div>
       )}
 
-      {/* Modal Negociação (Item 1 Rodada 3): mais alto, NÃO fecha ao clicar fora, simulador fixo à esquerda */}
-      {showModalProposta && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-end sm:items-center justify-center z-50 p-0 sm:p-3">
-          <div className="bg-white rounded-t-2xl sm:rounded-apple shadow-apple-lg w-full max-w-6xl h-[94dvh] sm:h-[92vh] max-h-[95vh] flex flex-col" onClick={e => e.stopPropagation()}>
-            {/* 1.1 Header com nome, CNPJ, endereço e botão X */}
-            <div className="px-4 sm:px-6 py-3.5 border-b border-gray-200 flex items-start justify-between gap-3 flex-shrink-0">
-              <div className="min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <h2 className="text-lg font-semibold text-gray-900">
-                    {isNovoCiclo ? 'Nova Proposta — Novo Ciclo' : 'Nova Negociação'}
-                  </h2>
-                  {propostaTipo === 'bonificacao' && (
-                    <span className="px-2 py-0.5 text-[11px] font-bold bg-pink-100 text-pink-800 rounded-full border border-pink-300">
-                      BONIFICAÇÃO
-                    </span>
-                  )}
-                </div>
-                <div className="text-xs text-gray-600 mt-1 space-y-0.5">
-                  <p className="truncate">
-                    <span className="font-medium text-gray-500">Cliente:</span>{' '}
-                    <button
-                      type="button"
-                      onClick={() => draggedItem?.cliente && onClickCliente?.(draggedItem.cliente)}
-                      className="font-semibold text-indigo-700 hover:text-indigo-900 hover:underline transition-colors"
-                      title="Abrir cadastro do cliente"
-                    >
-                      {draggedItem?.cliente.razaoSocial}
-                    </button>
-                    {(draggedItem?.cliente.cnpj || draggedItem?.cliente.cpf) && (
-                      <span className="ml-2 text-gray-500 font-mono">
-                        · {formatCNPJ(draggedItem?.cliente.cnpj || '') || draggedItem?.cliente.cpf}
-                      </span>
-                    )}
-                  </p>
-                  {formatarEnderecoHeader(draggedItem?.cliente) && (
-                    <p className="text-gray-500 truncate" title={formatarEnderecoHeader(draggedItem?.cliente)}>
-                      <span className="font-medium">Endereço:</span> {formatarEnderecoHeader(draggedItem?.cliente)}
-                    </p>
-                  )}
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={cancelProposta}
-                aria-label="Fechar janela"
-                className="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-apple transition-colors flex-shrink-0"
-              >
-                ✕
-              </button>
-            </div>
-
-            {/* Body — 3 áreas: Esquerda = Simulador sempre aberto + Campos e Busca | Direita = Itens e Histórico */}
-            <div className="flex flex-1 flex-col lg:flex-row overflow-y-auto lg:overflow-hidden">
-              {/* 1.5 Coluna esquerda fixa: Simulador de Preço sempre aberto */}
-              <div className="w-full lg:w-72 border-b lg:border-b-0 lg:border-r border-gray-200 bg-gray-50/70 p-3.5 lg:overflow-y-auto flex-shrink-0">
-                <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Simulador de preço</p>
-                <SimuladorPrecoPanel
-                  produtoNome={simuladorProdutoAtivo || propostaItens[propostaItens.length - 1]?.nomeProduto}
-                  prazoExterno={propostaTipo === 'bonificacao' ? 'À vista' : propostaPagamento}
-                />
-              </div>
-
-              {/* Coluna central: 1.2 Campos na ordem (a: Tipo, b: Frete + descarga CIF, c: Pagamento, d: Busca) */}
-              <div className="lg:flex-1 flex flex-col border-b lg:border-b-0 lg:border-r border-gray-200 lg:overflow-hidden">
-                <div className="p-4 border-b border-gray-100 space-y-3 flex-shrink-0">
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                    {/* a) Tipo de pedido */}
-                    <div>
-                      <label className="block text-xs font-medium text-gray-600 mb-1">Tipo de pedido</label>
-                      <select
-                        aria-label="Tipo de pedido"
-                        value={propostaTipo}
-                        onChange={e => handleTrocarPropostaTipo(e.target.value as 'venda' | 'bonificacao')}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-apple text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary-500"
-                      >
-                        <option value="venda">Venda</option>
-                        <option value="bonificacao">Bonificação</option>
-                      </select>
-                    </div>
-
-                    {/* b) Frete (dropdown) */}
-                    <div>
-                      <label className="block text-xs font-medium text-gray-600 mb-1">Frete</label>
-                      <select
-                        aria-label="Frete"
-                        value={propostaFrete}
-                        onChange={e => {
-                          const val = e.target.value as 'CIF' | 'FOB' | ''
-                          setPropostaFrete(val)
-                          if (val !== 'CIF') {
-                            setCifDescargaPropria('')
-                            setCifValorDescarga('')
-                          }
-                        }}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-apple text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary-500"
-                      >
-                        <option value="">— Selecionar —</option>
-                        {fretesAtivos.map(frt => (
-                          <option key={frt.id} value={frt.valor}>{frt.label}</option>
-                        ))}
-                      </select>
-                    </div>
-
-                    {/* c) Forma de pagamento */}
-                    <div>
-                      <label className="block text-xs font-medium text-gray-600 mb-1">Forma de pagamento</label>
-                      <select
-                        aria-label="Forma de pagamento"
-                        disabled={propostaTipo === 'bonificacao'}
-                        value={propostaTipo === 'bonificacao' ? 'À vista' : propostaPagamento}
-                        onChange={e => setPropostaPagamento(e.target.value)}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-apple text-sm bg-white disabled:bg-gray-100 disabled:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500"
-                      >
-                        {propostaTipo === 'bonificacao' ? (
-                          <option value="À vista">À vista</option>
-                        ) : (
-                          <>
-                            {propostaPagamento && !prazosAtivos.some(p => p.valor === propostaPagamento) && (
-                              <option value={propostaPagamento}>{propostaPagamento} (desativado)</option>
-                            )}
-                            {prazosAtivos.map(opt => (
-                              <option key={opt.id} value={opt.valor}>{opt.label}</option>
-                            ))}
-                          </>
-                        )}
-                      </select>
-                    </div>
-                  </div>
-
-                  {/* Condicional CIF: Cliente tem descarga própria? */}
-                  {propostaFrete === 'CIF' && (
-                    <div className="bg-blue-50/60 border border-blue-200 rounded-apple p-3 space-y-2">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs font-semibold text-blue-950">Cliente tem descarga própria? <span className="text-red-500">*</span></span>
-                        <div className="flex gap-2">
-                          <button
-                            type="button"
-                            onClick={() => setCifDescargaPropria('sim')}
-                            className={`px-3 py-1 rounded text-xs font-semibold border transition-colors ${cifDescargaPropria === 'sim' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'}`}
-                          >
-                            Sim
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => { setCifDescargaPropria('nao'); setCifValorDescarga('') }}
-                            className={`px-3 py-1 rounded text-xs font-semibold border transition-colors ${cifDescargaPropria === 'nao' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'}`}
-                          >
-                            Não
-                          </button>
-                        </div>
-                      </div>
-                      {cifDescargaPropria === 'sim' && (
-                        <div className="flex items-center gap-2">
-                          <label className="text-xs text-gray-700 whitespace-nowrap">Valor da descarga (R$):</label>
-                          <input
-                            type="number"
-                            min={0}
-                            step="0.01"
-                            value={cifValorDescarga}
-                            onChange={e => setCifValorDescarga(e.target.value)}
-                            placeholder="Opcional (ex.: 150,00)"
-                            className="w-40 px-2.5 py-1 border border-gray-300 rounded text-xs bg-white focus:outline-none focus:ring-1 focus:ring-blue-500"
-                          />
-                        </div>
-                      )}
-                      {cifDescargaPropria === 'nao' && (
-                        <p className="text-[11px] text-blue-800 font-medium">
-                          Entrará na observação do pedido: "Necessário chapa para descarga"
-                        </p>
-                      )}
-                    </div>
-                  )}
-
-                  {/* d) Busca de produto */}
-                  <input
-                    type="text"
-                    placeholder="Buscar produto por SKU ou nome..."
-                    value={propostaSearch}
-                    onChange={e => setPropostaSearch(e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-apple text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
-                  />
-                </div>
-
-                <div className="lg:flex-1 lg:overflow-y-auto p-3 space-y-1">
-                  {!propostaSearch.trim() && <p className="text-xs text-gray-400 text-center py-6">Digite o SKU ou nome para buscar produtos do catálogo</p>}
-                  {propostaSearch.trim() && propostaFilteredProdutos.length === 0 && <p className="text-xs text-gray-400 text-center py-6">Nenhum produto encontrado</p>}
-                  {propostaFilteredProdutos.slice(0, 30).map(p => {
-                    const qtd = propostaItens.find(i => i.produtoId === p.id)?.quantidade || 0
-                    const skuExib = p.sku || ''
-                    return (
-                      <div key={p.id} className={`flex items-center gap-3 p-2.5 rounded-apple border transition-colors ${qtd > 0 ? 'border-primary-300 bg-primary-50' : 'border-gray-100 hover:border-gray-200 hover:bg-gray-50'}`}>
-                        <div className="flex-1 min-w-0" onClick={() => setSimuladorProdutoAtivo(p.nome)}>
-                          <p className="text-xs font-semibold text-gray-900 truncate">
-                            {skuExib && <span className="font-mono text-indigo-700 mr-1.5">[{skuExib}]</span>}
-                            {p.nome}
-                          </p>
-                          <p className="text-[10px] text-gray-500">R$ {(propostaTipo === 'bonificacao' ? 1 : p.preco).toFixed(2).replace('.', ',')} / kg</p>
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <input
-                            type="number"
-                            min={0}
-                            value={qtd || ''}
-                            onFocus={() => setSimuladorProdutoAtivo(p.nome)}
-                            onChange={e => setPropostaItemQtd(p, Math.max(0, parseInt(e.target.value || '0', 10) || 0))}
-                            placeholder="kg"
-                            className="w-20 px-2 py-1 border border-gray-300 rounded-apple text-xs text-center focus:outline-none focus:ring-2 focus:ring-primary-500"
-                          />
-                          <span className="text-[10px] text-gray-500">kg</span>
-                        </div>
-                      </div>
-                    )
-                  })}
-                </div>
-              </div>
-
-              {/* Coluna direita: abas Itens e Histórico */}
-              <div className="w-full lg:w-88 flex flex-col bg-gray-50 flex-shrink-0 lg:w-[22rem]">
-                <div className="flex border-b border-gray-200 flex-shrink-0">
-                  <button
-                    onClick={() => setPropostaTab('itens')}
-                    className={`flex-1 py-2.5 text-xs font-semibold transition-colors ${propostaTab === 'itens' ? 'text-purple-700 border-b-2 border-purple-600 bg-white' : 'text-gray-500 hover:text-gray-700'}`}
-                  >Itens ({propostaItens.length})</button>
-                  <button
-                    onClick={() => setPropostaTab('historico')}
-                    className={`flex-1 py-2.5 text-xs font-semibold transition-colors relative ${propostaTab === 'historico' ? 'text-purple-700 border-b-2 border-purple-600 bg-white' : 'text-gray-500 hover:text-gray-700'}`}
-                  >
-                    Histórico
-                    {propostaHistorico.length > 0 && (
-                      <span className="ml-1 bg-purple-100 text-purple-700 text-[9px] font-bold px-1.5 py-0.5 rounded-full">{propostaHistorico.length}</span>
-                    )}
-                  </button>
-                </div>
-
-                {propostaTab === 'itens' ? (
-                  <>
-                    <div className="lg:flex-1 lg:overflow-y-auto p-3 space-y-2">
-                      {propostaItens.length === 0 && (
-                        <p className="text-xs text-gray-400 text-center py-8">Nenhum item adicionado</p>
-                      )}
-                      {propostaItens.map(item => {
-                        const prodCat = produtos.find(p => p.id === item.produtoId)
-                        const pesoEmb = extrairPesoEmbalagemKg(prodCat, item.nomeProduto)
-                        const naoFechaEmbalagem = pesoEmb > 1 && item.quantidade > 0 && item.quantidade % pesoEmb !== 0
-                        return (
-                          <div
-                            key={item.produtoId}
-                            onClick={() => setSimuladorProdutoAtivo(item.nomeProduto)}
-                            className="bg-white rounded-apple border border-gray-200 p-2.5 space-y-1"
-                          >
-                            <div className="flex items-start justify-between gap-2">
-                              <p className="text-xs font-semibold text-gray-800 leading-tight flex-1 min-w-0">
-                                {(prodCat?.sku || item.sku) && <span className="font-mono text-indigo-700 mr-1">[{prodCat?.sku || item.sku}]</span>}
-                                {item.nomeProduto}
-                              </p>
-                              <button
-                                type="button"
-                                onClick={(e) => { e.stopPropagation(); removerPropostaItem(item.produtoId) }}
-                                aria-label={`Excluir item ${item.nomeProduto}`}
-                                title="Remover item"
-                                className="text-gray-400 hover:text-red-600 font-bold text-xs px-1 flex-shrink-0"
-                              >
-                                ✕
-                              </button>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <span className="text-[11px] font-semibold text-gray-700 flex-shrink-0">{item.quantidade} kg</span>
-                              <div className="flex items-center gap-1 flex-1">
-                                <span className="text-[10px] text-gray-400">R$</span>
-                                <input
-                                  type="number" min={0} step="0.01"
-                                  value={item.preco === 0 ? '' : item.preco}
-                                  onChange={e => setPropostaItemPreco(item.produtoId, parseFloat(e.target.value) || 0)}
-                                  onFocus={e => { setSimuladorProdutoAtivo(item.nomeProduto); e.target.select() }}
-                                  placeholder="0,00"
-                                  className="flex-1 px-1.5 py-1 border border-gray-300 rounded text-xs text-gray-700 bg-white focus:outline-none focus:ring-1 focus:ring-primary-400"
-                                />
-                                <span className="text-[10px] text-gray-400 flex-shrink-0">/kg</span>
-                              </div>
-                            </div>
-                            {naoFechaEmbalagem && (
-                              <p className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded px-2 py-0.5">
-                                {item.quantidade} kg não fecha sacos de {pesoEmb} kg
-                              </p>
-                            )}
-                            {item.preco > 0 && (
-                              <p className="text-[10px] font-bold text-primary-700">= R$ {(item.quantidade * item.preco).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
-                            )}
-                          </div>
-                        )
-                      })}
-                    </div>
-                    <div className="p-3 border-t border-gray-200 flex-shrink-0 space-y-2">
-                      <textarea value={propostaObs} onChange={e => setPropostaObs(e.target.value)} placeholder="Observações adicionais..." rows={2} className="w-full px-2 py-1.5 border border-gray-300 rounded-apple text-xs focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none bg-white" />
-                      <div className="flex items-center justify-between py-2 border-t border-gray-200">
-                        <span className="text-xs font-medium text-gray-700">
-                          {propostaItens.length} {propostaItens.length === 1 ? 'item' : 'itens'} · {propostaTotalKg} kg
-                        </span>
-                        <span className="text-sm font-bold text-gray-900">R$ {propostaTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
-                      </div>
-                    </div>
-                  </>
-                ) : (
-                  <div className="lg:flex-1 lg:overflow-y-auto p-3 space-y-2">
-                    {propostaHistoricoLoading && (
-                      <p className="text-xs text-gray-400 text-center py-8">Carregando histórico...</p>
-                    )}
-                    {!propostaHistoricoLoading && propostaHistorico.length === 0 && (
-                      <p className="text-xs text-gray-400 text-center py-8">Nenhuma proposta gerada ainda</p>
-                    )}
-                    {!propostaHistoricoLoading && propostaHistorico.map(p => (
-                      <div key={p.id} className="bg-white rounded-apple border border-gray-200 p-3">
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="flex-1 min-w-0">
-                            <p className="text-xs font-bold text-gray-800">{p.numero}</p>
-                            <p className="text-[10px] text-gray-400 mt-0.5">
-                              {new Date(p.criadoEm).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit' })} · {p.vendedorNome}
-                            </p>
-                            {p.itens.length > 0 && (
-                              <p className="text-[10px] text-gray-500 mt-1 truncate">
-                                {p.itens.map(i => `${i.nomeProduto} (${i.quantidade} kg)`).join(', ')}
-                              </p>
-                            )}
-                            <div className="flex items-center gap-2 mt-1 flex-wrap">
-                              {p.frete && <span className="text-[9px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded-full font-medium">{p.frete}</span>}
-                              {p.pagamento && <span className="text-[9px] bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded-full font-medium truncate max-w-[100px]">{p.pagamento}</span>}
-                            </div>
-                          </div>
-                          <div className="flex flex-col items-end gap-1 flex-shrink-0">
-                            <span className="text-xs font-bold text-purple-700">R$ {p.totalValor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
-                            <div className="flex gap-1">
-                              <button
-                                onClick={() => handleRefazerPedido(p)}
-                                className="flex items-center gap-1 px-2 py-1 bg-green-600 hover:bg-green-700 text-white text-[10px] font-semibold rounded-apple transition-colors"
-                                title="Copiar itens desta proposta para a nova proposta"
-                              >
-                                Refazer
-                              </button>
-                              <button
-                                onClick={() => handleDownloadPropostaHistorico(p)}
-                                className="flex items-center gap-1 px-2 py-1 bg-purple-600 hover:bg-purple-700 text-white text-[10px] font-semibold rounded-apple transition-colors"
-                              >
-                                PDF
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Footer */}
-            {propostaErroInline && (
-              <div className="px-4 sm:px-6 py-2 bg-red-50 border-t border-red-200 text-xs font-medium text-red-700">
-                {propostaErroInline}
-              </div>
-            )}
-            <div className="px-4 sm:px-6 py-4 border-t border-gray-200 flex flex-wrap justify-end gap-3 flex-shrink-0">
-              <button onClick={cancelProposta} className="px-4 py-2 bg-white border border-gray-300 rounded-apple hover:bg-gray-50 text-sm">Cancelar</button>
-              <button onClick={handleConfirmNegociacao} disabled={propostaSaving} className="px-5 py-2 bg-purple-600 text-white rounded-apple hover:bg-purple-700 text-sm font-semibold disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-2">
-                {propostaSaving ? <><svg className="animate-spin h-3.5 w-3.5" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg> Salvando proposta...</> : 'Gerar Proposta'}
-              </button>
-            </div>
-          </div>
-        </div>
+      {/* Modal Negociação — nova tela unificada (Nova Negociação / Editar Proposta) */}
+      {showModalProposta && draggedItem && (
+        <NegociacaoModal
+          mode="nova"
+          cliente={draggedItem.cliente}
+          produtos={produtos}
+          pedidosCliente={pedidosParaNegociacao}
+          vendedorNome={loggedUser?.nome || 'Vendedor'}
+          saving={propostaSaving}
+          onSubmit={handleConfirmNegociacao}
+          onClose={cancelProposta}
+          onClickCliente={onClickCliente}
+          showToast={showToast}
+          prazosAtivos={prazosAtivos}
+        />
+      )}
+      {false && (
+        <div style={{ display: 'none' }} />
       )}
 
       {showModalSatisfacao && setShowModalSatisfacao && confirmSatisfacao && (

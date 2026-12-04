@@ -482,6 +482,13 @@ export interface PropostaHistorico {
   tipo?: string
   totalValor: number
   criadoEm: string
+  /** Lote nova tela de negociação: desconto em R$ no total do pedido */
+  desconto?: number
+  /** 'sim' = tem descarga própria | 'nao' = não tem descarga (necessário chapa) */
+  descarga?: string
+  valorDescarga?: number
+  /** Valor do frete CIF por kg (quando CIF) */
+  freteValorKg?: number
 }
 
 /** Item C.11: versão anterior de uma proposta editada (aba Anteriores) */
@@ -545,6 +552,13 @@ export interface Pedido {
   enderecoEntregaCep?: string
   /** Tabela de preço Omie (A/B) — selecionada na aprovação; afeta comissões */
   tabelaPreco?: 'A' | 'B'
+  /** Lote nova tela de negociação: desconto em R$ no total do pedido */
+  desconto?: number
+  /** 'sim' = tem descarga própria | 'nao' = não tem descarga (necessário chapa) */
+  descarga?: string
+  valorDescarga?: number
+  /** Valor do frete CIF por kg (quando CIF) */
+  freteValorKg?: number
 }
 
 export interface FunilViewProps {

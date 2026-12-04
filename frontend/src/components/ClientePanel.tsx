@@ -21,6 +21,7 @@ import { useParametrosListas } from '../lib/parametrosListas'
 import { getOmiePedidoDisplay } from '../utils/omieStatus'
 import CadastroCompletoModal from './CadastroCompletoModal'
 import SimuladorPrecoPanel from './SimuladorPrecoPanel'
+import NegociacaoModal from './NegociacaoModal'
 import FinalizarTarefaInline from './FinalizarTarefaInline'
 import EmailView from './views/EmailView'
 import { avaliarCadastroCliente, SITUACAO_CADASTRO_CONFIG, temJustificativaAtiva } from '../utils/cadastroCompleto'
@@ -606,6 +607,10 @@ export default function ClientePanel({
     }
     setShowEditProposta(true)
   }
+
+  const pedidosClienteNegociacao = React.useMemo(() => {
+    return (todosPedidos || []).filter(pd => pd.clienteId === c.id)
+  }, [todosPedidos, c.id])
 
   useEffect(() => {
     const ids = Array.from(familiaEmpresaIds)
@@ -1650,7 +1655,7 @@ export default function ClientePanel({
               )}
               {ultimaProposta && (isGerente || c.etapa === 'follow_up' || (c.etapa === 'negociacao' && pedidoAguardandoAprovacao)) && (
                 <button
-                  onClick={() => gerarPropostaPDF(c, ultimaProposta.itens, ultimaProposta.observacoes, ultimaProposta.vendedorNome, ultimaProposta.numero, { tipoFrete: (ultimaProposta.frete as 'CIF' | 'FOB' | '') || '', formaPagamento: ultimaProposta.pagamento, dataLancamento: ultimaProposta.criadoEm })}
+                  onClick={() => gerarPropostaPDF(c, ultimaProposta.itens, ultimaProposta.observacoes, ultimaProposta.vendedorNome, ultimaProposta.numero, { tipoFrete: (ultimaProposta.frete as 'CIF' | 'FOB' | '') || '', formaPagamento: ultimaProposta.pagamento, dataLancamento: ultimaProposta.criadoEm, freteValorKg: ultimaProposta.freteValorKg, descarga: ultimaProposta.descarga, valorDescarga: ultimaProposta.valorDescarga, desconto: ultimaProposta.desconto || 0 })}
                   className="px-3 py-1.5 text-xs font-medium bg-[#EFEFF4] dark:bg-[#2C2C30] text-gray-800 dark:text-gray-200 rounded-lg hover:bg-black/[0.08]"
                   title={`Baixar PDF da ${ultimaProposta.numero}`}
                 >
@@ -1842,8 +1847,12 @@ export default function ClientePanel({
                             tipoFrete: freteFinal || null,
                             itens: propostaItens,
                             totalValor: proposta.totalValor,
+                            desconto: proposta.desconto || 0,
+                            descarga: proposta.descarga,
+                            valorDescarga: proposta.valorDescarga,
+                            freteValorKg: proposta.freteValorKg,
                             reenviar: true,
-                          })
+                          } as any)
                         } else {
                           const sufixoPed = Date.now().toString().slice(-6)
                           numeroPedidoEnviado = ehBonificacao ? `BON-${sufixoPed}` : `PED-${sufixoPed}`
@@ -1860,6 +1869,10 @@ export default function ClientePanel({
                             tipo: ehBonificacao ? 'bonificacao' : 'venda',
                             formaPagamento: formaPgtoFinal,
                             tipoFrete: freteFinal,
+                            desconto: proposta.desconto || 0,
+                            descarga: proposta.descarga,
+                            valorDescarga: proposta.valorDescarga,
+                            freteValorKg: proposta.freteValorKg,
                           })
                         }
                         // Parte 1 Item 1: Enviar para aprovação mantém o card em Negociação ("Aguardando aprovação") e NÃO abre novo ciclo!
@@ -2952,6 +2965,13 @@ export default function ClientePanel({
                                 </p>
                               </div>
                               <p className="text-[11px] text-gray-500">{new Date(p.dataCriacao).toLocaleDateString('pt-BR')} · {(p.itens || []).length} item(ns)</p>
+                              {((p.desconto || 0) > 0 || p.descarga) && (
+                                <p className="text-[10px] text-gray-500">
+                                  {(p.desconto || 0) > 0 && `Desconto: - R$ ${Number(p.desconto).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
+                                  {(p.desconto || 0) > 0 && p.descarga && ' · '}
+                                  {p.descarga && (p.descarga === 'sim' ? 'Descarga própria' : 'Necessário chapa')}{p.descarga && p.valorDescarga ? ` (R$ ${Number(p.valorDescarga).toLocaleString('pt-BR', { minimumFractionDigits: 2 })})` : ''}
+                                </p>
+                              )}
                             </div>
                             <div className="text-right flex-shrink-0 space-y-1">
                               <p className="text-sm font-bold text-gray-900">{p.tipo === 'bonificacao' ? '—' : `R$ ${(p.totalValor || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}</p>
@@ -4172,321 +4192,120 @@ export default function ClientePanel({
       )}
 
       {/* Modal Editar Proposta — Item C.11: mesmo formato da Nova Negociação */}
+      {/* Modal Editar Proposta — mesma tela unificada da Nova Negociação (lote nova tela) */}
       {showEditProposta && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 p-0 sm:p-3">
-          <div className="bg-white rounded-t-2xl sm:rounded-apple shadow-apple-lg w-full max-w-6xl h-[94dvh] sm:h-[92vh] max-h-[95vh] flex flex-col" onClick={e => e.stopPropagation()}>
-            {/* Header: título com número e data da proposta */}
-            <div className="px-4 sm:px-6 py-3.5 border-b border-gray-200 flex items-start justify-between gap-3 flex-shrink-0">
-              <div className="min-w-0">
-                <h2 className="text-lg font-semibold text-gray-900">{ultimaProposta ? 'Editar Proposta' : 'Nova Proposta'}</h2>
-                <p className="text-xs text-gray-500 mt-0.5">
-                  {ultimaProposta
-                    ? `${ultimaProposta.numero} · ${new Date(ultimaProposta.criadoEm).toLocaleDateString('pt-BR')}`
-                    : 'Itens, frete e pagamento são exigidos pelo botão "Ganhou"'}
-                </p>
-              </div>
-              <button onClick={() => { setShowEditProposta(false); setEditPropostaProdSearch('') }} className="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-apple transition-colors flex-shrink-0" aria-label="Fechar janela"><XMarkIcon className="h-5 w-5" /></button>
-            </div>
-
-            {/* Body — simulador à esquerda; campos e busca no centro; abas à direita */}
-            <div className="flex flex-1 flex-col lg:flex-row overflow-y-auto lg:overflow-hidden">
-              {/* Simulador de preço à esquerda */}
-              <div className="w-full lg:w-72 border-b lg:border-b-0 lg:border-r border-gray-200 bg-gray-50/70 p-3.5 lg:overflow-y-auto flex-shrink-0">
-                <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Simulador de preço</p>
-                <SimuladorPrecoPanel
-                  produtoNome={simuladorProdutoAtivoEdit || editPropostaItens[editPropostaItens.length - 1]?.nomeProduto}
-                  prazoExterno={editPropostaTipo === 'bonificacao' ? 'À vista' : editPropostaPagamento}
-                />
-              </div>
-
-              {/* Centro: tipo de pedido, frete, pagamento, busca por SKU ou nome */}
-              <div className="lg:flex-1 flex flex-col border-b lg:border-b-0 lg:border-r border-gray-200 lg:overflow-hidden">
-                <div className="p-4 border-b border-gray-100 space-y-3 flex-shrink-0">
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                    <div>
-                      <label className="block text-xs font-medium text-gray-600 mb-1">Tipo de pedido</label>
-                      <select aria-label="Tipo de pedido" value={editPropostaTipo} onChange={e => setEditPropostaTipo(e.target.value as 'venda' | 'bonificacao')}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-apple text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        <option value="venda">Venda</option>
-                        <option value="bonificacao">Bonificação</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label className="block text-xs font-medium text-gray-600 mb-1">Frete</label>
-                      <select aria-label="Tipo de frete da proposta" value={editPropostaFrete} onChange={e => setEditPropostaFrete(e.target.value as 'CIF' | 'FOB')}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-apple text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        <option value="">— Selecionar —</option>
-                        {editPropostaFrete && !fretesAtivos.some(f => f.valor === editPropostaFrete) && (
-                          <option value={editPropostaFrete}>{editPropostaFrete} (desativado)</option>
-                        )}
-                        {fretesAtivos.map(frt => (
-                          <option key={frt.id} value={frt.valor}>{frt.label}</option>
-                        ))}
-                      </select>
-                    </div>
-                    <div>
-                      <label className="block text-xs font-medium text-gray-600 mb-1">Forma de pagamento</label>
-                      <select aria-label="Forma de pagamento" value={editPropostaPagamento} onChange={e => setEditPropostaPagamento(e.target.value)}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-apple text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        {editPropostaPagamento && !prazosAtivos.some(pp => pp.valor === editPropostaPagamento) && (
-                          <option value={editPropostaPagamento}>{editPropostaPagamento} (desativado)</option>
-                        )}
-                        {prazosAtivos.map(opt => (
-                          <option key={opt.id} value={opt.valor}>{opt.label}</option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-                  {/* Busca de produto por SKU ou nome */}
-                  {produtos && produtos.length > 0 && (
-                    <div className="relative">
-                      <label className="block text-xs font-medium text-gray-600 mb-1">Buscar produto por SKU ou nome</label>
-                      <input
-                        type="text"
-                        placeholder="Digite o SKU ou o nome do produto..."
-                        value={editPropostaProdSearch}
-                        onChange={e => setEditPropostaProdSearch(e.target.value)}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-apple text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                      />
-                      {editPropostaProdSearch.trim() && (
-                        <div className="absolute z-10 left-0 right-0 bg-white border border-gray-200 rounded-apple shadow-lg mt-1 max-h-52 overflow-y-auto">
-                          {produtos
-                            .filter(pr => pr.ativo && (pr.nome.toLowerCase().includes(editPropostaProdSearch.toLowerCase()) || (pr.sku || '').toLowerCase().includes(editPropostaProdSearch.toLowerCase())))
-                            .slice(0, 20)
-                            .map(pr => {
-                              const jaAdicionado = editPropostaItens.some(it => it.produtoId === pr.id)
-                              return (
-                                <button
-                                  key={pr.id}
-                                  disabled={jaAdicionado}
-                                  onClick={() => {
-                                    if (jaAdicionado) return
-                                    setEditPropostaItens(prev => [...prev, { produtoId: pr.id, nomeProduto: pr.nome, sku: pr.sku || '', unidade: pr.unidade, preco: pr.preco, quantidade: 1 }])
-                                    setSimuladorProdutoAtivoEdit(pr.nome)
-                                    setEditPropostaProdSearch('')
-                                    setEditPropostaTab('itens')
-                                  }}
-                                  className={`w-full text-left px-3 py-2 text-sm border-b border-gray-100 last:border-0 transition-colors ${
-                                    jaAdicionado ? 'text-gray-300 cursor-not-allowed bg-gray-50' : 'hover:bg-indigo-50 text-gray-800'
-                                  }`}
-                                >
-                                  <span className="font-medium">{pr.nome}</span>
-                                  {(pr.sku || '') && <span className="text-xs text-gray-400 ml-2 font-mono">{pr.sku}</span>}
-                                  <span className="text-xs text-gray-400 ml-2">R$ {pr.preco.toFixed(2).replace('.', ',')}/KG</span>
-                                  {jaAdicionado && <span className="text-xs text-gray-300 ml-1">(já adicionado)</span>}
-                                </button>
-                              )
-                            })}
-                          {produtos.filter(pr => pr.ativo && (pr.nome.toLowerCase().includes(editPropostaProdSearch.toLowerCase()) || (pr.sku || '').toLowerCase().includes(editPropostaProdSearch.toLowerCase()))).length === 0 && (
-                            <p className="text-xs text-gray-400 text-center py-3">Nenhum produto encontrado</p>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  )}
-                  {/* Observações */}
-                  <div>
-                    <label className="block text-xs font-medium text-gray-600 mb-1">Observações</label>
-                    <textarea
-                      value={editPropostaObs}
-                      onChange={e => setEditPropostaObs(e.target.value)}
-                      rows={2}
-                      placeholder="Observações da proposta..."
-                      className="w-full px-3 py-2 border border-gray-300 rounded-apple text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
-                    />
-                  </div>
-                </div>
-                <div className="flex-1" />
-              </div>
-
-              {/* Direita: abas Itens / Anteriores */}
-              <div className="w-full lg:w-[26rem] flex flex-col lg:overflow-hidden flex-shrink-0">
-                <div className="flex border-b border-gray-200 flex-shrink-0">
-                  <button onClick={() => setEditPropostaTab('itens')}
-                    className={`flex-1 py-2.5 text-xs font-semibold transition-colors ${editPropostaTab === 'itens' ? 'text-indigo-700 border-b-2 border-indigo-600 bg-white' : 'text-gray-500 hover:text-gray-700'}`}>
-                    Itens ({editPropostaItens.length})
-                  </button>
-                  <button onClick={() => setEditPropostaTab('anteriores')}
-                    className={`flex-1 py-2.5 text-xs font-semibold transition-colors ${editPropostaTab === 'anteriores' ? 'text-indigo-700 border-b-2 border-indigo-600 bg-white' : 'text-gray-500 hover:text-gray-700'}`}>
-                    Anteriores ({editPropostaVersoes.length})
-                  </button>
-                </div>
-                <div className="flex-1 lg:overflow-y-auto p-3">
-                  {editPropostaTab === 'itens' ? (
-                    <div className="space-y-2">
-                      {editPropostaItens.map((item, idx) => (
-                        <div key={item.produtoId} className="p-2.5 bg-gray-50 rounded-apple border border-gray-200" onClick={() => setSimuladorProdutoAtivoEdit(item.nomeProduto)}>
-                          <div className="flex items-center justify-between gap-2 mb-1.5">
-                            <p className="text-sm font-semibold text-gray-800 truncate flex-1">{item.nomeProduto}</p>
-                            <button
-                              onClick={e => { e.stopPropagation(); setEditPropostaItens(prev => prev.filter((_, i) => i !== idx)) }}
-                              className="w-5 h-5 flex items-center justify-center text-red-400 hover:text-red-600 hover:bg-red-50 rounded flex-shrink-0"
-                              title="Remover item"
-                            >✕</button>
-                          </div>
-                          <div className="flex items-center gap-1.5 flex-wrap">
-                            <div className="flex flex-col items-center gap-0.5">
-                              <label className={`text-[9px] ${item.sku?.trim() ? 'text-gray-400' : 'text-red-500 font-semibold'}`}>SKU</label>
-                              <input
-                                type="text"
-                                value={item.sku || ''}
-                                onChange={e => setEditPropostaItens(prev => prev.map((it, i) => i === idx ? { ...it, sku: e.target.value } : it))}
-                                placeholder="SKU"
-                                className={`w-16 px-1.5 py-1 border rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-indigo-400 ${item.sku?.trim() ? 'border-gray-300' : 'border-red-300 bg-red-50'}`}
-                              />
-                            </div>
-                            <div className="flex flex-col items-center gap-0.5">
-                              <label className="text-[9px] text-gray-400">Kg</label>
-                              <input
-                                type="number" min={0.01} step={0.01}
-                                value={item.quantidade}
-                                onChange={e => setEditPropostaItens(prev => prev.map((it, i) => i === idx ? { ...it, quantidade: Math.max(0.01, parseFloat(e.target.value) || 0.01) } : it))}
-                                className="w-16 px-1.5 py-1 border border-gray-300 rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-indigo-400"
-                              />
-                            </div>
-                            <div className="flex flex-col items-center gap-0.5">
-                              <label className="text-[9px] text-gray-400">R$/kg</label>
-                              <input
-                                type="number" min={0} step="0.01"
-                                value={item.preco}
-                                onChange={e => setEditPropostaItens(prev => prev.map((it, i) => i === idx ? { ...it, preco: parseFloat(e.target.value) || 0 } : it))}
-                                onFocus={e => e.target.select()}
-                                className="w-20 px-1.5 py-1 border border-gray-300 rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-indigo-400"
-                              />
-                            </div>
-                            <div className="flex flex-col items-center gap-0.5 ml-auto">
-                              <label className="text-[9px] text-gray-400">Total</label>
-                              <p className="text-xs font-bold text-indigo-700 text-right">R$ {(item.quantidade * item.preco).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                      {editPropostaItens.length === 0 && <p className="text-xs text-gray-400 text-center py-6">Nenhum item. Busque um produto ao lado para adicionar.</p>}
-                    </div>
-                  ) : (
-                    /* Aba Anteriores: versões anteriores DESTA proposta */
-                    <div className="space-y-2">
-                      {editPropostaVersoes.length === 0 && (
-                        <p className="text-xs text-gray-400 text-center py-6">Nenhuma versão anterior. Ao salvar uma edição, a versão de antes aparece aqui.</p>
-                      )}
-                      {editPropostaVersoes.map(v => {
-                        const kgV = (v.itens || []).reduce((sv, i) => sv + i.quantidade, 0)
-                        const aberta = editPropostaVersaoExpandida === v.id
-                        return (
-                          <div key={v.id} className="border border-gray-200 rounded-apple overflow-hidden">
-                            <button onClick={() => setEditPropostaVersaoExpandida(aberta ? null : v.id)} className="w-full text-left px-3 py-2.5 bg-gray-50 hover:bg-gray-100 transition-colors">
-                              <div className="flex items-center justify-between gap-2">
-                                <p className="text-xs font-semibold text-gray-800">{new Date(v.arquivadoEm).toLocaleDateString('pt-BR')} {new Date(v.arquivadoEm).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</p>
-                                <p className="text-xs font-bold text-indigo-700">R$ {v.totalValor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
-                              </div>
-                              <p className="text-[10px] text-gray-500 mt-0.5">
-                                {v.editadoPor ? `editada por ${v.editadoPor}` : 'edição'} · {v.itens.length} {v.itens.length === 1 ? 'item' : 'itens'} · {kgV.toLocaleString('pt-BR')} kg · {v.pagamento || '—'} · {v.frete || '—'}
-                              </p>
-                            </button>
-                            {aberta && (
-                              <div className="px-3 py-2 space-y-1 bg-white">
-                                {v.itens.map((it, ix) => (
-                                  <div key={ix} className="flex items-center justify-between text-xs py-0.5">
-                                    <span className="text-gray-700 truncate flex-1">{it.nomeProduto}</span>
-                                    <span className="text-gray-500 ml-2 whitespace-nowrap">{it.quantidade.toLocaleString('pt-BR')} kg × R$ {it.preco.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
-                                  </div>
-                                ))}
-                                {v.observacoes && <p className="text-[10px] text-gray-400 pt-1 border-t border-gray-100 mt-1">Obs: {v.observacoes}</p>}
-                              </div>
-                            )}
-                          </div>
-                        )
-                      })}
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* Footer: total de itens, kg e R$ + botão que salva na mesma proposta */}
-            <div className="px-4 sm:px-6 py-3.5 border-t border-gray-200 flex flex-wrap justify-between items-center gap-2 flex-shrink-0">
-              <div className="flex items-center gap-4 text-sm">
-                <span className="text-xs text-gray-600">{editPropostaItens.length} {editPropostaItens.length === 1 ? 'item' : 'itens'}</span>
-                <span className="text-xs text-gray-600">{editPropostaItens.reduce((st, i) => st + i.quantidade, 0).toLocaleString('pt-BR')} kg</span>
-                <span className="text-base font-bold text-indigo-700">
-                  R$ {editPropostaItens.reduce((st, i) => st + i.preco * i.quantidade, 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
-                </span>
-              </div>
-              <div className="flex gap-3">
-                <button onClick={() => { setShowEditProposta(false); setEditPropostaProdSearch('') }} className="px-4 py-2 bg-white border border-gray-300 rounded-apple hover:bg-gray-50 text-sm">Cancelar</button>
-                <button
-                  disabled={editPropostaSaving || editPropostaItens.length === 0}
-                  onClick={async () => {
-                    if (editPropostaLockRef.current || editPropostaSaving) return
-                    editPropostaLockRef.current = true
-                    setEditPropostaSaving(true)
-                    try {
-                      const itensSnapshot = editPropostaItens.map(i => ({ ...i }))
-                      const obsSnapshot = editPropostaObs
-                      const pgtoSnapshot = editPropostaPagamento
-                      const freteSnapshot = editPropostaFrete
-                      const tipoSnapshot = editPropostaTipo
-                      const total = itensSnapshot.reduce((st, i) => st + i.preco * i.quantidade, 0)
-                      if (ultimaProposta?.id) {
-                        // Item C.11: salva a edição na MESMA proposta — mesmo número, sem duplicar.
-                        // A versão de antes é arquivada automaticamente e aparece na aba "Anteriores".
-                        await atualizarPropostaMesmoNumero(ultimaProposta.id, {
-                          itens: itensSnapshot, observacoes: obsSnapshot,
-                          frete: freteSnapshot || undefined, pagamento: pgtoSnapshot || undefined,
-                          tipo: tipoSnapshot, totalValor: total,
-                        }, loggedUser?.nome || 'Vendedor')
-                        const atualizada: PropostaHistorico = {
-                          ...ultimaProposta, itens: itensSnapshot, observacoes: obsSnapshot,
-                          frete: freteSnapshot || undefined, pagamento: pgtoSnapshot || undefined,
-                          tipo: tipoSnapshot, totalValor: total,
-                        }
-                        setUltimaProposta(atualizada)
-                        setTodasPropostas(prev => prev.map(x => x.id === ultimaProposta.id ? atualizada : x))
-                        setShowEditProposta(false)
-                        setEditPropostaProdSearch('')
-                        showToast?.('success', `Proposta ${ultimaProposta.numero} atualizada — versão anterior guardada em Anteriores.`)
-                        try {
-                          await gerarPropostaPDF(c, itensSnapshot, obsSnapshot, loggedUser?.nome || 'Vendedor', ultimaProposta.numero, { formaPagamento: pgtoSnapshot, tipoFrete: freteSnapshot as 'CIF' | 'FOB' | '' })
-                        } catch {
-                          showToast?.('error', `Proposta ${ultimaProposta.numero} foi salva, mas não foi possível abrir o PDF agora. Use o botão Baixar PDF no card.`)
-                        }
-                      } else {
-                        const numero = `PROP-${Date.now().toString().slice(-6)}`
-                        const saved = await savePropostaHistorico({
-                          numero, clienteId: c.id, vendedorNome: loggedUser?.nome || 'Vendedor',
-                          itens: itensSnapshot, observacoes: obsSnapshot,
-                          frete: freteSnapshot || undefined, pagamento: pgtoSnapshot || undefined,
-                          totalValor: total, criadoEm: new Date().toISOString(),
-                        })
-                        setUltimaProposta(saved)
-                        setTodasPropostas(prev => prev.some(x => x.id === saved.id) ? prev : [saved, ...prev])
-                        setShowEditProposta(false)
-                        setEditPropostaProdSearch('')
-                        showToast?.('success', `Proposta ${numero} salva com sucesso!`)
-                        try {
-                          await gerarPropostaPDF(c, itensSnapshot, obsSnapshot, loggedUser?.nome || 'Vendedor', numero, { formaPagamento: pgtoSnapshot, tipoFrete: freteSnapshot as 'CIF' | 'FOB' | '' })
-                        } catch {
-                          showToast?.('error', `Proposta ${numero} foi salva com sucesso, mas não foi possível abrir o PDF agora. Use o botão Baixar PDF no card.`)
-                        }
-                      }
-                    } catch (errSave: any) {
-                      showToast?.('error', errSave?.message || 'Não foi possível salvar a proposta. Verifique sua conexão e tente novamente.')
-                    } finally {
-                      editPropostaLockRef.current = false
-                      setEditPropostaSaving(false)
-                    }
-                  }}
-                  className="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold rounded-apple text-sm flex items-center gap-2"
-                >
-                  {editPropostaSaving
-                    ? <><svg className="animate-spin h-3.5 w-3.5" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg> Salvando...</>
-                    : ultimaProposta ? 'Salvar edição' : 'Gerar Proposta'
-                  }
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <NegociacaoModal
+          mode={ultimaProposta ? 'edicao' : 'nova'}
+          cliente={c}
+          produtos={produtos || []}
+          pedidosCliente={pedidosClienteNegociacao}
+          propostaNumero={ultimaProposta?.numero}
+          propostaCriadoEm={ultimaProposta?.criadoEm}
+          initial={ultimaProposta ? {
+            tipo: (ultimaProposta.tipo as 'venda' | 'bonificacao') || 'venda',
+            pagamento: ultimaProposta.pagamento || DEFAULT_PAYMENT_TERM,
+            frete: ultimaProposta.frete || '',
+            freteValorKg: ultimaProposta.freteValorKg,
+            descarga: (ultimaProposta.descarga as 'sim' | 'nao' | '') || '',
+            valorDescarga: ultimaProposta.valorDescarga,
+            itens: Array.isArray(ultimaProposta.itens) ? ultimaProposta.itens : [],
+            observacoes: ultimaProposta.observacoes || '',
+            desconto: ultimaProposta.desconto || 0,
+          } : undefined}
+          vendedorNome={loggedUser?.nome || 'Vendedor'}
+          saving={editPropostaSaving}
+          showToast={showToast}
+          prazosAtivos={prazosAtivos.map(o => ({ valor: o.valor, label: o.label }))}
+          onClose={() => { setShowEditProposta(false); setEditPropostaProdSearch('') }}
+          onSubmit={async (dados) => {
+            if (editPropostaLockRef.current || editPropostaSaving) return
+            editPropostaLockRef.current = true
+            setEditPropostaSaving(true)
+            try {
+              const itensSnapshot = dados.itens.map(i => ({ ...i }))
+              const obsSnapshot = dados.observacoes
+              const pgtoSnapshot = dados.pagamento
+              const freteSnapshot = dados.frete
+              const tipoSnapshot = dados.tipo
+              const total = dados.totalValor
+              const camposNovos = {
+                desconto: dados.desconto || 0,
+                descarga: dados.descarga || undefined,
+                valorDescarga: dados.valorDescarga,
+                freteValorKg: dados.freteValorKg,
+              }
+              if (ultimaProposta?.id) {
+                // Item C.11: salva a edição na MESMA proposta — mesmo número, sem duplicar.
+                // A versão de antes é arquivada automaticamente em propostas_versoes.
+                await atualizarPropostaMesmoNumero(ultimaProposta.id, {
+                  itens: itensSnapshot, observacoes: obsSnapshot,
+                  frete: freteSnapshot || undefined, pagamento: pgtoSnapshot || undefined,
+                  tipo: tipoSnapshot, totalValor: total,
+                  ...camposNovos,
+                }, loggedUser?.nome || 'Vendedor')
+                const atualizada: PropostaHistorico = {
+                  ...ultimaProposta, itens: itensSnapshot, observacoes: obsSnapshot,
+                  frete: freteSnapshot || undefined, pagamento: pgtoSnapshot || undefined,
+                  tipo: tipoSnapshot, totalValor: total,
+                  ...camposNovos,
+                }
+                setUltimaProposta(atualizada)
+                setTodasPropostas(prev => prev.map(x => x.id === ultimaProposta.id ? atualizada : x))
+                setShowEditProposta(false)
+                setEditPropostaProdSearch('')
+                try {
+                  const dtEd = new Date()
+                  const savedI = await db.insertInteracao({
+                    clienteId: c.id, tipo: 'nota', data: dtEd.toISOString(),
+                    assunto: 'Proposta editada',
+                    descricao: `Proposta ${ultimaProposta.numero} editada por ${loggedUser?.nome || 'Vendedor'} em ${dtEd.toLocaleDateString('pt-BR')} ${dtEd.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`,
+                    automatico: true,
+                  })
+                  setInteracoes(prev => [savedI, ...prev])
+                } catch { /* non-critical */ }
+                showToast?.('success', `Proposta ${ultimaProposta.numero} atualizada — versão anterior guardada.`)
+                try {
+                  await gerarPropostaPDF(c, itensSnapshot, obsSnapshot, loggedUser?.nome || 'Vendedor', ultimaProposta.numero, {
+                    formaPagamento: pgtoSnapshot, tipoFrete: freteSnapshot as 'CIF' | 'FOB' | '',
+                    freteValorKg: dados.freteValorKg, descarga: dados.descarga || undefined,
+                    valorDescarga: dados.valorDescarga, desconto: dados.desconto || 0,
+                  })
+                } catch {
+                  showToast?.('error', `Proposta ${ultimaProposta.numero} foi salva, mas não foi possível abrir o PDF agora. Use o botão Baixar PDF no card.`)
+                }
+              } else {
+                const numero = `PROP-${Date.now().toString().slice(-6)}`
+                const saved = await savePropostaHistorico({
+                  numero, clienteId: c.id, vendedorNome: loggedUser?.nome || 'Vendedor',
+                  itens: itensSnapshot, observacoes: obsSnapshot,
+                  frete: freteSnapshot || undefined, pagamento: pgtoSnapshot || undefined,
+                  tipo: tipoSnapshot,
+                  totalValor: total, criadoEm: new Date().toISOString(),
+                  ...camposNovos,
+                })
+                setUltimaProposta(saved)
+                setTodasPropostas(prev => prev.some(x => x.id === saved.id) ? prev : [saved, ...prev])
+                setShowEditProposta(false)
+                setEditPropostaProdSearch('')
+                showToast?.('success', `Proposta ${numero} salva com sucesso!`)
+                try {
+                  await gerarPropostaPDF(c, itensSnapshot, obsSnapshot, loggedUser?.nome || 'Vendedor', numero, {
+                    formaPagamento: pgtoSnapshot, tipoFrete: freteSnapshot as 'CIF' | 'FOB' | '',
+                    freteValorKg: dados.freteValorKg, descarga: dados.descarga || undefined,
+                    valorDescarga: dados.valorDescarga, desconto: dados.desconto || 0,
+                  })
+                } catch {
+                  showToast?.('error', `Proposta ${numero} foi salva com sucesso, mas não foi possível abrir o PDF agora. Use o botão Baixar PDF no card.`)
+                }
+              }
+            } catch (errSave: any) {
+              showToast?.('error', errSave?.message || 'Não foi possível salvar a proposta. Verifique sua conexão e tente novamente.')
+            } finally {
+              editPropostaLockRef.current = false
+              setEditPropostaSaving(false)
+            }
+          }}
+        />
       )}
 
       {/* Item 15: Modal — Solicitar Cancelamento de Amostra (motivo obrigatório) */}
