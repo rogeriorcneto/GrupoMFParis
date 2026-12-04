@@ -409,6 +409,7 @@ export function pedidoFromDb(row: any, itens: any[] = []): Pedido {
     omieCodigo: row.omie_codigo || undefined,
     omieNumero: row.omie_numero || undefined,
     omieStatus: row.omie_status || undefined,
+    dataUltimaMudancaStatus: row.data_ultima_mudanca_status || undefined,
     omieErro: row.omie_erro || undefined,
     dataEnvioOmie: row.data_envio_omie || undefined,
     dataFaturamento: row.data_faturamento || undefined,

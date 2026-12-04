@@ -277,9 +277,6 @@ export function buildProximaTarefa(
 export function montarTarefasIniciaisCliente(
   cliente: Cliente,
   opcoes: {
-  // Item 2 (dez/2026): criação automática de tarefas desligada
-  return []
-
     camposObrigatorios?: CampoCadastroKey[]
     nomesTarefas?: Partial<TarefasPadraoCadastroConfig>
     todosClientes?: Cliente[]
@@ -288,6 +285,10 @@ export function montarTarefasIniciaisCliente(
     diasPrazoCadastro?: number
   } = {},
 ): Omit<Tarefa, 'id'>[] {
+  // Item 2 (dez/2026): criação automática de tarefas desligada
+  void cliente
+  void opcoes
+  return []
   const ref = opcoes.referencia || new Date()
   const tituloProdutos = (opcoes.nomesTarefas?.incluirProdutos || '').trim() || TITULO_PADRAO_TAREFA_PRODUTOS
   const tituloCadastro = (opcoes.nomesTarefas?.completarCadastro || '').trim() || TITULO_PADRAO_TAREFA_CADASTRO

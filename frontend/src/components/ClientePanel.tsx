@@ -2961,6 +2961,11 @@ export default function ClientePanel({
                                 if (!selo) return null
                                 return <span className={`inline-block px-1.5 py-0.5 text-[10px] font-semibold rounded-full border ${selo.cls}`} title={`Status do pedido no Omie: ${selo.label}`}>Omie: {selo.label}</span>
                               })()}
+                              {p.dataUltimaMudancaStatus && (
+                                <p className="text-[10px] text-gray-400 whitespace-nowrap" title="Data e hora da última mudança de status do pedido, no CRM ou detectada no sync do Omie">
+                                  Atualizado em {new Date(p.dataUltimaMudancaStatus).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                                </p>
+                              )}
                               {p.omieCodigo && (
                                 <div>
                                   <button

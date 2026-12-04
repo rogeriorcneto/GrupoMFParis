@@ -525,6 +525,8 @@ export interface Pedido {
   omieCodigo?: string
   omieNumero?: string
   omieStatus?: string
+  /** Data/hora da última mudança de status (CRM ou Omie, detectada no sync) */
+  dataUltimaMudancaStatus?: string
   omieErro?: string
   dataEnvioOmie?: string
   dataFaturamento?: string

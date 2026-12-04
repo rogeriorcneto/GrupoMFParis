@@ -41,6 +41,7 @@ export default function PedidosListaView({ pedidos, clientes, vendedores, tarefa
 
   const [mesAtivo, setMesAtivo] = React.useState<string | null>(null)
   const [busca, setBusca] = React.useState('')
+  const [ordemAtualizacao, setOrdemAtualizacao] = React.useState(false)
   const [filtroStatus, setFiltroStatus] = React.useState('')
   const [filtroVendedor, setFiltroVendedor] = React.useState('')
   const [espelho, setEspelho] = React.useState<Pedido | null>(null)
@@ -121,8 +122,10 @@ export default function PedidosListaView({ pedidos, clientes, vendedores, tarefa
         if (!hit) return false
       }
       return true
-    }).sort((a, b2) => new Date(b2.dataCriacao).getTime() - new Date(a.dataCriacao).getTime())
-  }, [pedidosBase, mesSel, filtroVendedor, filtroStatus, busca, clientesPorId])
+    }).sort((a, b2) => ordemAtualizacao
+      ? new Date(b2.dataUltimaMudancaStatus || 0).getTime() - new Date(a.dataUltimaMudancaStatus || 0).getTime()
+      : new Date(b2.dataCriacao).getTime() - new Date(a.dataCriacao).getTime())
+  }, [pedidosBase, mesSel, filtroVendedor, filtroStatus, busca, clientesPorId, ordemAtualizacao])
 
   const statusDisponiveis = React.useMemo(() => {
     const s = new Set<string>()
@@ -202,6 +205,7 @@ export default function PedidosListaView({ pedidos, clientes, vendedores, tarefa
               <th className="px-3 py-3 font-medium">Pedido (Omie)</th>
               <th className="px-3 py-3 font-medium">NF</th>
               <th className="px-3 py-3 font-medium">Status Omie</th>
+              <th className="px-3 py-3 font-medium whitespace-nowrap cursor-pointer select-none" onClick={() => setOrdemAtualizacao(v => !v)} title="Clique para ordenar pela última movimentação">Última atualização {ordemAtualizacao ? '↓' : ''}</th>
               <th className="px-3 py-3 font-medium text-right">Peso (kg)</th>
             </tr>
           </thead>
@@ -234,12 +238,13 @@ export default function PedidosListaView({ pedidos, clientes, vendedores, tarefa
                   <td className="px-3 py-2.5">
                     <span className={`inline-block px-2 py-0.5 text-xs font-medium rounded-full border ${st.cls}`}>{st.label}</span>
                   </td>
+                  <td className="px-3 py-2.5 text-gray-600 dark:text-gray-300 whitespace-nowrap text-xs">{p.dataUltimaMudancaStatus ? new Date(p.dataUltimaMudancaStatus).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'}</td>
                   <td className="px-3 py-2.5 text-right text-gray-700 dark:text-gray-200 whitespace-nowrap">{fmtKg(kg)}</td>
                 </tr>
               )
             })}
             {pedidosFiltrados.length === 0 && meses.length > 0 && (
-              <tr><td colSpan={6} className="px-4 py-8 text-center text-sm text-gray-400">Nenhum pedido encontrado com esses filtros.</td></tr>
+              <tr><td colSpan={7} className="px-4 py-8 text-center text-sm text-gray-400">Nenhum pedido encontrado com esses filtros.</td></tr>
             )}
           </tbody>
         </table>
