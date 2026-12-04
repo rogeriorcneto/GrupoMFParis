@@ -672,7 +672,10 @@ export async function criarPedidoOmie(
         descricao: prodOmie.descricao,
         unidade: prodOmie.unidade,
         ncm: prodOmie.ncm,
-        cfop: cfop,
+        // CFOP de venda NÃO é enviado: o Omie aplica o CFOP do cenário de impostos
+        // do cadastro do cliente, igual ao pedido digitado direto nele.
+        // Bonificação mantém 5910/6910 — sem isso a amostra entraria como venda.
+        ...(tipoPedido === 'bonificacao' ? { cfop } : {}),
         quantidade: quantidade,
         // Omie exige valor_unitario > 0. Em bonificação (preço 0) usa-se o valor
         // fiscal do produto (cadastro Omie/CRM); fallback mínimo 0.01.
@@ -681,10 +684,6 @@ export async function criarPedidoOmie(
           : (prodOmie.valorUnitario > 0 ? prodOmie.valorUnitario : 0.01),
         tipo_desconto: 'V',
         valor_desconto: 0,
-      },
-      inf_adic: {
-        peso_bruto: pesoBrutoItem,
-        peso_liquido: pesoLiquidoItem,
       },
     }
 
@@ -734,8 +733,11 @@ export async function criarPedidoOmie(
     quantidade_itens: itens.length,
   }
 
-  // Cenário fiscal no cabeçalho
-  if (cenarioFiscal) {
+  // Cenário fiscal no cabeçalho: apenas bonificação.
+  // Para vendas o CRM não envia cenário — o Omie aplica o cenário de impostos
+  // do cadastro do cliente (mesmo comportamento do pedido digitado direto nele),
+  // o que corrige CST/alíquota/consumidor final divergentes por cliente.
+  if (tipoPedido === 'bonificacao' && cenarioFiscal) {
     cabecalho.codigo_cenario_impostos = cenarioFiscal
   }
 
@@ -748,14 +750,14 @@ export async function criarPedidoOmie(
   if (tipoFrete === 'CIF') modalidadeFrete = '0'
   else if (tipoFrete === 'FOB') modalidadeFrete = '1'
 
+  // Pesos NÃO são enviados (nem aqui nem nos itens): o Omie calcula pelo
+  // cadastro do produto. Quando o CRM enviava, qualquer edição do pedido no
+  // Omie recalculava multiplicando pelas quantidades (100kg virava 10.000kg).
   const frete: any = {
     modalidade: modalidadeFrete,
     quantidade_volumes: totalVolumes,
     especie_volumes: especieVolume,
     marca_volumes: marcaVolumes,
-    // Aba "Frete e Outras Despesas" do pedido: peso total da carga.
-    peso_bruto: arredondar3(pesoTotalBruto),
-    peso_liquido: arredondar3(pesoTotalLiquido),
   }
 
   // 7. Departamentos: COMERCIAL (Omie WSDL: cCodDepto, nPerc, nValor, nValorFixo)
@@ -769,7 +771,8 @@ export async function criarPedidoOmie(
   // 8. Informações adicionais
   const infAdic: any = {
     codigo_categoria: categoriaVendas || '1.01.03',
-    consumidor_final: 'S',
+    // consumidor_final NÃO é enviado: era fixo 'S' e errado para revendas.
+    // O Omie aplica o indicador do cadastro do cliente.
     enviar_email: 'N',
   }
   if (contaBB) infAdic.codigo_conta_corrente = contaBB

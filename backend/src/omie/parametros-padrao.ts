@@ -18,7 +18,8 @@ const TEMPLATE_PATHS: string[] = [
   // codigo_parcela/qtde_parcelas/data_previsao NÃO entram: derivam do
   // pagamento de cada venda (fixá-los quebraria a lista_parcelas).
   'cabecalho.etapa',
-  'cabecalho.codigo_cenario_impostos',
+  // codigo_cenario_impostos removido do template: venda usa o cenário do
+  // cadastro do cliente no Omie; bonificação recebe o cenário no código.
   // Frete — pesos, volumes e valor do frete são por-carga; modalidade,
   // espécie e despesas fixas podem ser padrão.
   'frete.modalidade',
@@ -31,7 +32,7 @@ const TEMPLATE_PATHS: string[] = [
   'informacoes_adicionais.codigo_categoria',
   'informacoes_adicionais.codigo_conta_corrente',
   'informacoes_adicionais.codigo_tabela_preco',
-  'informacoes_adicionais.consumidor_final',
+  // consumidor_final removido do template: o Omie usa o cadastro do cliente.
   'informacoes_adicionais.enviar_email',
   // Observação padrão (ex.: "CIF - Nosso motorista entrega.")
   'observacoes.obs_venda',
