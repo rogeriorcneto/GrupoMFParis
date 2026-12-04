@@ -996,7 +996,7 @@ export async function executeFunction(
         const { data: pedRow } = await supabase.from('pedidos').select('*').eq('id', args.pedidoId).single()
         if (!pedRow) return { success: false, message: `Pedido ID ${args.pedidoId} não encontrado.` }
         if (pedRow.status !== 'enviado') return { success: false, message: `Pedido ${pedRow.numero} não está pendente de aprovação (status: ${pedRow.status}).` }
-        await supabase.from('pedidos').update({ status: 'cancelado', motivo_recusa: args.motivo }).eq('id', args.pedidoId)
+        await supabase.from('pedidos').update({ status: 'cancelado', motivo_recusa: args.motivo, data_recusa: new Date().toISOString(), recusado_por: user.id }).eq('id', args.pedidoId)
         await db.insertAtividade({ tipo: 'aprovacao', descricao: `[IA] Recusou pedido ${pedRow.numero}: ${args.motivo}`, vendedorNome: user.nome })
         return {
           success: true,

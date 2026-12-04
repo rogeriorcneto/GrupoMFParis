@@ -965,6 +965,7 @@ function App({ preloadedUser, onVoltarPortal }: { preloadedUser?: Vendedor | nul
           loggedUser={loggedUser}
           produtos={produtos}
           clientes={clientes}
+          pedidos={pedidos}
           onAddPedido={async (p) => {
             const saved = await db.insertPedido(p)
             setPedidos(prev => [...prev, saved])

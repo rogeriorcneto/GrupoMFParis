@@ -14,6 +14,11 @@ interface PropostaPdfOptions {
   formaPagamento?: string
   tipoFrete?: 'CIF' | 'FOB' | 'VISITA' | ''
   dataLancamento?: string
+  /** Lote nova tela de negociação */
+  freteValorKg?: number
+  descarga?: string
+  valorDescarga?: number
+  desconto?: number
 }
 
 const LOGO_PATH = '/Logo_MFParis.png'
@@ -41,7 +46,11 @@ function formatCurrency(value: number): string {
 }
 
 function formatDate(date: Date): string {
-  return date.toLocaleDateString('pt-BR')
+  // Lote nova tela de negociação: datas do PDF em dd/mm/aa
+  const dd = String(date.getDate()).padStart(2, '0')
+  const mm = String(date.getMonth() + 1).padStart(2, '0')
+  const aa = String(date.getFullYear()).slice(-2)
+  return `${dd}/${mm}/${aa}`
 }
 
 function formatDateLong(date: Date): string {
@@ -207,7 +216,7 @@ export async function gerarPropostaPDF(
   const usableWidth = pageWidth - margin * 2
   const now = new Date()
   const validade = new Date(now)
-  validade.setDate(validade.getDate() + 15)
+  validade.setDate(validade.getDate() + 3)
   let y = 16
 
   const logoDataUrl = await loadLogoDataUrl()
@@ -339,7 +348,7 @@ export async function gerarPropostaPDF(
 
   y += 12
   let subtotal = 0
-  const desconto = 0
+  const desconto = Number(options.desconto) || 0
 
   for (const item of itens) {
     const itemTotal = Number(item.preco || 0) * Number(item.quantidade || 0)
@@ -394,10 +403,24 @@ export async function gerarPropostaPDF(
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(8.2)
   doc.setTextColor(75, 85, 99)
-  const freteLabel = options.tipoFrete === 'VISITA' ? 'Entregue em Visita' : options.tipoFrete || 'A combinar'
+  const freteBaseLabel = options.tipoFrete === 'VISITA' ? 'Entregue em Visita' : options.tipoFrete || 'A combinar'
+  const freteLabel = options.tipoFrete === 'CIF' && options.freteValorKg
+    ? `${freteBaseLabel} (Entrega) · R$ ${options.freteValorKg.toFixed(2).replace('.', ',')}/kg`
+    : freteBaseLabel
   doc.text(`Condição de entrega: ${freteLabel}`, margin, y)
   y += 4.8
   doc.text(`Forma de pagamento: ${options.formaPagamento || 'A combinar'}`, margin, y)
+  if (options.descarga) {
+    y += 4.8
+    const descargaTxt = options.descarga === 'sim'
+      ? 'Descarga: Cliente tem descarga própria'
+      : 'Descarga: Não tem descarga (necessário chapa)'
+    doc.text(descargaTxt, margin, y)
+    if (options.valorDescarga && options.valorDescarga > 0) {
+      y += 4.8
+      doc.text(`Valor da descarga: ${formatCurrency(options.valorDescarga)}`, margin, y)
+    }
+  }
 
   if (observacoes.trim()) {
     y += 6

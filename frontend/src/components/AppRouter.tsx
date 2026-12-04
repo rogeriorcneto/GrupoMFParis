@@ -258,8 +258,9 @@ export default function AppRouter({
                 addNotificacao('warning', 'Pedido recusado — Omie não cancelado', `Pedido ${pedido.numero} recusado no CRM, mas não foi possível cancelar no Omie.`, pedido.clienteId)
               }
             }
-            await db.recusarPedido(pedido.id, motivo)
-            setPedidos(prev => prev.map(p => p.id === pedido.id ? { ...p, status: 'recusado', motivoRecusa: motivo } : p))
+            await db.recusarPedido(pedido.id, motivo, loggedUser?.id)
+            const agoraRecusa = new Date().toISOString()
+            setPedidos(prev => prev.map(p => p.id === pedido.id ? { ...p, status: 'recusado', motivoRecusa: motivo, dataRecusa: agoraRecusa, recusadoPor: loggedUser?.id } : p))
             addNotificacao('info', 'Pedido recusado', `Pedido ${pedido.numero} recusado. Motivo: ${motivo}`, pedido.clienteId)
             // Registrar o motivo da recusa no Histórico do cliente (Parte 1 Item 3)
             try {
