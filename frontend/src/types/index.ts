@@ -520,6 +520,8 @@ export interface Pedido {
   dataCriacao: string
   dataEnvio?: string
   dataAprovacao?: string
+  /** Data/hora da recusa na aprovação (lote dez/2026) */
+  dataRecusa?: string
   totalValor: number
   motivoRecusa?: string
   /** Item 15: motivo informado pelo vendedor ao solicitar o cancelamento */
@@ -529,6 +531,8 @@ export interface Pedido {
   /** Item 15: status do pedido antes da solicitação de cancelamento (para restauração) */
   statusAnteriorCancelamento?: string
   aprovadoPor?: number
+  /** Vendedor (gerente) que recusou o pedido na aprovação */
+  recusadoPor?: number
   omieCodigo?: string
   omieNumero?: string
   omieStatus?: string

@@ -309,6 +309,12 @@ export default function AprovacaoView({
     const isLoading = loadingId === pedido.id
     const isRecusando = recusandoId === pedido.id
     const diasEspera = Math.floor((Date.now() - new Date(pedido.dataEnvio || pedido.dataCriacao).getTime()) / 86400000)
+    const fmtDataHora = (iso: string) => {
+      const d = new Date(iso)
+      return `${d.toLocaleDateString('pt-BR')} ${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`
+    }
+    const nomeAprovador = pedido.aprovadoPor ? vendedorMap.get(pedido.aprovadoPor)?.nome : undefined
+    const nomeRecusador = pedido.recusadoPor ? vendedorMap.get(pedido.recusadoPor)?.nome : undefined
     const somaItens = pedido.itens.reduce((acc, item) => acc + Number(item.preco || 0) * Number(item.quantidade || 0), 0)
     const totalDivergente = pedido.itens.length > 0 && Math.abs((somaItens - Number(pedido.desconto || 0)) - Number(pedido.totalValor || 0)) > 0.01
     const erroIntegridade = pedido.itens.length === 0
@@ -364,8 +370,9 @@ export default function AprovacaoView({
                   {vendedor && <span>{vendedor.nome}</span>}
                   <span>·</span>
                   <span>{new Date(pedido.dataCriacao).toLocaleDateString('pt-BR')}</span>
-                  {pedido.dataEnvio && <><span>·</span><span>Enviado {new Date(pedido.dataEnvio).toLocaleDateString('pt-BR')}</span></>}
-                  {pedido.dataAprovacao && <><span>·</span><span>{pedido.status === 'confirmado' ? 'Aprovado em' : 'Recusado em'} {new Date(pedido.dataAprovacao).toLocaleDateString('pt-BR')}</span></>}
+                  {pedido.dataEnvio && <><span>·</span><span>Enviado {fmtDataHora(pedido.dataEnvio)}</span></>}
+                  {pedido.status === 'confirmado' && pedido.dataAprovacao && <><span>·</span><span>Aprovado em {fmtDataHora(pedido.dataAprovacao)}{nomeAprovador ? ` por ${nomeAprovador}` : ''}</span></>}
+                  {pedido.status === 'recusado' && (pedido.dataRecusa || pedido.dataAprovacao) && <><span>·</span><span>Recusado em {fmtDataHora((pedido.dataRecusa || pedido.dataAprovacao) as string)}{nomeRecusador ? ` por ${nomeRecusador}` : ''}</span></>}
                   {cliente && onVerNoFunil && (
                     <>
                       <span>·</span>

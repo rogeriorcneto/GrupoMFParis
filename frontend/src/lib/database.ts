@@ -406,6 +406,8 @@ export function pedidoFromDb(row: any, itens: any[] = []): Pedido {
     motivoRecusaCancelamento: row.motivo_recusa_cancelamento || undefined,
     statusAnteriorCancelamento: row.status_anterior_cancelamento || undefined,
     aprovadoPor: row.aprovado_por || undefined,
+    recusadoPor: row.recusado_por || undefined,
+    dataRecusa: row.data_recusa || undefined,
     omieCodigo: row.omie_codigo || undefined,
     omieNumero: row.omie_numero || undefined,
     omieStatus: row.omie_status || undefined,
@@ -1834,13 +1836,15 @@ export async function aprovarPedido(id: number, aprovadoPorId: number): Promise<
   if (error) throw error
 }
 
-export async function recusarPedido(id: number, motivoRecusa: string): Promise<void> {
+export async function recusarPedido(id: number, motivoRecusa: string, recusadoPorId?: number): Promise<void> {
   // Item C.6b (lote 30/11): recusa NÃO é cancelamento — pedido recusado fica
   // "recusado" e o vendedor edita/reenvia o MESMO pedido. "Cancelado" é só
   // para o cancelamento feito pelo gerente.
   const { error } = await supabase.from('pedidos').update({
     status: 'recusado',
     motivo_recusa: motivoRecusa,
+    data_recusa: new Date().toISOString(),
+    recusado_por: recusadoPorId || null,
   }).eq('id', id)
   if (error) throw error
 }
