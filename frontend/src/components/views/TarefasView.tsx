@@ -54,6 +54,398 @@ const PRIORIDADE_CONFIG = {
   baixa: { label: 'Baixa',   dot: 'bg-gray-300',   text: 'text-gray-500',   badge: 'bg-gray-100 text-gray-600 border-gray-200' },
 }
 
+// ─── Sub-componentes do novo layout (dez/2026) ──────────────────────────────
+
+interface TarefaLinhaProps {
+  tarefa: Tarefa
+  cliente?: Cliente
+  vendedor?: Vendedor
+  selecionada: boolean
+  hojeISO: string
+  diasSemContato?: number
+  modoConcluida?: boolean
+  onSelect: (t: Tarefa) => void
+  onFinalizarClick: (t: Tarefa) => void
+  fmtDataCurta: (iso?: string) => string
+  diasDeAtraso: (data: string) => number
+  descricaoLinha: (t: Tarefa, c?: Cliente) => string
+  iniciaisVendedor: (nome?: string) => string
+}
+
+const TarefaLinha: React.FC<TarefaLinhaProps> = ({
+  tarefa, cliente, vendedor, selecionada, hojeISO, diasSemContato, modoConcluida,
+  onSelect, onFinalizarClick, fmtDataCurta, diasDeAtraso, descricaoLinha, iniciaisVendedor,
+}) => {
+  const atrasada = !modoConcluida && tarefa.data && tarefa.data < hojeISO
+  const atrasoDias = atrasada ? diasDeAtraso(tarefa.data) : 0
+  const tipoLabel = (TIPO_CONFIG[tarefa.tipo] || TIPO_CONFIG.outro).label
+  const nReagendamentos = tarefa.reagendamentos?.length || 0
+  const done = tarefa.status === 'concluida'
+
+  return (
+    <div
+      onClick={() => onSelect(tarefa)}
+      className={`flex items-center gap-3 px-3 py-2 cursor-pointer border-b border-[#F2F4F7] transition-colors min-h-[64px] ${
+        selecionada ? 'bg-[#F5F8FF] border-l-[3px] border-l-[#26407A] pl-[9px]' : 'hover:bg-gray-50 border-l-[3px] border-l-transparent pl-[9px]'
+      }`}
+    >
+      {/* Coluna 1 — botão finalizar */}
+      <button
+        type="button"
+        onClick={(e) => { e.stopPropagation(); onFinalizarClick(tarefa) }}
+        className="w-7 h-7 flex-shrink-0 rounded-full border-2 border-gray-300 flex items-center justify-center text-gray-400 hover:border-green-500 hover:text-green-600 hover:bg-green-50 transition-colors"
+        title={done ? 'Reabrir tarefa' : 'Finalizar tarefa'}
+      >
+        {done
+          ? <CheckCircleSolid className="h-4 w-4 text-green-500" />
+          : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} className="h-3.5 w-3.5"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+        }
+      </button>
+
+      {/* Coluna 2 — prazo (duas linhas) */}
+      <div className="w-[118px] flex-shrink-0 leading-tight">
+        {modoConcluida ? (
+          <>
+            <p className="text-[14px] font-bold text-gray-700">{fmtDataCurta((tarefa.concluidaEm || '').slice(0, 10) || tarefa.data)}</p>
+            <p className="text-[12px] text-[#667085]">concluída · {tipoLabel}</p>
+          </>
+        ) : atrasada ? (
+          <>
+            <p className="text-[14px] font-bold text-[#B42318]">{atrasoDias}d atraso</p>
+            <p className="text-[12px] text-[#667085]">{fmtDataCurta(tarefa.data)} · {tipoLabel}</p>
+          </>
+        ) : (
+          <>
+            <p className="text-[14px] font-bold text-[#26407A]">{tarefa.hora ? tarefa.hora.slice(0, 5) : 'Sem hora'}</p>
+            <p className="text-[12px] text-[#667085]">{fmtDataCurta(tarefa.data)} · {tipoLabel}</p>
+          </>
+        )}
+      </div>
+
+      {/* Coluna 3 — cliente e o que fazer */}
+      <div className="flex-1 min-w-0 leading-tight">
+        {cliente ? (
+          <p className="text-[14px] font-bold text-[#101828] truncate" title={cliente.razaoSocial}>{cliente.razaoSocial}</p>
+        ) : (
+          <p className="text-[14px] text-[#667085] italic">Sem cliente</p>
+        )}
+        <p className="text-[13px] text-[#475467] truncate">{descricaoLinha(tarefa, cliente)}</p>
+      </div>
+
+      {/* Coluna 4 — etiquetas */}
+      <div className="flex items-center gap-1.5 flex-shrink-0 flex-wrap justify-end max-w-[260px]">
+        {tarefa.objetivo ? (
+          <span className="hidden lg:inline-block px-2 py-0.5 text-[11px] font-medium rounded-full bg-[#EEF2FA] text-[#26407A]">{OBJETIVO_LABEL[tarefa.objetivo] || tarefa.objetivo}</span>
+        ) : (
+          <span className="hidden lg:inline-block px-2 py-0.5 text-[11px] font-medium rounded-full bg-gray-100 text-gray-500">Sem objetivo</span>
+        )}
+        {nReagendamentos > 0 && (
+          <span className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-[#FEF0C7] text-[#B54708]">Reagendada {nReagendamentos}x</span>
+        )}
+        {tarefa.prioridade === 'alta' && !done && (
+          <span className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-[#FEF3F2] text-[#B42318]">Urgente</span>
+        )}
+        {typeof diasSemContato === 'number' && diasSemContato > 60 && (
+          <span className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-[#FEF3F2] text-[#B42318]">Sem contato {diasSemContato}d</span>
+        )}
+      </div>
+
+      {/* Coluna 5 — vendedor */}
+      <div
+        className="w-[30px] h-[30px] flex-shrink-0 rounded-full bg-gray-200 flex items-center justify-center text-[11px] font-bold text-gray-600 uppercase"
+        title={vendedor?.nome || 'Sem responsável'}
+      >
+        {iniciaisVendedor(vendedor?.nome)}
+      </div>
+    </div>
+  )
+}
+
+// ─── Painel de detalhe ───────────────────────────────────────────────────────
+
+interface PainelDetalheProps {
+  tarefa: Tarefa
+  cliente?: Cliente
+  vendedor?: Vendedor
+  interacoesCliente: Interacao[]
+  hojeISO: string
+  isGerente: boolean
+  outraTarefaAberta?: Tarefa
+  exigeProdutosInteresse?: boolean
+  produtosCatalogo?: Produto[]
+  vendedorLogadoNome: string
+  finalizarTick: number
+  etapaLabel?: string
+  onFechar?: () => void
+  onFinalizar: (tarefa: Tarefa, finalizacao: import('../../utils/tarefaFluxo').FinalizacaoTarefaInput) => Promise<void>
+  onReagendar: (tarefa: Tarefa, motivo: string, novaData: string, novaHora: string) => void
+  onUpdateNota: (tarefa: Tarefa, nota: string) => void
+  onDeleteTarefa?: (tarefa: Tarefa) => void
+  onAbrirCard?: (cliente: Cliente) => void
+  fmtDataCurta: (iso?: string) => string
+  diasDeAtraso: (data: string) => number
+  tituloSemCliente: (t: Tarefa, c?: Cliente) => string
+}
+
+const PainelDetalheTarefa: React.FC<PainelDetalheProps> = ({
+  tarefa, cliente, vendedor, interacoesCliente, hojeISO, isGerente, outraTarefaAberta,
+  exigeProdutosInteresse, produtosCatalogo, vendedorLogadoNome, finalizarTick, etapaLabel,
+  onFechar, onFinalizar, onReagendar, onUpdateNota, onDeleteTarefa, onAbrirCard,
+  fmtDataCurta, diasDeAtraso, tituloSemCliente,
+}) => {
+  const [finalizarOpen, setFinalizarOpen] = useState(false)
+  const [reagendarOpen, setReagendarOpen] = useState(false)
+  const [editandoNota, setEditandoNota] = useState(false)
+  const [nota, setNota] = useState(tarefa.descricao || '')
+  const [motivoReag, setMotivoReag] = useState('')
+  const [novaDataReag, setNovaDataReag] = useState(tarefa.data)
+  const [novaHoraReag, setNovaHoraReag] = useState(tarefa.hora || '')
+  const [completing, setCompleting] = useState(false)
+
+  useEffect(() => {
+    if (finalizarTick > 0) {
+      setFinalizarOpen(true)
+      setReagendarOpen(false)
+    }
+  }, [finalizarTick])
+
+  useEffect(() => {
+    setNota(tarefa.descricao || '')
+    setNovaDataReag(tarefa.data)
+    setNovaHoraReag(tarefa.hora || '')
+    setFinalizarOpen(false)
+    setReagendarOpen(false)
+    setEditandoNota(false)
+  }, [tarefa.id])
+
+  const atrasada = tarefa.data && tarefa.data < hojeISO && tarefa.status === 'pendente'
+  const atrasoDias = atrasada ? diasDeAtraso(tarefa.data) : 0
+  const nReagendamentos = tarefa.reagendamentos?.length || 0
+  const ultimoReag = nReagendamentos > 0 ? tarefa.reagendamentos![nReagendamentos - 1] : null
+  const tipoLabel = (TIPO_CONFIG[tarefa.tipo] || TIPO_CONFIG.outro).label
+  const origemTarefa = inferirOrigemTarefa(tarefa)
+  const corContexto = atrasada ? 'text-[#B42318]' : nReagendamentos > 0 ? 'text-[#B54708]' : 'text-[#26407A]'
+
+  const handleConfirmFinalizar = async (finalizacao: import('../../utils/tarefaFluxo').FinalizacaoTarefaInput) => {
+    setCompleting(true)
+    try {
+      await onFinalizar(tarefa, finalizacao)
+      setFinalizarOpen(false)
+    } finally {
+      setCompleting(false)
+    }
+  }
+
+  const handleConfirmReagendar = () => {
+    if (!motivoReag.trim() || !novaDataReag) return
+    onReagendar(tarefa, motivoReag.trim(), novaDataReag, novaHoraReag)
+    setMotivoReag('')
+    setReagendarOpen(false)
+  }
+
+  return (
+    <div className="bg-white rounded-xl border border-[#EAECF0] overflow-hidden">
+      <div className="p-4 space-y-3">
+        {onFechar && (
+          <button onClick={onFechar} className="flex items-center gap-1 text-sm font-semibold text-[#26407A] mb-1">
+            <ChevronLeftIcon className="h-4 w-4" /> Voltar
+          </button>
+        )}
+
+        {/* Linha de contexto */}
+        <p className={`text-[12px] font-bold uppercase tracking-wide ${corContexto}`}>
+          {fmtDataCurta(tarefa.data)}{tarefa.hora ? ` · ${tarefa.hora.slice(0, 5)}` : ''} · {tipoLabel}
+          {atrasada ? ` · ${atrasoDias}D ATRASO` : ''}
+        </p>
+
+        {/* Cliente */}
+        {cliente ? (
+          <button
+            onClick={() => onAbrirCard?.(cliente)}
+            className="text-[18px] font-bold text-[#101828] hover:text-[#26407A] text-left leading-tight"
+          >
+            {cliente.razaoSocial}
+          </button>
+        ) : (
+          <p className="text-[18px] font-bold text-[#667085] italic">Sem cliente</p>
+        )}
+        <p className="text-[12px] text-[#667085]">
+          {[cliente?.enderecoCidade, vendedor?.nome, etapaLabel ? `Card em ${etapaLabel}` : ''].filter(Boolean).join(' · ')}
+        </p>
+
+        {/* O que fazer */}
+        <div>
+          <p className="text-[11px] font-bold text-[#667085] uppercase tracking-wide mb-1">O que fazer</p>
+          <p className="text-[14px] font-semibold text-[#101828]">{tituloSemCliente(tarefa, cliente)}</p>
+          {editandoNota ? (
+            <div className="mt-1 space-y-1.5">
+              <textarea
+                value={nota}
+                onChange={e => setNota(e.target.value)}
+                rows={3}
+                className="w-full text-[13px] text-[#475467] border border-gray-300 rounded-lg px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-[#26407A]/30 resize-none"
+              />
+              <div className="flex gap-2">
+                <button
+                  onClick={() => { onUpdateNota(tarefa, nota); setEditandoNota(false) }}
+                  className="px-3 py-1 text-xs font-semibold text-white bg-[#26407A] rounded-lg"
+                >Salvar</button>
+                <button onClick={() => { setNota(tarefa.descricao || ''); setEditandoNota(false) }} className="px-3 py-1 text-xs font-semibold text-gray-600 bg-gray-100 rounded-lg">Cancelar</button>
+              </div>
+            </div>
+          ) : (
+            tarefa.descricao && <p className="text-[13px] text-[#475467] mt-0.5 whitespace-pre-line">{tarefa.descricao}</p>
+          )}
+        </div>
+
+        {/* Etiquetas */}
+        <div className="flex items-center gap-1.5 flex-wrap">
+          {tarefa.objetivo ? (
+            <span className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-[#EEF2FA] text-[#26407A]">{OBJETIVO_LABEL[tarefa.objetivo] || tarefa.objetivo}</span>
+          ) : (
+            <span className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-gray-100 text-gray-500">Sem objetivo</span>
+          )}
+          <span className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-gray-100 text-gray-500">{origemTarefa === 'automatica' ? 'Automática' : 'Manual'}</span>
+          {nReagendamentos > 0 && (
+            <span className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-[#FEF0C7] text-[#B54708]">Reagendada {nReagendamentos}x</span>
+          )}
+          {tarefa.prioridade === 'alta' && tarefa.status === 'pendente' && (
+            <span className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-[#FEF3F2] text-[#B42318]">Urgente</span>
+          )}
+        </div>
+
+        {/* Último motivo de reagendamento */}
+        {ultimoReag && (
+          <div className="rounded-lg border border-[#FEDF89] bg-[#FFFAEB] px-3 py-2">
+            <p className="text-[11px] font-bold text-[#B54708] uppercase tracking-wide">Último motivo de reagendamento</p>
+            <p className="text-[13px] text-[#475467] mt-0.5">{ultimoReag.motivo}</p>
+            <p className="text-[11px] text-[#667085] mt-0.5">
+              {fmtDataCurta((ultimoReag.reagendadoEm || '').slice(0, 10))}{ultimoReag.alteradoPor ? ` · por ${ultimoReag.alteradoPor}` : ''} · era {fmtDataCurta(ultimoReag.dataOriginal)}
+            </p>
+          </div>
+        )}
+
+        {/* Últimos contatos */}
+        {interacoesCliente.length > 0 && (
+          <div>
+            <p className="text-[11px] font-bold text-[#667085] uppercase tracking-wide mb-1">Últimos contatos</p>
+            <div className="space-y-1.5">
+              {interacoesCliente.slice(0, 3).map((it, i) => (
+                <div key={i} className="text-[12px] text-[#475467] leading-snug">
+                  <span className="font-semibold text-[#101828]">{fmtDataCurta((it.data || '').slice(0, 10))}</span>
+                  {' · '}{it.tipo}{it.assunto ? ` — ${it.assunto}` : ''}
+                </div>
+              ))}
+            </div>
+            {cliente && onAbrirCard && (
+              <button onClick={() => onAbrirCard(cliente)} className="text-[12px] font-semibold text-[#26407A] hover:underline mt-1">
+                Ver histórico completo
+              </button>
+            )}
+          </div>
+        )}
+
+        {/* Ações */}
+        {tarefa.status === 'pendente' && (
+          <div className="space-y-2 pt-1">
+            {!finalizarOpen ? (
+              <button
+                onClick={() => { setFinalizarOpen(true); setReagendarOpen(false) }}
+                className="w-full h-[44px] rounded-lg bg-[#067647] text-white text-sm font-bold hover:bg-green-800 transition-colors"
+              >
+                Finalizar e agendar próximo passo
+              </button>
+            ) : (
+              <div className="border border-green-200 rounded-lg p-2 bg-green-50/40">
+                <FinalizarTarefaInline
+                  tarefa={tarefa}
+                  outraTarefaAberta={outraTarefaAberta}
+                  cliente={cliente}
+                  produtosCatalogo={produtosCatalogo}
+                  exigeProdutosInteresse={exigeProdutosInteresse}
+                  vendedorNome={vendedorLogadoNome}
+                  loading={completing}
+                  onConfirm={handleConfirmFinalizar}
+                  onCancel={() => setFinalizarOpen(false)}
+                />
+              </div>
+            )}
+
+            {!finalizarOpen && (
+              <div className="flex gap-2">
+                <button
+                  onClick={() => setReagendarOpen(v => !v)}
+                  className="flex-1 h-[40px] rounded-lg border border-gray-300 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
+                >
+                  Reagendar
+                </button>
+                {cliente && onAbrirCard && (
+                  <button
+                    onClick={() => onAbrirCard(cliente)}
+                    className="flex-1 h-[40px] rounded-lg border border-gray-300 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
+                  >
+                    Abrir card
+                  </button>
+                )}
+              </div>
+            )}
+
+            {reagendarOpen && !finalizarOpen && (
+              <div className="border border-amber-200 rounded-lg p-3 bg-amber-50/40 space-y-2">
+                <p className="text-[12px] font-bold text-[#B54708]">Reagendar com motivo</p>
+                <input
+                  value={motivoReag}
+                  onChange={e => setMotivoReag(e.target.value)}
+                  placeholder="Motivo do reagendamento *"
+                  className="w-full text-[13px] border border-gray-300 rounded-lg px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-amber-300"
+                />
+                <div className="flex gap-2">
+                  <input
+                    type="date"
+                    value={novaDataReag}
+                    onChange={e => setNovaDataReag(e.target.value)}
+                    onClick={e => (e.target as HTMLInputElement).showPicker?.()}
+                    className="flex-1 text-[13px] border border-gray-300 rounded-lg px-2.5 py-2 cursor-pointer"
+                  />
+                  <div className="flex-1">
+                    <TimePicker5Min value={novaHoraReag} onChange={setNovaHoraReag} ariaLabelPrefix="Nova hora" className="w-full" />
+                  </div>
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    onClick={handleConfirmReagendar}
+                    disabled={!motivoReag.trim() || !novaDataReag}
+                    className="flex-1 py-2 text-xs font-bold text-white bg-[#B54708] rounded-lg disabled:bg-gray-300"
+                  >Confirmar</button>
+                  <button onClick={() => setReagendarOpen(false)} className="flex-1 py-2 text-xs font-semibold text-gray-600 bg-gray-100 rounded-lg">Cancelar</button>
+                </div>
+              </div>
+            )}
+
+            <div className="flex items-center gap-4 pt-1">
+              <button onClick={() => setEditandoNota(v => !v)} className="text-[12px] font-semibold text-[#26407A] hover:underline">
+                Editar
+              </button>
+              {isGerente && onDeleteTarefa && (
+                <button onClick={() => onDeleteTarefa(tarefa)} className="text-[12px] font-semibold text-[#B42318] hover:underline">
+                  Excluir
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Rodapé discreto */}
+        <p className="text-[11px] text-[#667085] pt-1 border-t border-[#F2F4F7]">
+          {tarefa.criadoEm ? `Criada em ${fmtDataCurta(tarefa.criadoEm.slice(0, 10))}` : ''}
+          {tarefa.criadoPor ? ` por ${tarefa.criadoPor}` : ''}
+        </p>
+      </div>
+    </div>
+  )
+}
+
+
 interface TarefaCardProps {
   tarefa: Tarefa
   cliente?: Cliente
@@ -758,7 +1150,7 @@ const TarefasView: React.FC<{
   const [commCliente, setCommCliente] = useState<Cliente | null>(null)
   const [filterStatus, setFilterStatus] = useState<'hoje' | 'todas' | 'concluida'>('hoje')
   // Filtros de data estilo Agendor
-  const [dateFilter, setDateFilter] = useState<'todas' | 'semana' | 'hoje' | 'definir'>('hoje')
+  const [dateFilter, setDateFilter] = useState<'todas' | 'semana' | 'hoje' | 'definir'>('todas')
   const [statusFilter, setStatusFilter] = useState<'pendentes' | 'finalizadas' | 'todos'>('pendentes')
   const [viewMode, setViewMode] = useState<'listagem' | 'calendario'>('listagem')
   const [activeTab, setActiveTab] = useState<'tarefas' | 'historico'>('tarefas')
@@ -1173,11 +1565,14 @@ const TarefasView: React.FC<{
         const descricao = t.descricao?.toLowerCase() || ''
         const tipo = t.tipo.toLowerCase()
         
+        const cnpjDigitos = (cliente?.cnpj || '').replace(/\D/g, '')
+        const buscaDigitos = searchTerm.replace(/\D/g, '')
         return (
           titulo.includes(searchLower) ||
           descricao.includes(searchLower) ||
           clienteNome.includes(searchLower) ||
-          tipo.includes(searchLower)
+          tipo.includes(searchLower) ||
+          (buscaDigitos.length >= 4 && cnpjDigitos.includes(buscaDigitos))
         )
       })
     }
@@ -1393,6 +1788,315 @@ const TarefasView: React.FC<{
     showToast?.('success', `Tarefa reagendada para ${new Date(novaData + 'T00:00:00').toLocaleDateString('pt-BR')}`)
   }, [onUpdateTarefa, showToast, loggedUser])
 
+  // ─── NOVO LAYOUT (dez/2026): estados e memos da visão em seções ──────────
+  const [filtroObjetivo, setFiltroObjetivo] = useState<string>('todos')
+  const [indicadorAtivo, setIndicadorAtivo] = useState<'atrasadas' | 'hoje' | '7dias' | 'semtarefa' | null>(null)
+  const [selecionadaId, setSelecionadaId] = useState<number | null>(null)
+  const [finalizarTick, setFinalizarTick] = useState(0)
+  const [secaoVisivel, setSecaoVisivel] = useState<Record<string, number>>({})
+
+  const hojeMais7 = useMemo(() => {
+    const d = new Date()
+    d.setDate(d.getDate() + 7)
+    return d.toISOString().split('T')[0]
+  }, [hoje])
+
+  // Lista base da visão nova: tarefasFiltradas (busca/vendedor/status/período) + tipo + objetivo
+  const tarefasLista = useMemo(() => tarefasFiltradas.filter(t =>
+    (filterTipo === 'todos' || t.tipo === filterTipo) &&
+    (filtroObjetivo === 'todos' || (filtroObjetivo === 'sem' ? !t.objetivo : t.objetivo === filtroObjetivo))
+  ), [tarefasFiltradas, filterTipo, filtroObjetivo])
+
+  const cmpHoraSemFim = useCallback((a: Tarefa, b: Tarefa) => (a.hora || '99:99').localeCompare(b.hora || '99:99'), [])
+
+  const secoes = useMemo(() => {
+    const pendentes = tarefasLista.filter(t => t.status === 'pendente')
+    const porDataHora = (a: Tarefa, b: Tarefa) => a.data.localeCompare(b.data) || cmpHoraSemFim(a, b)
+    return {
+      atrasadas: pendentes.filter(t => t.data && t.data < hoje).sort(porDataHora),
+      hoje: pendentes.filter(t => t.data === hoje).sort(cmpHoraSemFim),
+      amanha: pendentes.filter(t => t.data === amanha).sort(cmpHoraSemFim),
+      proximos7: pendentes.filter(t => t.data > amanha && t.data <= hojeMais7).sort(porDataHora),
+      depois: pendentes.filter(t => t.data > hojeMais7).sort(porDataHora),
+      aDefinir: pendentes.filter(t => !t.data),
+      concluidas: tarefasLista
+        .filter(t => t.status === 'concluida')
+        .sort((a, b) => (b.concluidaEm || b.data).localeCompare(a.concluidaEm || a.data)),
+    }
+  }, [tarefasLista, hoje, amanha, hojeMais7, cmpHoraSemFim])
+
+  // Contagens dos indicadores: independentes do filtro de status da lista (sempre sobre tarefas abertas)
+  const baseAbertasIndicador = useMemo(() => minhasTarefas.filter(t =>
+    t.status === 'pendente' &&
+    (filterTipo === 'todos' || t.tipo === filterTipo) &&
+    (filtroObjetivo === 'todos' || (filtroObjetivo === 'sem' ? !t.objetivo : t.objetivo === filtroObjetivo))
+  ), [minhasTarefas, filterTipo, filtroObjetivo])
+
+  const qtdAtrasadasInd = baseAbertasIndicador.filter(t => t.data && t.data < hoje).length
+  const qtdProx7Ind = baseAbertasIndicador.filter(t => t.data >= amanha && t.data <= hojeMais7).length
+
+  // Clientes no escopo do vendedor ativo (mesma lógica de minhasTarefas aplicada ao cliente)
+  const clientesEscopo = useMemo(() => clientes.filter(c => {
+    if (c.arquivadoDuplicata) return false
+    if (!isGerente) return c.vendedorId === loggedUser?.id
+    if (filtroVendedorId === 'bancos') return !c.vendedorId
+    if (filtroVendedorId !== 'todos') return c.vendedorId === filtroVendedorId
+    return Boolean(c.vendedorId)
+  }), [clientes, isGerente, loggedUser?.id, filtroVendedorId])
+
+  // "Clientes sem tarefa aberta": cards ativos no funil (não lead/perdido/arquivado) sem nenhuma tarefa pendente
+  const clientesSemTarefa = useMemo(() => {
+    const etapasAtivas = new Set(['prospecção', 'prospeccao', 'proposta', 'negociacao', 'amostra', 'amostra_perdida', 'follow_up'])
+    const comTarefa = new Set(tarefas.filter(t => t.status === 'pendente' && t.clienteId).map(t => t.clienteId))
+    return clientesEscopo.filter(c => etapasAtivas.has(c.etapa) && !comTarefa.has(c.id))
+  }, [clientesEscopo, tarefas])
+
+  // Dias sem contato por cliente: mesmo cálculo do Dashboard (dias desde a última tarefa concluída)
+  const diasSemContatoPorCliente = useMemo(() => {
+    const ultimaConcluidaPorCliente = new Map<number, string>()
+    for (const t of tarefas) {
+      if (t.status !== 'concluida' || !t.clienteId) continue
+      const quando = t.concluidaEm || t.data
+      if (!quando) continue
+      const atual = ultimaConcluidaPorCliente.get(t.clienteId)
+      if (!atual || quando > atual) ultimaConcluidaPorCliente.set(t.clienteId, quando)
+    }
+    const mapa = new Map<number, number>()
+    const hojeMs = new Date(hoje + 'T00:00:00').getTime()
+    ultimaConcluidaPorCliente.forEach((quando, clienteId) => {
+      const ms = new Date(quando.slice(0, 10) + 'T00:00:00').getTime()
+      mapa.set(clienteId, Math.floor((hojeMs - ms) / 86400000))
+    })
+    return mapa
+  }, [tarefas, hoje])
+
+  const fmtDataCurta = (iso?: string) => {
+    if (!iso) return ''
+    const [y, m, d] = iso.slice(0, 10).split('-')
+    return `${d}/${m}/${y.slice(2)}`
+  }
+
+  const diasDeAtraso = (data: string) => {
+    const ms = new Date(hoje + 'T00:00:00').getTime() - new Date(data + 'T00:00:00').getTime()
+    return Math.max(0, Math.floor(ms / 86400000))
+  }
+
+  const tituloSemCliente = (t: Tarefa, cliente?: Cliente) => {
+    const base = (t.descricao?.trim() ? t.titulo : t.titulo) || ''
+    let tituloExib = base
+    if (cliente) {
+      const idx = tituloExib.lastIndexOf(' — ' + cliente.razaoSocial)
+      if (idx > 0) tituloExib = tituloExib.slice(0, idx)
+      const idx2 = tituloExib.lastIndexOf(' - ' + cliente.razaoSocial)
+      if (idx2 > 0) tituloExib = tituloExib.slice(0, idx2)
+    }
+    return tituloExib
+  }
+
+  const descricaoLinha = (t: Tarefa, cliente?: Cliente) => {
+    let texto = (t.descricao || '').trim() || tituloSemCliente(t, cliente)
+    if (cliente) {
+      texto = texto.replace(' — ' + cliente.razaoSocial, '').replace(' - ' + cliente.razaoSocial, '')
+    }
+    return texto.split('\n')[0]
+  }
+
+  const ETAPA_PAINEL: Record<string, string> = {
+    lead: 'Leads', 'prospecção': 'Prospecção', prospeccao: 'Prospecção', proposta: 'Proposta',
+    negociacao: 'Negociação', amostra: 'Amostra', amostra_perdida: 'Amostra perdida',
+    follow_up: 'Follow-up', perdido: 'Perdido', arquivado: 'Arquivado', ganho: 'Ganho',
+  }
+
+  const iniciaisVendedor = (nome?: string) => {
+    if (!nome) return '?'
+    const partes = nome.trim().split(/\s+/)
+    return (partes[0]?.[0] || '') + (partes.length > 1 ? partes[partes.length - 1][0] : '')
+  }
+
+  const tarefaSelecionada = useMemo(() =>
+    selecionadaId != null ? tarefas.find(t => t.id === selecionadaId) || null : null
+  , [selecionadaId, tarefas])
+
+  // Lista plana das linhas visíveis (para navegação por setas)
+  const listaPlanaVisivel = useMemo(() => {
+    if (statusFilter === 'finalizadas') return secoes.concluidas
+    const arr: Tarefa[] = []
+    const incluir = (key: string, lista: Tarefa[]) => {
+      const limite = secaoVisivel[key] || 10
+      arr.push(...lista.slice(0, limite))
+    }
+    const mostrarTodas = !indicadorAtivo
+    if (mostrarTodas || indicadorAtivo === 'atrasadas') incluir('atrasadas', secoes.atrasadas)
+    if (mostrarTodas || indicadorAtivo === 'hoje') incluir('hoje', secoes.hoje)
+    if (mostrarTodas || indicadorAtivo === '7dias') { incluir('amanha', secoes.amanha); incluir('proximos7', secoes.proximos7) }
+    if (mostrarTodas) { incluir('depois', secoes.depois); incluir('aDefinir', secoes.aDefinir) }
+    if (statusFilter === 'todos') arr.push(...secoes.concluidas.slice(0, secaoVisivel.concluidas || 10))
+    return arr
+  }, [secoes, indicadorAtivo, statusFilter, secaoVisivel])
+
+  // Seleção inicial: primeira tarefa visível
+  useEffect(() => {
+    if (selecionadaId == null && listaPlanaVisivel.length > 0 && activeTab === 'tarefas') {
+      setSelecionadaId(listaPlanaVisivel[0].id)
+    }
+  }, [listaPlanaVisivel, selecionadaId, activeTab])
+
+  // Se a tarefa selecionada saiu da lista (finalizada/reagendada), seleciona a próxima
+  useEffect(() => {
+    if (selecionadaId != null && activeTab === 'tarefas' && viewMode === 'listagem') {
+      const aindaVisivel = listaPlanaVisivel.some(t => t.id === selecionadaId)
+      const aindaExiste = minhasTarefas.some(t => t.id === selecionadaId && t.status === 'pendente')
+      if (!aindaVisivel && !aindaExiste && listaPlanaVisivel.length > 0) {
+        setSelecionadaId(listaPlanaVisivel[0].id)
+      }
+    }
+  }, [listaPlanaVisivel, selecionadaId, activeTab, viewMode, minhasTarefas])
+
+  const handleKeyNavLista = (e: React.KeyboardEvent) => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'Enter') return
+    const alvo = e.target as HTMLElement
+    if (alvo.tagName === 'INPUT' || alvo.tagName === 'TEXTAREA' || alvo.tagName === 'SELECT') return
+    if (e.key === 'Enter') {
+      if (tarefaSelecionada) {
+        const cli = getClienteDaTarefa(tarefaSelecionada)
+        if (cli) onOpenClientePanel?.(cli)
+      }
+      return
+    }
+    e.preventDefault()
+    if (listaPlanaVisivel.length === 0) return
+    const idxAtual = listaPlanaVisivel.findIndex(t => t.id === selecionadaId)
+    const delta = e.key === 'ArrowDown' ? 1 : -1
+    const proximo = idxAtual === -1
+      ? (delta === 1 ? 0 : listaPlanaVisivel.length - 1)
+      : Math.min(listaPlanaVisivel.length - 1, Math.max(0, idxAtual + delta))
+    setSelecionadaId(listaPlanaVisivel[proximo].id)
+  }
+
+  const handleSugerirIA = () => {
+    const sugeridas: Tarefa[] = [
+      { id: Date.now() + 1, clienteId: meusClientes.find(c => c.diasInativo && c.diasInativo > 7)?.id, vendedorId: loggedUser?.id, titulo: 'Follow-up com clientes inativos', descricao: 'Clientes sem interação há mais de 7 dias', data: hoje, hora: '10:00', tipo: 'ligacao', objetivo: 'relacionamento', origem: 'manual', criadoPor: loggedUser?.nome || 'Vendedor', status: 'pendente', prioridade: 'alta' },
+      { id: Date.now() + 2, clienteId: meusClientes.find(c => c.etapa === 'negociacao')?.id, vendedorId: loggedUser?.id, titulo: 'Enviar proposta comercial', data: hoje, hora: '14:00', tipo: 'email', objetivo: 'oferta_venda', origem: 'manual', criadoPor: loggedUser?.nome || 'Vendedor', status: 'pendente', prioridade: 'alta' },
+    ]
+    sugeridas.forEach(t => onAddTarefa(t))
+    showToast?.('success', 'IA adicionou tarefas sugeridas para hoje!')
+  }
+
+  const handleConfirmarFinalizacao = async (tarefa: Tarefa, finalizacao: import('../../utils/tarefaFluxo').FinalizacaoTarefaInput) => {
+    await toggleStatus({ ...tarefa, finalizacao })
+  }
+
+  const toggleIndicador = (ind: 'atrasadas' | 'hoje' | '7dias' | 'semtarefa') => {
+    setIndicadorAtivo(atual => atual === ind ? null : ind)
+    if (statusFilter !== 'pendentes') setStatusFilter('pendentes')
+  }
+
+
+  const [painelMobileAberto, setPainelMobileAberto] = useState(false)
+
+  // Navegação por teclado (setas mudam seleção, Enter abre o card do cliente)
+  useEffect(() => {
+    if (activeTab !== 'tarefas' || viewMode !== 'listagem') return
+    const handler = (e: KeyboardEvent) => {
+      const alvo = e.target as HTMLElement
+      if (alvo && (alvo.tagName === 'INPUT' || alvo.tagName === 'TEXTAREA' || alvo.tagName === 'SELECT' || alvo.isContentEditable)) return
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'Enter') return
+      if (e.key === 'Enter') {
+        if (tarefaSelecionada) {
+          const cli = getClienteDaTarefa(tarefaSelecionada)
+          if (cli) onOpenClientePanel?.(cli)
+        }
+        return
+      }
+      if (listaPlanaVisivel.length === 0) return
+      e.preventDefault()
+      const idxAtual = listaPlanaVisivel.findIndex(t => t.id === selecionadaId)
+      const delta = e.key === 'ArrowDown' ? 1 : -1
+      const proximo = idxAtual === -1
+        ? (delta === 1 ? 0 : listaPlanaVisivel.length - 1)
+        : Math.min(listaPlanaVisivel.length - 1, Math.max(0, idxAtual + delta))
+      setSelecionadaId(listaPlanaVisivel[proximo].id)
+    }
+    window.addEventListener('keydown', handler)
+    return () => window.removeEventListener('keydown', handler)
+  }, [activeTab, viewMode, listaPlanaVisivel, selecionadaId, tarefaSelecionada])
+
+  const handleFinalizarClickLinha = useCallback((tarefa: Tarefa) => {
+    if (tarefa.status === 'concluida') {
+      // mesmo comportamento do card antigo: clique no check de concluída reabre a tarefa
+      toggleStatus(tarefa)
+      return
+    }
+    setSelecionadaId(tarefa.id)
+    setPainelMobileAberto(true)
+    setFinalizarTick(t => t + 1)
+  }, [toggleStatus])
+
+  const renderLinha = (tarefa: Tarefa, modoConcluida: boolean) => {
+    const cliente = getClienteDaTarefa(tarefa)
+    const vendedor = vendedores.find(v => v.id === tarefa.vendedorId)
+    return (
+      <TarefaLinha
+        key={tarefa.id}
+        tarefa={tarefa}
+        cliente={cliente}
+        vendedor={vendedor}
+        selecionada={selecionadaId === tarefa.id}
+        hojeISO={hoje}
+        diasSemContato={tarefa.clienteId ? diasSemContatoPorCliente.get(tarefa.clienteId) : undefined}
+        modoConcluida={modoConcluida}
+        onSelect={(t) => { setSelecionadaId(t.id); setPainelMobileAberto(true) }}
+        onFinalizarClick={handleFinalizarClickLinha}
+        fmtDataCurta={fmtDataCurta}
+        diasDeAtraso={diasDeAtraso}
+        descricaoLinha={descricaoLinha}
+        iniciaisVendedor={iniciaisVendedor}
+      />
+    )
+  }
+
+  const renderPainel = (tarefa: Tarefa, mobile = false) => {
+    const cliente = getClienteDaTarefa(tarefa)
+    const vendedor = vendedores.find(v => v.id === tarefa.vendedorId)
+    const isPendente = tarefa.status === 'pendente'
+    const outraAberta = isPendente ? clienteJaTemOutraTarefaAberta(tarefa, tarefas, clientes) : undefined
+    const exigeProdutos = isPendente && !!cliente
+      && ehTarefaIncluirProdutos(tarefa, parametros.tarefasPadraoCadastro?.incluirProdutos)
+      && !temJustificativaAtiva(cliente, 'produtos_interesse', clientes)
+    const interacoesCliente = cliente
+      ? interacoes
+          .filter(i => i.clienteId === cliente.id)
+          .sort((a, b) => (b.data || '').localeCompare(a.data || ''))
+      : []
+    return (
+      <PainelDetalheTarefa
+        key={tarefa.id}
+        tarefa={tarefa}
+        cliente={cliente}
+        vendedor={vendedor}
+        interacoesCliente={interacoesCliente}
+        hojeISO={hoje}
+        isGerente={isGerente}
+        outraTarefaAberta={outraAberta}
+        exigeProdutosInteresse={exigeProdutos}
+        produtosCatalogo={produtos}
+        vendedorLogadoNome={loggedUser?.nome || 'Vendedor'}
+        finalizarTick={finalizarTick}
+        etapaLabel={cliente ? ETAPA_PAINEL[cliente.etapa] : undefined}
+        onFechar={mobile ? () => setPainelMobileAberto(false) : undefined}
+        onFinalizar={handleConfirmarFinalizacao}
+        onReagendar={handleReagendar}
+        onUpdateNota={handleUpdateNota}
+        onDeleteTarefa={isGerente ? onDeleteTarefa : undefined}
+        onAbrirCard={onOpenClientePanel}
+        fmtDataCurta={fmtDataCurta}
+        diasDeAtraso={diasDeAtraso}
+        tituloSemCliente={tituloSemCliente}
+      />
+    )
+  }
+
+
   const renderCard = (tarefa: Tarefa, overdue = false) => {
     const cliente = getClienteDaTarefa(tarefa)
     const vendedor = vendedores.find(v => v.id === tarefa.vendedorId)
@@ -1439,79 +2143,61 @@ const TarefasView: React.FC<{
   }
 
   return (
-    <div className="min-h-screen bg-gray-50/50 dark:bg-gray-950">
-      {/* ── HEADER STICKY ────────────────────────────────── */}
-      <div className="sticky top-0 z-20 bg-white border-b border-gray-200 shadow-sm">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="flex items-center justify-between gap-3 h-14">
+    <div className="min-h-screen bg-[#F5F6F8] dark:bg-gray-950">
+      {/* ── HEADER (novo layout dez/2026) ────────────────────────────────── */}
+      <div className="bg-white border-b border-[#EAECF0]">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6">
+          <div className="flex items-center justify-between gap-3 py-3 flex-wrap">
 
-            {/* Tabs */}
-            <div className="flex gap-0.5">
-              <button
-                onClick={() => setActiveTab('tarefas')}
-                className={`flex items-center gap-1.5 px-3 py-2 text-sm font-semibold rounded-xl transition-all ${
-                  activeTab === 'tarefas'
-                    ? 'bg-primary-50 text-primary-700 ring-1 ring-primary-200'
-                    : 'text-gray-500 hover:bg-gray-100 hover:text-gray-700'
-                }`}
-              >
-                <CalendarDaysIcon className="h-4 w-4" />
-                <span className="hidden sm:inline">Minhas Tarefas</span>
-                <span className="sm:hidden">Tarefas</span>
-              </button>
-              <button
-                onClick={() => setActiveTab('historico')}
-                className={`flex items-center gap-1.5 px-3 py-2 text-sm font-semibold rounded-xl transition-all ${
-                  activeTab === 'historico'
-                    ? 'bg-primary-50 text-primary-700 ring-1 ring-primary-200'
-                    : 'text-gray-500 hover:bg-gray-100 hover:text-gray-700'
-                }`}
-              >
-                <ClipboardDocumentListIcon className="h-4 w-4" />
-                Histórico
-                {minhasTarefas.filter(t => t.status === 'concluida').length > 0 && (
-                  <span className="px-1.5 py-0.5 bg-green-100 text-green-700 text-xs font-bold rounded-full">
-                    {minhasTarefas.filter(t => t.status === 'concluida').length}
-                  </span>
-                )}
-              </button>
+            {/* Título + abas segmentadas */}
+            <div className="flex items-center gap-4 flex-wrap">
+              <h1 className="text-2xl font-bold text-[#101828]">Tarefas</h1>
+              <div className="flex bg-[#F5F6F8] rounded-lg p-0.5 border border-[#EAECF0]">
+                <button
+                  onClick={() => setActiveTab('tarefas')}
+                  className={`px-3 py-1.5 text-sm font-semibold rounded-md transition-all ${
+                    activeTab === 'tarefas' ? 'bg-white text-[#101828] shadow-sm' : 'text-[#667085] hover:text-gray-800'
+                  }`}
+                >
+                  Minhas tarefas
+                </button>
+                <button
+                  onClick={() => setActiveTab('historico')}
+                  className={`px-3 py-1.5 text-sm font-semibold rounded-md transition-all ${
+                    activeTab === 'historico' ? 'bg-white text-[#101828] shadow-sm' : 'text-[#667085] hover:text-gray-800'
+                  }`}
+                >
+                  Histórico
+                </button>
+              </div>
             </div>
 
             {/* Ações */}
-            <div className="flex items-center gap-1.5 flex-wrap">
-              {isGerente && (
-                <select
-                  value={filtroVendedorId}
-                  onChange={(e) => setFiltroVendedorId(e.target.value === 'todos' ? 'todos' : e.target.value === 'bancos' ? 'bancos' : Number(e.target.value))}
-                  className="px-2.5 py-1.5 text-xs sm:text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-400 bg-gray-50"
-                  title="Filtrar por vendedor"
-                >
-                  <option value="todos">Todos os vendedores</option>
-                  {vendedores.filter(v => v.ativo).map(v => <option key={v.id} value={v.id}>{v.nome}</option>)}
-                  <option value="bancos">Bancos (sem responsável)</option>
-                </select>
-              )}
-
-              <select
-                value={filterTipo}
-                onChange={(e) => setFilterTipo(e.target.value)}
-                className="px-2.5 py-1.5 text-xs sm:text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-400 bg-gray-50"
+            <div className="flex items-center gap-2 flex-wrap">
+              <button
+                onClick={() => setViewMode(viewMode === 'calendario' ? 'listagem' : 'calendario')}
+                className={`flex items-center gap-1.5 px-3 py-2 text-sm font-semibold rounded-lg border transition-colors ${
+                  viewMode === 'calendario'
+                    ? 'border-[#26407A] text-[#26407A] bg-[#EEF2FA]'
+                    : 'border-gray-300 text-gray-700 bg-white hover:bg-gray-50'
+                }`}
               >
-                <option value="todos">Todos os tipos</option>
-                <option value="ligacao">Ligações</option>
-                <option value="whatsapp">WhatsApp</option>
-                <option value="email">E-mails</option>
-                <option value="reuniao">Reuniões</option>
-                <option value="visita">Visitas</option>
-                <option value="follow-up">Follow-ups</option>
-              </select>
-
+                <CalendarDaysIcon className="h-4 w-4" />
+                Calendário
+              </button>
+              <button
+                onClick={handleSugerirIA}
+                className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold rounded-lg border border-gray-300 text-gray-700 bg-white hover:bg-gray-50 transition-colors"
+              >
+                <SparklesIcon className="h-4 w-4" />
+                Sugerir com IA
+              </button>
               {(isGerente || onImportTarefas) && (
                 <div className="relative">
                   <button
                     type="button"
                     onClick={() => setShowMoreActions(v => !v)}
-                    className="p-2 bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-800 rounded-xl transition-all"
+                    className="p-2 bg-white border border-gray-300 text-gray-600 hover:bg-gray-50 rounded-lg transition-all"
                     title="Mais opções"
                     aria-label="Mais opções"
                   >
@@ -1547,14 +2233,22 @@ const TarefasView: React.FC<{
                   )}
                 </div>
               )}
-
+              <button
+                onClick={() => setShowModal(true)}
+                className="flex items-center gap-1.5 px-3.5 py-2 text-sm font-bold rounded-lg bg-[#26407A] text-white hover:bg-[#1d3263] transition-colors shadow-sm"
+              >
+                <PlusIcon className="h-4 w-4" />
+                Nova tarefa
+              </button>
             </div>
           </div>
         </div>
       </div>
 
+
+
       {/* ── CONTEÚDO ─────────────────────────────────────── */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-5 space-y-4">
 
         {/* ── ABA HISTÓRICO ─────────────────────────── */}
         {activeTab === 'historico' && (() => {
@@ -1721,251 +2415,8 @@ const TarefasView: React.FC<{
 
         {activeTab === 'tarefas' && (
           <>
-            {/* Barra de Pesquisa e Filtros - Estilo Agendor */}
-            <div className="bg-white rounded-2xl border border-gray-200 p-4 space-y-4">
-              {/* Barra de Pesquisa */}
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <FunnelIcon className="h-5 w-5 text-gray-400" />
-                </div>
-                <input
-                  type="text"
-                  value={searchTerm}
-                  onChange={e => setSearchTerm(e.target.value)}
-                  placeholder="Pesquisar por título, descrição, cliente ou tipo..."
-                  className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg leading-5 bg-white placeholder-gray-500 focus:outline-none focus:placeholder-gray-400 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 text-sm"
-                />
-                {searchTerm && (
-                  <button
-                    onClick={() => setSearchTerm('')}
-                    className="absolute inset-y-0 right-0 pr-3 flex items-center"
-                  >
-                    <XMarkIcon className="h-5 w-5 text-gray-400 hover:text-gray-600" />
-                  </button>
-                )}
-              </div>
-              
-              {/* Linha 1: Filtros de Data e Status */}
-              <div className="flex flex-col lg:flex-row gap-3 lg:items-center lg:justify-between">
-                {/* Filtros de Data */}
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider mr-1">Data:</span>
-                  <button
-                    onClick={() => { setDateFilter('todas'); setDateRange(null) }}
-                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
-                      dateFilter === 'todas' && !dateRange
-                        ? 'bg-primary-100 text-primary-700 ring-1 ring-primary-200'
-                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                    }`}
-                  >
-                    Todas
-                  </button>
-                  <button
-                    onClick={() => { setDateFilter('semana'); setDateRange(null) }}
-                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
-                      dateFilter === 'semana' && !dateRange
-                        ? 'bg-primary-100 text-primary-700 ring-1 ring-primary-200'
-                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                    }`}
-                  >
-                    Esta Semana
-                  </button>
-                  <button
-                    onClick={() => { setDateFilter('hoje'); setDateRange(null) }}
-                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
-                      dateFilter === 'hoje' && !dateRange
-                        ? 'bg-primary-100 text-primary-700 ring-1 ring-primary-200'
-                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                    }`}
-                  >
-                    Hoje
-                  </button>
-                  <button
-                    onClick={() => { setDateFilter('definir'); setDateRange(null) }}
-                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
-                      dateFilter === 'definir' && !dateRange
-                        ? 'bg-primary-100 text-primary-700 ring-1 ring-primary-200'
-                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                    }`}
-                  >
-                    A Definir
-                  </button>
-                  
-                  {/* Date Range Picker Toggle */}
-                  <button
-                    onClick={() => setShowDatePicker(!showDatePicker)}
-                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${
-                      dateRange
-                        ? 'bg-amber-100 text-amber-700 ring-1 ring-amber-200'
-                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                    }`}
-                  >
-                    <CalendarDaysIcon className="h-4 w-4" />
-                    {dateRange ? `${new Date(dateRange.start).toLocaleDateString('pt-BR')} - ${new Date(dateRange.end).toLocaleDateString('pt-BR')}` : 'Período'}
-                  </button>
-                  
-                  {dateRange && (
-                    <button
-                      onClick={() => { setDateRange(null); setDateFilter('hoje') }}
-                      className="p-1.5 text-gray-400 hover:text-red-500 rounded-lg transition-colors"
-                      title="Limpar período"
-                    >
-                      <XMarkIcon className="h-4 w-4" />
-                    </button>
-                  )}
-                </div>
-
-                {/* Filtros de Status */}
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider mr-1">Status:</span>
-                  <button
-                    onClick={() => setStatusFilter('todos')}
-                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
-                      statusFilter === 'todos'
-                        ? 'bg-gray-800 text-white ring-1 ring-gray-700'
-                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                    }`}
-                  >
-                    Todos
-                  </button>
-                  <button
-                    onClick={() => setStatusFilter('pendentes')}
-                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
-                      statusFilter === 'pendentes'
-                        ? 'bg-orange-100 text-orange-700 ring-1 ring-orange-200'
-                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                    }`}
-                  >
-                    Pendentes
-                  </button>
-                  <button
-                    onClick={() => setStatusFilter('finalizadas')}
-                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
-                      statusFilter === 'finalizadas'
-                        ? 'bg-green-100 text-green-700 ring-1 ring-green-200'
-                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                    }`}
-                  >
-                    Finalizadas
-                  </button>
-                </div>
-              </div>
-
-              {/* Date Range Picker */}
-              {showDatePicker && (
-                <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
-                  <div className="flex items-center gap-2">
-                    <label className="text-sm text-gray-600">De:</label>
-                    <input
-                      type="date"
-                      value={dateRange?.start || ''}
-                      onChange={(e) => setDateRange(prev => ({ start: e.target.value, end: prev?.end || e.target.value }))}
-                      onClick={e => (e.target as HTMLInputElement).showPicker?.()}
-                      className="px-3 py-1.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-300 cursor-pointer"
-                    />
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <label className="text-sm text-gray-600">Até:</label>
-                    <input
-                      type="date"
-                      value={dateRange?.end || ''}
-                      onChange={(e) => setDateRange(prev => ({ start: prev?.start || e.target.value, end: e.target.value }))}
-                      onClick={e => (e.target as HTMLInputElement).showPicker?.()}
-                      className="px-3 py-1.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-300 cursor-pointer"
-                    />
-                  </div>
-                  <button
-                    onClick={() => { setDateRange(null); setShowDatePicker(false) }}
-                    className="px-3 py-1.5 text-sm text-gray-500 hover:text-gray-700 transition-colors"
-                  >
-                    Cancelar
-                  </button>
-                  <button
-                    onClick={() => setShowDatePicker(false)}
-                    className="px-3 py-1.5 text-sm bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors"
-                  >
-                    Aplicar
-                  </button>
-                </div>
-              )}
-
-              {/* Linha 2: Modo de Visualização e Contador */}
-              <div className="flex items-center justify-between pt-3 border-t border-gray-100">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Visualização:</span>
-                  <button
-                    onClick={() => setViewMode('listagem')}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
-                      viewMode === 'listagem'
-                        ? 'bg-primary-600 text-white shadow-sm'
-                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                    }`}
-                  >
-                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                    </svg>
-                    Listagem
-                  </button>
-                  <button
-                    onClick={() => setViewMode('calendario')}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
-                      viewMode === 'calendario'
-                        ? 'bg-primary-600 text-white shadow-sm'
-                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                    }`}
-                  >
-                    <CalendarDaysIcon className="h-4 w-4" />
-                    Calendário
-                  </button>
-                </div>
-
-                {/* Contador de Tarefas */}
-                <div className="flex items-center gap-1.5 text-sm">
-                  <span className="text-gray-500">
-                    <span className="font-semibold text-gray-800">{tarefasFiltradas.length}</span> tarefa{tarefasFiltradas.length !== 1 ? 's' : ''}
-                  </span>
-                  <span className="font-medium text-gray-800">
-                    {isGerente
-                      ? (filtroVendedorId === 'todos'
-                        ? '· todos os vendedores'
-                        : filtroVendedorId === 'bancos'
-                          ? '· nos Bancos (sem responsável)'
-                          : `para ${vendedores.find(v => v.id === filtroVendedorId)?.nome.split(' ')[0] || 'vendedor'}`)
-                      : `para ${loggedUser?.nome.split(' ')[0] || 'Mim'}`}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Saudação + progresso */}
-            <div className="bg-white rounded-2xl border border-gray-200 px-5 py-4 flex items-center justify-between">
-              <div>
-                <h2 className="text-base font-bold text-gray-900">
-                  {obterSaudacaoBrasilia()}
-                  {loggedUser ? `, ${loggedUser.nome.split(' ')[0]}` : ''}
-                </h2>
-                <p className="text-xs text-gray-500 mt-0.5">
-                  {totalHoje + concluidasHoje === 0
-                    ? 'Nenhuma tarefa para hoje'
-                    : `${concluidasHoje} de ${totalHoje + concluidasHoje} tarefas concluídas hoje`
-                  }
-                </p>
-              </div>
-              {totalHoje + concluidasHoje > 0 && (
-                <div className="flex items-center gap-2">
-                  <div className="w-28 h-2 bg-gray-200 rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-green-500 rounded-full transition-all duration-700"
-                      style={{ width: `${progressoHoje}%` }}
-                    />
-                  </div>
-                  <span className="text-xs font-bold text-gray-600">{progressoHoje}%</span>
-                </div>
-              )}
-            </div>
-
             {importStatus && (
-              <div className="bg-indigo-50 border border-indigo-200 text-indigo-800 px-4 py-3 rounded-2xl text-sm font-medium flex items-center gap-2">
+              <div className="bg-indigo-50 border border-indigo-200 text-indigo-800 px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-2">
                 <CheckCircleIcon className="h-4 w-4" />
                 {importStatus}
               </div>
@@ -1982,181 +2433,360 @@ const TarefasView: React.FC<{
               />
             )}
 
-        {/* VISUALIZAÇÃO DE CALENDÁRIO */}
-        {viewMode === 'calendario' && (
-          <CalendarioView 
-            tarefas={tarefasFiltradas}
-            clientes={clientes}
-            onTarefaClick={(tarefa) => {
-              // Encontrar e expandir a tarefa no modo listagem
-              setViewMode('listagem')
-              setDateFilter('todas')
-              setTimeout(() => {
-                const element = document.getElementById(`tarefa-${tarefa.id}`)
-                element?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-              }, 100)
-            }}
-            onDateClick={(date) => {
-              setDateFilter('todas')
-              setDateRange({ start: date, end: date })
-              setViewMode('listagem')
-            }}
-          />
-        )}
-
-        {/* VISUALIZAÇÃO DE LISTAGEM */}
-        {viewMode === 'listagem' && (
-          <>
-        {/* ZONA 1: ATRASADAS */}
-        {atrasadas.length > 0 && (
-          <section>
-            <div className="flex items-center gap-2 mb-3">
-              <ExclamationTriangleIcon className="h-5 w-5 text-red-500" />
-              <h2 className="font-bold text-red-600">Atrasadas</h2>
-              <span className="px-2 py-0.5 bg-red-100 text-red-700 text-xs font-bold rounded-full">
-                {atrasadas.length}
-              </span>
-            </div>
-            <div className="space-y-2">
-              {atrasadas.slice(0, limiteAtrasadas).map(t => renderCard(t, true))}
-              {atrasadas.length > limiteAtrasadas && (
-                <button
-                  type="button"
-                  onClick={() => setLimiteAtrasadas(v => v + 60)}
-                  className="w-full py-2.5 text-xs font-semibold text-gray-600 hover:text-gray-900 bg-white rounded-xl border border-gray-200 transition-colors cursor-pointer"
-                >
-                  Mostrar mais ({atrasadas.length - limiteAtrasadas} atrasadas restantes)
-                </button>
-              )}
-            </div>
-          </section>
-        )}
-
-        {/* ZONA 2: HOJE — só exibe se houver tarefas pendentes hoje */}
-        {deHoje.length > 0 && (
-        <section>
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-2">
-              <FireIcon className="h-5 w-5 text-orange-500" />
-              <h2 className="font-bold text-gray-900">Hoje</h2>
-              <span className="px-2 py-0.5 bg-orange-100 text-orange-700 text-xs font-bold rounded-full">
-                {deHoje.length}
-              </span>
-            </div>
-            <button
-              onClick={() => {
-                const sugeridas: Tarefa[] = [
-                  { id: Date.now() + 1, clienteId: meusClientes.find(c => c.diasInativo && c.diasInativo > 7)?.id, vendedorId: loggedUser?.id, titulo: 'Follow-up com clientes inativos', descricao: 'Clientes sem interação há mais de 7 dias', data: hoje, hora: '10:00', tipo: 'ligacao', objetivo: 'relacionamento', origem: 'manual', criadoPor: loggedUser?.nome || 'Vendedor', status: 'pendente', prioridade: 'alta' },
-                  { id: Date.now() + 2, clienteId: meusClientes.find(c => c.etapa === 'negociacao')?.id, vendedorId: loggedUser?.id, titulo: 'Enviar proposta comercial', data: hoje, hora: '14:00', tipo: 'email', objetivo: 'oferta_venda', origem: 'manual', criadoPor: loggedUser?.nome || 'Vendedor', status: 'pendente', prioridade: 'alta' },
-                ]
-                sugeridas.forEach(t => onAddTarefa(t))
-                showToast?.('success', 'IA adicionou tarefas sugeridas para hoje!')
-              }}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-primary-700 bg-primary-50 hover:bg-primary-100 rounded-xl border border-primary-200 transition-colors"
-            >
-              <SparklesIcon className="h-3.5 w-3.5" />
-              Sugerir com IA
-            </button>
-          </div>
-          <div className="space-y-2">
-            {deHoje.map(t => renderCard(t, false))}
-          </div>
-        </section>
-        )}
-
-        {/* ZONA 3: PRÓXIMAS (agrupadas por data) */}
-        {Object.keys(futurasPorData).length > 0 && (
-          <section>
-            <div className="flex items-center gap-2 mb-3">
-              <CalendarDaysIcon className="h-5 w-5 text-blue-500" />
-              <h2 className="font-bold text-gray-900">Próximas</h2>
-              <span className="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs font-bold rounded-full">
-                {futuras.length}
-              </span>
+            {/* ── INDICADORES (4 cartões clicáveis) ── */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <button
+                onClick={() => toggleIndicador('atrasadas')}
+                className={`text-left bg-white rounded-xl border p-3.5 transition-all ${indicadorAtivo === 'atrasadas' ? 'ring-2 ring-[#B42318] border-[#FDA29B]' : 'border-[#EAECF0] hover:border-[#FDA29B]'}`}
+                style={{ backgroundColor: '#FEF3F2', borderColor: indicadorAtivo === 'atrasadas' ? '#FDA29B' : '#FDA29B' }}
+              >
+                <p className="text-[11px] font-bold uppercase tracking-wide text-[#B42318]">Atrasadas</p>
+                <p className="text-2xl font-bold text-[#B42318] tabular-nums">{qtdAtrasadasInd}</p>
+                <p className="text-[11px] text-[#B42318]/70">resolver primeiro</p>
+              </button>
+              <button
+                onClick={() => toggleIndicador('hoje')}
+                className={`text-left bg-white rounded-xl border border-[#EAECF0] p-3.5 transition-all ${indicadorAtivo === 'hoje' ? 'ring-2 ring-[#26407A]' : 'hover:border-gray-300'}`}
+              >
+                <p className="text-[11px] font-bold uppercase tracking-wide text-[#667085]">Hoje</p>
+                <p className="text-2xl font-bold text-[#101828] tabular-nums">{deHoje.length}</p>
+                <p className="text-[11px] text-[#667085]">
+                  {totalHoje + concluidasHoje === 0
+                    ? 'nenhuma tarefa para hoje'
+                    : `${concluidasHoje} de ${totalHoje + concluidasHoje} concluídas (${progressoHoje}%)`}
+                </p>
+              </button>
+              <button
+                onClick={() => toggleIndicador('7dias')}
+                className={`text-left bg-white rounded-xl border border-[#EAECF0] p-3.5 transition-all ${indicadorAtivo === '7dias' ? 'ring-2 ring-[#26407A]' : 'hover:border-gray-300'}`}
+              >
+                <p className="text-[11px] font-bold uppercase tracking-wide text-[#667085]">Próximos 7 dias</p>
+                <p className="text-2xl font-bold text-[#101828] tabular-nums">{qtdProx7Ind}</p>
+                <p className="text-[11px] text-[#667085]">de amanhã até {fmtDataCurta(hojeMais7)}</p>
+              </button>
+              <button
+                onClick={() => toggleIndicador('semtarefa')}
+                className={`text-left rounded-xl border p-3.5 transition-all ${indicadorAtivo === 'semtarefa' ? 'ring-2 ring-[#B54708]' : ''}`}
+                style={{ backgroundColor: '#FFFAEB', borderColor: '#FEDF89' }}
+              >
+                <p className="text-[11px] font-bold uppercase tracking-wide text-[#B54708]">Clientes sem tarefa aberta</p>
+                <p className="text-2xl font-bold text-[#B54708] tabular-nums">{clientesSemTarefa.length}</p>
+                <p className="text-[11px] text-[#B54708]/70">precisam de próximo passo</p>
+              </button>
             </div>
 
-            <div className="space-y-4">
-              {Object.entries(futurasPorData).map(([data, lista]) => (
-                <div key={data}>
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className={`text-sm font-semibold px-3 py-1 rounded-full ${
-                      data === amanha
-                        ? 'bg-blue-100 text-blue-700'
-                        : 'bg-gray-100 text-gray-600'
-                    }`}>
-                      {formatDataLabel(data)}
-                    </span>
-                    <div className="flex-1 h-px bg-gray-200" />
+            {/* ── BARRA DE FILTROS ── */}
+            <div className="bg-white rounded-xl border border-[#EAECF0] p-3 space-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                {/* Busca */}
+                <div className="relative flex-1 min-w-[220px] w-full sm:w-auto">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <FunnelIcon className="h-4 w-4 text-gray-400" />
                   </div>
-                  <div className="space-y-2">
-                    {lista.map(t => renderCard(t, false))}
-                  </div>
+                  <input
+                    type="text"
+                    value={searchTerm}
+                    onChange={e => setSearchTerm(e.target.value)}
+                    placeholder="Buscar cliente, CNPJ ou tarefa"
+                    className="block w-full pl-9 pr-8 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#26407A]/30 focus:border-[#26407A]"
+                  />
+                  {searchTerm && (
+                    <button onClick={() => setSearchTerm('')} className="absolute inset-y-0 right-0 pr-2.5 flex items-center">
+                      <XMarkIcon className="h-4 w-4 text-gray-400 hover:text-gray-600" />
+                    </button>
+                  )}
                 </div>
-              ))}
-              {futuras.length > limiteFuturas && (
-                <button
-                  type="button"
-                  onClick={() => setLimiteFuturas(v => v + 80)}
-                  className="w-full py-2.5 text-xs font-semibold text-gray-600 hover:text-gray-900 bg-white rounded-xl border border-gray-200 transition-colors cursor-pointer"
+
+                {/* Vendedor (só gestor) */}
+                {isGerente && (
+                  <select
+                    value={filtroVendedorId}
+                    onChange={(e) => setFiltroVendedorId(e.target.value === 'todos' ? 'todos' : e.target.value === 'bancos' ? 'bancos' : Number(e.target.value))}
+                    className="px-2.5 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#26407A]/30 bg-white"
+                    title="Filtrar por vendedor"
+                  >
+                    <option value="todos">Todos os vendedores</option>
+                    {vendedores.filter(v => v.ativo).map(v => <option key={v.id} value={v.id}>{v.nome}</option>)}
+                    <option value="bancos">Sem responsável</option>
+                  </select>
+                )}
+
+                {/* Tipo */}
+                <select
+                  value={filterTipo}
+                  onChange={(e) => setFilterTipo(e.target.value)}
+                  className="px-2.5 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#26407A]/30 bg-white"
                 >
-                  Mostrar mais ({futuras.length - limiteFuturas} próximas restantes)
+                  <option value="todos">Todos os tipos</option>
+                  <option value="ligacao">Ligações</option>
+                  <option value="whatsapp">WhatsApp</option>
+                  <option value="email">E-mails</option>
+                  <option value="reuniao">Reuniões</option>
+                  <option value="visita">Visitas</option>
+                  <option value="follow-up">Follow-ups</option>
+                  <option value="outro">Outros</option>
+                </select>
+
+                {/* Objetivo */}
+                <select
+                  value={filtroObjetivo}
+                  onChange={(e) => setFiltroObjetivo(e.target.value)}
+                  className="px-2.5 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#26407A]/30 bg-white"
+                >
+                  <option value="todos">Todos os objetivos</option>
+                  <option value="relacionamento">Relacionamento</option>
+                  <option value="oferta_venda">Oferta/Venda</option>
+                  <option value="cotacao">Cotação</option>
+                  <option value="pos_venda">Pós-venda</option>
+                  <option value="cobranca">Cobrança</option>
+                  <option value="sem">Sem objetivo</option>
+                </select>
+
+                {/* Status segmentado */}
+                <div className="flex bg-[#F5F6F8] rounded-lg p-0.5 border border-[#EAECF0]">
+                  {([['pendentes', 'Abertas'], ['finalizadas', 'Concluídas'], ['todos', 'Todas']] as const).map(([valor, label]) => (
+                    <button
+                      key={valor}
+                      onClick={() => { setStatusFilter(valor); if (valor !== 'pendentes') setIndicadorAtivo(null) }}
+                      className={`px-3 py-1.5 text-[13px] font-semibold rounded-md transition-all ${
+                        statusFilter === valor ? 'bg-white text-[#101828] shadow-sm' : 'text-[#667085] hover:text-gray-800'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Período */}
+                <button
+                  onClick={() => setShowDatePicker(!showDatePicker)}
+                  className={`flex items-center gap-1.5 px-3 py-2 text-sm font-semibold rounded-lg border transition-colors ${
+                    dateRange ? 'border-[#B54708] text-[#B54708] bg-[#FFFAEB]' : 'border-gray-300 text-gray-700 bg-white hover:bg-gray-50'
+                  }`}
+                >
+                  <CalendarDaysIcon className="h-4 w-4" />
+                  {dateRange ? `${fmtDataCurta(dateRange.start)} – ${fmtDataCurta(dateRange.end)}` : 'Período'}
                 </button>
+                {dateRange && (
+                  <button
+                    onClick={() => setDateRange(null)}
+                    className="p-1.5 text-gray-400 hover:text-red-500 rounded-lg transition-colors"
+                    title="Limpar período"
+                  >
+                    <XMarkIcon className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
+
+              {/* Date Range Picker */}
+              {showDatePicker && (
+                <div className="flex flex-wrap items-center gap-3 p-3 bg-[#F5F6F8] rounded-lg">
+                  <div className="flex items-center gap-2">
+                    <label className="text-sm text-gray-600">De:</label>
+                    <input
+                      type="date"
+                      value={dateRange?.start || ''}
+                      onChange={(e) => setDateRange(prev => ({ start: e.target.value, end: prev?.end || e.target.value }))}
+                      onClick={e => (e.target as HTMLInputElement).showPicker?.()}
+                      className="px-3 py-1.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#26407A]/30 cursor-pointer"
+                    />
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <label className="text-sm text-gray-600">Até:</label>
+                    <input
+                      type="date"
+                      value={dateRange?.end || ''}
+                      onChange={(e) => setDateRange(prev => ({ start: prev?.start || e.target.value, end: e.target.value }))}
+                      onClick={e => (e.target as HTMLInputElement).showPicker?.()}
+                      className="px-3 py-1.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#26407A]/30 cursor-pointer"
+                    />
+                  </div>
+                  <button
+                    onClick={() => { setDateRange(null); setShowDatePicker(false) }}
+                    className="px-3 py-1.5 text-sm text-gray-500 hover:text-gray-700 transition-colors"
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    onClick={() => setShowDatePicker(false)}
+                    className="px-3 py-1.5 text-sm bg-[#26407A] text-white rounded-lg hover:bg-[#1d3263] transition-colors"
+                  >
+                    Aplicar
+                  </button>
+                </div>
               )}
             </div>
-          </section>
-        )}
 
-        {/* ZONA 4: CONCLUÍDAS (colapsável) */}
-        {concluidas.length > 0 && (
-          <section>
-            <button
-              onClick={() => setShowConcluidas(v => !v)}
-              className="flex items-center gap-2 w-full text-left group"
-            >
-              <CheckCircleIcon className="h-5 w-5 text-green-500" />
-              <h2 className="font-bold text-gray-400 group-hover:text-gray-600 transition-colors">
-                Concluídas
-              </h2>
-              <span className="px-2 py-0.5 bg-gray-100 text-gray-500 text-xs font-bold rounded-full">
-                {concluidas.length}
-              </span>
-              <div className="flex-1 h-px bg-gray-200" />
-              {showConcluidas
-                ? <ChevronUpIcon className="h-4 w-4 text-gray-400" />
-                : <ChevronDownIcon className="h-4 w-4 text-gray-400" />
-              }
-            </button>
+            {/* VISUALIZAÇÃO DE CALENDÁRIO */}
+            {viewMode === 'calendario' && (
+              <CalendarioView
+                tarefas={tarefasFiltradas}
+                clientes={clientes}
+                onTarefaClick={(tarefa) => {
+                  setViewMode('listagem')
+                  setSelecionadaId(tarefa.id)
+                }}
+                onDateClick={(date) => {
+                  setDateRange({ start: date, end: date })
+                  setViewMode('listagem')
+                }}
+              />
+            )}
 
-            {showConcluidas && (
-              <div className="mt-3 space-y-2">
-                {concluidas.map(t => renderCard(t, false))}
+            {/* VISUALIZAÇÃO DE LISTAGEM */}
+            {viewMode === 'listagem' && (
+              <div className="flex gap-4 items-start" onKeyDown={handleKeyNavLista}>
+                {/* Coluna esquerda — seções */}
+                <div className="flex-1 min-w-0 space-y-4">
+                  {indicadorAtivo === 'semtarefa' ? (
+                    <div className="bg-white rounded-xl border border-[#EAECF0] overflow-hidden">
+                      <div className="flex items-center gap-2 px-4 py-2.5 border-b border-[#F2F4F7]">
+                        <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: '#B54708' }} />
+                        <h2 className="text-sm font-bold text-[#101828]">Clientes sem tarefa aberta</h2>
+                        <span className="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs font-bold rounded-full">{clientesSemTarefa.length}</span>
+                        <div className="flex-1" />
+                        <span className="text-[11px] text-[#667085]">cards ativos no funil sem nenhuma tarefa pendente</span>
+                      </div>
+                      {clientesSemTarefa.length === 0 ? (
+                        <p className="text-sm text-gray-400 p-4 text-center">Todos os clientes ativos têm tarefa aberta.</p>
+                      ) : (
+                        clientesSemTarefa.slice(0, secaoVisivel.semtarefa || 10).map(c => (
+                          <div
+                            key={c.id}
+                            onClick={() => onOpenClientePanel?.(c)}
+                            className="flex items-center gap-3 px-4 py-2.5 cursor-pointer border-b border-[#F2F4F7] hover:bg-gray-50 min-h-[44px]"
+                          >
+                            <div className="flex-1 min-w-0">
+                              <p className="text-[14px] font-bold text-[#101828] truncate">{c.razaoSocial}</p>
+                              <p className="text-[12px] text-[#667085] truncate">
+                                {[c.enderecoCidade, vendedores.find(v => v.id === c.vendedorId)?.nome, ETAPA_PAINEL[c.etapa] ? `Card em ${ETAPA_PAINEL[c.etapa]}` : ''].filter(Boolean).join(' · ')}
+                              </p>
+                            </div>
+                            <span className="text-[12px] font-semibold text-[#26407A] flex-shrink-0">Abrir card</span>
+                          </div>
+                        ))
+                      )}
+                      {clientesSemTarefa.length > (secaoVisivel.semtarefa || 10) && (
+                        <button
+                          type="button"
+                          onClick={() => setSecaoVisivel(prev => ({ ...prev, semtarefa: (prev.semtarefa || 10) + 50 }))}
+                          className="w-full py-2.5 text-[13px] font-semibold text-[#26407A] hover:bg-gray-50 transition-colors"
+                        >
+                          Ver mais ({clientesSemTarefa.length - (secaoVisivel.semtarefa || 10)} restantes)
+                        </button>
+                      )}
+                    </div>
+                  ) : statusFilter === 'finalizadas' ? (
+                    /* ── Status Concluídas: seção única ── */
+                    (() => {
+                      const visivel = secaoVisivel.concluidas || 10
+                      return (
+                        <div className="bg-white rounded-xl border border-[#EAECF0] overflow-hidden">
+                          <div className="flex items-center gap-2 px-4 py-2.5 border-b border-[#F2F4F7]">
+                            <span className="w-2.5 h-2.5 rounded-full bg-green-500" />
+                            <h2 className="text-sm font-bold text-[#101828]">Concluídas</h2>
+                            <span className="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs font-bold rounded-full">{secoes.concluidas.length}</span>
+                            <div className="flex-1" />
+                            <span className="text-[11px] text-[#667085]">mais recentes primeiro</span>
+                          </div>
+                          {secoes.concluidas.length === 0 ? (
+                            <p className="text-sm text-gray-400 p-4 text-center">Nenhuma tarefa concluída neste filtro.</p>
+                          ) : (
+                            secoes.concluidas.slice(0, visivel).map(t => renderLinha(t, true))
+                          )}
+                          {secoes.concluidas.length > visivel && (
+                            <button
+                              type="button"
+                              onClick={() => setSecaoVisivel(prev => ({ ...prev, concluidas: visivel + 50 }))}
+                              className="w-full py-2.5 text-[13px] font-semibold text-[#26407A] hover:bg-gray-50 transition-colors"
+                            >
+                              Ver mais ({secoes.concluidas.length - visivel} restantes)
+                            </button>
+                          )}
+                        </div>
+                      )
+                    })()
+                  ) : (
+                    /* ── Status Abertas/Todas: seções ── */
+                    (() => {
+                      const renderSecao = (key: string, titulo: string, cor: string, lista: Tarefa[], hint: string) => {
+                        if (lista.length === 0) return null
+                        const visivel = secaoVisivel[key] || 10
+                        return (
+                          <div key={key} className="bg-white rounded-xl border border-[#EAECF0] overflow-hidden">
+                            <div className="flex items-center gap-2 px-4 py-2.5 border-b border-[#F2F4F7]">
+                              <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: cor }} />
+                              <h2 className="text-sm font-bold text-[#101828]">{titulo}</h2>
+                              <span className="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs font-bold rounded-full">{lista.length}</span>
+                              <div className="flex-1" />
+                              <span className="text-[11px] text-[#667085]">{hint}</span>
+                            </div>
+                            <div>
+                              {lista.slice(0, visivel).map(t => renderLinha(t, false))}
+                            </div>
+                            {lista.length > visivel && (
+                              <button
+                                type="button"
+                                onClick={() => setSecaoVisivel(prev => ({ ...prev, [key]: visivel + 50 }))}
+                                className="w-full py-2.5 text-[13px] font-semibold text-[#26407A] hover:bg-gray-50 transition-colors border-t border-[#F2F4F7]"
+                              >
+                                Ver as {lista.length} {key === 'atrasadas' ? 'atrasadas' : key === 'hoje' ? 'de hoje' : 'tarefas'} (+{Math.min(50, lista.length - visivel)})
+                              </button>
+                            )}
+                          </div>
+                        )
+                      }
+
+                      const mostrarTodas = !indicadorAtivo
+                      const amanhaHint = new Date(amanha + 'T00:00:00').toLocaleDateString('pt-BR', { weekday: 'short' }) + ', ' + fmtDataCurta(amanha)
+                      const algumaSecao =
+                        (mostrarTodas || indicadorAtivo === 'atrasadas' ? secoes.atrasadas.length : 0) +
+                        (mostrarTodas || indicadorAtivo === 'hoje' ? secoes.hoje.length : 0) +
+                        (mostrarTodas || indicadorAtivo === '7dias' ? secoes.amanha.length + secoes.proximos7.length : 0) +
+                        (mostrarTodas ? secoes.depois.length + secoes.aDefinir.length : 0) +
+                        (statusFilter === 'todos' ? secoes.concluidas.length : 0)
+
+                      return (
+                        <>
+                          {(mostrarTodas || indicadorAtivo === 'atrasadas') && renderSecao('atrasadas', 'Atrasadas', '#B42318', secoes.atrasadas, 'mais antigas primeiro')}
+                          {(mostrarTodas || indicadorAtivo === 'hoje') && renderSecao('hoje', 'Hoje', '#26407A', secoes.hoje, 'por horário')}
+                          {(mostrarTodas || indicadorAtivo === '7dias') && renderSecao('amanha', 'Amanhã', '#667085', secoes.amanha, amanhaHint)}
+                          {(mostrarTodas || indicadorAtivo === '7dias') && renderSecao('proximos7', 'Próximos 7 dias', '#667085', secoes.proximos7, 'por data e horário')}
+                          {mostrarTodas && renderSecao('depois', 'Depois', '#667085', secoes.depois, 'por data')}
+                          {mostrarTodas && renderSecao('aDefinir', 'A definir', '#667085', secoes.aDefinir, 'sem data')}
+                          {statusFilter === 'todos' && renderSecao('concluidas', 'Concluídas', '#067647', secoes.concluidas, 'mais recentes primeiro')}
+                          {algumaSecao === 0 && (
+                            <div className="bg-white rounded-xl border border-[#EAECF0] p-10 text-center">
+                              <CheckCircleIcon className="h-10 w-10 text-gray-300 mx-auto mb-2" />
+                              <p className="text-[#475467] font-medium">Nenhuma tarefa aberta neste filtro.</p>
+                            </div>
+                          )}
+                        </>
+                      )
+                    })()
+                  )}
+                </div>
+
+                {/* Coluna direita — painel de detalhe (desktop) */}
+                <div className="hidden lg:block w-[380px] flex-shrink-0 sticky top-4">
+                  {tarefaSelecionada ? renderPainel(tarefaSelecionada) : (
+                    <div className="bg-white rounded-xl border border-[#EAECF0] p-8 text-center">
+                      <p className="text-sm text-[#667085]">Selecione uma tarefa para ver os detalhes.</p>
+                    </div>
+                  )}
+                </div>
               </div>
             )}
-          </section>
+
+            {/* Painel em tela cheia (mobile/tablet) */}
+            {viewMode === 'listagem' && tarefaSelecionada && painelMobileAberto && (
+              <div className="lg:hidden fixed inset-0 z-50 bg-[#F5F6F8] overflow-y-auto p-3">
+                {renderPainel(tarefaSelecionada, true)}
+              </div>
+            )}
+          </>
         )}
 
-        {/* ESTADO VAZIO GERAL */}
-        {atrasadas.length === 0 && deHoje.length === 0 && futuras.length === 0 && concluidas.length === 0 && (
-          <div className="flex flex-col items-center justify-center py-20">
-            <div className="w-20 h-20 bg-primary-50 rounded-full flex items-center justify-center mb-4">
-              <CheckCircleIcon className="h-10 w-10 text-primary-400" />
-            </div>
-            <h3 className="text-xl font-bold text-gray-700 mb-1">Tudo limpo por aqui!</h3>
-            <p className="text-gray-400 text-center max-w-xs">
-              Nenhuma tarefa pendente. Aproveite para adicionar novas atividades.
-            </p>
-            <button
-              onClick={() => setShowModal(true)}
-              className="mt-6 px-6 py-3 bg-primary-600 text-white rounded-2xl font-semibold hover:bg-primary-700 transition-all shadow-lg hover:shadow-xl"
-            >
-              + Criar primeira tarefa
-            </button>
-          </div>
-        )}
-        </>
-        )}
-      </>
-      )}
       {/* fim activeTab tarefas */}
     </div>
 
